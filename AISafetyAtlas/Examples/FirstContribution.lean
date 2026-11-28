@@ -136,21 +136,25 @@ example : aggregateOffTrainingLoss trainOn0 learnerConst0 = 2 := by
   simp [trainOn0, sub_eq_iff_eq_add, one_add_one_eq_two]
 
 
-/-- Constant-0 learner over the full `Fin 2` domain. -/
-def learnerFullConst0 : SupervisedLearner (Fin 2) (Fin 2) Set.univ :=
+/-- Train on `{0, 1}` over `Fin 3`, leaving `{2}` as a non-empty off-training set. -/
+def trainOn01Fin3 : Set (Fin 3) := {0, 1}
+
+/-- Learner that uses its training data at point `0` to choose the label. -/
+def learnerFromSample0 : SupervisedLearner (Fin 3) (Fin 2) trainOn01Fin3 :=
+  fun sample _ => sample ⟨0, by simp [trainOn01Fin3]⟩
+
+/-- Constant-0 learner over `Fin 3` with training set `{0, 1}`. -/
+def learnerFin3Const0 : SupervisedLearner (Fin 3) (Fin 2) trainOn01Fin3 :=
   fun _ _ => 0
 
-/-- Constant-1 learner over the full `Fin 2` domain. -/
-def learnerFullConst1 : SupervisedLearner (Fin 2) (Fin 2) Set.univ :=
-  fun _ _ => 1
-
 /--
-Aggregate off-training-set loss is equal for distinct constant learners when
-training over all of `Fin 2` (`no_free_lunch_supervised`).
+A learner that uses its training sample at `0` and a constant-0 learner over
+`Fin 3` with non-empty off-training set `{2}` have equal aggregate
+off-training-set loss (`no_free_lunch_supervised`).
 -/
 example :
-    aggregateOffTrainingLoss (Set.univ : Set (Fin 2)) learnerFullConst0 =
-      aggregateOffTrainingLoss (Set.univ : Set (Fin 2)) learnerFullConst1 :=
-  no_free_lunch_supervised Set.univ learnerFullConst0 learnerFullConst1
+    aggregateOffTrainingLoss trainOn01Fin3 learnerFromSample0 =
+      aggregateOffTrainingLoss trainOn01Fin3 learnerFin3Const0 :=
+  no_free_lunch_supervised trainOn01Fin3 learnerFromSample0 learnerFin3Const0
 
 end AISafetyAtlas.Examples.FirstContribution
