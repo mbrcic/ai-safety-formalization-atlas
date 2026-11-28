@@ -327,7 +327,7 @@
     },
     "mais-a2-2026": {
       "citation": "Math for AI Safety (MAIS), research agenda MAIS-A2, “Behavioral tomography of causal world models” — the agenda in which MAIS-O23, O24, O25, O26, O27, O2, O28, O29, O30, O31, O32, O33, O34 and O35 are stated, together with the definitions they quantify over.",
-      "locator": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A2/MAIS-A2.tex",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A2/MAIS-A2.tex",
       "role": "work",
       "retrieved": "2026-08-20",
       "revision": "9dd29f8bf5ccd1e7701e300039b09ed4096b6516",
@@ -336,7 +336,7 @@
     },
     "mais-a3-2026": {
       "citation": "Math for AI Safety (MAIS), research agenda MAIS-A3, “The geometry and identifiability of superposition” — the agenda in which MAIS-O3, O36, O37, O38, O39, O40, O41, O42 and O43 are stated; MAIS-O38 is its Problem 4.8.",
-      "locator": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A3/MAIS-A3.tex",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A3/MAIS-A3.tex",
       "role": "work",
       "retrieved": "2026-08-27",
       "revision": "9dd29f8bf5ccd1e7701e300039b09ed4096b6516",
@@ -345,7 +345,7 @@
     },
     "mais-a6-2026": {
       "citation": "Math for AI Safety (MAIS), research agenda MAIS-A6 — the agenda in which MAIS-O70 is stated as prob:calibration, together with def:local, thm:aw and rem:conventions, the definitions it quantifies over.",
-      "locator": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A6/MAIS-A6.tex",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A6/MAIS-A6.tex",
       "role": "work",
       "retrieved": "2026-09-03",
       "revision": "9dd29f8bf5ccd1e7701e300039b09ed4096b6516",
@@ -354,7 +354,7 @@
     },
     "mais-a7-2026": {
       "citation": "Math for AI Safety (MAIS), research agenda MAIS-A7 — the singular-learning agenda containing MAIS-O7 and MAIS-O77 as Problems 3.7 and 3.9.",
-      "locator": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A7/MAIS-A7.tex",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A7/MAIS-A7.tex",
       "role": "work",
       "retrieved": "2026-09-05",
       "revision": "9dd29f8bf5ccd1e7701e300039b09ed4096b6516",
@@ -363,7 +363,7 @@
     },
     "mais-issue-12-2026": {
       "citation": "Math for AI Safety (MAIS), issue #12, candidate complete solution of MAIS-O77, filed 2026-08-03.",
-      "locator": "https://github.com/lionellevine/MAIS/issues/12",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/issues/12",
       "role": "work",
       "retrieved": "2026-09-05",
       "content_sha256": "c0a2c0a8cb66858ca0160765b1465fb1f55bdd9be47edf79283d43e82af6c984",
@@ -378,7 +378,7 @@
     },
     "mais-issue-3-2026": {
       "citation": "Math for AI Safety (MAIS), issue #3, candidate solution to MAIS-O70: local learning coefficients of reduced-rank regression, by Sneiderman, 2026.",
-      "locator": "https://github.com/lionellevine/MAIS/issues/3",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/issues/3",
       "role": "work",
       "retrieved": "2026-09-02",
       "content_sha256": "405c8cb324884607f3e827cdd915d8ac10ce01b969a7739616474b3fb8401cbe",
@@ -394,7 +394,7 @@
     },
     "mais-issue-30-2026": {
       "citation": "Math for AI Safety (MAIS), issue #30, “MAIS-O38 candidate complete solution: m^3+2m fixed codes suffice for every sparsity k < m”, filed 2026-08-26 by 26david26.",
-      "locator": "https://github.com/lionellevine/MAIS/issues/30",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/issues/30",
       "role": "work",
       "retrieved": "2026-08-27",
       "content_sha256": "6e2db10eb10242c075ca331fcf87a604511b9b31df3d55a5c4b0d2d2d95d05ab",
@@ -410,7 +410,7 @@
     },
     "mais-issue-4-2026": {
       "citation": "Math for AI Safety (MAIS), issue #4, “MAIS-O34: exact fibers, regret geometry, and a single graph-threshold program”, filed 2026-08-03 by Robby955.",
-      "locator": "https://github.com/lionellevine/MAIS/issues/4",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/issues/4",
       "role": "work",
       "retrieved": "2026-08-20",
       "content_sha256": "f425da83395b457feb5615c9beed703675a977967890ebe1b97dd61efdd0b328",
@@ -426,7 +426,7 @@
     },
     "mais-issue-5-2026": {
       "citation": "Math for AI Safety (MAIS), issue #5, candidate negative resolution of MAIS-O7, filed 2026-08-03.",
-      "locator": "https://github.com/lionellevine/MAIS/issues/5",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/issues/5",
       "role": "work",
       "retrieved": "2026-09-05",
       "content_sha256": "edbaf2f2435c8854ce681a19cc2f5da10474e944fc2c9254624f0db50b5061fa",
@@ -441,7 +441,7 @@
     },
     "mais-issue-6-2026": {
       "citation": "Math for AI Safety (MAIS), issue #6, “full solution pending review” for MAIS-O23, filed 2026-08-04.",
-      "locator": "https://github.com/lionellevine/MAIS/issues/6",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/issues/6",
       "role": "work",
       "retrieved": "2026-08-19",
       "content_sha256": "4fd639c4322a3a3bd1b27fe6f14ee3de902961e0013485395e461d7cdc739a9b",
@@ -456,7 +456,7 @@
     },
     "mais-issue-7-2026": {
       "citation": "Math for AI Safety (MAIS), issue #7, “MAIS-O24: candidate negative resolution — clauses (a) and (c) are incompatible as written”, filed 2026-08-04 by kumino.",
-      "locator": "https://github.com/lionellevine/MAIS/issues/7",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/issues/7",
       "role": "work",
       "retrieved": "2026-08-30",
       "content_sha256": "68e65b119a8923dd997e2ea75daea5331145706674a44ecc6d3f7c7b89a80ee7",
@@ -472,7 +472,7 @@
     },
     "mais-issue-8-2026": {
       "citation": "Math for AI Safety (MAIS), issue #8, “MAIS-O31: candidate complete solution — generic chamber classification for one intervention in a binary chain”, filed 2026-08-04 by kumino.",
-      "locator": "https://github.com/lionellevine/MAIS/issues/8",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/issues/8",
       "role": "work",
       "retrieved": "2026-08-20",
       "content_sha256": "8e2e688eaac1a72f915aa787ad1e74676e6b72eff4f2796394e95b0a83fb8a96",
@@ -488,7 +488,7 @@
     },
     "mais-issue-9-2026": {
       "citation": "Math for AI Safety (MAIS), issue #9, “MAIS-O33: candidate negative resolution — the persistent-corruption threshold is zero”, filed 2026-08-04 by kumino.",
-      "locator": "https://github.com/lionellevine/MAIS/issues/9",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/issues/9",
       "role": "work",
       "retrieved": "2026-08-30",
       "content_sha256": "9ff124f8cd8fb65d7393780384776f87a42a5870ce477b50da8dd9c315e9bd25",
@@ -504,7 +504,7 @@
     },
     "mais-o23-2026": {
       "citation": "Math for AI Safety (MAIS), open problem MAIS-O23, “Do margins imply behavioral identifiability of causal models?”, posed in agenda MAIS-A2 as Question 4.1; authored by Claude Fable 5 directed by Lionel Levine, audited by GPT 5.6 Sol.",
-      "locator": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O23.md",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O23.md",
       "role": "work",
       "retrieved": "2026-08-19",
       "revision": "9dd29f8bf5ccd1e7701e300039b09ed4096b6516",
@@ -513,7 +513,7 @@
     },
     "mais-o38-2026": {
       "citation": "Math for AI Safety (MAIS), open problem MAIS-O38, “Polynomial sample complexity for dictionary uniqueness with growing sparsity”, posed in agenda MAIS-A3 as Problem 4.8; authored by Claude Fable 5 directed by Lionel Levine, audited by GPT 5.6 Sol.",
-      "locator": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O38.md",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O38.md",
       "role": "work",
       "retrieved": "2026-08-27",
       "revision": "9dd29f8bf5ccd1e7701e300039b09ed4096b6516",
@@ -522,7 +522,7 @@
     },
     "mais-o7-2026": {
       "citation": "Math for AI Safety (MAIS), open problem MAIS-O7, “Monotonicity along the rank ladder”, posed in agenda MAIS-A7 as Problem 3.7.",
-      "locator": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O7.md",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O7.md",
       "role": "work",
       "retrieved": "2026-09-05",
       "revision": "9dd29f8bf5ccd1e7701e300039b09ed4096b6516",
@@ -531,7 +531,7 @@
     },
     "mais-o70-2026": {
       "citation": "Math for AI Safety (MAIS), open problem MAIS-O70, “Local coefficients on the template”, posed in agenda MAIS-A6 as prob:calibration.",
-      "locator": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O70.md",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O70.md",
       "role": "work",
       "retrieved": "2026-09-03",
       "revision": "9dd29f8bf5ccd1e7701e300039b09ed4096b6516",
@@ -540,7 +540,7 @@
     },
     "mais-o77-2026": {
       "citation": "Math for AI Safety (MAIS), open problem MAIS-O77, “Local pairs on the matrix-factorization fiber and every saddle set”, posed in agenda MAIS-A7 as Problem 3.9.",
-      "locator": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O77.md",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O77.md",
       "role": "work",
       "retrieved": "2026-09-05",
       "revision": "9dd29f8bf5ccd1e7701e300039b09ed4096b6516",
@@ -549,7 +549,7 @@
     },
     "mais-open-problems-2026": {
       "citation": "Math for AI Safety (MAIS), master list of open problems — 92 numbered problems (MAIS-O1 … MAIS-O92), each with an AI-safety motivation, mathematical area, and difficulty rating, linked to a research agenda carrying full context.",
-      "locator": "https://github.com/lionellevine/MAIS/tree/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems",
+      "locator": "https://github.com/Math-for-AI-Safety/MAIS/tree/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems",
       "role": "directory",
       "retrieved": "2026-08-07",
       "revision": "9dd29f8bf5ccd1e7701e300039b09ed4096b6516",

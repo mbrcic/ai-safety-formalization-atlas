@@ -11,7 +11,7 @@ for each of its two texts. That asymmetry is what this file removes.
 
 | field | value |
 |---|---|
-| repository | `github.com/lionellevine/MAIS` |
+| repository | `github.com/Math-for-AI-Safety/MAIS` (formerly `github.com/lionellevine/MAIS`) |
 | commit | `9dd29f8bf5ccd1e7701e300039b09ed4096b6516` |
 | committed | 2026-08-10T07:35:54Z |
 | subject | *Promote O62 progress report PDF link* |
@@ -19,6 +19,14 @@ for each of its two texts. That asymmetry is what this file removes.
 
 Every locator below is a permalink at that commit, so the bytes are fixed even if
 `main` moves.
+
+**The repository moved.** It was transferred from `lionellevine/MAIS` to
+`Math-for-AI-Safety/MAIS`. On 2026-11-28 the pinned commit resolved under the
+new name, so the bytes this file pins are unchanged. GitHub redirects the old
+name for a browser, but not for every client: an old *issue* URL requested
+without `Accept: text/html` returns 404, which is what the source-review lookup
+sends, so the `registry.yaml` locators now use the new name. Older provenance
+notes keep the old name as written; their links still open in a browser.
 
 **What the pin does and does not certify.** It fixes what is graded *from now
 on*. The causal grading done on 2026-08-19 and 2026-08-20 read `main` at the
@@ -40,6 +48,15 @@ one-page restatements that point back into whichever agenda states them.
 | `agendas/A2/MAIS-A2.tex` | `d61be3eed51f618dd3b9389693b14e066e89a9cef5e89985b4226fff658c3c4f` |
 | `agendas/A2/MAIS-A2.pdf` | `91fcefc283db02f377c723120357bb3dc67836604986cfc17f6c0573bdaf6bed` |
 | `agendas/A3/MAIS-A3.tex` | `146f0cc95a0a5eb0cf3b2660c32d591169b0e346571b80ee63723a9906371387` |
+| `agendas/A4/MAIS-A4.tex` | `f5f8444735253db8474a926acebaf3c0314b139d7195c5b1ed6807fd1aa09f6c` |
+
+**A4 is pinned by its `.tex` only**, added 2026-11-28 for the MAIS-O47 statement
+offered to the intake lane (issue #82). No conjecture row grades against A4 yet.
+A4 has changed once since this pin, in `d87f4960` (2026-09-12); at the repository
+head on 2026-11-28 (`8f6a4a6f`), the file differs from the pinned one in two
+prose lines, 48 and 164, the quoted survey problem and one paragraph of the
+discussion. `prob:orbit` (line 424) and every definition are byte-identical, so a
+statement read from either revision reads the same text.
 
 **A3 is pinned by its `.tex` only.** The A2 pair is hashed so a discrepancy
 between text and render is detectable; no A3 PDF is hashed here, because nothing
@@ -71,6 +88,12 @@ And from the pinned A3 `.tex`:
 |---|---|---|
 | O38 | `\begin{problem}` | `prob:samples` |
 
+And from the pinned A4 `.tex`:
+
+| MAIS-O | A4 environment | label |
+|---|---|---|
+| O47 | `\begin{problem}` | `prob:orbit` |
+
 Supporting definitions the atlas transcribes: `def:cbn` (causal Bayesian
 network), `def:local` (local interventions, masks, profiles, mixtures),
 `def:cid` (binary causal influence diagram — skeleton, model, policy, value,
@@ -90,6 +113,7 @@ regret), `def:margin` ((M1)–(M6)), `def:twovar` (the two-variable family
 | `open-problems/MAIS-O33.md` | `9ed57dd9e7e2c11ea30c0f9eb86f1c2cf39358ef9017ac9ac77ba6434588c181` |
 | `open-problems/MAIS-O34.md` | `8c9a8e739611acf96c692f4adce0691bd6fafee53783533c1817cd5ba8989ac1` |
 | `open-problems/MAIS-O38.md` | `cea6784554724ce4e67b8967a9fe6fba6959e70a32494dc97b0b8fd3685c4d43` |
+| `open-problems/MAIS-O47.md` | `2862d006901035e07928dbe7b7543b0c25a7312e45108114627663adf78f7a14` |
 
 ## Issues
 
@@ -101,7 +125,7 @@ hash and invalidates the grading that rests on it — which is the point.
 reproduce them.** Every value in the table below is
 
 ```
-gh issue view <N> --repo lionellevine/MAIS --json body -q .body | sha256sum
+gh issue view <N> --repo Math-for-AI-Safety/MAIS --json body -q .body | sha256sum
 ```
 
 and `jq`'s raw output appends a trailing newline, so each is
@@ -121,6 +145,13 @@ such convention.
 | [#8](https://github.com/lionellevine/MAIS/issues/8) | MAIS-O31: candidate complete solution — generic chamber classification for one intervention in a binary chain | kumino | `8e2e688eaac1a72f915aa787ad1e74676e6b72eff4f2796394e95b0a83fb8a96` |
 | [#9](https://github.com/lionellevine/MAIS/issues/9) | MAIS-O33: candidate negative resolution — the persistent-corruption threshold is zero | kumino | `9ff124f8cd8fb65d7393780384776f87a42a5870ce477b50da8dd9c315e9bd25` |
 | [#30](https://github.com/lionellevine/MAIS/issues/30) | MAIS-O38 candidate complete solution: m^3+2m fixed codes suffice for every sparsity k < m | 26david26 | `6e2db10eb10242c075ca331fcf87a604511b9b31df3d55a5c4b0d2d2d95d05ab` |
+| [#37](https://github.com/Math-for-AI-Safety/MAIS/issues/37) | MAIS-O47, part (2): an elementary candidate solution via strong regularization | ChengXinbu | `0ecc088f06b3dd00381bf991826592a9dfcf787c4531faa7409ee3e44cb8ef95` |
+
+Issue [#37](https://github.com/Math-for-AI-Safety/MAIS/issues/37)'s body was
+read on **2026-11-28**. Its `updated_at` is `2026-09-29T05:14:02Z`, before that
+reading, and it has no comments. It is pinned for the MAIS-O47 statement
+offered to the intake lane (issue #82) and nothing grades against it yet; an
+edit to its body invalidates nothing until a row does.
 
 Issue [#9](https://github.com/lionellevine/MAIS/issues/9)'s body was read on
 **2026-08-30**, which is later than the other three: it is the candidate CONJ-023

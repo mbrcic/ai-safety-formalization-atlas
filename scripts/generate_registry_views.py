@@ -305,7 +305,7 @@ def render_mais_source_report(registry: dict, conjectures: dict) -> str:
         "problem, because a row's problem number is what crosses agendas.",
         "",
         "**This is not a coverage report against MAIS.** The master list at",
-        "[MAIS](https://github.com/lionellevine/MAIS) is catalogued as a",
+        "[MAIS](https://github.com/Math-for-AI-Safety/MAIS) is catalogued as a",
         "*directory* — a curated map of numbered questions, which states nothing",
         "of its own — so nothing is graded against it and **its problem count is",
         "never a denominator here**. The `Graded against` column names the work",
@@ -1179,7 +1179,7 @@ def render_mais_solutions(registry: dict, conjectures: dict) -> str:
         "# MAIS submitted solutions, and what checking them found",
         "",
         "Solutions other people filed against the "
-        "[MAIS](https://github.com/lionellevine/MAIS) open-problems agenda, which "
+        "[MAIS](https://github.com/Math-for-AI-Safety/MAIS) open-problems agenda, which "
         f"this repository transcribed and checked. **{len(entries)}** are recorded: "
         + ", ".join(
             f"**{counts[verdict]}** `{verdict}`"
