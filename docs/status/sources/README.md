@@ -18,7 +18,7 @@ own that a statement-match grade can be related to.
 | `bengio-2026-international-ai-safety-report` | 2026-09-13 | — |
 | `brcic-yampolskiy-2023` | — | [https://doi.org/10.1145/3603371](https://doi.org/10.1145/3603371) |
 | `iliad-ecosystem-2026` | 2026-08-07 | [https://www.iliad.ac/incubated-organizations](https://www.iliad.ac/incubated-organizations) |
-| `mais-open-problems-2026` | 2026-08-07 | [https://github.com/lionellevine/MAIS/tree/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems](https://github.com/lionellevine/MAIS/tree/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems) |
+| `mais-open-problems-2026` | 2026-08-07 | [https://github.com/Math-for-AI-Safety/MAIS/tree/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems](https://github.com/Math-for-AI-Safety/MAIS/tree/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems) |
 | `mathforaisafety-2026` | 2026-08-07 | [https://www.mathforaisafety.org/](https://www.mathforaisafety.org/) |
 | `reuel-bucknall-2025-open-problems-technical-ai-governance` | 2026-09-13 | [https://arxiv.org/abs/2407.14981](https://arxiv.org/abs/2407.14981) |
 | `sidhu-etal-2026-open-problems-ai-incident-governance` | 2026-09-13 | [https://arxiv.org/abs/2607.05163](https://arxiv.org/abs/2607.05163) |

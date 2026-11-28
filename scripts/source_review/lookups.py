@@ -138,6 +138,16 @@ class SafeRedirectHandler(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+DATA_ACCEPT = (
+    "application/json, application/atom+xml, application/xml;q=0.95, "
+    "text/html;q=0.9, application/xhtml+xml;q=0.8"
+)
+# A page read for its HTML metadata asks for HTML first. GitHub answers an issue
+# URL that prefers JSON with a page carrying no title, and answers a transferred
+# repository's old issue URL with 404 instead of a redirect.
+HTML_ACCEPT = "text/html, application/xhtml+xml;q=0.9, */*;q=0.8"
+
+
 def fetch(
     url: str,
     limiter: HostRateLimiter,
@@ -145,6 +155,7 @@ def fetch(
     timeout: float,
     max_bytes: int,
     retries: int,
+    accept: str = DATA_ACCEPT,
 ) -> tuple[bytes | None, str, str]:
     """Return body, final URL, error; retry only transient public HTTP failures."""
     opener = build_opener(SafeRedirectHandler())
@@ -153,10 +164,7 @@ def fetch(
         request = Request(
             url,
             headers={
-                "Accept": (
-                    "application/json, application/atom+xml, application/xml;q=0.95, "
-                    "text/html;q=0.9, application/xhtml+xml;q=0.8"
-                ),
+                "Accept": accept,
                 "User-Agent": user_agent,
             },
         )
@@ -258,6 +266,7 @@ def evaluate_html_source(
         args.timeout,
         args.max_bytes,
         args.retries,
+        HTML_ACCEPT,
     )
     if body is None:
         return failed_record(source, "html", "HTTP_ERROR", locator, f"{note_prefix}{error}")
@@ -318,6 +327,7 @@ def evaluate_arxiv_source(
         args.timeout,
         args.max_bytes,
         args.retries,
+        HTML_ACCEPT,
     )
     if abstract_body is None:
         external["rights"] = {
