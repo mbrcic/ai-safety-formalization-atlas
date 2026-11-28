@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-11-13T23:37:31Z",
-  "source_fingerprint": "61708caed4170bed1fe9676786204213b5825d8159133ac7c4346f7acb05871f",
+  "generated_at": "2026-11-28T22:29:48Z",
+  "source_fingerprint": "603c37084ab6cf1fa53b416cf40b66b22a0e6308fa19518e8ad15e8fffe081ff",
   "records": {
     "abramsky-zvesper-2010-lawvere-bk": {
       "input_fingerprint": "dfa19ffb17522e5ff53096980965c9725b79a002377731944c4a462de5900ec8",
@@ -2645,11 +2645,11 @@
       "notes": ""
     },
     "mais-a2-2026": {
-      "input_fingerprint": "d3516824a808d2d10cfa1446c64c4766d1d255df5dc2845128677f7266866ab7",
+      "input_fingerprint": "46cb684ff474d1196110c24ab73a76c0c4c9de5af3b273623ae5717154695d29",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A2/MAIS-A2.tex",
-      "checked_on": "2026-09-19T18:58:01Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A2/MAIS-A2.tex",
+      "checked_on": "2026-11-28T22:27:50Z",
       "metadata": [
         {
           "field": "identifier",
@@ -2695,26 +2695,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A2/MAIS-A2.tex",
-          "source_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A2/MAIS-A2.tex",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A2/MAIS-A2.tex",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A2/MAIS-A2.tex",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A2/MAIS-A2.tex"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A2/MAIS-A2.tex"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-a3-2026": {
-      "input_fingerprint": "a1373bd043776880a675ec4c0d4d569c32ab00c73266931f321e156b39e77e97",
+      "input_fingerprint": "bae94e044cfc5792bcfc58f429c6e4aabd32c91003ba49ca8e6bfd3d7b7d4ff6",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A3/MAIS-A3.tex",
-      "checked_on": "2026-09-19T18:58:02Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A3/MAIS-A3.tex",
+      "checked_on": "2026-11-28T22:27:51Z",
       "metadata": [
         {
           "field": "identifier",
@@ -2760,26 +2760,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A3/MAIS-A3.tex",
-          "source_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A3/MAIS-A3.tex",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A3/MAIS-A3.tex",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A3/MAIS-A3.tex",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A3/MAIS-A3.tex"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A3/MAIS-A3.tex"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-a6-2026": {
-      "input_fingerprint": "63e1401a798237448379c95b2aa163241346c4dc7c122ee7741423a56067d153",
+      "input_fingerprint": "49ee64413171ba2b6521e675f3868fc5c036062564f59a56b7f33e7b98df6607",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A6/MAIS-A6.tex",
-      "checked_on": "2026-09-19T18:58:02Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A6/MAIS-A6.tex",
+      "checked_on": "2026-11-28T22:27:52Z",
       "metadata": [
         {
           "field": "identifier",
@@ -2825,26 +2825,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A6/MAIS-A6.tex",
-          "source_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A6/MAIS-A6.tex",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A6/MAIS-A6.tex",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A6/MAIS-A6.tex",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A6/MAIS-A6.tex"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A6/MAIS-A6.tex"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-a7-2026": {
-      "input_fingerprint": "19e94f18a722b5c2413a8dc5d10b08e89437acc72548d142368a511c00d4414f",
+      "input_fingerprint": "40774ee0d5628446e8c9180b75b287a50f0b051d8e734e9664b85cc97146cc50",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A7/MAIS-A7.tex",
-      "checked_on": "2026-09-19T18:58:03Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A7/MAIS-A7.tex",
+      "checked_on": "2026-11-28T22:27:53Z",
       "metadata": [
         {
           "field": "identifier",
@@ -2890,26 +2890,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A7/MAIS-A7.tex",
-          "source_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A7/MAIS-A7.tex",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A7/MAIS-A7.tex",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A7/MAIS-A7.tex",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A7/MAIS-A7.tex"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A7/MAIS-A7.tex"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-issue-12-2026": {
-      "input_fingerprint": "30727fcaddc420aeed4d2c5f1f93a26b9a5cd868a8387b68e0ac188dff2a63c1",
+      "input_fingerprint": "c350af754ba889222312b180addaaf88827493436ebc09f588f8ee408c9bd833",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/issues/12",
-      "checked_on": "2026-09-19T18:58:04Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/12",
+      "checked_on": "2026-11-28T22:29:16Z",
       "metadata": [
         {
           "field": "identifier",
@@ -2920,8 +2920,8 @@
         {
           "field": "title",
           "catalogue_value": "—",
-          "source_value": "MAIS-O77: candidate complete solution — fiber rank strata and the universal saddle pair",
-          "outcome": "MISSING_IN_CATALOGUE"
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
         },
         {
           "field": "authors",
@@ -2955,26 +2955,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/issues/12",
-          "source_value": "https://github.com/lionellevine/MAIS/issues/12",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/12",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/12",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/issues/12"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/issues/12"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-issue-3-2026": {
-      "input_fingerprint": "b5f905530c4fd02f22c57f05c7ab22b46a654019bfe2fc324fac112a7c0fbd3a",
+      "input_fingerprint": "4bb1ef1164843778c797b2938ef5f0b279023bc5be3b1c353c3a83346b5a0922",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/issues/3",
-      "checked_on": "2026-09-19T18:58:05Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/3",
+      "checked_on": "2026-11-28T22:29:20Z",
       "metadata": [
         {
           "field": "identifier",
@@ -2985,8 +2985,8 @@
         {
           "field": "title",
           "catalogue_value": "—",
-          "source_value": "MAIS-O70: candidate complete solution, local RLCT table for reduced-rank regression",
-          "outcome": "MISSING_IN_CATALOGUE"
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
         },
         {
           "field": "authors",
@@ -3020,26 +3020,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/issues/3",
-          "source_value": "https://github.com/lionellevine/MAIS/issues/3",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/3",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/3",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/issues/3"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/issues/3"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-issue-30-2026": {
-      "input_fingerprint": "c4236775b1775ee9a63a833d92e33a9e8bdf15528ff2e5382a200ea245a6d7fd",
+      "input_fingerprint": "3e114b9a953099b96c43cfe54660267babc328560ef82ee412aef87877d797cc",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/issues/30",
-      "checked_on": "2026-09-19T18:58:06Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/30",
+      "checked_on": "2026-11-28T22:29:24Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3050,8 +3050,8 @@
         {
           "field": "title",
           "catalogue_value": "MAIS-O38 candidate complete solution: m^3+2m fixed codes suffice for every sparsity k < m",
-          "source_value": "MAIS-O38 candidate complete solution: m^3+2m fixed codes suffice for every sparsity k < m",
-          "outcome": "MATCH"
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
         },
         {
           "field": "authors",
@@ -3085,26 +3085,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/issues/30",
-          "source_value": "https://github.com/lionellevine/MAIS/issues/30",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/30",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/30",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/issues/30"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/issues/30"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-issue-4-2026": {
-      "input_fingerprint": "5b29577b54ea53c1636c2e916758b0d010795155393b8a8cf0e853ef25e270c0",
+      "input_fingerprint": "34c8d472e4bfa46c8e14230a1fdf8b002ef7c31539fe4ffad382d7d392495e52",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/issues/4",
-      "checked_on": "2026-09-19T18:58:07Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/4",
+      "checked_on": "2026-11-28T22:29:28Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3115,8 +3115,8 @@
         {
           "field": "title",
           "catalogue_value": "MAIS-O34: exact fibers, regret geometry, and a single graph-threshold program",
-          "source_value": "MAIS-O34: exact fibers, regret geometry, and a single graph-threshold program",
-          "outcome": "MATCH"
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
         },
         {
           "field": "authors",
@@ -3150,26 +3150,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/issues/4",
-          "source_value": "https://github.com/lionellevine/MAIS/issues/4",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/4",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/4",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/issues/4"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/issues/4"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-issue-5-2026": {
-      "input_fingerprint": "34eb15c7b947b689d5857a668ef8f0cdce840673709e810de6eb9611b5650f45",
+      "input_fingerprint": "0f6020c8d45b4148dc5f9a0b280b0d3d186ef94966dbba390570803b62badab5",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/issues/5",
-      "checked_on": "2026-09-19T18:58:08Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/5",
+      "checked_on": "2026-11-28T22:29:32Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3180,8 +3180,8 @@
         {
           "field": "title",
           "catalogue_value": "—",
-          "source_value": "MAIS-O7: candidate negative resolution — scalar counterexample to opposing staircases",
-          "outcome": "MISSING_IN_CATALOGUE"
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
         },
         {
           "field": "authors",
@@ -3215,26 +3215,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/issues/5",
-          "source_value": "https://github.com/lionellevine/MAIS/issues/5",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/5",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/5",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/issues/5"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/issues/5"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-issue-6-2026": {
-      "input_fingerprint": "9a67cf79b37cbf58644833b6fd958d9bfe110264dd528872dba35b4f83c4ce89",
+      "input_fingerprint": "5586ace2fcabe506d000b303c4d71cb562c1454f8c40ef69fdfd7c9c75145a88",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/issues/6",
-      "checked_on": "2026-09-19T18:58:09Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/6",
+      "checked_on": "2026-11-28T22:29:36Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3245,8 +3245,8 @@
         {
           "field": "title",
           "catalogue_value": "full solution pending review",
-          "source_value": "MAIS-O23: candidate negative resolution — a three-DAG behavioral collision",
-          "outcome": "POSSIBLE_CONFLICT"
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
         },
         {
           "field": "authors",
@@ -3280,26 +3280,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/issues/6",
-          "source_value": "https://github.com/lionellevine/MAIS/issues/6",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/6",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/6",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/issues/6"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/issues/6"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-issue-7-2026": {
-      "input_fingerprint": "76a88fdfe4b28d2744c7c45322abbbaadf6818fbcac3a4fd7595c8cbe20066fc",
+      "input_fingerprint": "9e385eedec2c4fbc08197bb14718810cf98ea43b94421c52a66451911e0dffe3",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/issues/7",
-      "checked_on": "2026-09-19T18:58:10Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/7",
+      "checked_on": "2026-11-28T22:29:40Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3310,8 +3310,8 @@
         {
           "field": "title",
           "catalogue_value": "MAIS-O24: candidate negative resolution — clauses (a) and (c) are incompatible as written",
-          "source_value": "MAIS-O24: candidate negative resolution — clauses (a) and (c) are incompatible as written",
-          "outcome": "MATCH"
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
         },
         {
           "field": "authors",
@@ -3345,26 +3345,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/issues/7",
-          "source_value": "https://github.com/lionellevine/MAIS/issues/7",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/7",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/7",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/issues/7"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/issues/7"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-issue-8-2026": {
-      "input_fingerprint": "f4af877333956a81efb8842a99088e5a578ba294d7e9dae05798f10650e998f7",
+      "input_fingerprint": "3d26cd3bf481359de7aa167df88665fec4b9255d309f558cb6cca4a13d01b202",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/issues/8",
-      "checked_on": "2026-09-19T18:58:11Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/8",
+      "checked_on": "2026-11-28T22:29:44Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3375,8 +3375,8 @@
         {
           "field": "title",
           "catalogue_value": "MAIS-O31: candidate complete solution — generic chamber classification for one intervention in a binary chain",
-          "source_value": "MAIS-O31: candidate complete solution — generic chamber classification for one intervention in a binary chain",
-          "outcome": "MATCH"
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
         },
         {
           "field": "authors",
@@ -3410,26 +3410,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/issues/8",
-          "source_value": "https://github.com/lionellevine/MAIS/issues/8",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/8",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/8",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/issues/8"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/issues/8"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-issue-9-2026": {
-      "input_fingerprint": "bae7595fcd58188c90ef54fca619e4a01dea81af78899974564032eeafec9e32",
+      "input_fingerprint": "e48c18a46e89aa68a7bc168cd32c388c382df62c0458119f1f1ac26e64cf9386",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/issues/9",
-      "checked_on": "2026-09-19T18:58:12Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/9",
+      "checked_on": "2026-11-28T22:29:48Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3440,8 +3440,8 @@
         {
           "field": "title",
           "catalogue_value": "MAIS-O33: candidate negative resolution — the persistent-corruption threshold is zero",
-          "source_value": "MAIS-O33: candidate negative resolution — the persistent-corruption threshold is zero",
-          "outcome": "MATCH"
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
         },
         {
           "field": "authors",
@@ -3475,26 +3475,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/issues/9",
-          "source_value": "https://github.com/lionellevine/MAIS/issues/9",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/9",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/issues/9",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/issues/9"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/issues/9"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-o23-2026": {
-      "input_fingerprint": "ef811c35adf6ec51edfebb84e775c256aed91359f1796bf86a50e657f93a14f6",
+      "input_fingerprint": "85d9262702310da0027c1e1fd327b4103a7d512862888d57ff3deb2422087964",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O23.md",
-      "checked_on": "2026-09-19T18:58:13Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O23.md",
+      "checked_on": "2026-11-28T22:28:03Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3540,26 +3540,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O23.md",
-          "source_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O23.md",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O23.md",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O23.md",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O23.md"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O23.md"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-o38-2026": {
-      "input_fingerprint": "374f84ccf9c99bee3c29b071c92238f6c6eb7d6ed449df5ae9fcb9d1217eba1e",
+      "input_fingerprint": "1bafb9d8af067ce423ff9b0da12094e0a822cf33c0d042a0bf47e2dd043bab64",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O38.md",
-      "checked_on": "2026-09-19T18:58:14Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O38.md",
+      "checked_on": "2026-11-28T22:28:04Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3605,26 +3605,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O38.md",
-          "source_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O38.md",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O38.md",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O38.md",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O38.md"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O38.md"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-o7-2026": {
-      "input_fingerprint": "816a24cc174915a0018415b5e047cbfab02b0cfbe9eb479f649a94f081b0ab7c",
+      "input_fingerprint": "1ac2211f7879ddee1b32ccb99d6817e8b3363888c2c0a1da0d7695e41c142016",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O7.md",
-      "checked_on": "2026-09-19T18:58:15Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O7.md",
+      "checked_on": "2026-11-28T22:28:05Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3670,26 +3670,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O7.md",
-          "source_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O7.md",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O7.md",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O7.md",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O7.md"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O7.md"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-o70-2026": {
-      "input_fingerprint": "f94ee9172decae4276c62bf7e25e686b2d50040570755f39ba968e124b9601ac",
+      "input_fingerprint": "355e57a688ba79b42314391f373b6e8ec4114071db2e27b99794e47118705e20",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O70.md",
-      "checked_on": "2026-09-19T18:58:16Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O70.md",
+      "checked_on": "2026-11-28T22:28:06Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3735,26 +3735,26 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O70.md",
-          "source_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O70.md",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O70.md",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O70.md",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O70.md"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O70.md"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "mais-o77-2026": {
-      "input_fingerprint": "e97049636459860773d50da79f090796281b918cd410fd831794b90a10a9933b",
+      "input_fingerprint": "8b735daec43e5a08cb201bf0978f0c131bd87f4e89d5a1f4f9d46728dbd74648",
       "provider": "html",
       "lookup_status": "OK",
-      "checked_url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O77.md",
-      "checked_on": "2026-09-19T18:58:17Z",
+      "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O77.md",
+      "checked_on": "2026-11-28T22:28:07Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3800,15 +3800,15 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O77.md",
-          "source_value": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O77.md",
+          "catalogue_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O77.md",
+          "source_value": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O77.md",
           "outcome": "MATCH"
         }
       ],
       "rights": {
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
-        "url": "https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O77.md"
+        "url": "https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O77.md"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",

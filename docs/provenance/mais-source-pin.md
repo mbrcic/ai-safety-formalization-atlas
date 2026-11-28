@@ -21,10 +21,12 @@ Every locator below is a permalink at that commit, so the bytes are fixed even i
 `main` moves.
 
 **The repository moved.** It was transferred from `lionellevine/MAIS` to
-`Math-for-AI-Safety/MAIS`. GitHub redirects the old name, and on 2026-11-28 the
-pinned commit resolved under the new one, so every permalink in this file and
-in older records still reaches the same bytes. Older records keep the old name
-as written; new locators use the new one.
+`Math-for-AI-Safety/MAIS`. On 2026-11-28 the pinned commit resolved under the
+new name, so the bytes this file pins are unchanged. GitHub redirects the old
+name for a browser, but not for every client: an old *issue* URL requested
+without `Accept: text/html` returns 404, which is what the source-review lookup
+sends, so the `registry.yaml` locators now use the new name. Older provenance
+notes keep the old name as written; their links still open in a browser.
 
 **What the pin does and does not certify.** It fixes what is graded *from now
 on*. The causal grading done on 2026-08-19 and 2026-08-20 read `main` at the

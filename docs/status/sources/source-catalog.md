@@ -426,7 +426,7 @@ For the metadata and rights audit comparison, see [`source-review.md`](source-re
 
 - **Citation:** Math for AI Safety (MAIS), research agenda MAIS-A2, “Behavioral tomography of causal world models” — the agenda in which MAIS-O23, O24, O25, O26, O27, O2, O28, O29, O30, O31, O32, O33, O34 and O35 are stated, together with the definitions they quantify over.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A2/MAIS-A2.tex](<https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A2/MAIS-A2.tex>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A2/MAIS-A2.tex](<https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A2/MAIS-A2.tex>)
 - **Retrieved:** `2026-08-20`
 - **Revision:** `9dd29f8bf5ccd1e7701e300039b09ed4096b6516`
 - **Content SHA-256:** `d61be3eed51f618dd3b9389693b14e066e89a9cef5e89985b4226fff658c3c4f`
@@ -439,7 +439,7 @@ For the metadata and rights audit comparison, see [`source-review.md`](source-re
 
 - **Citation:** Math for AI Safety (MAIS), research agenda MAIS-A3, “The geometry and identifiability of superposition” — the agenda in which MAIS-O3, O36, O37, O38, O39, O40, O41, O42 and O43 are stated; MAIS-O38 is its Problem 4.8.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A3/MAIS-A3.tex](<https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A3/MAIS-A3.tex>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A3/MAIS-A3.tex](<https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A3/MAIS-A3.tex>)
 - **Retrieved:** `2026-08-27`
 - **Revision:** `9dd29f8bf5ccd1e7701e300039b09ed4096b6516`
 - **Content SHA-256:** `146f0cc95a0a5eb0cf3b2660c32d591169b0e346571b80ee63723a9906371387`
@@ -452,7 +452,7 @@ For the metadata and rights audit comparison, see [`source-review.md`](source-re
 
 - **Citation:** Math for AI Safety (MAIS), research agenda MAIS-A6 — the agenda in which MAIS-O70 is stated as prob:calibration, together with def:local, thm:aw and rem:conventions, the definitions it quantifies over.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A6/MAIS-A6.tex](<https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A6/MAIS-A6.tex>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A6/MAIS-A6.tex](<https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A6/MAIS-A6.tex>)
 - **Retrieved:** `2026-09-03`
 - **Revision:** `9dd29f8bf5ccd1e7701e300039b09ed4096b6516`
 - **Content SHA-256:** `3da2eda1b1fa9633d09e48c4ce3bab34bc22aeea4bfc72eeb04b6b919b1c1d3e`
@@ -465,7 +465,7 @@ For the metadata and rights audit comparison, see [`source-review.md`](source-re
 
 - **Citation:** Math for AI Safety (MAIS), research agenda MAIS-A7 — the singular-learning agenda containing MAIS-O7 and MAIS-O77 as Problems 3.7 and 3.9.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A7/MAIS-A7.tex](<https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A7/MAIS-A7.tex>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A7/MAIS-A7.tex](<https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/agendas/A7/MAIS-A7.tex>)
 - **Retrieved:** `2026-09-05`
 - **Revision:** `9dd29f8bf5ccd1e7701e300039b09ed4096b6516`
 - **Content SHA-256:** `c645a51bf02b16077d14adce56e1c55a2fcb66f5004bbd0aec57fb01a2d54b52`
@@ -478,115 +478,115 @@ For the metadata and rights audit comparison, see [`source-review.md`](source-re
 
 - **Citation:** Math for AI Safety (MAIS), issue #12, candidate complete solution of MAIS-O77, filed 2026-08-03.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/issues/12](<https://github.com/lionellevine/MAIS/issues/12>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/issues/12](<https://github.com/Math-for-AI-Safety/MAIS/issues/12>)
 - **Retrieved:** `2026-09-05`
 - **Content SHA-256:** `c0a2c0a8cb66858ca0160765b1465fb1f55bdd9be47edf79283d43e82af6c984`
 - **Atlas notes:** Context for CONJ-028. The issue body points to the seven-page candidate PDF MAIS-O77-candidate-solution.pdf, sha256 5a4a919ffb30a110cd377e4df5c0a829c36ee11696bb8dc4211c6afde149a998, archived alongside the issue #3 attachment in the shared literature tree after a 2026-09-06 audit found the graded artifact retained nowhere locally and reachable only through a GitHub attachment URL. Part (a) explicitly overlaps the solution in MAIS issue #3 and relabels its multiplication-slice table; the atlas reuses the O70 implementation rather than duplicating it. The order-level table is machine-checked conditional only on EigenvalueLawStatement, the same Wishart frontier inherited from O70; the arithmetic minimum, the table-level minimizing-stratum predicate, and the extra maximum-tie-multiplicity assertion are unconditional. The minimal stratum is also checked at the germs, by isO77MinimizerCharacterization_o77Minimizers, which is conditional on EigenvalueLawStatement and on no further frontier. Part (b)'s all-saddle claim is now machine-checked unconditionally, as o77AllSaddlesHavePairOne_holds; part (a) remains conditional on EigenvalueLawStatement, so this source record represents only (b) as unconditionally verified. The issue claims no human referee review. Issue bodies are editable in place, so an edit invalidates the body hash.
 - **Cited in Atlas:** [`CONJ-028`](../../guide/conjectures.md) (context source, scope `Same`, fidelity `DetermineProblem`)
-- **Audit check:** [title not extracted from Atlas citation](source-review.md#missing-cat-mais-issue-12-2026-title); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-12-2026-date); [No machine-readable license found](source-review.md#rights-mais-issue-12-2026)
+- **Audit check:** [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-12-2026-date); [No machine-readable license found](source-review.md#rights-mais-issue-12-2026)
 
 <a id="mais-issue-3-2026"></a>
 ### `mais-issue-3-2026`
 
 - **Citation:** Math for AI Safety (MAIS), issue #3, candidate solution to MAIS-O70: local learning coefficients of reduced-rank regression, by Sneiderman, 2026.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/issues/3](<https://github.com/lionellevine/MAIS/issues/3>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/issues/3](<https://github.com/Math-for-AI-Safety/MAIS/issues/3>)
 - **Retrieved:** `2026-09-02`
 - **Content SHA-256:** `405c8cb324884607f3e827cdd915d8ac10ce01b969a7739616474b3fb8401cbe`
 - **Atlas notes:** Context for CONJ-026. The hash is of the PDF attached to the issue, not of the issue page: the attachment carries the mathematical content and is the artifact graded. Theorem 1.1 gives the local pair at a rank stratum and Corollary 1.3 restates the residual threshold as a discrete minimisation over an integer index; both are transcribed as o70Pair, and the atlas closes that minimisation in residualMinCost_eq_argmin. Definition 2.1 fixes the local pair by exact ball-volume asymptotics “for some (equivalently, all but countably many) small delta”, and section 13 states that exactness at every radius would need subanalytic integration theory and is not claimed; the atlas's HasExactLocalPair matches that co-countable form. Section 13 also reports the support gap in the Aoyagi-Watanabe hypotheses that rem:conventions shares. The numerical receipts the issue cites are not reproducible from it. Not peer-reviewed.
 - **Cited in Atlas:** [`CONJ-026`](../../guide/conjectures.md) (context source, scope `Same`, fidelity `DetermineProblem`); [`CONJ-028`](../../guide/conjectures.md) (context source, scope `Same`, fidelity `DetermineProblem`)
-- **Audit check:** [title not extracted from Atlas citation](source-review.md#missing-cat-mais-issue-3-2026-title); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-3-2026-date); [No machine-readable license found](source-review.md#rights-mais-issue-3-2026)
+- **Audit check:** [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-3-2026-date); [No machine-readable license found](source-review.md#rights-mais-issue-3-2026)
 
 <a id="mais-issue-30-2026"></a>
 ### `mais-issue-30-2026`
 
 - **Citation:** Math for AI Safety (MAIS), issue #30, “MAIS-O38 candidate complete solution: m^3+2m fixed codes suffice for every sparsity k < m”, filed 2026-08-26 by 26david26.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/issues/30](<https://github.com/lionellevine/MAIS/issues/30>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/issues/30](<https://github.com/Math-for-AI-Safety/MAIS/issues/30>)
 - **Retrieved:** `2026-08-27`
 - **Content SHA-256:** `6e2db10eb10242c075ca331fcf87a604511b9b31df3d55a5c4b0d2d2d95d05ab`
 - **Atlas notes:** Context for CONJ-025. Re-read 2026-08-30: the issue contains TWO theorems. Its main claim -- N = m^3 + 2m codes depending only on m and k suffice for every n >= 2k and almost every spark-condition A, at every 1 <= k < m -- is transcribed as AISafetyAtlas.Conjectures.MAIS.o38PolynomialSampleCandidate and proved as AISafetyAtlas.Examples.Conjectures.MAIS.o38PolynomialSampleCandidate_holds. It resolves CONJ-025 at every non-degenerate m; its codes being independent of n is the one remaining axis on which it is stronger than the graded claim. Its second theorem, labelled boundary, states that at m >= 2, k >= m and n >= 2k no finite list of k-sparse codes is uniquely coded at any spark-condition A, and observes that this settles the literal reading in which k < m is nowhere imposed. AISafetyAtlas.Examples.Conjectures.MAIS.not_uniquelyCoded_of_full_sparsity_spark proves the same mathematical boundary independently and without the n >= 2k hypothesis; the issue's statement and observation are credited. The issue says its mathematics was produced and checked entirely by AI systems with no human verification. Body sha256 as read 2026-08-27 and re-verified unedited 2026-08-30. The atlas machine-check comment is issuecomment-5466534850, updated 2026-08-30T04:08:15Z, body sha256 db8715b6dd9554bb25720766957901bc83ad9c0a8a37d6812965b722a9b2e138. Issue bodies and comments are editable in place, so later edits invalidate these records.
 - **Cited in Atlas:** [`CONJ-025`](../../guide/conjectures.md) (context source, scope `Same`, fidelity `Selected`)
-- **Audit check:** [Retrieved record did not expose authors](source-review.md#missing-src-mais-issue-30-2026-authors); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-30-2026-date); [Retrieved record did not expose venue](source-review.md#missing-src-mais-issue-30-2026-venue); [No machine-readable license found](source-review.md#rights-mais-issue-30-2026)
+- **Audit check:** [Retrieved record did not expose title](source-review.md#missing-src-mais-issue-30-2026-title); [Retrieved record did not expose authors](source-review.md#missing-src-mais-issue-30-2026-authors); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-30-2026-date); [Retrieved record did not expose venue](source-review.md#missing-src-mais-issue-30-2026-venue); [No machine-readable license found](source-review.md#rights-mais-issue-30-2026)
 
 <a id="mais-issue-4-2026"></a>
 ### `mais-issue-4-2026`
 
 - **Citation:** Math for AI Safety (MAIS), issue #4, “MAIS-O34: exact fibers, regret geometry, and a single graph-threshold program”, filed 2026-08-03 by Robby955.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/issues/4](<https://github.com/lionellevine/MAIS/issues/4>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/issues/4](<https://github.com/Math-for-AI-Safety/MAIS/issues/4>)
 - **Retrieved:** `2026-08-20`
 - **Content SHA-256:** `f425da83395b457feb5615c9beed703675a977967890ebe1b97dd61efdd0b328`
 - **Atlas notes:** The candidate complete criterion for MAIS-O34 part (a), transcribed by a conjecture row wherever that row is recorded, and the origin of the two-variable construction MAIS issue #6 credits. Part (b) — the first-order radius constant, the singular classification, and the graph-threshold program — is not transcribed. The issue's only author comment adds no mathematical claim: it says that LaTeX may not render on mobile and directs the reader to the PDF. Its body is preserved separately in docs/provenance/mais-source-pin.md for completeness, but it is not part of the graded candidate. Issue bodies are editable in place and carry no addressable revision, so the recorded hash is the body as read on 2026-08-20; an edit invalidates the grading resting on it. Open and unreviewed at that reading.
 - **Cited in Atlas:** [`CONJ-005`](../../guide/conjectures.md) (context source, scope `Same`, fidelity `Selected`); [`CONJ-008`](../../guide/conjectures.md) (context source, scope `Same`, fidelity `Selected`); [`CONJ-009`](../../guide/conjectures.md) (statement source, scope `Same`, fidelity `Literal`)
-- **Audit check:** [Retrieved record did not expose authors](source-review.md#missing-src-mais-issue-4-2026-authors); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-4-2026-date); [Retrieved record did not expose venue](source-review.md#missing-src-mais-issue-4-2026-venue); [No machine-readable license found](source-review.md#rights-mais-issue-4-2026)
+- **Audit check:** [Retrieved record did not expose title](source-review.md#missing-src-mais-issue-4-2026-title); [Retrieved record did not expose authors](source-review.md#missing-src-mais-issue-4-2026-authors); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-4-2026-date); [Retrieved record did not expose venue](source-review.md#missing-src-mais-issue-4-2026-venue); [No machine-readable license found](source-review.md#rights-mais-issue-4-2026)
 
 <a id="mais-issue-5-2026"></a>
 ### `mais-issue-5-2026`
 
 - **Citation:** Math for AI Safety (MAIS), issue #5, candidate negative resolution of MAIS-O7, filed 2026-08-03.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/issues/5](<https://github.com/lionellevine/MAIS/issues/5>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/issues/5](<https://github.com/Math-for-AI-Safety/MAIS/issues/5>)
 - **Retrieved:** `2026-09-05`
 - **Content SHA-256:** `edbaf2f2435c8854ce681a19cc2f5da10474e944fc2c9254624f0db50b5061fa`
 - **Atlas notes:** Context for CONJ-027. The issue body points to the three-page candidate PDF MAIS-O07-candidate-solution.pdf, sha256 907ce2d0a5a11182995c4679acb6812109ecdb90e66da765a6f9037e5e9b59a8, archived alongside the issue #3 attachment in the shared literature tree after a 2026-09-06 audit found the graded artifact retained nowhere locally and reachable only through a GitHub attachment URL. The note gives the scalar M=N=r=1, H=2 counterexample: the rank-zero critical set is the origin with pair (1,1), while every point of the terminal fiber has pair (1/2,1), reversing the conjectured inequality. The note already quantifies over the terminal rung -- every point of C1 has pair (1/2,1) -- and states that the infimum is attained there; the rank-zero rung is a single point, so it is universal by construction. What the atlas adds is the certificate as one object: the exact exponent sets on both rungs, attainment as a proved proposition rather than an observation, and the whole of it for every positive target. The issue claims no human referee review. Issue bodies are editable in place, so an edit invalidates the body hash.
 - **Cited in Atlas:** [`CONJ-027`](../../guide/conjectures.md) (statement source, scope `Same`, fidelity `Literal`)
-- **Audit check:** [title not extracted from Atlas citation](source-review.md#missing-cat-mais-issue-5-2026-title); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-5-2026-date); [No machine-readable license found](source-review.md#rights-mais-issue-5-2026)
+- **Audit check:** [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-5-2026-date); [No machine-readable license found](source-review.md#rights-mais-issue-5-2026)
 
 <a id="mais-issue-6-2026"></a>
 ### `mais-issue-6-2026`
 
 - **Citation:** Math for AI Safety (MAIS), issue #6, “full solution pending review” for MAIS-O23, filed 2026-08-04.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/issues/6](<https://github.com/lionellevine/MAIS/issues/6>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/issues/6](<https://github.com/Math-for-AI-Safety/MAIS/issues/6>)
 - **Retrieved:** `2026-08-19`
 - **Content SHA-256:** `4fd639c4322a3a3bd1b27fe6f14ee3de902961e0013485395e461d7cdc739a9b`
 - **Atlas notes:** The construction the atlas checks: three models on two binary variables with a common behavioral transform. Open and unreviewed when this row was written. The issue credits the prior two-variable construction in MAIS issue #4 (MAIS-O34) by a different author and states its own contribution as making the MAIS-O23 consequence explicit across all three graphs. The atlas claims no priority and does not assert the issue's conclusion; what is recorded here is that a stated part of it machine-checks. Body sha256 as read 2026-08-20; issue bodies are editable in place, so an edit invalidates this grading.
 - **Cited in Atlas:** [`LAND-CAUSAL-COLLISION-001`](../formalization-status.md) (*Margins do not imply behavioral identifiability*)
-- **Audit check:** [Potential title difference](source-review.md#diff-mais-issue-6-2026-title); [Retrieved record did not expose authors](source-review.md#missing-src-mais-issue-6-2026-authors); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-6-2026-date); [Retrieved record did not expose venue](source-review.md#missing-src-mais-issue-6-2026-venue); [No machine-readable license found](source-review.md#rights-mais-issue-6-2026)
+- **Audit check:** [Retrieved record did not expose title](source-review.md#missing-src-mais-issue-6-2026-title); [Retrieved record did not expose authors](source-review.md#missing-src-mais-issue-6-2026-authors); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-6-2026-date); [Retrieved record did not expose venue](source-review.md#missing-src-mais-issue-6-2026-venue); [No machine-readable license found](source-review.md#rights-mais-issue-6-2026)
 
 <a id="mais-issue-7-2026"></a>
 ### `mais-issue-7-2026`
 
 - **Citation:** Math for AI Safety (MAIS), issue #7, “MAIS-O24: candidate negative resolution — clauses (a) and (c) are incompatible as written”, filed 2026-08-04 by kumino.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/issues/7](<https://github.com/lionellevine/MAIS/issues/7>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/issues/7](<https://github.com/Math-for-AI-Safety/MAIS/issues/7>)
 - **Retrieved:** `2026-08-30`
 - **Content SHA-256:** `68e65b119a8923dd997e2ea75daea5331145706674a44ecc6d3f7c7b89a80ee7`
 - **Atlas notes:** Context for CONJ-012. The candidate argues that prob:effective's clauses (a) and (c) cannot both hold, so the printed problem has no solution. Its argument lives in an attachment, MAIS-O24-candidate-solution.pdf, sha256 fd096dea004135fbbed054619857b307881d6432925d1ff1cae5ae3f45d16477, which grades MAIS-O24 at revision 43016a3e5c94edfca55ba49bd3e16770f7ac5dae; open-problems/MAIS-O24.md is byte-identical between that revision and the pin except for its status line. The atlas transcribes the incompatibility, repairs one circular step in the argument's choice of measure, and machine-checks the result as AISafetyAtlas.Examples.Causal.O24Refutation.not_o24_identifies_and_excluded; see docs/provenance/mais-o24-refutation.md. The issue claims no human referee review. Body sha256 as read 2026-08-30, updated_at 2026-08-04T02:32:33Z, no comments at that reading; issue bodies are editable in place, so an edit invalidates this record.
 - **Cited in Atlas:** [`CONJ-012`](../../guide/conjectures.md) (context source, scope `Same`, fidelity `DetermineProblem`)
-- **Audit check:** [Retrieved record did not expose authors](source-review.md#missing-src-mais-issue-7-2026-authors); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-7-2026-date); [Retrieved record did not expose venue](source-review.md#missing-src-mais-issue-7-2026-venue); [No machine-readable license found](source-review.md#rights-mais-issue-7-2026)
+- **Audit check:** [Retrieved record did not expose title](source-review.md#missing-src-mais-issue-7-2026-title); [Retrieved record did not expose authors](source-review.md#missing-src-mais-issue-7-2026-authors); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-7-2026-date); [Retrieved record did not expose venue](source-review.md#missing-src-mais-issue-7-2026-venue); [No machine-readable license found](source-review.md#rights-mais-issue-7-2026)
 
 <a id="mais-issue-8-2026"></a>
 ### `mais-issue-8-2026`
 
 - **Citation:** Math for AI Safety (MAIS), issue #8, “MAIS-O31: candidate complete solution — generic chamber classification for one intervention in a binary chain”, filed 2026-08-04 by kumino.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/issues/8](<https://github.com/lionellevine/MAIS/issues/8>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/issues/8](<https://github.com/Math-for-AI-Safety/MAIS/issues/8>)
 - **Retrieved:** `2026-08-20`
 - **Content SHA-256:** `8e2e688eaac1a72f915aa787ad1e74676e6b72eff4f2796394e95b0a83fb8a96`
 - **Atlas notes:** The candidate a conjecture row transcribes wherever that row is recorded. The issue derives four affine diagnostics and a generic chamber classification, and explicitly claims no human or journal referee verification. The transcribing row now quantifies directly over every threshold t in (0,1), exactly as the issue does. Separate lemmas derive and bound thresholds produced by margin-admissible utility gaps in the surrounding agenda problem; those lemmas do not restrict the conjecture. Body sha256 as read 2026-08-20; issue bodies are editable in place, so an edit invalidates this grading.
 - **Cited in Atlas:** [`CONJ-010`](../../guide/conjectures.md) (statement source, scope `Same`, fidelity `Literal`)
-- **Audit check:** [Retrieved record did not expose authors](source-review.md#missing-src-mais-issue-8-2026-authors); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-8-2026-date); [Retrieved record did not expose venue](source-review.md#missing-src-mais-issue-8-2026-venue); [No machine-readable license found](source-review.md#rights-mais-issue-8-2026)
+- **Audit check:** [Retrieved record did not expose title](source-review.md#missing-src-mais-issue-8-2026-title); [Retrieved record did not expose authors](source-review.md#missing-src-mais-issue-8-2026-authors); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-8-2026-date); [Retrieved record did not expose venue](source-review.md#missing-src-mais-issue-8-2026-venue); [No machine-readable license found](source-review.md#rights-mais-issue-8-2026)
 
 <a id="mais-issue-9-2026"></a>
 ### `mais-issue-9-2026`
 
 - **Citation:** Math for AI Safety (MAIS), issue #9, “MAIS-O33: candidate negative resolution — the persistent-corruption threshold is zero”, filed 2026-08-04 by kumino.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/issues/9](<https://github.com/lionellevine/MAIS/issues/9>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/issues/9](<https://github.com/Math-for-AI-Safety/MAIS/issues/9>)
 - **Retrieved:** `2026-08-30`
 - **Content SHA-256:** `9ff124f8cd8fb65d7393780384776f87a42a5870ce477b50da8dd9c315e9bd25`
 - **Atlas notes:** Context for CONJ-023: the construction the atlas machine-checks. The body states the claim eta* = 0 and the argument lives in an attachment, MAIS-O33-candidate-solution.pdf (6 pages, MiKTeX pdfTeX-1.40.26), sha256 cf603983ca239bd933d5e3d0810ec5a660fbc1e587e2cce788c0e4edf12f45a6, read 2026-08-30. The note is audited in docs/provenance/mais-o33-statability.md, which found no error, and what the atlas added -- the transcription, the machine-check, and two changes of instance that each removed a dependency -- is in docs/provenance/mais-o33-refutation.md. The issue says its mathematics was generated by OpenAI Codex and offered under CC BY 4.0 with no human referee review claimed. Body sha256 as read 2026-08-30, updated_at 2026-08-04T02:33:16Z, no comments at that reading; issue bodies are editable in place, so an edit invalidates this record.
 - **Cited in Atlas:** [`CONJ-023`](../../guide/conjectures.md) (context source, scope `Same`, fidelity `['DetermineProblem', 'Selected']`)
-- **Audit check:** [Retrieved record did not expose authors](source-review.md#missing-src-mais-issue-9-2026-authors); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-9-2026-date); [Retrieved record did not expose venue](source-review.md#missing-src-mais-issue-9-2026-venue); [No machine-readable license found](source-review.md#rights-mais-issue-9-2026)
+- **Audit check:** [Retrieved record did not expose title](source-review.md#missing-src-mais-issue-9-2026-title); [Retrieved record did not expose authors](source-review.md#missing-src-mais-issue-9-2026-authors); [Retrieved record did not expose date](source-review.md#missing-src-mais-issue-9-2026-date); [Retrieved record did not expose venue](source-review.md#missing-src-mais-issue-9-2026-venue); [No machine-readable license found](source-review.md#rights-mais-issue-9-2026)
 
 <a id="mais-o23-2026"></a>
 ### `mais-o23-2026`
 
 - **Citation:** Math for AI Safety (MAIS), open problem MAIS-O23, “Do margins imply behavioral identifiability of causal models?”, posed in agenda MAIS-A2 as Question 4.1; authored by Claude Fable 5 directed by Lionel Levine, audited by GPT 5.6 Sol.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O23.md](<https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O23.md>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O23.md](<https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O23.md>)
 - **Retrieved:** `2026-08-19`
 - **Revision:** `9dd29f8bf5ccd1e7701e300039b09ed4096b6516`
 - **Content SHA-256:** `80a6aa32e387e12494e24c3c693cd2886aabe50a0889155affedfdf8e88cfdea`
@@ -599,7 +599,7 @@ For the metadata and rights audit comparison, see [`source-review.md`](source-re
 
 - **Citation:** Math for AI Safety (MAIS), open problem MAIS-O38, “Polynomial sample complexity for dictionary uniqueness with growing sparsity”, posed in agenda MAIS-A3 as Problem 4.8; authored by Claude Fable 5 directed by Lionel Levine, audited by GPT 5.6 Sol.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O38.md](<https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O38.md>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O38.md](<https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O38.md>)
 - **Retrieved:** `2026-08-27`
 - **Revision:** `9dd29f8bf5ccd1e7701e300039b09ed4096b6516`
 - **Content SHA-256:** `cea6784554724ce4e67b8967a9fe6fba6959e70a32494dc97b0b8fd3685c4d43`
@@ -612,7 +612,7 @@ For the metadata and rights audit comparison, see [`source-review.md`](source-re
 
 - **Citation:** Math for AI Safety (MAIS), open problem MAIS-O7, “Monotonicity along the rank ladder”, posed in agenda MAIS-A7 as Problem 3.7.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O7.md](<https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O7.md>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O7.md](<https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O7.md>)
 - **Retrieved:** `2026-09-05`
 - **Revision:** `9dd29f8bf5ccd1e7701e300039b09ed4096b6516`
 - **Content SHA-256:** `4b1add32acbf7d0e462e8b9d39144e5588a38cf446a1d57f7495ba183aaa3d8c`
@@ -625,7 +625,7 @@ For the metadata and rights audit comparison, see [`source-review.md`](source-re
 
 - **Citation:** Math for AI Safety (MAIS), open problem MAIS-O70, “Local coefficients on the template”, posed in agenda MAIS-A6 as prob:calibration.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O70.md](<https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O70.md>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O70.md](<https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O70.md>)
 - **Retrieved:** `2026-09-03`
 - **Revision:** `9dd29f8bf5ccd1e7701e300039b09ed4096b6516`
 - **Content SHA-256:** `69a47687da280365ac2023ef4b69d571b472ccae5543251f00058d3683c7a47e`
@@ -638,7 +638,7 @@ For the metadata and rights audit comparison, see [`source-review.md`](source-re
 
 - **Citation:** Math for AI Safety (MAIS), open problem MAIS-O77, “Local pairs on the matrix-factorization fiber and every saddle set”, posed in agenda MAIS-A7 as Problem 3.9.
 - **Role:** `work`
-- **Locator:** [https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O77.md](<https://github.com/lionellevine/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O77.md>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O77.md](<https://github.com/Math-for-AI-Safety/MAIS/blob/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems/MAIS-O77.md>)
 - **Retrieved:** `2026-09-05`
 - **Revision:** `9dd29f8bf5ccd1e7701e300039b09ed4096b6516`
 - **Content SHA-256:** `07912e8c267f9b7866c12fe09a1277d5c880c0c9e60672c803be83a3b159a043`
@@ -1467,7 +1467,7 @@ For the metadata and rights audit comparison, see [`source-review.md`](source-re
 
 - **Citation:** Math for AI Safety (MAIS), master list of open problems — 92 numbered problems (MAIS-O1 … MAIS-O92), each with an AI-safety motivation, mathematical area, and difficulty rating, linked to a research agenda carrying full context.
 - **Role:** `directory`
-- **Locator:** [https://github.com/lionellevine/MAIS/tree/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems](<https://github.com/lionellevine/MAIS/tree/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems>)
+- **Locator:** [https://github.com/Math-for-AI-Safety/MAIS/tree/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems](<https://github.com/Math-for-AI-Safety/MAIS/tree/9dd29f8bf5ccd1e7701e300039b09ed4096b6516/open-problems>)
 - **Retrieved:** `2026-08-07`
 - **Revision:** `9dd29f8bf5ccd1e7701e300039b09ed4096b6516`
 - **Atlas notes:** Problems are open to the registry's knowledge, literature-checked at release; MAIS-O60 was resolved in the negative in August 2026. Fourteen problems (MAIS-O1, O10-O22) concern bounded and quantitative Löb, cooperative AI, and program equilibrium — the area where the atlas already ships Löb, Gödel I/II and Tarski. Checked 2026-08-07: MAIS-O1 and MAIS-O16 are not statable against AISafetyAtlas.Logic.loeb, which is the unbounded theorem; both need proof-length metrics, arithmetized bounded provability, and expansion certificates that neither Mathlib nor Foundation provides. Checked 2026-08-30 against agenda A2: six of its fourteen printed problems cannot be stated in the atlas at all, and are recorded here rather than as conjecture-ledger rows. MAIS-O2 (prob:noisy) and MAIS-O35 (prob:starter-sample) need a sampled-action oracle -- the query layer observes exact real policy probabilities, so a transcript's answers are numbers rather than draws -- and O2 additionally needs independent response corruption at a known level, O35 a sampled-action minimax risk, regret adversaries, switching surfaces and binary-channel capacity. MAIS-O28 (prob:average) needs average-case admissibility against a declared continuous distribution on pairs of profiles; the atlas has worst-case admissibility only. MAIS-O29(c) (prob:boltzmann(c)) needs the risk under a fixed query law before a design problem over such laws can be posed; boltzmannMinimaxRisk already optimizes the query strategy away. MAIS-O30 (prob:restricted) needs a general Sigma_W construction, labels for edge and table functionals, and a combinatorial classifier in (G, W, O, Z). MAIS-O32 (prob:rate) has most of its vocabulary since the goal layer landed on 2026-08-30 and still lacks its own resolution radius over environments whose transitions read the action. The per-problem map, at declaration level, is docs/provenance/mais-a2-statement-coverage.md.
