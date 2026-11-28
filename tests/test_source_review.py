@@ -279,6 +279,34 @@ def test_crossref_not_found_falls_back_to_the_public_locator(monkeypatch) -> Non
     assert "Crossref returned HTTP 404" in record["notes"]
 
 
+def test_a_page_read_for_its_html_asks_for_html_first(monkeypatch) -> None:
+    # GitHub serves an issue URL that prefers JSON a page with no title, and
+    # answers a transferred repository's old issue URL with 404.
+    refresh = _refresh_module()
+    source = {
+        "citation": "A. Example, “Example paper,” 2026, doi: 10.1000/example.",
+        "locator": "https://doi.org/10.1000/example",
+        "role": "work",
+    }
+    accepts: dict[str, str] = {}
+
+    def fake_fetch(url, *args):
+        accepts[url] = args[5] if len(args) > 5 else refresh.lookups.DATA_ACCEPT
+        if "api.crossref.org" in url:
+            return None, url, "HTTP 404"
+        return b"<html><head><title>Example paper</title></head></html>", url, ""
+
+    monkeypatch.setattr(refresh.lookups, "fetch", fake_fetch)
+    args = SimpleNamespace(
+        mailto=None, user_agent="test", timeout=1.0, max_bytes=1024, retries=0
+    )
+    refresh.evaluate_source(source, args, refresh.HostRateLimiter(0, 0, 0))
+
+    crossref = next(url for url in accepts if "api.crossref.org" in url)
+    assert accepts[crossref].startswith("application/json")
+    assert accepts["https://doi.org/10.1000/example"].startswith("text/html")
+
+
 def test_arxiv_lookup_preserves_the_preprint_identifier_and_license(monkeypatch) -> None:
     refresh = _refresh_module()
     source = {

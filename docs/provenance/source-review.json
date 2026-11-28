@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-11-28T22:29:48Z",
+  "generated_at": "2026-11-28T22:33:08Z",
   "source_fingerprint": "603c37084ab6cf1fa53b416cf40b66b22a0e6308fa19518e8ad15e8fffe081ff",
   "records": {
     "abramsky-zvesper-2010-lawvere-bk": {
@@ -2909,7 +2909,7 @@
       "provider": "html",
       "lookup_status": "OK",
       "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/12",
-      "checked_on": "2026-11-28T22:29:16Z",
+      "checked_on": "2026-11-28T22:33:00Z",
       "metadata": [
         {
           "field": "identifier",
@@ -2920,8 +2920,8 @@
         {
           "field": "title",
           "catalogue_value": "—",
-          "source_value": "—",
-          "outcome": "NOT_APPLICABLE"
+          "source_value": "MAIS-O77: candidate complete solution — fiber rank strata and the universal saddle pair",
+          "outcome": "MISSING_IN_CATALOGUE"
         },
         {
           "field": "authors",
@@ -2974,7 +2974,7 @@
       "provider": "html",
       "lookup_status": "OK",
       "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/3",
-      "checked_on": "2026-11-28T22:29:20Z",
+      "checked_on": "2026-11-28T22:33:01Z",
       "metadata": [
         {
           "field": "identifier",
@@ -2985,8 +2985,8 @@
         {
           "field": "title",
           "catalogue_value": "—",
-          "source_value": "—",
-          "outcome": "NOT_APPLICABLE"
+          "source_value": "MAIS-O70: candidate complete solution, local RLCT table for reduced-rank regression",
+          "outcome": "MISSING_IN_CATALOGUE"
         },
         {
           "field": "authors",
@@ -3039,7 +3039,7 @@
       "provider": "html",
       "lookup_status": "OK",
       "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/30",
-      "checked_on": "2026-11-28T22:29:24Z",
+      "checked_on": "2026-11-28T22:33:02Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3050,8 +3050,8 @@
         {
           "field": "title",
           "catalogue_value": "MAIS-O38 candidate complete solution: m^3+2m fixed codes suffice for every sparsity k < m",
-          "source_value": "—",
-          "outcome": "MISSING_IN_SOURCE"
+          "source_value": "MAIS-O38 candidate complete solution: m^3+2m fixed codes suffice for every sparsity k < m",
+          "outcome": "MATCH"
         },
         {
           "field": "authors",
@@ -3104,7 +3104,7 @@
       "provider": "html",
       "lookup_status": "OK",
       "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/4",
-      "checked_on": "2026-11-28T22:29:28Z",
+      "checked_on": "2026-11-28T22:33:03Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3115,8 +3115,8 @@
         {
           "field": "title",
           "catalogue_value": "MAIS-O34: exact fibers, regret geometry, and a single graph-threshold program",
-          "source_value": "—",
-          "outcome": "MISSING_IN_SOURCE"
+          "source_value": "MAIS-O34: exact fibers, regret geometry, and a single graph-threshold program",
+          "outcome": "MATCH"
         },
         {
           "field": "authors",
@@ -3169,7 +3169,7 @@
       "provider": "html",
       "lookup_status": "OK",
       "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/5",
-      "checked_on": "2026-11-28T22:29:32Z",
+      "checked_on": "2026-11-28T22:33:04Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3180,8 +3180,8 @@
         {
           "field": "title",
           "catalogue_value": "—",
-          "source_value": "—",
-          "outcome": "NOT_APPLICABLE"
+          "source_value": "MAIS-O7: candidate negative resolution — scalar counterexample to opposing staircases",
+          "outcome": "MISSING_IN_CATALOGUE"
         },
         {
           "field": "authors",
@@ -3234,7 +3234,7 @@
       "provider": "html",
       "lookup_status": "OK",
       "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/6",
-      "checked_on": "2026-11-28T22:29:36Z",
+      "checked_on": "2026-11-28T22:33:05Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3245,8 +3245,8 @@
         {
           "field": "title",
           "catalogue_value": "full solution pending review",
-          "source_value": "—",
-          "outcome": "MISSING_IN_SOURCE"
+          "source_value": "MAIS-O23: candidate negative resolution — a three-DAG behavioral collision",
+          "outcome": "POSSIBLE_CONFLICT"
         },
         {
           "field": "authors",
@@ -3299,7 +3299,7 @@
       "provider": "html",
       "lookup_status": "OK",
       "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/7",
-      "checked_on": "2026-11-28T22:29:40Z",
+      "checked_on": "2026-11-28T22:33:06Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3310,8 +3310,8 @@
         {
           "field": "title",
           "catalogue_value": "MAIS-O24: candidate negative resolution — clauses (a) and (c) are incompatible as written",
-          "source_value": "—",
-          "outcome": "MISSING_IN_SOURCE"
+          "source_value": "MAIS-O24: candidate negative resolution — clauses (a) and (c) are incompatible as written",
+          "outcome": "MATCH"
         },
         {
           "field": "authors",
@@ -3364,7 +3364,7 @@
       "provider": "html",
       "lookup_status": "OK",
       "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/8",
-      "checked_on": "2026-11-28T22:29:44Z",
+      "checked_on": "2026-11-28T22:33:07Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3375,8 +3375,8 @@
         {
           "field": "title",
           "catalogue_value": "MAIS-O31: candidate complete solution — generic chamber classification for one intervention in a binary chain",
-          "source_value": "—",
-          "outcome": "MISSING_IN_SOURCE"
+          "source_value": "MAIS-O31: candidate complete solution — generic chamber classification for one intervention in a binary chain",
+          "outcome": "MATCH"
         },
         {
           "field": "authors",
@@ -3429,7 +3429,7 @@
       "provider": "html",
       "lookup_status": "OK",
       "checked_url": "https://github.com/Math-for-AI-Safety/MAIS/issues/9",
-      "checked_on": "2026-11-28T22:29:48Z",
+      "checked_on": "2026-11-28T22:33:08Z",
       "metadata": [
         {
           "field": "identifier",
@@ -3440,8 +3440,8 @@
         {
           "field": "title",
           "catalogue_value": "MAIS-O33: candidate negative resolution — the persistent-corruption threshold is zero",
-          "source_value": "—",
-          "outcome": "MISSING_IN_SOURCE"
+          "source_value": "MAIS-O33: candidate negative resolution — the persistent-corruption threshold is zero",
+          "outcome": "MATCH"
         },
         {
           "field": "authors",
