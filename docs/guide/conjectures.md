@@ -258,10 +258,12 @@ name the `CONJ-` id it became, so the two ledgers cannot drift apart — or
 `DECLINED` with a reason. Ids are never reused, so "not in the lane" is never
 the same as "never arrived".
 
-**The lane is currently empty and reports itself that way.** The machinery is
-live and no statement has been deposited; the same thing was true of the
-conjecture board at `v0.5.1`, and saying so is better than the alternative of a
-lane seeded with an invented row to look busy.
+**The first deposit is MAIS-O47 part (2)**, from issue #82: rows `IN-001` and
+`IN-002` transcribe the open problem as the agenda poses it, and `IN-003` to
+`IN-006` state the claims of MAIS issue #37, a candidate solution nobody has
+reviewed. All six compile and none is proved; the module's docstring carries
+the provenance, pinned in
+[`mais-source-pin.md`](../provenance/mais-source-pin.md).
 
 ## Record shape
 
