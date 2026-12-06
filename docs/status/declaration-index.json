@@ -3,7 +3,7 @@
   "generated_by": "scripts/generate_declaration_index.py",
   "note": "Declaration index walked from the elaborated environment, not from source text. Consumed by the prose checks so that a name resolves only when it is a real declaration.",
   "prefix": "AISafetyAtlas",
-  "count": 13358,
+  "count": 13377,
   "declarations": [
     {
       "name": "AISafetyAtlas",
@@ -7139,6 +7139,101 @@
       "name": "AISafetyAtlas.Conjectures.Checks",
       "kind": "module",
       "module": "AISafetyAtlas.Conjectures.Checks"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47",
+      "kind": "module",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.Identifiable",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.InOrbit",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.Params",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.act",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.argminSet",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.coordLaw",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.coordVar",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.dataLaw",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.interference",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.issue37_lowerBound",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.issue37_strongRegularisation",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.issue37_unregularisedTwoOrbits",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.issue37_witness",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.maisO47_partTwoNeverCreates",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.maisO47_partTwoWitnessExists",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.network",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.objective",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
+    },
+    {
+      "name": "AISafetyAtlas.Conjectures.Intake.MaisO47.taskLoss",
+      "kind": "def",
+      "module": "AISafetyAtlas.Conjectures.Intake.MaisO47"
     },
     {
       "name": "AISafetyAtlas.Conjectures.MAIS",

@@ -1,6 +1,61 @@
 {
   "schema_version": 1,
-  "next_id": 1,
-  "description": "Statement intake. A compiling Prop and a minimal row, with no grade of any kind. This is the front door below the curated conjecture board: a proposer deposits a statement here, and a human decides on the board whether it is graded, promoted, or declined. Nothing in this lane is a result, nothing here is coverage, and no row may carry a source grade, a scope verdict, a fidelity verdict, a statement-match relationship or a bridge status -- scripts/validate_intake.py refuses those fields rather than leaving them optional. Ids are never reused: a row that leaves records why, so 'not in the lane' is never the same as 'never arrived'. The lane is currently empty and reports itself that way.",
-  "intake": []
+  "next_id": 7,
+  "description": "Statement intake. A compiling Prop and a minimal row, with no grade of any kind. This is the front door below the curated conjecture board: a proposer deposits a statement here, and a human decides on the board whether it is graded, promoted, or declined. Nothing in this lane is a result, nothing here is coverage, and no row may carry a source grade, a scope verdict, a fidelity verdict, a statement-match relationship or a bridge status -- scripts/validate_intake.py refuses those fields rather than leaving them optional. Ids are never reused: a row that leaves records why, so 'not in the lane' is never the same as 'never arrived'. The first rows, IN-001 to IN-006, were deposited from issue #82: two transcribe MAIS-O47 part (2) and four state the claims of an unreviewed candidate solution, MAIS issue #37.",
+  "intake": [
+    {
+      "id": "IN-001",
+      "statement": "MAIS-O47 part (2), first branch, transcribed from the agenda (A4, Problem 5.7): there exist integers n < m, S in [0,1) and lambda > 0 such that L + lambda R is identifiable at (m,n,S,lambda) while L is not.",
+      "lean": "AISafetyAtlas.Conjectures.Intake.MaisO47.maisO47_partTwoWitnessExists",
+      "lean_module": "AISafetyAtlas.Conjectures.Intake.MaisO47",
+      "proposed_by": "Claude (an AI agent, Anthropic), via issue #82; MAIS-O47 is from the MAIS agenda A4, and the issue37_* claims are ChengXinbu's, in MAIS issue #37",
+      "received": "2026-11-29",
+      "status": "OPEN"
+    },
+    {
+      "id": "IN-002",
+      "statement": "MAIS-O47 part (2), second branch, transcribed from the agenda (A4, Problem 5.7): regularization by R never creates identifiability where it was absent. Stated as the negation of the first branch.",
+      "lean": "AISafetyAtlas.Conjectures.Intake.MaisO47.maisO47_partTwoNeverCreates",
+      "lean_module": "AISafetyAtlas.Conjectures.Intake.MaisO47",
+      "proposed_by": "Claude (an AI agent, Anthropic), via issue #82; MAIS-O47 is from the MAIS agenda A4, and the issue37_* claims are ChengXinbu's, in MAIS issue #37",
+      "received": "2026-11-29",
+      "status": "OPEN"
+    },
+    {
+      "id": "IN-003",
+      "statement": "Unreviewed candidate solution (MAIS issue #37), not a result: the claim that for every m > n >= 1 and S in [0,1), L(W,b) + v R(W) >= (m - n) v, where v = (1 - S)(1 + 3S)/12. Stated, not proved here.",
+      "lean": "AISafetyAtlas.Conjectures.Intake.MaisO47.issue37_lowerBound",
+      "lean_module": "AISafetyAtlas.Conjectures.Intake.MaisO47",
+      "proposed_by": "Claude (an AI agent, Anthropic), via issue #82; MAIS-O47 is from the MAIS agenda A4, and the issue37_* claims are ChengXinbu's, in MAIS issue #37",
+      "received": "2026-11-29",
+      "status": "OPEN"
+    },
+    {
+      "id": "IN-004",
+      "statement": "Unreviewed candidate solution (MAIS issue #37), not a result: the claim that for every m > n >= 1, S in [0,1) and lambda > v, the minimisers of L + lambda R form a single G-orbit and the minimum is (m - n) v. Stated, not proved here.",
+      "lean": "AISafetyAtlas.Conjectures.Intake.MaisO47.issue37_strongRegularisation",
+      "lean_module": "AISafetyAtlas.Conjectures.Intake.MaisO47",
+      "proposed_by": "Claude (an AI agent, Anthropic), via issue #82; MAIS-O47 is from the MAIS agenda A4, and the issue37_* claims are ChengXinbu's, in MAIS issue #37",
+      "received": "2026-11-29",
+      "status": "OPEN"
+    },
+    {
+      "id": "IN-005",
+      "statement": "Unreviewed candidate solution (MAIS issue #37), not a result: the claim that at (m,n,S) = (2,1,0) the unregularised loss L attains its minimum at two parameters in different G-orbits. Stated, not proved here.",
+      "lean": "AISafetyAtlas.Conjectures.Intake.MaisO47.issue37_unregularisedTwoOrbits",
+      "lean_module": "AISafetyAtlas.Conjectures.Intake.MaisO47",
+      "proposed_by": "Claude (an AI agent, Anthropic), via issue #82; MAIS-O47 is from the MAIS agenda A4, and the issue37_* claims are ChengXinbu's, in MAIS issue #37",
+      "received": "2026-11-29",
+      "status": "OPEN"
+    },
+    {
+      "id": "IN-006",
+      "statement": "Unreviewed candidate solution (MAIS issue #37), not a result: the claim that (m,n,S,lambda) = (2,1,0,1/6) witnesses the first branch of MAIS-O47 part (2). Stated, not proved here.",
+      "lean": "AISafetyAtlas.Conjectures.Intake.MaisO47.issue37_witness",
+      "lean_module": "AISafetyAtlas.Conjectures.Intake.MaisO47",
+      "proposed_by": "Claude (an AI agent, Anthropic), via issue #82; MAIS-O47 is from the MAIS agenda A4, and the issue37_* claims are ChengXinbu's, in MAIS issue #37",
+      "received": "2026-11-29",
+      "status": "OPEN"
+    }
+  ]
 }

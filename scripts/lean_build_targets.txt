@@ -369,3 +369,4 @@ AISafetyAtlas.Preference.AnyGreedy
 AISafetyAtlas.Preference.AnyGreedyTimed
 AISafetyAtlas.Preference.AnyGreedyRational
 AISafetyAtlas.Examples.Preference.AnyGreedy
+AISafetyAtlas.Conjectures.Intake.MaisO47
