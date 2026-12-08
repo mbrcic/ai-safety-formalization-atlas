@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +24,7 @@ import validate_source_review as validator  # noqa: E402
 
 
 @contextmanager
-def _json_file(doc: dict) -> Iterator[Path]:
+def _json_file(doc: dict) -> Generator[Path, None, None]:
     """Write `doc` to a fresh file and yield its path.
 
     On Windows a `NamedTemporaryFile` that is still open cannot be opened
