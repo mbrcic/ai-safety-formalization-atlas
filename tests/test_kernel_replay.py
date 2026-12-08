@@ -19,6 +19,7 @@ are skipped where `lake` is absent.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 import re
 import shutil
@@ -54,10 +55,12 @@ def _lean(tmp: Path, *args: str) -> subprocess.CompletedProcess[str]:
 
     From the root so elan resolves the pinned toolchain: run anywhere else, it
     picks the default toolchain and the oleans no longer match the atlas's.
+    The entries are joined with `os.pathsep`: Lean splits LEAN_PATH on `;` on
+    Windows, where `:` would run `tmp` into the next entry.
     """
     return subprocess.run(
-        ["lake", "env", "bash", "-c", 'LEAN_PATH="$0:$LEAN_PATH" exec lean "$@"',
-         str(tmp), *args],
+        ["lake", "env", "bash", "-c",
+         f'LEAN_PATH="$0{os.pathsep}$LEAN_PATH" exec lean "$@"', str(tmp), *args],
         cwd=ROOT, capture_output=True, text=True, check=False,
         encoding="utf-8",
     )

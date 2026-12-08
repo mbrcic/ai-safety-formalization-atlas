@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parents[1]
 scripts = str(ROOT / "scripts")
@@ -19,6 +21,19 @@ from source_review.findings import (  # noqa: E402
 )
 from source_review.schema import NO_AUTOMATED_FOLLOWUP  # noqa: E402
 import validate_source_review as validator  # noqa: E402
+
+
+@contextmanager
+def _json_file(doc: dict) -> Iterator[Path]:
+    """Write `doc` to a fresh file and yield its path.
+
+    On Windows a `NamedTemporaryFile` that is still open cannot be opened
+    again by name, so the file is written and closed before it is read.
+    """
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "dispositions.json"
+        path.write_text(json.dumps(doc), encoding="utf-8", newline="\n")
+        yield path
 
 
 def _sample_source() -> dict:
@@ -119,11 +134,9 @@ def test_reviewing_one_finding_without_affecting_another() -> None:
         },
     }
 
-    with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="\n", suffix=".json") as tmp:
-        tmp.write(json.dumps(dispositions_doc))
-        tmp.flush()
+    with _json_file(dispositions_doc) as tmp_path:
         reviewed_count = validator.validate_dispositions(
-            {"src-1": source}, {"src-1": record}, Path(tmp.name)
+            {"src-1": source}, {"src-1": record}, tmp_path
         )
         assert reviewed_count == 1
 
@@ -211,10 +224,8 @@ def test_orphan_and_invalid_dispositions_rejected() -> None:
 
     def _validate(doc: dict) -> str | None:
         try:
-            with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="\n", suffix=".json") as tmp:
-                tmp.write(json.dumps(doc))
-                tmp.flush()
-                validator.validate_dispositions({"src-1": source}, {"src-1": record}, Path(tmp.name))
+            with _json_file(doc) as tmp_path:
+                validator.validate_dispositions({"src-1": source}, {"src-1": record}, tmp_path)
             return None
         except SystemExit:
             return "failed"
@@ -351,11 +362,9 @@ def test_disposition_rejects_impossible_calendar_date() -> None:
             }
         },
     }
-    with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="\n", suffix=".json") as tmp:
-        tmp.write(json.dumps(invalid_date_doc))
-        tmp.flush()
+    with _json_file(invalid_date_doc) as tmp_path:
         try:
-            validator.validate_dispositions({"src-1": source}, {"src-1": record}, Path(tmp.name))
+            validator.validate_dispositions({"src-1": source}, {"src-1": record}, tmp_path)
             assert False, "Expected validator to exit on impossible calendar date"
         except SystemExit:
             pass
