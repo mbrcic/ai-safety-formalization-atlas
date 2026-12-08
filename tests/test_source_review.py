@@ -854,7 +854,12 @@ def test_write_snapshot_does_not_follow_predictable_symlink(tmp_path: Path) -> N
 
     # Create the old predictable snapshot.tmp as a symlink pointing to victim.txt
     predictable_tmp = target_file.with_suffix(".tmp")
-    predictable_tmp.symlink_to(victim)
+    try:
+        predictable_tmp.symlink_to(victim)
+    except OSError as error:
+        # On Windows creating a symlink needs SeCreateSymbolicLinkPrivilege,
+        # which an ordinary account without Developer Mode does not hold.
+        pytest.skip(f"cannot create a symlink on this platform: {error}")
 
     snapshot = {"schema_version": 3, "records": {"src-1": {"status": "OK"}}}
     refresh.write_snapshot(snapshot, target_file)
