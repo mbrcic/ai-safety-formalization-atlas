@@ -383,11 +383,11 @@ For the metadata and rights audit comparison, see [`source-review.md`](source-re
 
 - **Citation:** H. Keiding, “Necessary and sufficient conditions for stability of effectivity functions,” International Journal of Game Theory, vol. 14, no. 2, pp. 93–101, 1985.
 - **Role:** `work`
-- **Locator:** [https://doi.org/10.1007/BF01770226](<https://doi.org/10.1007/BF01770226>)
+- **Locator:** [https://doi.org/10.1007/BF01769887](<https://doi.org/10.1007/BF01769887>)
 - **Retrieved:** `2026-09-12`
 - **Atlas notes:** Held privately, sha256 f39fab6dd1c7a5d38035d122b84f7ac58819062542fb56b1b97aa6d47ace1082, manifested 2026-09-12. Volume, issue and pages are on the face. Read 2026-09-12 and re-read 2026-09-13 at folios 96-97 from rendered page images. Definition 3.3 (p.96) is the cycle; Remark 3.4 says its 'or' is not exclusive; Lemma 3.5 relates strong cycles to cycles; Theorem 3.6 (p.97) cycle implies unstable; Lemma 3.7 extends an acyclic relation on a FINITE set to an ordering; Theorem 3.8 acyclic implies stable. Statement source for LAND-SOV-STABILITY-001, which transcribes Definition 3.3 only. The two theorems are NOT formalized. Corrected 2026-09-16: the previous note said the reason was that this repository has no preference-profile type, which was false -- SocialChoice.Profile is Fin N -> Preorder' A, orderings one per player, which is K(A)^N. What is missing is the core C(A,E,R^N), an outcome no coalition can block; Sovereignty.Domination blocks a demand and mentions no preference, and TrulyPlayable.nonmonotonicCore is a different object. So the two theorems want a definition and two proofs, plus finiteness for Lemma 3.7.
 - **Cited in Atlas:** [`LAND-SOV-STABILITY-001`](../formalization-status.md) (*Keiding's cycle, stated at this repository's effectivity families*)
-- **Audit check:** [Potential title difference](source-review.md#diff-keiding-1985-stability-effectivity-title); [Potential authors difference](source-review.md#diff-keiding-1985-stability-effectivity-authors); [Potential volume_issue difference](source-review.md#diff-keiding-1985-stability-effectivity-volume_issue); [Potential pages difference](source-review.md#diff-keiding-1985-stability-effectivity-pages)
+- **Audit check:** [No automated follow-up flagged](source-review.md#clear-keiding-1985-stability-effectivity)
 
 <a id="lawvere-1969-diagonal-ccc"></a>
 ### `lawvere-1969-diagonal-ccc`
