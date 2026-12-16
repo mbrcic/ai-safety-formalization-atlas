@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-11-28T22:33:08Z",
-  "source_fingerprint": "603c37084ab6cf1fa53b416cf40b66b22a0e6308fa19518e8ad15e8fffe081ff",
+  "generated_at": "2026-12-13T08:07:39Z",
+  "source_fingerprint": "d44f8e3b3be1035d1c9b7a0fdaf8747a280adee6dc7d5358f44a23131925b3e2",
   "records": {
     "abramsky-zvesper-2010-lawvere-bk": {
       "input_fingerprint": "dfa19ffb17522e5ff53096980965c9725b79a002377731944c4a462de5900ec8",
@@ -2364,34 +2364,34 @@
       "notes": ""
     },
     "keiding-1985-stability-effectivity": {
-      "input_fingerprint": "7f26ad5a5004898815968591555af81d3f40044f46d47fea13155cb55c90b58b",
+      "input_fingerprint": "6bde4ae2af4185c5fd3c937a0b70ab4c41aa30a4a5be4be7e7d2ad7e3034c4c8",
       "provider": "crossref",
       "lookup_status": "OK",
-      "checked_url": "https://api.crossref.org/v1/works/10.1007%2Fbf01770226",
-      "checked_on": "2026-09-23T17:11:24Z",
+      "checked_url": "https://api.crossref.org/v1/works/10.1007%2Fbf01769887",
+      "checked_on": "2026-12-13T08:07:39Z",
       "metadata": [
         {
           "field": "identifier",
-          "catalogue_value": "doi:10.1007/bf01770226",
-          "source_value": "doi:10.1007/bf01770226",
+          "catalogue_value": "doi:10.1007/bf01769887",
+          "source_value": "doi:10.1007/bf01769887",
           "outcome": "MATCH"
         },
         {
           "field": "title",
           "catalogue_value": "Necessary and sufficient conditions for stability of effectivity functions,",
-          "source_value": "Unanimity games and Pareto optimality",
-          "outcome": "POSSIBLE_CONFLICT"
+          "source_value": "Necessary and sufficient conditions for stability of effectivity functions",
+          "outcome": "MATCH"
         },
         {
           "field": "authors",
           "catalogue_value": "H. Keiding",
-          "source_value": "E. Kalai; D. Samet",
-          "outcome": "POSSIBLE_CONFLICT"
+          "source_value": "H. Keiding",
+          "outcome": "MATCH"
         },
         {
           "field": "date",
           "catalogue_value": "1985",
-          "source_value": "1985-3",
+          "source_value": "1985-6",
           "outcome": "MATCH"
         },
         {
@@ -2403,19 +2403,19 @@
         {
           "field": "volume_issue",
           "catalogue_value": "vol. 14, no. 2",
-          "source_value": "vol. 14, no. 1",
-          "outcome": "POSSIBLE_CONFLICT"
+          "source_value": "vol. 14, no. 2",
+          "outcome": "MATCH"
         },
         {
           "field": "pages",
           "catalogue_value": "93–101",
-          "source_value": "41-50",
-          "outcome": "POSSIBLE_CONFLICT"
+          "source_value": "93-101",
+          "outcome": "MATCH"
         },
         {
           "field": "locator",
-          "catalogue_value": "https://doi.org/10.1007/BF01770226",
-          "source_value": "https://doi.org/10.1007/BF01770226",
+          "catalogue_value": "https://doi.org/10.1007/BF01769887",
+          "source_value": "https://doi.org/10.1007/BF01769887",
           "outcome": "MATCH"
         }
       ],
@@ -2427,12 +2427,12 @@
           {
             "url": "http://www.springer.com/tdm",
             "content_version": "tdm",
-            "start": "1985-03-01T00:00:00Z"
+            "start": "1985-06-01T00:00:00Z"
           }
         ]
       },
       "related_dois": [],
-      "status": "NEEDS_HUMAN",
+      "status": "NO_AUTOMATED_FOLLOWUP",
       "notes": ""
     },
     "lawvere-1969-diagonal-ccc": {
