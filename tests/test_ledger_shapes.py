@@ -40,6 +40,23 @@ def _first(items: list[dict[str, Any]], **match: object) -> dict[str, Any]:
     return next(i for i in items if all(i[k] == v for k, v in match.items()))
 
 
+def _is_executable(script: Path, relative: str) -> bool:
+    """Whether `script` carries an executable bit.
+
+    Windows has no executable bit, so there the mode git records for the file
+    in the checkout being tested is read instead.
+    """
+    if os.name != "nt":
+        return bool(script.stat().st_mode & 0o111)
+    if not (ROOT / ".git").exists():
+        pytest.skip("no executable bit on Windows, and no git checkout to read the mode from")
+    staged = subprocess.run(
+        ["git", "ls-files", "--stage", "--", relative],
+        cwd=ROOT, capture_output=True, text=True, check=True, encoding="utf-8",
+    ).stdout
+    return staged.startswith("100755 ")
+
+
 @pytest.fixture(scope="module")
 def tree(tmp_path_factory: pytest.TempPathFactory) -> Path:
     """One pristine copy of the repository, reused across cases.
@@ -552,7 +569,7 @@ def test_every_recorded_reproduction_command_is_a_real_entry_point(tree: Path) -
         if tokens[0].startswith("scripts/reproduce_") and tokens[0].endswith(".sh"):
             script = tree / tokens[0]
             assert script.is_file(), command
-            assert script.stat().st_mode & 0o111, f"not executable: {command}"
+            assert _is_executable(script, tokens[0]), f"not executable: {command}"
             continue
         assert not tokens[0].startswith("scripts/"), command
         assert tokens[:2] == ["lake", "build"], f"unrecognised entry point: {command}"

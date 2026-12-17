@@ -224,11 +224,16 @@ def load_exclusions() -> dict[str, str]:
     return {entry["name"]: entry["reason"] for entry in data.get("exclusions", [])}
 
 
-def main() -> int:
-    facade = {
-        str(path.relative_to(ROOT)).removesuffix(".lean").replace("/", ".")
+def facade_modules() -> set[str]:
+    """Dotted names of the public facade closure, as the environment reports them."""
+    return {
+        path.relative_to(ROOT).as_posix().removesuffix(".lean").replace("/", ".")
         for path in audit.facade_sources()
     }
+
+
+def main() -> int:
+    facade = facade_modules()
     consumer = set(audit.CONSUMER_MODULES)
     audited_names = set(audit.DECLARATIONS)
     exclusions = load_exclusions()
