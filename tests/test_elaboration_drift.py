@@ -581,6 +581,19 @@ def test_a_source_outside_every_target_is_still_not_a_module(tmp_path: Path) -> 
     assert drift.built_modules(tmp_path) == ["AISafetyAtlas", "AISafetyAtlas.Live"]
 
 
+def test_a_module_in_a_subdirectory_is_named_with_dots(tmp_path: Path) -> None:
+    """Every name here is fed to Lean as a module, so it must be dotted on every
+    platform. The two cases above use one-level names, which have no separator,
+    so on Windows they passed while every nested module came out with a
+    backslash in place of its later dots (#94)."""
+    _fake_tree(
+        tmp_path,
+        sources=["AISafetyAtlas", "AISafetyAtlas.Causal.Live"],
+        oleans=["AISafetyAtlas", "AISafetyAtlas.Causal.Live"],
+    )
+    assert drift.built_modules(tmp_path) == ["AISafetyAtlas", "AISafetyAtlas.Causal.Live"]
+
+
 # --- Verdicts recorded one declaration at a time ------------------------------
 #
 # An edit inside this library can change what an unedited statement means; no
