@@ -27,7 +27,7 @@ Statement-match is not the primary success score.
 | … of which `REFERENCE` | 2 |
 | Registry rows whose atlas Lean is wrapper-only | 10 |
 | Registry rows with at least one `BRIDGE` declaration | 22 |
-| Structured `candidate_formalizations` leads | 5 |
+| Structured `candidate_formalizations` leads | 6 |
 | Reproduced external formalization records | 8 across 7 registry results |
 | Claim results with reviewed AI-system bridges | 3 |
 | … statement-reviewed only, interpretation withheld | 1 |

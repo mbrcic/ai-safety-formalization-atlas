@@ -66,7 +66,7 @@ script, not this file, is the authority):
 - AI-system bridges (`BRIDGE` declarations): **37**: **30** interpretation-reviewed, **7** statement-reviewed only. Source-claim rows with a reviewed AI interpretation: **3**; statement-reviewed only: **1** (a row-level flag, a different unit).
 - Open conjectures: **3** of **11** recorded; the ledger also holds **6** determine-problem targets. Problems the atlas cannot state carry no row at all and are recorded against their source directory, so this line does not count them; a resolved row states which printed clause it covers, and one of them (CONJ-003) is true only because its class is empty.
 - Claim results with statement-match (`EXACT`/`EQUIVALENT`): **16**; with `RELATED`-only formalization: **9**. Counts are claim rows, not records: an artifact row's grade is on the row and never in this number.
-- Rows carrying atlas Lean: **111** (**24** of them claim rows); catalogued candidate leads: **5**.
+- Rows carrying atlas Lean: **111** (**24** of them claim rows); catalogued candidate leads: **6**.
 <!-- END GENERATED REGISTRY SNAPSHOT -->
 
 <!-- BEGIN GENERATED RELEASE STATUS -->

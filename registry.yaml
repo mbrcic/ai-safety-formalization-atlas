@@ -4503,6 +4503,18 @@
         "survey-ref-047",
         "survey-ref-048"
       ],
+      "candidate_formalizations": [
+        {
+          "repository": "https://www.isa-afp.org/entries/No_Free_Lunch_ML.html",
+          "revision": "AFP release 2026-10-26 (SHA256 c44ecd2b93f4b9ed268d7f94c2aeec36744e2e3b127edf21503fdd760cbe29ca)",
+          "framework": "Isabelle/HOL",
+          "license": "BSD",
+          "declaration": "No_Free_Lunch_ML.no_free_lunch_ML (No_Free_Lunch_ML.thy; session No_Free_Lunch_ML, base HOL-Probability)",
+          "inspection_state": "UNVERIFIED",
+          "relationship_review": "RELATED",
+          "notes": "Candidate lead by Michikazu Hirata, AFP entry dated 2025-08-23. Formalizes the no-free-lunch theorem for binary classification in the SSBD (Shalev-Shwartz and Ben-David) Section 5.1 form: a distribution realizable by some target with error 0, such that any learner with m samples has error above 1/8 with probability at least 1/7. This is the standard learning-theory base result, not the continuous-space or coevolution variants cited by BY-022, so the relationship is RELATED and not EXACT. The theory was downloaded and read but not built here, so inspection_state is UNVERIFIED. License is taken from the entry page ('BSD License'); the theory header carries none. No coverage claim is made for BY-022. Already recorded at landscape level as LAND-NFL-001."
+        }
+      ],
       "formalizations": [],
       "lean_artifact": null,
       "ai_safety_relevance": "The survey identifies this result as relevant to limits on AI; no direct real-system implication is asserted here.",
