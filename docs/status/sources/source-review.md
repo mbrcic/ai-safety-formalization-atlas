@@ -5,7 +5,7 @@ Every catalogue entry whose role is `work` was evaluated by the rate-limited
 refresh recorded in
 [`source-review.json`](../../provenance/source-review.json). This snapshot uses Crossref for DOI records; arXiv's API plus its abstract page for arXiv records; and the linked public HTML record otherwise; it makes no legal determination about reuse.
 
-Snapshot generated **2026-12-25T13:43:11Z** · **148** works evaluated. Full refreshes reuse compatible records within the cache-age window; selective refreshes intentionally preserve compatible non-target records. `checked_on` is the timestamp of the individual source query.
+Snapshot generated **2026-12-25T19:51:40Z** · **148** works evaluated. Full refreshes reuse compatible records within the cache-age window; selective refreshes intentionally preserve compatible non-target records. `checked_on` is the timestamp of the individual source query.
 
 **Cited material** is the locator currently recorded by the atlas. **Lookup record** is the public record used for the automatic comparison, so both versions are one click away in every review table. Compared atlas and retrieved values are adjacent.
 
@@ -14,13 +14,13 @@ Snapshot generated **2026-12-25T13:43:11Z** · **148** works evaluated. Full ref
 | Check | Result | Total | Pending review | Reviewed (no change) | Meaning |
 |---|---|---:|---:|---:|---|
 | Version | arXiv-associated DOI | 2 | 2 | 0 | Confirm whether the cited preprint is intentional. |
-| Retrieval | Locator or lookup gap | 6 | 6 | 0 | No metadata or rights result could be obtained. |
+| Retrieval | Locator or lookup gap | 5 | 5 | 0 | No metadata or rights result could be obtained. |
 | Metadata | Potential difference | 98 | 98 | 0 | Compare the two values below. |
 | Metadata | Atlas citation value not extracted | 39 | 39 | 0 | The queried record exposes a value not extracted from the atlas citation. |
-| Rights / license | Rights or license signal found | 76 | — | — | The public record exposed a license, publisher terms, or TDM link; it is not a reuse decision. |
+| Rights / license | Rights or license signal found | 77 | — | — | The public record exposed a license, publisher terms, or TDM link; it is not a reuse decision. |
 | Rights / license | No machine-readable signal | 66 | 66 | 0 | Neither the queried metadata record nor page exposed an explicit signal. |
 | Metadata | Source field not exposed | 89 | 89 | 0 | The queried record does not provide a comparable value. |
-| Automated comparison | No automated follow-up | 21 | — | — | All comparable citation values agree and a rights-related link was found; this is not permission to reuse. |
+| Automated comparison | No automated follow-up | 22 | — | — | All comparable citation values agree and a rights-related link was found; this is not permission to reuse. |
 
 ## Legend: Data retrieval methods
 
@@ -50,7 +50,6 @@ preprint or should cite that version instead.
 |---|---|---|---|---|
 | <a id="gap-governance-kernel-sketch-unpublished"></a>[`governance-kernel-sketch-unpublished`](source-catalog.md#governance-kernel-sketch-unpublished) | “Governance, agency, and cognitive sovereignty: an Atlas integration specification,” unpublished sketch, 2026. The titl… | — | `MISSING_LOCATOR` · No locator is recorded in registry.yaml. | ⏳ Pending review |
 | <a id="gap-power-sovereignty-proposal-unpublished"></a>[`power-sovereignty-proposal-unpublished`](source-catalog.md#power-sovereignty-proposal-unpublished) | “A Formal System of Power, Sovereignty, and Cognitive Sovereignty,” unpublished note, 2026. The document names no autho… | — | `MISSING_LOCATOR` · No locator is recorded in registry.yaml. | ⏳ Pending review |
-| <a id="gap-breuer-1995-self-measurement"></a>[`breuer-1995-self-measurement`](source-catalog.md#breuer-1995-self-measurement) | T. Breuer, “The Impossibility of Accurate State Self-Measurements,” Philosophy of Science, vol. 62, no. 2, pp. 197–214,… | [open](<https://philpapers.org/rec/BRETIO-3>) | `HTTP_ERROR` · HTTP 403 | ⏳ Pending review |
 | <a id="gap-schumacher-vose-whitley-2001"></a>[`schumacher-vose-whitley-2001`](source-catalog.md#schumacher-vose-whitley-2001) | C. Schumacher, M. D. Vose, and L. D. Whitley, “The No Free Lunch and Problem Description Length,” in Proc. Genetic and … | [open](<https://dl.acm.org/doi/10.5555/2955239.2955325>) | `HTTP_ERROR` · HTTP 403 | ⏳ Pending review |
 | <a id="gap-survey-ref-052"></a>[`survey-ref-052`](source-catalog.md#survey-ref-052) | I. I. Bojinov and G. Basse, “A General Theory of Identification,” Harvard Business School, Feb. 2020. Accessed: Jun. 11… | [open](<https://www.hbs.edu/faculty/Pages/item.aspx?num=57688>) | `HTTP_ERROR` · HTTP 403 | ⏳ Pending review |
 | <a id="gap-survey-ref-078"></a>[`survey-ref-078`](source-catalog.md#survey-ref-078) | W. J. Howe and R. V. Yampolskiy, “Impossibility of Unambiguous Communication as a Source of Failure in AI Systems,” pre… | [open](<https://doi.org/10.13140/RG.2.2.13245.28641>) | `HTTP_ERROR` · Crossref returned HTTP 404; checked the source locator instead. HTTP 403 ([Crossref](https://api.crossref.org/v1/works/10.13140%2Frg.2.2.13245.28641) · [Source page](<https://doi.org/10.13140/RG.2.2.13245.28641>)) | ⏳ Pending review |
@@ -286,6 +285,7 @@ The table translates each public-record signal into a review label. A named lice
 | [`survey-ref-076`](source-catalog.md#survey-ref-076) | [open](<https://doi.org/10.1016/0149-7189%2879%2990048-X>) | Text-and-data-mining terms | Crossref marks this link for text and data mining (tdm); it is not identified as a general reuse license. Effective from: 1979-01-01T00:00:00Z. ([terms](https://www.elsevier.com/tdm/userlicense/1.0/)) | [Crossref](https://api.crossref.org/v1/works/10.1016%2F0149-7189%2879%2990048-x) |
 | [`atlas-ref-manheim-garrabrant-2018-goodhart-variants`](source-catalog.md#atlas-ref-manheim-garrabrant-2018-goodhart-variants) | [open](<https://arxiv.org/abs/1803.04585v4>) | Rights or license statement on the source page | The source page reports: Explicit license link on source page (view license). ([terms](http://creativecommons.org/licenses/by-nc-sa/4.0/)) | [Source page](https://arxiv.org/abs/1803.04585v4) |
 | [`atlas-ref-parent-benzmueller-condnorm`](source-catalog.md#atlas-ref-parent-benzmueller-condnorm) | [open](<https://isa-afp.org/entries/CondNormReasHOL.html>) | Rights or license statement on the source page | The source page reports: Explicit license link on source page (BSD License). ([terms](https://isa-afp.org/LICENSE)) | [Source page](https://isa-afp.org/entries/CondNormReasHOL.html) |
+| [`breuer-1995-self-measurement`](source-catalog.md#breuer-1995-self-measurement) | [open](<https://philpapers.org/rec/BRETIO-3>) | Cambridge Core terms | Crossref surfaces this link with unspecified version scope; check terms at the linked page. Effective from: 2022-04-01T00:00:00Z. ([terms](https://www.cambridge.org/core/terms)) | [Crossref](https://api.crossref.org/v1/works/10.1086%2F289852) |
 | [`danlyng-econlib-2026`](source-catalog.md#danlyng-econlib-2026) | [open](<https://github.com/danlyng/Econlib>) | Rights or license statement on the source page | The source page reports: Explicit license link on source page (LICENSE). ([terms](https://github.com/danlyng/Econlib/blob/main/LICENSE)) | [Source page](https://github.com/danlyng/Econlib) |
 | [`dorner-etal-2026-roc-n-reroll`](source-catalog.md#dorner-etal-2026-roc-n-reroll) | [open](<https://arxiv.org/abs/2507.12399v3>) | Rights or license statement on the source page | The source page reports: Per-paper license link on the arXiv abstract page. ([terms](http://creativecommons.org/licenses/by-nc-nd/4.0/)) | [arXiv API](https://export.arxiv.org/api/query?id_list=2507.12399v3) · [Abstract page](<https://arxiv.org/abs/2507.12399v3>) |
 | [`gokhale-leanforcontrol-2026`](source-catalog.md#gokhale-leanforcontrol-2026) | [open](<https://github.com/AnandGokhale/LeanForControl>) | Rights or license statement on the source page | The source page reports: Explicit license link on source page (LICENSE). ([terms](https://github.com/AnandGokhale/LeanForControl/blob/main/LICENSE)) | [Source page](https://github.com/AnandGokhale/LeanForControl) |
@@ -368,7 +368,7 @@ This does **not** mean that a work has no rights or license; it means the querie
 | <a id="rights-survey-ref-073"></a>[`survey-ref-073`](source-catalog.md#survey-ref-073) | [open](<https://www.cs.auckland.ac.nz/research/groups/CDMTCS/researchreports/publication-archive.php?selected-id=556>) | [Source page](https://www.cs.auckland.ac.nz/research/groups/CDMTCS/researchreports/publication-archive.php?selected-id=556) | ⏳ Pending review |
 | <a id="rights-xu-raginsky-2017-generalization"></a>[`xu-raginsky-2017-generalization`](source-catalog.md#xu-raginsky-2017-generalization) | [open](<https://proceedings.neurips.cc/paper/2017/hash/ad71c82b22f4f65b9398f76d8be4c615-Abstract.html>) | [Source page](https://proceedings.neurips.cc/paper/2017/hash/ad71c82b22f4f65b9398f76d8be4c615-Abstract.html) | ⏳ Pending review |
 
-The **6** sources whose records could not be retrieved or have no locator appear in [Retrieval and locator gaps](#retrieval-and-locator-gaps).
+The **5** sources whose records could not be retrieved or have no locator appear in [Retrieval and locator gaps](#retrieval-and-locator-gaps).
 
 ## Fields not exposed by the retrieved record
 
@@ -477,6 +477,7 @@ still needs to interpret the link and can verify fields the public record does n
 | <a id="clear-anwar-etal-2026-cot-monitorability"></a>[`anwar-etal-2026-cot-monitorability`](source-catalog.md#anwar-etal-2026-cot-monitorability) | [open](<https://arxiv.org/abs/2602.18297>) | [arXiv API](https://export.arxiv.org/api/query?id_list=2602.18297) · [Abstract page](<https://arxiv.org/abs/2602.18297>) |
 | <a id="clear-atlas-ref-turner-tadepalli-2022-retargetable"></a>[`atlas-ref-turner-tadepalli-2022-retargetable`](source-catalog.md#atlas-ref-turner-tadepalli-2022-retargetable) | [open](<https://arxiv.org/abs/2206.13477v2>) | [Source page](https://arxiv.org/abs/2206.13477v2) |
 | <a id="clear-brandenburger-keisler-2006"></a>[`brandenburger-keisler-2006`](source-catalog.md#brandenburger-keisler-2006) | [open](<https://doi.org/10.1007/s11225-006-9011-z>) | [Crossref](https://api.crossref.org/v1/works/10.1007%2Fs11225-006-9011-z) |
+| <a id="clear-breuer-1995-self-measurement"></a>[`breuer-1995-self-measurement`](source-catalog.md#breuer-1995-self-measurement) | [open](<https://philpapers.org/rec/BRETIO-3>) | [Crossref](https://api.crossref.org/v1/works/10.1086%2F289852) |
 | <a id="clear-chen-ju-agotnes-2026-actual-alpha-powers"></a>[`chen-ju-agotnes-2026-actual-alpha-powers`](source-catalog.md#chen-ju-agotnes-2026-actual-alpha-powers) | [open](<https://arxiv.org/abs/2607.10567v1>) | [Source page](https://arxiv.org/abs/2607.10567v1) |
 | <a id="clear-critch-tsimerman-2025"></a>[`critch-tsimerman-2025`](source-catalog.md#critch-tsimerman-2025) | [open](<https://arxiv.org/abs/2507.09369>) | [arXiv API](https://export.arxiv.org/api/query?id_list=2507.09369) · [Abstract page](<https://arxiv.org/abs/2507.09369>) |
 | <a id="clear-droste-jansen-wegener-2002"></a>[`droste-jansen-wegener-2002`](source-catalog.md#droste-jansen-wegener-2002) | [open](<https://doi.org/10.1016/S0304-3975%2802%2900094-4>) | [Crossref](https://api.crossref.org/v1/works/10.1016%2Fs0304-3975%2802%2900094-4) |

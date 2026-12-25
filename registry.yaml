@@ -217,7 +217,7 @@
       "notes": "Depth source for the survey's three author-original results. Distinct from the Table 1 directory entry brcic-yampolskiy-2023, which enumerates imported results and carries no statement to grade against."
     },
     "breuer-1995-self-measurement": {
-      "citation": "T. Breuer, “The Impossibility of Accurate State Self-Measurements,” Philosophy of Science, vol. 62, no. 2, pp. 197–214, Jun. 1995.",
+      "citation": "T. Breuer, “The Impossibility of Accurate State Self-Measurements,” Philosophy of Science, vol. 62, no. 2, pp. 197–214, Jun. 1995, doi: 10.1086/289852.",
       "locator": "https://philpapers.org/rec/BRETIO-3",
       "role": "work",
       "retrieved": "2026-08-11",

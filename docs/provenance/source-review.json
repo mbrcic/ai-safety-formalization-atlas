@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-25T13:43:11Z",
-  "source_fingerprint": "3d5ba4e9861b89f059b99eb4d572ab2a9aba5b781d8dffca8dfe85380c47bd8a",
+  "generated_at": "2026-12-25T19:51:40Z",
+  "source_fingerprint": "70386bd3f9645db04f7c04b81da9a47f49a97e0662067bd5492d8c57dce4a9d2",
   "records": {
     "abramsky-zvesper-2010-lawvere-bk": {
       "input_fingerprint": "dfa19ffb17522e5ff53096980965c9725b79a002377731944c4a462de5900ec8",
@@ -1462,69 +1462,76 @@
       "notes": ""
     },
     "breuer-1995-self-measurement": {
-      "input_fingerprint": "41e9824d32d1ebfa8df0366c4192c6c101ac37babb147837fc9cf0883648bc8a",
-      "provider": "html",
-      "lookup_status": "HTTP_ERROR",
-      "checked_url": "https://philpapers.org/rec/BRETIO-3",
-      "checked_on": "2026-09-19T18:57:53Z",
+      "input_fingerprint": "7c9915c4e193d415fc9d965abbdb0630c5395205524fb0c68d31232af3e76249",
+      "provider": "crossref",
+      "lookup_status": "OK",
+      "checked_url": "https://api.crossref.org/v1/works/10.1086%2F289852",
+      "checked_on": "2026-12-25T19:51:40Z",
       "metadata": [
         {
           "field": "identifier",
-          "catalogue_value": "—",
-          "source_value": "—",
-          "outcome": "NOT_APPLICABLE"
+          "catalogue_value": "doi:10.1086/289852",
+          "source_value": "doi:10.1086/289852",
+          "outcome": "MATCH"
         },
         {
           "field": "title",
           "catalogue_value": "The Impossibility of Accurate State Self-Measurements,",
-          "source_value": "—",
-          "outcome": "UNAVAILABLE"
+          "source_value": "The Impossibility of Accurate State Self-Measurements",
+          "outcome": "MATCH"
         },
         {
           "field": "authors",
           "catalogue_value": "T. Breuer",
-          "source_value": "—",
-          "outcome": "UNAVAILABLE"
+          "source_value": "Thomas Breuer",
+          "outcome": "MATCH"
         },
         {
           "field": "date",
           "catalogue_value": "1995",
-          "source_value": "—",
-          "outcome": "UNAVAILABLE"
+          "source_value": "1995-6",
+          "outcome": "MATCH"
         },
         {
           "field": "venue",
           "catalogue_value": "Philosophy of Science",
-          "source_value": "—",
-          "outcome": "UNAVAILABLE"
+          "source_value": "Philosophy of Science",
+          "outcome": "MATCH"
         },
         {
           "field": "volume_issue",
           "catalogue_value": "vol. 62, no. 2",
-          "source_value": "—",
-          "outcome": "UNAVAILABLE"
+          "source_value": "vol. 62, no. 2",
+          "outcome": "MATCH"
         },
         {
           "field": "pages",
           "catalogue_value": "197–214",
-          "source_value": "—",
-          "outcome": "UNAVAILABLE"
+          "source_value": "197-214",
+          "outcome": "MATCH"
         },
         {
           "field": "locator",
           "catalogue_value": "https://philpapers.org/rec/BRETIO-3",
-          "source_value": "—",
-          "outcome": "UNAVAILABLE"
+          "source_value": "https://philpapers.org/rec/BRETIO-3",
+          "outcome": "MATCH"
         }
       ],
       "rights": {
-        "outcome": "RIGHTS_UNAVAILABLE",
-        "details": "HTTP 403",
-        "url": "https://philpapers.org/rec/BRETIO-3"
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Crossref rights metadata (unspecified)",
+        "url": "https://www.cambridge.org/core/terms",
+        "entries": [
+          {
+            "url": "https://www.cambridge.org/core/terms",
+            "content_version": "unspecified",
+            "start": "2022-04-01T00:00:00Z"
+          }
+        ]
       },
       "related_dois": [],
-      "status": "LOOKUP_FAILED",
-      "notes": "HTTP 403"
+      "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
     },
     "carter-shnayderman-2018-impossibility": {
       "input_fingerprint": "1ca386355888cec9a028489565dbdf85a1c13dd09d61138e6e8ba78ed43615ea",
