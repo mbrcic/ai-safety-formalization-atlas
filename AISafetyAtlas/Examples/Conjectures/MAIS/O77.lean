@@ -7,8 +7,8 @@ public import AISafetyAtlas.Conjectures.MAIS.O7Proof
 # Worked table for MAIS-O77(a)
 
 The example exercises the input/output relabeling on the candidate PDF's
-`M = N = H = 2`, `r = 1` table.  The analytic theorem remains conditional on
-`EigenvalueLawStatement`; the arithmetic evaluations are unconditional.
+`M = N = H = 2`, `r = 1` table.  Neither the analytic theorem nor the
+arithmetic evaluations assume anything.
 -/
 
 namespace AISafetyAtlas.Examples.Conjectures.MAIS
@@ -127,8 +127,8 @@ example : IsO77FiberMinimumTable o77Pair := o77_fiber_minimum_correct
 example : IsO77MaximumMultiplicityOnMinimizers o77Pair :=
   o77_maximum_multiplicity_on_minimizers
 
-example (hEigen : EigenvalueLawStatement) : IsO77FiberVolumeOrderTable o77Pair :=
-  isO77FiberVolumeOrderTable_o77Pair hEigen
+example : IsO77FiberVolumeOrderTable o77Pair :=
+  isO77FiberVolumeOrderTable_o77Pair
 
 /-! ## The full-space expansion at the worked rung
 
@@ -194,6 +194,22 @@ first coordinate. -/
   target_rank := by
     rw [Matrix.rank_smul_of_mem_nonZeroDivisors _ (mem_nonZeroDivisors_of_ne_zero hs.ne')]
     exact rank_partialIdMatrix (by norm_num) (by norm_num)
+
+/-- **Part (a) at a target that is not zero.** The target and both factors have rank `1`, and the pair is
+`(2, 2)`: the second entry is the power of the logarithm plus one. -/
+example : HasO77FiberPairAt (wideFrame 1 one_pos).target
+    (matrixPairCoords (partialIdMatrix 2 2 1 : Matrix (Fin 2) (Fin 2) ℝ) (partialIdMatrix 2 2 1))
+    2 2 := by
+  have hm : (partialIdMatrix 2 2 1 : Matrix (Fin 2) (Fin 2) ℝ) * partialIdMatrix 2 2 1 =
+      (wideFrame 1 one_pos).target := by
+    ext x y
+    fin_cases x <;> fin_cases y <;> simp [wideFrame, partialIdMatrix, Matrix.mul_apply]
+  have hr : (partialIdMatrix 2 2 1 : Matrix (Fin 2) (Fin 2) ℝ).rank = 1 :=
+    rank_partialIdMatrix (by norm_num) (by norm_num)
+  have h := isO77SourceFiberVolumeOrderTable_o77Pair 2 2 2 1 (by norm_num) (by norm_num)
+    (by norm_num) (wideFrame 1 one_pos) _ _ hm
+  rw [hr, o77Pair_candidate_check_table.2.2.2.2.2.2.1] at h
+  simpa using h
 
 /-- The origin is a rank-zero rung point of that frame. -/
 example (s : ℝ) (hs : 0 < s) :
@@ -550,17 +566,17 @@ has coefficient `2`, so no separation exists there to exhibit. -/
 @[simp]
 public theorem zeroFrame_target : zeroFrame.target = 0 := rfl
 
-/-- **The characterisation's hypothesis is inhabited.** Under the eigenvalue
-law the fiber pair is realized at every factorization, so this is not a
+/-- **The characterisation's hypothesis is inhabited.** The
+fiber pair is realized at every factorization, so this is not a
 predicate whose antecedent is empty. -/
-example (hEigen : EigenvalueLawStatement) :
+example :
     HasO77FiberPairAt zeroFrame.target
       (matrixPairCoords (1 : Matrix (Fin 2) (Fin 2) ℝ) (0 : Matrix (Fin 2) (Fin 2) ℝ))
       (((o77Pair 2 2 2 0 (1 : Matrix (Fin 2) (Fin 2) ℝ).rank
           (0 : Matrix (Fin 2) (Fin 2) ℝ).rank).1 : ℚ) : ℝ)
       (o77Pair 2 2 2 0 (1 : Matrix (Fin 2) (Fin 2) ℝ).rank
         (0 : Matrix (Fin 2) (Fin 2) ℝ).rank).2 :=
-  isO77SourceFiberVolumeOrderTable_o77Pair hEigen 2 2 2 0 (by norm_num) (by norm_num)
+  isO77SourceFiberVolumeOrderTable_o77Pair 2 2 2 0 (by norm_num) (by norm_num)
     (by norm_num) zeroFrame 1 0 (by simp)
 
 /-- The arithmetic separation the next example turns into a refutation: at the
@@ -580,14 +596,14 @@ the stratum of `(1, 0)`, so it would force that point's coefficient `2` to be a
 lower bound over the whole fiber, while the balanced factorization `(0, 0)` of
 the same zero target has coefficient `3/2`.
 
-Only `EigenvalueLawStatement` is used. The O70 counterpart needs
-`O70ExactLocalPairsExist` as well, because its predicate quantifies over
+Nothing is assumed. The O70 counterpart needs
+`O70ExactLocalPairsExist`, because its predicate quantifies over
 `HasExactLocalPair` and nothing in the tree produces one; here both comparison
 points come from the fiber table. -/
-example (hEigen : EigenvalueLawStatement) :
+example :
     ¬ IsO77MinimizerCharacterization (Set.univ : Set O77RankStratum) := by
   intro h
-  have htable := isO77SourceFiberVolumeOrderTable_o77Pair hEigen 2 2 2 0
+  have htable := isO77SourceFiberVolumeOrderTable_o77Pair 2 2 2 0
     (by norm_num) (by norm_num) (by norm_num) zeroFrame
   have h₁ := htable (1 : Matrix (Fin 2) (Fin 2) ℝ) (0 : Matrix (Fin 2) (Fin 2) ℝ) (by simp)
   have h₀ := htable (0 : Matrix (Fin 2) (Fin 2) ℝ) (0 : Matrix (Fin 2) (Fin 2) ℝ) (by simp)

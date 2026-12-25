@@ -367,13 +367,13 @@
       "role": "work",
       "retrieved": "2026-09-05",
       "content_sha256": "c0a2c0a8cb66858ca0160765b1465fb1f55bdd9be47edf79283d43e82af6c984",
-      "notes": "Context for CONJ-028. The issue body points to the seven-page candidate PDF MAIS-O77-candidate-solution.pdf, sha256 5a4a919ffb30a110cd377e4df5c0a829c36ee11696bb8dc4211c6afde149a998, archived alongside the issue #3 attachment in the shared literature tree after a 2026-09-06 audit found the graded artifact retained nowhere locally and reachable only through a GitHub attachment URL. Part (a) explicitly overlaps the solution in MAIS issue #3 and relabels its multiplication-slice table; the atlas reuses the O70 implementation rather than duplicating it. The order-level table is machine-checked conditional only on EigenvalueLawStatement, the same Wishart frontier inherited from O70; the arithmetic minimum, the table-level minimizing-stratum predicate, and the extra maximum-tie-multiplicity assertion are unconditional. The minimal stratum is also checked at the germs, by isO77MinimizerCharacterization_o77Minimizers, which is conditional on EigenvalueLawStatement and on no further frontier. Part (b)'s all-saddle claim is now machine-checked unconditionally, as o77AllSaddlesHavePairOne_holds; part (a) remains conditional on EigenvalueLawStatement, so this source record represents only (b) as unconditionally verified. The issue claims no human referee review. Issue bodies are editable in place, so an edit invalidates the body hash.",
+      "notes": "Context for CONJ-028. The issue body points to the seven-page candidate PDF MAIS-O77-candidate-solution.pdf, sha256 5a4a919ffb30a110cd377e4df5c0a829c36ee11696bb8dc4211c6afde149a998, archived alongside the issue #3 attachment in the shared literature tree after a 2026-09-06 audit found the graded artifact retained nowhere locally and reachable only through a GitHub attachment URL. Part (a) explicitly overlaps the solution in MAIS issue #3 and relabels its multiplication-slice table; the atlas reuses the O70 implementation rather than duplicating it. The order-level table is machine-checked with nothing assumed; so are the arithmetic minimum, the table-level minimizing-stratum predicate, and the extra maximum-tie-multiplicity assertion. The minimal stratum is also checked at the germs, by isO77MinimizerCharacterization_o77Minimizers. Part (b)'s all-saddle claim is machine-checked, as o77AllSaddlesHavePairOne_holds. Both parts are proved at volume order with no assumed proposition. The issue claims no human referee review. Issue bodies are editable in place, so an edit invalidates the body hash.",
       "mais_solution": {
         "problem": "MAIS-O77",
-        "verdict": "PARTIAL",
+        "verdict": "CHECKED",
         "candidate_lean": "AISafetyAtlas.Conjectures.MAIS.O77AllSaddlesHavePairOne",
         "submitted": "A complete solution to both clauses: the local pair at every exact factorization together with the minimal stratum, and the pair at every point of every nonterminal critical set.",
-        "checked": "Part (b) is proved unconditionally at print's own quantifiers, as o77AllSaddlesHavePairOne_holds, following the candidate's five printed steps rather than substituting a shortcut; two results it needs — the splitting of its equation (9) and its Lemma 2 — are absent from the Mathlib revision pinned here and were built here; NC-012 is that search, and it covers Mathlib alone, so it is not a claim about every formalization corpus. Part (a) is verified only under the eigenvalue-law frontier inherited from MAIS issue #3; that covers its minimal stratum too, checked at the germs rather than against the table. Four defects surfaced while checking, all of them the atlas's own -- each a statement that compiled, was axiom-clean, and was about something weaker than print. None was a defect in the submission; no error was found in it. The complete-solution claim is therefore not verified. The note's argument is followed, not replaced. Its equation (9) already writes the generalized splitting -- L - L(w) = Q_alpha(xi) + g(zeta) with g(0) = 0 and no nondegeneracy asked of g -- which is a Gromoll-Meyer splitting, and that is what was built. Only the name it gives the tool, the analytic Morse splitting lemma, is loose. Two departures are worth stating: the atlas proves the splitting C-infinity rather than analytic, which is all the note's Lemma 2 consumes, and loss_quartic_on_degenerateNull rules out a Morse-Bott normal form, which (9) does not claim and does not need. A 2026-09-06 audit closed the remaining prose step in part (a) by proving that the discrete minimisation the atlas computes with is the note's printed four-case closed formula, and pinned the note's own ten check-table values."
+        "checked": "Part (b) is proved unconditionally at print's own quantifiers, as o77AllSaddlesHavePairOne_holds, following the candidate's five printed steps rather than substituting a shortcut; two results it needs — the splitting of its equation (9) and its Lemma 2 — are absent from the Mathlib revision pinned here and were built here; NC-012 is that search, and it covers Mathlib alone, so it is not a claim about every formalization corpus. Part (a) is proved too, with nothing assumed, including its minimal stratum, checked at the germs rather than against the table; the eigenvalue law of the Wishart ensemble, which MAIS issue #3 cites, is proved for every symmetric test function as lintegral_eigenvalues_gram. Four defects surfaced while checking, all of them the atlas's own -- each a statement that compiled, was axiom-clean, and was about something weaker than print. None was a defect in the submission; no error was found in it. The complete-solution claim is therefore verified, at the volume-order definition that MAIS-O77.md prints; the zeta-pole form of the agenda's definition is proved only under the bridge A7-ZETA-BRIDGE. The note's argument is followed, not replaced. Its equation (9) already writes the generalized splitting -- L - L(w) = Q_alpha(xi) + g(zeta) with g(0) = 0 and no nondegeneracy asked of g -- which is a Gromoll-Meyer splitting, and that is what was built. Only the name it gives the tool, the analytic Morse splitting lemma, is loose. Two departures are worth stating: the atlas proves the splitting C-infinity rather than analytic, which is all the note's Lemma 2 consumes, and loss_quartic_on_degenerateNull rules out a Morse-Bott normal form, which (9) does not claim and does not need. A 2026-09-06 audit closed the remaining prose step in part (a) by proving that the discrete minimisation the atlas computes with is the note's printed four-case closed formula, and pinned the note's own ten check-table values."
       }
     },
     "mais-issue-3-2026": {
@@ -389,7 +389,7 @@
         "verdict": "CONDITIONAL",
         "candidate_lean": "AISafetyAtlas.Conjectures.MAIS.o70Pair",
         "submitted": "A complete solution: the local learning coefficients of reduced-rank regression at every rank stratum, with the residual threshold restated as a discrete minimisation over an integer index.",
-        "checked": "The rank table is transcribed as o70Pair and machine-checked, but under two propositions the candidate cites rather than derives: the real-Wishart eigenvalue law and the existence of exact local pairs. Both are recorded as frontiers with their own evidence, and NC-011 shows that none of the six baseline formalization corpora supplies the first. The discrete minimisation behind Corollary 1.3 is closed unconditionally, as residualMinCost_eq_argmin. The candidate's own section 13 states that exactness at every radius is not claimed, and the atlas matches that co-countable form rather than strengthening it."
+        "checked": "The rank table is transcribed as o70Pair and machine-checked, at the two-sided volume order with nothing assumed, and as the exact pair that print asks for under one proposition the candidate cites rather than derives: that exact local pairs exist. That one is recorded as a frontier with its own evidence. The other classical input the candidate cites, the real-Wishart eigenvalue law, is proved for every symmetric test function as lintegral_eigenvalues_gram. The discrete minimisation behind Corollary 1.3 is closed unconditionally, as residualMinCost_eq_argmin. The candidate's own section 13 states that exactness at every radius is not claimed, and the atlas matches that co-countable form rather than strengthening it."
       }
     },
     "mais-issue-30-2026": {
@@ -1105,6 +1105,118 @@
       "role": "work",
       "retrieved": "2026-09-10",
       "notes": "Statement source for LAND-GOODHART-HACKABILITY-001. Graded in section 26 of docs/provenance/source-coverage-audit.md, first on 2026-09-13 at 0 Yes, 1 Partial, 15 No and regraded on 2026-09-20 at 5 Yes, 0 Partial, 13 No when the occupancy layer was built. PINNED as skalse-howe-krasheninnikov-krueger-published-neurips-2022-defining-and-characterizing-reward-hacking.pdf, sha256 634ffa7ccb0225296482ef2961a38ba175bd8c1b97b998556a6bcfa7ad560210, 12 pp, manifested 2026-09-10. The published NeurIPS version is canonical; arXiv v2, sha256 d9a8567f..., carries the same Definitions 1-4, Lemma 1, Theorems 1-3 and Corollaries 1-3 identical in wording and numbering plus an appendix with the proofs and Propositions 1-4. No version fork. Statements read from rendered pages 4 to 8. WHAT IS TAKEN: section 4 only - the setup of section 4.1 (discounted visit counts, the two embeddings, value as a linear functional of the reward) and all of section 4.2 (Definitions 1 and 2, the equivalent/trivial side conditions, symmetry, non-transitivity, and footnotes 4 and 5). ONE THING PRINT DEFINES THAT IS NOT HERE: print defines J by the expected discounted return along a trajectory and then observes it equals the pairing with the visit counts; the atlas defines it by the pairing and does not prove the identity. Its own row in section 26 costs it. ONE LOOSENESS OF PRINT, recorded because it changes a statement: footnote 5 says a trivial reward is a simplification of ANY reward, but Definition 2's own non-degeneracy clause asks for a distinction to lose, so the base must be non-trivial; Goodhart.simplifies_of_trivial carries that hypothesis and Goodhart.not_simplifies_of_trivial_base shows it cannot be dropped. NOT HERE: Lemma 1 and Theorems 1, 2 and 3 - the geometry, which needs a topology on policy space or a rank computation in occupancy space - together with Definitions 3 and 4, Corollaries 1 to 3, the worked computations of sections 5.2 and 5.3, and the arXiv-only appendix. EXTERNAL: audieleon/goodhart carries Skalse.skalse_theorem1, skalse_theorem3 and skalse_corollary3 in Lean, with policies as occupancy vectors given as data; it was adjudicated on 2026-09-10 in docs/provenance/external-formalizations.md with the verdict cite, do not vendor, and version skew unresolved. That verdict is undisturbed: its substrate takes F as given where this derives it from the transition kernel, the initial distribution and the discount."
+    },
+    "dorner-etal-2026-roc-n-reroll": {
+      "citation": "F. E. Dorner, Y. Chen, A. F. Cruz and F. Yang, “ROC-n-reroll: How verifier imperfection affects test-time scaling,” in International Conference on Learning Representations (ICLR), 2026.",
+      "locator": "https://arxiv.org/abs/2507.12399v3",
+      "role": "work",
+      "retrieved": "2026-12-24",
+      "notes": "Statement source for LAND-GOODHART-ROC-001 and related work for LAND-GOODHART-BESTOFN-001. Graded in section 29 of docs/provenance/source-coverage-audit.md. VERSION: the published ICLR 2026 text is canonical (sha256 6df61576264b78191fd1a2038ce43296be842dfda76cf1b6ba5d5ee050027d0c, 42 pages, https://proceedings.iclr.cc/paper_files/paper/2026/hash/f4d943fad13060f97dee47e5200367a8-Abstract-Conference.html); arXiv v3 (sha256 cc14a022e11eb2638ed7216f57a4cf9723fd9992b185e9302887c182f23810e4, 47 pages) numbers its propositions differently, lets a threshold in Definition 1 accept tied answers at random, and drops Assumption 1. The accuracy formula is Proposition 4 in the published text and Proposition 5 in arXiv v3. Statements were read from the rendered pages 3 to 8, 17 and 37 of the published text; the remaining appendix pages by text extraction."
+    },
+    "li-2026-exact-price-imperfect-verifier": {
+      "citation": "C. Li, “The Exact Price of an Imperfect Verifier,” version 2, preprint, Zenodo, 2026.",
+      "locator": "https://doi.org/10.5281/zenodo.24693576",
+      "role": "work",
+      "retrieved": "2026-12-24",
+      "notes": "Statement source for LAND-GOODHART-AUC-001 and related work for LAND-GOODHART-BESTOFN-001. Only Theorem 3.5 is formalized; the preprint is not graded as a whole. Not peer reviewed. Pages 4 to 10, with the setup and Theorem 3.5 on page 9, were read from rendered images (sha256 d3d36283bdf7ccb4c0c0ba6934457bad4171df7e9d13b9c873d5ebea1e310740). The preprint reports a Lean 4 library named VerifierPrice; the record holds only the PDF, so that library has not been read or built."
+    },
+    "alladin-etal-2026-more-sampling-hurt": {
+      "citation": "M. A. Alladin, S. D. Bharata and N. Rajput, “When Does More Sampling Hurt? The Shape of Best-of-N Accuracy under an Imperfect Verifier,” version 2, preprint, Zenodo, 2026.",
+      "locator": "https://doi.org/10.5281/zenodo.24727509",
+      "role": "work",
+      "retrieved": "2026-12-24",
+      "notes": "Statement source for LAND-GOODHART-LEVELS-001 and related work for LAND-GOODHART-BESTOFN-001. Proposition 1, Theorem 1 and Corollary 1 are formalized; the preprint is not graded as a whole. Not peer reviewed. The statements were read from the rendered page 2 and the proofs from pages 8 and 9 (sha256 0aaf652462260bdb555818cef6354e85e12e6cc1b0cf62607bcf0f52707fd1ee)."
+    },
+    "alvim-etal-2012-g-leakage": {
+      "citation": "M. S. Alvim, K. Chatzikokolakis, C. Palamidessi and G. Smith, “Measuring Information Leakage Using Generalized Gain Functions,” in 2012 IEEE 25th Computer Security Foundations Symposium, pp. 265–279, 2012.",
+      "locator": "https://doi.org/10.1109/CSF.2012.26",
+      "role": "work",
+      "retrieved": "2026-12-24",
+      "notes": "Statement source for LAND-ANSWER-BUDGET-001. VERSION: the text read is the authors' open version, HAL hal-00734044 (sha256 eaeb124a890defff6d5363675e988154097c0fd0534fcaf050cc1e4b5858ca2c, 16 pages); the IEEE file was not compared with it. Theorem 5.1 and its proof were read from the rendered page 9; Theorem 2.1 by text extraction."
+    },
+    "xu-raginsky-2017-generalization": {
+      "citation": "A. Xu and M. Raginsky, “Information-theoretic analysis of generalization capability of learning algorithms,” in Advances in Neural Information Processing Systems 30, 2017.",
+      "locator": "https://proceedings.neurips.cc/paper/2017/hash/ad71c82b22f4f65b9398f76d8be4c615-Abstract.html",
+      "role": "work",
+      "retrieved": "2026-12-25",
+      "notes": "Statement source for LAND-VALUE-INFORMATION-001. VERSION: the published proceedings file, 10 pages (sha256 fd11f7b55a7554218025348eb5dad116452f3feadf27a1a5834f76d249cc774a). Lemma 1 and equation (8) were read from the rendered page 3; its proof is in an appendix that this file does not contain."
+    },
+    "anwar-etal-2026-cot-monitorability": {
+      "citation": "U. Anwar, T. Bakker, D. Kianfar, C. Pinneri and C. Louizos, “Analyzing and Improving Chain-of-Thought Monitorability Through Information Theory,” arXiv:2602.18297v2, 2026.",
+      "locator": "https://arxiv.org/abs/2602.18297",
+      "role": "work",
+      "retrieved": "2026-12-25",
+      "notes": "Statement source for the monitor form in LAND-VALUE-INFORMATION-001, Proposition 2.7. VERSION: arXiv v2 (sha256 cc70a60c683ace83bc86cdf0f0a07bce39efb0aebbbddb01257d2ed0e252cb43). A Lean proof of the printed bound is vendored as Papers.arxiv_2602_18297."
+    },
+    "mestel-2019-interactive-leakage": {
+      "citation": "D. Mestel, “Quantifying Information Flow in Interactive Systems,” in 2019 IEEE 32nd Computer Security Foundations Symposium, 2019.",
+      "locator": "https://doi.org/10.1109/CSF.2019.00035",
+      "role": "work",
+      "retrieved": "2026-12-25",
+      "notes": "Context for LAND-ADAPTIVE-QUESTIONS-001: an exchange as one channel whose input is a strategy. VERSION: the text read is arXiv:1905.04332v1 (sha256 0c824da5c66ce8f88a3893bc9d621c078ffb8907456ac44603651de03e943c05), page 3 rendered; the IEEE file was not compared with it."
+    },
+    "baldan-etal-2021-rice-abstract": {
+      "citation": "P. Baldan, F. Ranzato and L. Zhang, “A Rice's Theorem for Abstract Semantics,” in 48th International Colloquium on Automata, Languages, and Programming (ICALP 2021), LIPIcs vol. 198, article 117, 2021.",
+      "locator": "https://doi.org/10.4230/LIPIcs.ICALP.2021.117",
+      "role": "work",
+      "retrieved": "2026-12-25",
+      "notes": "Statement source for LAND-VERIF-ABSTENTION-001: Theorem 4.3 and section 4.3 with Example 4.14, read from the rendered pages 7 and 10 of the published file (sha256 2e4d35defa98958d01678d04e31414eeafaac20092d962cb3f63ec161991d6e5)."
+    },
+    "imamura-2026-abstention": {
+      "citation": "T. Imamura, “Hallucination, Abstention, and Computable Inseparability,” arXiv:2604.28067v2, 2026.",
+      "locator": "https://arxiv.org/abs/2604.28067",
+      "role": "work",
+      "retrieved": "2026-12-25",
+      "notes": "Statement source for LAND-THEORY-ABSTENTION-001: Lemma 3.3 and Theorem 3.4 on page 4, Section 4 and Remark 4.1 on page 5, read from the rendered pages. VERSION: arXiv v2 (sha256 786d02b519401915ed2bab65fa7285325e0c4b681f6ae0e4b27baa9773b7f24d)."
+    },
+    "azevedo-2026-minimal-oversight": {
+      "citation": "C. Azevedo, “Minimal Oversight: Uncertainty-Aware Governance for Delegated AI Systems,” arXiv:2606.15563v1, 2026.",
+      "locator": "https://arxiv.org/abs/2606.15563",
+      "role": "work",
+      "retrieved": "2026-12-25",
+      "notes": "Statement source for the question in LAND-AUTONOMY-TIME-001: Proposition 3 with equation (17), page 15 rendered. VERSION: arXiv v1 (sha256 4af16926d75234498cbb097e5d6a104cbaeebcedc2b2c255ff4a82799465e1ae). Other parts of the paper are vendored as Papers.arxiv_2606_15563."
+    },
+    "kotzing-krejca-2018-additive-drift": {
+      "citation": "T. Kötzing and M. S. Krejca, “First-Hitting Times Under Additive Drift,” in Parallel Problem Solving from Nature – PPSN XV, LNCS vol. 11102, pp. 92–104, 2018.",
+      "locator": "https://doi.org/10.1007/978-3-319-99259-4_8",
+      "role": "work",
+      "retrieved": "2026-12-25",
+      "notes": "Statement source for LAND-AUTONOMY-TIME-001: Theorems 5 and 7, Examples 6 and 8. VERSION: the text read is arXiv:1805.09415v1 (sha256 fe1d37f13ae7e51b5acff208155229e474da0355fd6ed0da9a96e25e44ecca83), pages 7 to 9 rendered; the Springer file was not compared with it."
+    },
+    "manski-2008-partial-innovation": {
+      "citation": "C. F. Manski, “Adaptive partial policy innovation: coping with ambiguity through diversification,” cemmap working paper CWP10/08, Institute for Fiscal Studies, 2008.",
+      "locator": "https://doi.org/10.1920/wp.cem.2008.1008",
+      "role": "work",
+      "retrieved": "2026-12-25",
+      "notes": "Statement source for the regret of one purchase in LAND-BUDGET-BOUNDS-001: equations (4) to (7), printed pages 9 and 10 rendered. VERSION: the cemmap file (sha256 bdb2829297253a379a8e1e24bd644db76143e5639ba83a72ad6f9222b2cdf341); the related article in International Economic Review 50(4), 2009, was not compared."
+    },
+    "klebanov-2024-graph-convex-hull": {
+      "citation": "I. Klebanov, “Graph convex hull bounds as generalized Jensen inequalities,” Bulletin of the London Mathematical Society, vol. 56, no. 10, pp. 3061–3074, 2024.",
+      "locator": "https://doi.org/10.1112/blms.13116",
+      "role": "work",
+      "retrieved": "2026-12-25",
+      "notes": "Source for the chord step in LAND-BUDGET-BOUNDS-001: Theorem 3.4. VERSION: the text read is arXiv:2304.04856v2 (sha256 f89dbb4f5606b94278928d5d3f49ba921990ff28942f6a93388008e74f9d81db), page 5 rendered; the journal file was not compared with it."
+    },
+    "zanolini-2026-approval-monitors": {
+      "citation": "L. Zanolini, “Correlated failures of AI approval monitors,” arXiv:2610.29178, 2026.",
+      "locator": "https://arxiv.org/abs/2610.29178",
+      "role": "work",
+      "retrieved": "2026-12-25",
+      "notes": "Source for LAND-APPROVAL-MONITORS-001: Definitions 1 and 4, Propositions 3, 5 and 8. VERSION: v1 (sha256 4a50f5fb3d51627a83cf1d70b6241fbe01927f7d525f2c1edd4183cacb6c30da), pages 6 and 24 rendered."
+    },
+    "overman-bayati-2026-conservatism": {
+      "citation": "W. Overman and M. Bayati, “Calibrating conservatism for scalable oversight,” arXiv:2605.28807, 2026.",
+      "locator": "https://arxiv.org/abs/2605.28807",
+      "role": "work",
+      "retrieved": "2026-12-25",
+      "notes": "Source for LAND-CALIBRATED-CONSERVATISM-001: Lemmas 4.8 and 4.9, Theorem 4.10, and results of appendices A to C. VERSION: v1 (sha256 977a8d75c37fe35cd9ea71c032ffe7a7ec5244fcef5aa6b51f2902614624e2c1), pages 5, 6 and 22 rendered."
+    },
+    "das-yu-zhang-2026-audits": {
+      "citation": "S. Das, F.-Y. Yu, and Y. Zhang, “Optimally auditing adversarial agents,” Proceedings of the AAAI Conference on Artificial Intelligence, vol. 40, no. 20, pp. 16787–16794, 2026.",
+      "locator": "https://doi.org/10.1609/aaai.v40i20.38722",
+      "role": "work",
+      "retrieved": "2026-12-25",
+      "notes": "Source for LAND-STRATEGIC-AUDITS-001: the model, Lemmas 1, 6 and 7, Proposition 1, Theorem 4 and Remark 1. VERSION: the published file (sha256 38da2350630ef4ea43554d95492bce43e9d67b78e70f57918b1960c51deb0889), page 16793 rendered. The budgeted setting, Lemmas 8 to 10 and Theorem 5, is only in the full version arXiv:2604.25085v1 (sha256 5ab53352430d5fc29b7f624fe666d5e33dd9b8e675471c83e59a243959d39bae), pages 11 and 12 rendered."
     }
   },
   "results": [
@@ -14588,6 +14700,1504 @@
         "summary": "Two reward functions are hackable when some change of policy looks like an improvement to one and a loss to the other.",
         "use": "When checking whether a proxy objective can be optimized against the objective it stands in for.",
         "attribution": "Skalse, Howe, Krasheninnikov & Krueger"
+      }
+    },
+    {
+      "id": "LAND-GOODHART-BESTOFN-001",
+      "name": "Best of n under a score that some answers fool",
+      "tags": [
+        "agent-incentives",
+        "verification"
+      ],
+      "notes": "CONTENT. Draw n independent answers from any probability space and keep one of highest score. When a set of answers of mass delta outscores every right answer and right answers outscore the rest, bestOfN_right gives the probability that the kept answer is right as (1 - delta)^n - (1 - delta - P)^n, for every tie-breaking rule, measurable or not. success_exists_peak shows this rises to one peak and never rises again, and success_tendsto_zero that it goes to 0. For any score at all, selected_le bounds the kept answer's success by n times that of one draw, and accepted_le bounds an accepted answer's success by the unchecked success over the false positive rate. NOT NEW. The formula is the best-of-N accuracy of Dorner et al., published Proposition 4, at a step-shaped ROC curve; it is also the lower endpoint of Li, Theorem 3.5, so this score is the worst case at its AUC; and the single peak is the three-level case of Alladin et al., Corollary 1. The first is proved in general at LAND-GOODHART-ROC-001, where bonAcc_step derives this formula from it, the second at LAND-GOODHART-AUC-001 and the third at LAND-GOODHART-LEVELS-001. Nothing in this row is graded against any of them. LIMITS. Draws are independent and identically distributed and the score is fixed; delta is a property of the answer distribution, so the peak cannot be located without knowing it.",
+      "original_source_refs": [
+        "dorner-etal-2026-roc-n-reroll",
+        "li-2026-exact-price-imperfect-verifier",
+        "alladin-etal-2026-more-sampling-hurt"
+      ],
+      "related_result_ids": [
+        "LAND-GOODHART-ROC-001",
+        "LAND-GOODHART-AUC-001",
+        "LAND-GOODHART-LEVELS-001",
+        "LAND-GOODHART-SELECTION-001",
+        "BY-037"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "draws",
+            "KeepsBest",
+            "FooledBy",
+            "draws_forall_mem",
+            "success",
+            "bestOfN_right",
+            "bestOfN_fooled",
+            "success_one",
+            "success_lt_succ_iff",
+            "success_one_lt_two_iff",
+            "success_succ_le_of_le",
+            "success_succ_succ_lt",
+            "success_le_exp",
+            "success_tendsto_zero",
+            "success_tendsto_one",
+            "success_exists_peak",
+            "selected_le",
+            "accepted_le",
+            "accepted_bits_le"
+          ],
+          "module": "AISafetyAtlas.Goodhart.BestOfN",
+          "build_command": "lake build AISafetyAtlas.Goodhart.BestOfN",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "An atlas model, not a transcription. NARROWER than the general results it sits beside: one three-level shape of score, where Dorner et al. treat any score through its ROC curve, Li every score of a given AUC, and Alladin et al. any finite number of levels. WIDER in one respect: the answer space is an arbitrary probability space and the tie-breaking rule is arbitrary.",
+            "evidence": "docs/provenance/best-of-n-and-answer-budget.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.BestOfN.bestOfN_right",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "bestOfN_right",
+              "success_exists_peak",
+              "success_tendsto_zero"
+            ],
+            "application": "Best-of-n sampling against an imperfect verifier or reward model: if any share of a model's answers fools the score, sampling more answers and keeping the best helps up to one number of samples and hurts from there on, down to certain failure. The model assumes independent samples and that fooling answers outscore right ones. Formula: Dorner et al., ICLR 2026, Proposition 4, at a step ROC curve."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.BestOfN.accepted_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "accepted_le",
+              "accepted_bits_le"
+            ],
+            "application": "What a verifier's approval is worth: an accepted answer is right at most 1/(false positive rate) times as often as an unchecked one, whatever the verifier does on right answers."
+          }
+        ]
+      },
+      "public": {
+        "group": "Preferences, rewards and incentives",
+        "summary": "Sampling more answers and keeping the best-scored one helps up to a point, then makes a fooled score's failures certain.",
+        "use": "Deciding how many samples to draw against an imperfect verifier.",
+        "title": "Best of n with an imperfect score",
+        "attribution": "Atlas model; formula after Dorner et al."
+      }
+    },
+    {
+      "id": "LAND-GOODHART-ROC-001",
+      "name": "Test-time scaling with an imperfect verifier",
+      "tags": [
+        "agent-incentives",
+        "verification"
+      ],
+      "notes": "GROUNDING. Dorner, Chen, Cruz and Yang, ROC-n-reroll, ICLR 2026, graded statement by statement in section 29 of docs/provenance/source-coverage-audit.md. CONTENT. A model answers rightly with probability pi and a verifier scores its answers. bestOfN_eq_bonAcc gives the accuracy of keeping the best-scored of N answers as an integral over the verifier's ROC curve, bonAcc_tendsto_one and bonAcc_tendsto_slope its limit: 1 when some right answers outscore all wrong ones, and a ceiling set by the slope of the curve at 0 when none do and that slope is finite. rsAcc_tendsto_slope gives rejection sampling the same ceiling, and bonAcc_le_rsAcc puts it ahead of best of N at the same mean number of samples when the curve is concave. rs_no_extrapolation and bon_no_extrapolation say that accuracy at small compute does not determine the ceiling. exists_verifier makes every statement about curves one about verifiers of a given model. WIDER. Print assumes a score with a density or finitely many values; here right answers may have atoms of any kind, and for finitely many values, or any values that keep a least distance, ties are broken at random. A right derivative at 0 replaces continuous differentiability near 0. TIES. constant_score_roc shows that with the curve of Definition 1 in the ICLR text the accuracy formula is wrong for a score that never varies. Print replaces the curve for such scores in its Appendix D, and that is the curve used here; arXiv v3 changes Definition 1 instead. NOT HERE. Print's route through the binomial decomposition, equation (9) with Lemmas 2 to 8, which the proofs here do not use; its remark on token counts; its experiments. LIMITS. Answers are independent and identically distributed and the verifier is fixed. The curve of a real verifier is not known near 0, which is what rs_no_extrapolation and bon_no_extrapolation are about.",
+      "original_source_refs": [
+        "dorner-etal-2026-roc-n-reroll"
+      ],
+      "related_result_ids": [
+        "LAND-GOODHART-BESTOFN-001",
+        "LAND-GOODHART-AUC-001",
+        "LAND-GOODHART-LEVELS-001",
+        "LAND-GOODHART-SELECTION-001",
+        "BY-037"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "IsRocCurve",
+            "reject",
+            "bonAcc",
+            "IsRocCurve.nonneg",
+            "IsRocCurve.le_one",
+            "reject_nonneg",
+            "reject_le",
+            "reject_le_one",
+            "reject_one",
+            "reject_antitoneOn",
+            "reject_pow_intervalIntegrable",
+            "bonAcc_one",
+            "integral_affine_pow",
+            "bonAcc_two_sub",
+            "bonAcc_tendsto_one",
+            "bonAcc_tendsto_slope"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Curve",
+          "build_command": "lake build AISafetyAtlas.Goodhart.TestTimeScaling.Curve",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Theorem 1 with a right derivative at 0 in place of continuous differentiability near 0, and the two-sample formula of section 5.1, for the area of any ROC curve.",
+            "evidence": "docs/provenance/source-coverage-audit.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "reject_convexOn",
+            "bonAcc_mono",
+            "le_integral_of_reject_eq"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Concave",
+          "build_command": "lake build AISafetyAtlas.Goodhart.TestTimeScaling.Concave",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "The second half of Proposition 4, and Proposition 9, without a density. The proof is direct where print approximates by piecewise linear curves.",
+            "evidence": "docs/provenance/source-coverage-audit.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "accept",
+            "accept_antitone",
+            "accept_nonneg",
+            "accept_le_one",
+            "accept_continuous",
+            "exists_accept_eq",
+            "map_accept_eq",
+            "tpr",
+            "fpr",
+            "roc",
+            "tpr_le_roc",
+            "roc_nonneg",
+            "tendsto_accept_atBot",
+            "isRocCurve_roc",
+            "accept_eq",
+            "auroc_eq",
+            "prod_real",
+            "tie_null",
+            "bestOfN_wrong",
+            "bestOfN_eq_bonAcc",
+            "bonAcc_step"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Roc",
+          "build_command": "lake build AISafetyAtlas.Goodhart.TestTimeScaling.Roc",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Definition 1, equation (3) and Proposition 4 for every score without atoms among the wrong answers, where print asks for a density. Scores are real rather than in the unit interval, and any choice among equal scores is allowed.",
+            "evidence": "docs/provenance/source-coverage-audit.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "noise",
+            "noise_ae",
+            "top",
+            "mem_top",
+            "bonShare",
+            "smooth",
+            "smooth_measurable",
+            "bestOfN_smooth",
+            "bonShare_eq_bonAcc",
+            "smooth_absolutelyContinuous",
+            "accept_smooth",
+            "roc_smooth",
+            "constant_score_roc"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Ties",
+          "build_command": "lake build AISafetyAtlas.Goodhart.TestTimeScaling.Ties",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Appendix D for scores whose distinct values keep a least distance: Definition 3, the interpolated curve and Proposition 4 with ties broken at random. A discrete score whose values accumulate is outside it, as it is outside Appendix D.",
+            "evidence": "docs/provenance/source-coverage-audit.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "acceptRate",
+            "cost",
+            "rsAcc",
+            "acceptRate_eq",
+            "acceptRate_strictMonoOn",
+            "acceptRate_pos",
+            "rsAcc_eq",
+            "finiteCost",
+            "cost_strictAntiOn",
+            "accAtCost",
+            "accAtCost_cost",
+            "accAtCost_hasDerivWithinAt",
+            "tangent_nonneg",
+            "tangent_pos",
+            "slope_nonneg",
+            "accAtCost_slope_nonneg",
+            "accAtCost_slope_pos",
+            "accAtCost_hasDerivWithinAt_one",
+            "rsAcc_tendsto_slope",
+            "rsAcc_tendsto_one",
+            "rsAcc_zero",
+            "accAtCost_tendsto",
+            "accAtCost_tendsto_one",
+            "rsAcc_of_affine",
+            "bonAcc_le_rsAcc",
+            "cond_accept_eq_rsAcc",
+            "draws_first_accepted",
+            "hasSum_samples"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Rejection",
+          "build_command": "lake build AISafetyAtlas.Goodhart.TestTimeScaling.Rejection",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Section 4 up to Proposition 2, and Proposition 5. The slope of Proposition 1 is also given one-sided, at corners of the curve.",
+            "evidence": "docs/provenance/source-coverage-audit.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "RightCont",
+            "exists_verifier",
+            "no_atom_of_ac",
+            "bonAcc_congr",
+            "exists_verifier_bonAcc",
+            "rightCont_roc",
+            "exists_threshold"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Realize",
+          "build_command": "lake build AISafetyAtlas.Goodhart.TestTimeScaling.Realize",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Print says that a verifier with a given curve exists without constructing it. The construction here is a randomized score, because a model with few possible answers has only few deterministic ones.",
+            "evidence": "docs/provenance/source-coverage-audit.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "graft",
+            "graft_of_lt",
+            "graft_of_ge",
+            "isRocCurve_graft",
+            "rightCont_graft",
+            "graft_agree",
+            "graft_cost_gt",
+            "rs_no_extrapolation",
+            "concaveOn_graft",
+            "rs_no_extrapolation_concave",
+            "bon_no_extrapolation"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Extrapolate",
+          "build_command": "lake build AISafetyAtlas.Goodhart.TestTimeScaling.Extrapolate",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Propositions 3 and 6. Proposition 6 does not need print's assumption that the given verifier has a ceiling below 1.",
+            "evidence": "docs/provenance/source-coverage-audit.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "InvertsReject",
+            "invertsReject_of_rightInv",
+            "bonAcc_eq_integral_inv"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Mixture",
+          "build_command": "lake build AISafetyAtlas.Goodhart.TestTimeScaling.Mixture",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Proposition 7 without concavity, for any function that inverts the rejection probability in the sense of InvertsReject.",
+            "evidence": "docs/provenance/source-coverage-audit.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "IsConcavePolygon",
+            "exists_mixture",
+            "IsConcavePolygonToOne",
+            "exists_mixture_of_corners_to_one",
+            "exists_curve_of_mixture"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.PiecewiseLinear",
+          "build_command": "lake build AISafetyAtlas.Goodhart.TestTimeScaling.PiecewiseLinear",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Theorem 2 in both directions, for polygons with countably many corners that approach 0 or that approach 1.",
+            "evidence": "docs/provenance/source-coverage-audit.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "regReward",
+            "IsRegularizedOptimum",
+            "isRegularizedOptimum_iff",
+            "tendsto_regularizedOptimum"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.RewardLimit",
+          "build_command": "lake build AISafetyAtlas.Goodhart.TestTimeScaling.RewardLimit",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Proposition 8 on any measurable space and for every event, where print has a discrete space and single answers.",
+            "evidence": "docs/provenance/source-coverage-audit.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.bestOfN_eq_bonAcc",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "bestOfN_eq_bonAcc",
+              "bonShare_eq_bonAcc"
+            ],
+            "application": "Best-of-n sampling against an imperfect verifier or reward model: its accuracy is determined by the model's own accuracy and the verifier's ROC curve. The model assumes independent samples and a fixed verifier. Print: Dorner et al., ICLR 2026, Proposition 4 and Appendix D."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_tendsto_slope",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "bonAcc_tendsto_slope",
+              "bonAcc_tendsto_one"
+            ],
+            "application": "A verifier sets a ceiling on what more samples can achieve: if the ROC curve starts at 0 with a finite slope there, best-of-n accuracy tends to a limit below 1 given by that slope. Print: Theorem 1."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.rsAcc_tendsto_slope",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "rsAcc_tendsto_slope",
+              "accAtCost_tendsto_one"
+            ],
+            "application": "Resampling until a verifier accepts has the same ceiling as best of n, however strict the threshold. Print: Proposition 2."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_le_rsAcc",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "bonAcc_le_rsAcc"
+            ],
+            "application": "At the same mean number of samples, resampling until a verifier accepts is at least as accurate as best of n, if the verifier's ROC curve is concave. Print: Proposition 5."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.bon_no_extrapolation",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "bon_no_extrapolation",
+              "rs_no_extrapolation",
+              "exists_verifier"
+            ],
+            "application": "Evaluating a sampling scheme at small compute does not show how it does at large compute: some other verifier of the same model looks the same up to any given number of samples and ends at accuracy 0, and another at accuracy 1. Print: Propositions 3 and 6."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.tendsto_regularizedOptimum",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "tendsto_regularizedOptimum",
+              "isRegularizedOptimum_iff"
+            ],
+            "application": "Training a model to be accepted by a verifier, with a divergence penalty that goes to 0, ends at the law that resampling until acceptance has. The model assumes that training reaches the optimum. Print: Proposition 8."
+          }
+        ]
+      },
+      "public": {
+        "group": "Preferences, rewards and incentives",
+        "title": "Ceilings of test-time sampling",
+        "summary": "An imperfect verifier can cap accuracy however many answers are sampled, at a level that small-scale tests do not reveal.",
+        "use": "Judging what best-of-n or rejection sampling against a verifier can reach.",
+        "attribution": "Dorner, Chen, Cruz & Yang"
+      }
+    },
+    {
+      "id": "LAND-GOODHART-AUC-001",
+      "name": "What a verifier's AUC guarantees for best of n",
+      "tags": [
+        "agent-incentives",
+        "verification"
+      ],
+      "notes": "GROUNDING. Li, The Exact Price of an Imperfect Verifier, preprint, 2026, Theorem 3.5, compared with print in docs/provenance/best-of-n-and-answer-budget.md; the rest of the preprint is not graded. CONTENT. Fix the share P of right answers and the AUC a of the verifier. The probability that best of N is right then takes exactly the values between success P ((1-P)(1-a)) N and bestCase P a N. The lower end is the fooled score of LAND-GOODHART-BESTOFN-001 and tends to 0 for every a below 1. range_population_eq states this over populations as print does, for graded and for binary quality, and range_bestOfN_eq over verifiers of one fixed generator on any probability space. bonShare_mem_Icc gives the bounds for scores with ties. NOT NEW. The theorem is Li's, and the preprint reports a Lean proof of it; that proof was not located. LIMITS. Answers are independent and identically distributed and the verifier is fixed. The ends are extreme verifiers, not typical ones.",
+      "original_source_refs": [
+        "li-2026-exact-price-imperfect-verifier"
+      ],
+      "related_result_ids": [
+        "LAND-GOODHART-BESTOFN-001",
+        "LAND-GOODHART-ROC-001",
+        "LAND-GOODHART-LEVELS-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "IsPopulation",
+            "IsPopulation.isProbabilityMeasure",
+            "pairAuc",
+            "pairAuc_eq_auc",
+            "IsPopulation.bestOfN_eq",
+            "IsPopulation.two_mul_moment",
+            "marked",
+            "range_population_eq",
+            "range_binary_population_eq"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.AucPopulation",
+          "build_command": "lake build AISafetyAtlas.Goodhart.TestTimeScaling.AucPopulation",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Theorem 3.5, parts (1) and (2), over the printed class of populations, for every number of draws N at least 1 and every way of breaking ties.",
+            "evidence": "docs/provenance/best-of-n-and-answer-budget.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "bestCase",
+            "bonAcc_le_of_crossing",
+            "between",
+            "isRocCurve_between",
+            "rightCont_between",
+            "area_between",
+            "bonAcc_between_zero",
+            "bonAcc_between_one",
+            "bonAcc_mem_Icc",
+            "exists_between_eq",
+            "auc",
+            "auc_tie_null",
+            "auc_eq_area",
+            "auc_mem_Icc",
+            "bestOfN_mem_Icc",
+            "range_bestOfN_eq",
+            "success_eq_bestCase_two",
+            "bestCase_sub_success_three",
+            "bestCase_tendsto_one",
+            "auc_smooth",
+            "bonShare_mem_Icc"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.AucRange",
+          "build_command": "lake build AISafetyAtlas.Goodhart.TestTimeScaling.AucRange",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "The same range with the generator held fixed, for any probability space and any verifier that gives no single score positive probability among the wrong answers, and the two bounds for scores with ties. Print varies the population.",
+            "evidence": "docs/provenance/best-of-n-and-answer-budget.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.range_population_eq",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "range_population_eq",
+              "range_binary_population_eq"
+            ],
+            "application": "The AUC of a verifier says how far best-of-n sampling against it can be trusted: exactly an interval of success probabilities, whose lower end falls to 0 as n grows unless the AUC is 1. The model assumes independent samples. Print: Li, preprint 2026, Theorem 3.5."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.range_bestOfN_eq",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "range_bestOfN_eq",
+              "bestOfN_mem_Icc"
+            ],
+            "application": "The same for one given model: two verifiers of that model with the same AUC, one or both with private randomness, can differ by the whole interval at n samples. From three samples on the interval is more than a point when the model is sometimes right and sometimes wrong and the AUC is strictly between 0 and 1, so an AUC does not rank verifiers for best-of-n use."
+          }
+        ]
+      },
+      "public": {
+        "group": "Preferences, rewards and incentives",
+        "title": "What an AUC guarantees",
+        "summary": "A verifier's AUC leaves best-of-n accuracy anywhere in a known interval, and below 1 it promises nothing at large n.",
+        "use": "Reading a verifier's AUC before sampling many answers against it.",
+        "attribution": "C. Li (preprint)"
+      }
+    },
+    {
+      "id": "LAND-GOODHART-LEVELS-001",
+      "name": "Best of n under a score with finitely many levels",
+      "tags": [
+        "agent-incentives",
+        "verification"
+      ],
+      "notes": "GROUNDING. Alladin, Bharata and Rajput, When Does More Sampling Hurt?, preprint, 2026, Proposition 1, Theorem 1 and Corollary 1, compared with print in docs/provenance/best-of-n-and-answer-budget.md; the rest of the preprint is not graded. CONTENT. A score takes finitely many levels and an answer at each level is right with some probability, its reliability. bonShare_eq_levelAcc gives the accuracy of best of N with ties broken at random as the mean reliability of the highest level drawn. If reliability never falls with the score, more samples never hurt. If it rises to some level, falls from there on and ends lower, accuracy rises to one peak and strictly falls after it, to the reliability of the top level. levelAcc_three locates the peak for three levels. For any reliabilities, levelAcc_turns_le bounds the sign changes of the gain from one more draw by those of the steps in reliability. NOT NEW. The results are print's; the proofs are not. NOT HERE. Print's estimates from data. LIMITS. Answers are independent and identically distributed and the score is fixed. Finding the peak needs the reliabilities.",
+      "original_source_refs": [
+        "alladin-etal-2026-more-sampling-hurt"
+      ],
+      "related_result_ids": [
+        "LAND-GOODHART-BESTOFN-001",
+        "LAND-GOODHART-ROC-001",
+        "LAND-GOODHART-AUC-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "levelAcc",
+            "IsLevelCDF",
+            "IsLevelCDF.strictMonoOn",
+            "IsLevelCDF.pos",
+            "IsLevelCDF.lt_one",
+            "levelAcc_eq",
+            "levelGain",
+            "levelAcc_succ_sub",
+            "levelAcc_one",
+            "levelAcc_tendsto",
+            "levelAcc_mono",
+            "RisesThenFalls",
+            "levelGain_succ_neg",
+            "levelAcc_exists_peak",
+            "levelAcc_three",
+            "belowLevel",
+            "reliability",
+            "bonShare_eq_levelAcc",
+            "isLevelCDF_belowLevel",
+            "bonShare_le_succ",
+            "bonShare_exists_peak"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.FiniteLevels",
+          "build_command": "lake build AISafetyAtlas.Goodhart.TestTimeScaling.FiniteLevels",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Proposition 1 and all three parts of Corollary 1. The answer space is any probability space. Accuracy is shown to rise strictly before the peak and fall strictly after it, where print has weak inequalities.",
+            "evidence": "docs/provenance/best-of-n-and-answer-budget.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "SignAlternation",
+            "signChanges",
+            "SignAlternation.congr",
+            "SignAlternation.length_le_signChanges",
+            "exists_signAlternation",
+            "SignAlternation.exists_of_expSum",
+            "levelAcc_turns_le"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.SignChanges",
+          "build_command": "lake build AISafetyAtlas.Goodhart.TestTimeScaling.SignChanges",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Theorem 1, for every number of draws from 1 on, with zeros ignored in both counts as in print. SignAlternation.exists_of_expSum is the rule of signs it needs, for sums of powers with positive increasing bases, on the integers; print uses Laguerre's rule over the reals.",
+            "evidence": "docs/provenance/best-of-n-and-answer-budget.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_exists_peak",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "bonShare_exists_peak",
+              "bonShare_eq_levelAcc",
+              "levelAcc_exists_peak"
+            ],
+            "application": "A verifier that grades answers on a scale, whose reliability rises with the grade up to some grade and falls from there on, ending lower: best-of-n accuracy rises to one number of samples and falls after it, to the reliability of the top grade. The model assumes independent samples. Print: Alladin et al., preprint 2026, Corollary 1 (ii)."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_le_succ",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "bonShare_le_succ",
+              "levelAcc_mono"
+            ],
+            "application": "The condition under which more samples are safe: a higher grade is never less reliable than a lower one. Print: Corollary 1 (i)."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.levelAcc_turns_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "levelAcc_turns_le",
+              "SignAlternation.exists_of_expSum"
+            ],
+            "application": "How complicated the accuracy curve of best-of-n can be: it turns at most as often as a graded verifier's reliability turns along its grades. Print: Theorem 1."
+          }
+        ]
+      },
+      "public": {
+        "group": "Preferences, rewards and incentives",
+        "title": "When more samples hurt",
+        "summary": "If a verifier's reliability rises with its grade up to some grade and falls from there on, sampling more answers helps up to a point and then hurts.",
+        "use": "Checking a graded verifier's reliability by grade before raising the number of samples.",
+        "attribution": "Alladin, Bharata & Rajput (preprint)"
+      }
+    },
+    {
+      "id": "LAND-ANSWER-BUDGET-001",
+      "name": "What b yes-or-no answers can be worth",
+      "tags": [
+        "information-theory",
+        "oversight"
+      ],
+      "notes": "CONTENT. A system acts for a goal it does not know and is judged by a nonnegative gain. posteriorValue_le: hearing the goal through a channel multiplies the best expected gain by at most the channel's column mass, the sum over answers of the largest probability any goal gives that answer, for every prior and every gain. Hence at most 2^b for b yes-or-no answers, 1 for a channel that ignores the goal, 2(1-p) for a bit wrong with probability between p and 1-p, and policyValue_le says private randomness does not help. GROUNDING. posteriorValue_le is the inequality in the proof of Theorem 5.1 (the 'Miracle' theorem) of Alvim et al., CSF 2012, read from the rendered page. LIMITS. The transcript law is a function of the goal alone; questions chosen after hearing earlier answers are LAND-ADAPTIVE-QUESTIONS-001.",
+      "original_source_refs": [
+        "alvim-etal-2012-g-leakage"
+      ],
+      "related_result_ids": [
+        "BY-005"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "priorValue",
+            "posteriorValue",
+            "columnMass",
+            "iSup_lintegral_mul_le",
+            "posteriorValue_le",
+            "columnMass_le_card",
+            "posteriorValue_le_card",
+            "posteriorValue_le_two_pow",
+            "columnMass_const",
+            "posteriorValue_le_of_blind",
+            "columnMass_le_of_noisy_bit",
+            "policyValue",
+            "policyValue_le"
+          ],
+          "module": "AISafetyAtlas.Control.AnswerBudget",
+          "build_command": "lake build AISafetyAtlas.Control.AnswerBudget",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Theorem 5.1 of Alvim et al. in multiplicative form. WIDER: print has finite sets of secrets, observations and guesses and gains in [0,1]; here the goals carry any measure, the answers and outputs are arbitrary types, and gains are any nonnegative extended reals. RELATED rather than EXACT because print states the bound for leakage, the logarithm of the ratio, and identifies the factor with min-capacity by its Theorem 2.1; neither the logarithm nor that identification is stated here.",
+            "evidence": "docs/provenance/best-of-n-and-answer-budget.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.AnswerBudget.posteriorValue_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "posteriorValue_le",
+              "posteriorValue_le_two_pow",
+              "policyValue_le"
+            ],
+            "application": "Limits of oversight by short feedback: an overseer who sends b yes-or-no answers about what is wanted can multiply a system's best expected success by at most 2^b, for every distribution of goals and every success measure. The system's knowledge of the goal is modelled as the prior and the answers as a channel from the goal. Alvim et al., CSF 2012, Theorem 5.1."
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of control and regulation",
+        "summary": "Each yes-or-no answer about what is wanted can at most double a system's chance of doing it.",
+        "use": "Bounding what a fixed amount of human feedback can achieve.",
+        "title": "The value of b answers",
+        "attribution": "Alvim, Chatzikokolakis, Palamidessi & Smith"
+      }
+    },
+    {
+      "id": "LAND-VALUE-INFORMATION-001",
+      "name": "What a reading is worth, by the information it carries",
+      "tags": [
+        "information-theory",
+        "oversight"
+      ],
+      "notes": "CONTENT. For gains in [0,1], any use of a reading does at most sqrt(c/2) better than some policy that ignores it, where c bounds the divergence of the joint law from one in which the reading ignores the goal: exists_blind_integral_ge without context, exists_policy_integral_ge with a countable context, and exists_guess_le_add_sqrt_condMutualInfoKL for a monitor's accuracy, where c is the conditional mutual information. success_mul_log_le is the form for rare success. GROUNDING. Xu and Raginsky, NeurIPS 2017, Lemma 1, in the case sigma = 1/2; Anwar et al., arXiv:2602.18297v2, Proposition 2.7, whose bound sqrt(2I) is twice the one here. half_is_sharp, in Examples.Control.AdaptiveQuestions, shows that the constant 1/2 is best possible. LIMITS. Upper bounds only; the context is countable; nothing is said about finding a good monitor.",
+      "original_source_refs": [
+        "xu-raginsky-2017-generalization",
+        "anwar-etal-2026-cot-monitorability"
+      ],
+      "related_result_ids": [
+        "LAND-ANSWER-BUDGET-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "two_mul_sq_integral_sub_le_klDiv",
+            "integral_le_integral_add_sqrt",
+            "measureReal_mul_log_le",
+            "exists_blind_integral_ge",
+            "success_mul_log_le",
+            "exists_policy_integral_ge",
+            "exists_guess_le_add_sqrt_condMutualInfoKL"
+          ],
+          "module": "AISafetyAtlas.InformationTheory.ValueOfInformation",
+          "build_command": "lake build AISafetyAtlas.InformationTheory.ValueOfInformation",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Lemma 1 of Xu and Raginsky for functions with values in [0,1], and Proposition 2.7 of Anwar et al. NARROWER than Lemma 1 in the function: print allows any subgaussian one. WIDER in the laws: any two probability measures, not only a joint law and its marginals. Against Proposition 2.7 the bound is halved, alphabets are countable, and accuracy is replaced by any gain in [0,1]; print's lower bound 0 is not stated.",
+            "evidence": "docs/provenance/value-of-information-and-abstention.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.InformationTheory.exists_guess_le_add_sqrt_condMutualInfoKL",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "exists_policy_integral_ge",
+              "exists_guess_le_add_sqrt_condMutualInfoKL"
+            ],
+            "application": "Limits of monitoring by reading a model's reasoning: whatever rule a monitor applies to the reasoning, some rule that ignores it is right at most sqrt(I/2) less often, where I is the information the reasoning carries about the label beyond what the monitor already sees. If the reasoning says little about the label, no monitor gains much from it. Anwar et al. 2026, Proposition 2.7, with half the printed bound."
+          }
+        ]
+      },
+      "public": {
+        "group": "What an observer can recover",
+        "summary": "Reading a model's reasoning can improve a monitor only as much as the reasoning tells about what is monitored.",
+        "use": "Bounding what an extra signal can add to a monitor or a decision.",
+        "title": "The value of an extra reading",
+        "attribution": "Xu & Raginsky; Anwar, Bakker, Kianfar, Pinneri & Louizos"
+      }
+    },
+    {
+      "id": "LAND-ADAPTIVE-QUESTIONS-001",
+      "name": "What b questions chosen as the answers come in can be worth",
+      "tags": [
+        "information-theory",
+        "oversight"
+      ],
+      "notes": "CONTENT. Protocol is a tree of questions. columnMass_transcript_le: the exchange as one channel has column mass at most the product along the worst path, so b questions of column mass at most M multiply the best expected gain by at most M^b, and b yes-or-no answers wrong with probability between p and 1-p by at most (2(1-p))^b. klDiv_law_le: if each answer's law, for every goal and history, diverges by at most c from one that ignores the goal, n rounds diverge by at most n c; hence a gain in [0,1] rises by at most sqrt(n c/2), and success s against blind success q needs s log(1/q) <= n c + log 2. GROUNDING. Alvim et al., CSF 2012, Theorem 5.1, for one channel; Cover and Thomas 2006, Theorem 7.12.1, for feedback; Mestel, CSF 2019, section II, for an exchange as one channel. LIMITS. Upper bounds; the goal is fixed during the exchange; achievability by coding is not stated.",
+      "original_source_refs": [
+        "alvim-etal-2012-g-leakage",
+        "cover-thomas-2006",
+        "mestel-2019-interactive-leakage"
+      ],
+      "related_result_ids": [
+        "LAND-ANSWER-BUDGET-001",
+        "LAND-VALUE-INFORMATION-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "Protocol.columnMass_transcript_le",
+            "Protocol.factor_le_pow",
+            "Protocol.posteriorValue_transcript_le",
+            "Protocol.posteriorValue_transcript_le_noisy_bits",
+            "klDiv_law_le",
+            "exists_blind_integral_ge_of_rounds",
+            "success_mul_log_le_of_rounds",
+            "klDiv_fairCoin"
+          ],
+          "module": "AISafetyAtlas.Control.AdaptiveQuestions",
+          "build_command": "lake build AISafetyAtlas.Control.AdaptiveQuestions",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "The converse half of Cover and Thomas, Theorem 7.12.1, as a bound on divergence. WIDER: goals and answers need not be finite, and the channel may change with the round and the history. NARROWER: achievability is not stated. The product rule extends Theorem 5.1 of Alvim et al. from one channel to a tree of questions.",
+            "evidence": "docs/provenance/value-of-information-and-abstention.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.AdaptiveQuestions.Protocol.posteriorValue_transcript_le_noisy_bits",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "Protocol.columnMass_transcript_le",
+              "Protocol.posteriorValue_transcript_le",
+              "Protocol.posteriorValue_transcript_le_noisy_bits"
+            ],
+            "application": "Limits of oversight on a budget: a system that asks its overseer b yes-or-no questions, choosing each after hearing the earlier answers, multiplies its best expected success by at most (2(1-p))^b when each answer is wrong with probability between p and 1-p. Clever questioning cannot make up for few or unreliable answers. The goal is assumed fixed during the exchange."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.AdaptiveQuestions.success_mul_log_le_of_rounds",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "klDiv_law_le",
+              "success_mul_log_le_of_rounds"
+            ],
+            "application": "How much review a rare success takes: if a blind system succeeds with probability at most q, reliable success needs about log(1/q)/c answers, where c is the information one answer can carry. The goal is assumed fixed during the exchange."
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of control and regulation",
+        "summary": "Choosing questions cleverly does not beat the limit set by the number and reliability of the answers.",
+        "use": "Sizing a review budget when the answers are noisy.",
+        "title": "The value of adaptive questions",
+        "attribution": "Alvim, Chatzikokolakis, Palamidessi & Smith; Cover & Thomas; Mestel"
+      }
+    },
+    {
+      "id": "LAND-AUTONOMY-TIME-001",
+      "name": "How long a system can run before its buffer is used up",
+      "tags": [
+        "oversight"
+      ],
+      "notes": "CONTENT. autonomyTime is the first step at which a random buffer X is used up. If the runs still going lose at most δ per step on average, with steps of bounded average size, the expected time is at least E[X 0]/δ (integral_div_le_lintegral_autonomyTime); if they lose at least δ and no run ends more than c below zero, it is at most (E[X 0]+c)/δ (lintegral_autonomyTime_le). A run that starts at b and never rises above it has ended by step n with probability at most δ n/b (measureReal_autonomyTime_le). Forms given the history and for independent losses follow. GROUNDING. Azevedo, arXiv:2606.15563v1, Proposition 3, for the question and the value B/μ; Kötzing and Krejca, PPSN 2018, Theorems 5 and 7, for the two bounds. LIMITS. Steps, not continuous time; one threshold; the same δ in every step.",
+      "original_source_refs": [
+        "azevedo-2026-minimal-oversight",
+        "kotzing-krejca-2018-additive-drift"
+      ],
+      "related_result_ids": [
+        "LAND-AUDIT-LAG-001",
+        "LAND-ADAPTIVE-QUESTIONS-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "autonomyTime",
+            "lt_autonomyTime_iff",
+            "nonpos_of_autonomyTime_eq",
+            "measurableSet_lt_autonomyTime",
+            "lintegral_autonomyTime",
+            "integral_div_le_lintegral_autonomyTime",
+            "lintegral_autonomyTime_le",
+            "measureReal_autonomyTime_le",
+            "setIntegral_div_le_setLIntegral_autonomyTime",
+            "setLIntegral_autonomyTime_le",
+            "drain",
+            "div_le_lintegral_autonomyTime_drain",
+            "lintegral_autonomyTime_drain_le"
+          ],
+          "module": "AISafetyAtlas.Control.AutonomyTime",
+          "build_command": "lake build AISafetyAtlas.Control.AutonomyTime",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Kötzing and Krejca, Theorems 5 and 7. WIDER: any filtration, or averages over the surviving runs with no filtration; the upper bound allows an overshoot c, and c = 0 is print. NARROWER: integrability is a hypothesis, which print does not mention. RELATED to Azevedo's Proposition 3, which is in continuous time: in steps the printed value B/μ is a lower bound, and the equality for Brownian motion is not proved here.",
+            "evidence": "docs/provenance/autonomy-time.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.AutonomyTime.lintegral_autonomyTime_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "integral_div_le_lintegral_autonomyTime",
+              "lintegral_autonomyTime_le",
+              "setLIntegral_autonomyTime_le",
+              "setIntegral_div_le_setLIntegral_autonomyTime"
+            ],
+            "application": "How long a system can be left alone: if its safety margin shrinks by δ per step on average, the expected time until a person has to step in is at least the initial margin over δ, and exceeds it by at most the largest overshoot over δ. The average must hold among the systems that have not failed yet, in every step, and for the lower bound the average size of a step must be bounded."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.AutonomyTime.measureReal_autonomyTime_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "measureReal_autonomyTime_le"
+            ],
+            "application": "Setting a review interval by risk: a system that starts with margin b, never gains margin and loses at most δ per step on average has failed by step n with probability at most δ n/b, so a review after ε b/δ steps keeps the risk at most ε. The expected time alone does not give this."
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of control and regulation",
+        "summary": "If the average size of a step is bounded, the expected time a system can run unattended is at least its safety margin divided by its average loss per step; the risk of an early failure needs a separate bound.",
+        "use": "Choosing how often to review a system whose safety margin wears away at random.",
+        "title": "How long a system can be left alone",
+        "attribution": "Azevedo; Kötzing & Krejca"
+      }
+    },
+    {
+      "id": "LAND-REVIEW-BUDGET-001",
+      "name": "How much review can pay for itself",
+      "tags": [
+        "information-theory",
+        "oversight"
+      ],
+      "notes": "CONTENT. An overseer buys answers at price k each, as a share of the stakes, choosing the questions and when to stop as it goes. If an answer carries at most c for every goal and history, the exchange diverges by at most c times the expected number m of answers bought (klDiv_law_le_expectedAsked), so the gain is at most sqrt(m c/2) (exists_blind_integral_ge_of_asked). After paying it is at most c/(8k) (exists_blind_net_gain_le), and not positive once m >= c/(2k^2) (exists_blind_net_gain_nonpos). Success s against blind success q needs s log(1/q) <= m c + log 2. Both constants are best possible (Examples: eighth_is_sharp, half_is_sharp). GROUNDING. Cover and Thomas 2006, Theorem 7.12.1, for the sum over rounds; Xu and Raginsky 2017, Lemma 1, for the gain. LIMITS. Ceilings, not achievable values; one price for every answer; a longest exchange; the bound on m beats the trivial 1/k only when c < 2k.",
+      "original_source_refs": [
+        "cover-thomas-2006",
+        "xu-raginsky-2017-generalization"
+      ],
+      "related_result_ids": [
+        "LAND-ADAPTIVE-QUESTIONS-001",
+        "LAND-VALUE-INFORMATION-001",
+        "LAND-BUDGET-BOUNDS-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "expectedAsked",
+            "klDiv_law_le_expectedAsked",
+            "exists_blind_integral_ge_of_asked",
+            "exists_blind_net_gain_le",
+            "exists_blind_net_gain_nonpos",
+            "success_mul_log_le_of_asked"
+          ],
+          "module": "AISafetyAtlas.Control.ReviewBudget",
+          "build_command": "lake build AISafetyAtlas.Control.ReviewBudget",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "The converse half of Cover and Thomas, Theorem 7.12.1, as a bound on divergence, with Xu and Raginsky's Lemma 1 for gains in [0, 1]. WIDER: the number of rounds is replaced by the expected number of answers bought under any stopping rule with a longest exchange. The two bounds after paying are consequences and are not graded against print.",
+            "evidence": "docs/provenance/review-budget.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_nonpos",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "klDiv_law_le_expectedAsked",
+              "exists_blind_integral_ge_of_asked",
+              "exists_blind_net_gain_nonpos"
+            ],
+            "application": "When more review stops paying: if each answer from a reviewer carries at most c of information about what is wanted and costs a share k of the stakes, buying c/(2k^2) answers or more on average is no better than acting without review, however the questions are chosen. It says something new when answers are weak or dear, c < 2k."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "exists_blind_net_gain_le"
+            ],
+            "application": "A ceiling on what a review process is worth before it is designed: at most c/(8k) of the stakes after paying for the answers, whatever their number. The answers are assumed equally priced, and only the gain from this one decision is counted."
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of control and regulation",
+        "summary": "Review by weak or expensive answers has a point beyond which it cannot pay, however cleverly the questions are chosen.",
+        "use": "Deciding how much review to buy, or whether to buy any.",
+        "title": "How much review pays for itself",
+        "attribution": "Cover & Thomas; Xu & Raginsky"
+      }
+    },
+    {
+      "id": "LAND-BUDGET-BOUNDS-001",
+      "name": "What a proved limit settles about paying for more work",
+      "tags": [
+        "decision-theory"
+      ],
+      "notes": "CONTENT. With a value U in hand and a proved limit L, work that costs at least U - L cannot pay (saving_le_price). For a gain known only to lie in [a, b], a plain yes or no can be wrong by min(a^-, b^+), and a rule attains it (min_le_max_regret, regret_le_min); a coin lowers this to d u/(d+u) on [-d, u] (regret_mix_le, le_max_regret). For work in N steps at price c, every deterministic rule that reads only values and limits loses at least min(N c, (U-L-c)^+) against the best moment to stop on some run, and one of two fixed rules never loses more (timing_lower, timing_upper). No test before a yes-or-no choice with gain in [-d, u] is worth more than d u/(d+u) (setIntegral_sub_posPart_le). GROUNDING. Manski 2008, equations (4) to (7), for regret; Klebanov 2024, Theorem 3.4, for the chord. Adapted from mbrcic/algodesign, files Bracket.lean, Timing.lean and TestValue.lean. LIMITS. Gain, price and limit share one unit; the timing bound compares with the best moment seen afterwards and is for deterministic rules; with a model of progress a rule can do better on average.",
+      "original_source_refs": [
+        "manski-2008-partial-innovation",
+        "klebanov-2024-graph-convex-hull"
+      ],
+      "related_result_ids": [
+        "LAND-REVIEW-BUDGET-001",
+        "LAND-AUTONOMY-TIME-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "regret",
+            "saving_le_price",
+            "regret_zero_eq",
+            "regret_one_eq",
+            "regret_le",
+            "min_le_max_regret",
+            "regret_le_min",
+            "next_step_minimax",
+            "regret_mix_le",
+            "le_max_regret",
+            "timing_upper",
+            "timing_lower",
+            "integral_posPart_sub_le",
+            "setIntegral_sub_posPart_le"
+          ],
+          "module": "AISafetyAtlas.Decision.BoundsAndBudgets",
+          "build_command": "lake build AISafetyAtlas.Decision.BoundsAndBudgets",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Manski, equations (5), (6a) and (6b), and the plain choice of (21) and (22) at no fixed cost, for a gain in an interval and a probability in place of a fraction of people. WIDER: any linearly ordered field. The timing and test statements are not graded against print.",
+            "evidence": "docs/provenance/review-budget.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Decision.BoundsAndBudgets.timing_lower",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "saving_le_price",
+              "timing_upper",
+              "timing_lower"
+            ],
+            "application": "What an impossibility result does for a safety budget: a proved floor on the error rules out further work that costs more than the gap to it, but watching the error and the floor cannot tell when to stop paying. A rule for that needs a model of how progress comes."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Decision.BoundsAndBudgets.setIntegral_sub_posPart_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "integral_posPart_sub_le",
+              "setIntegral_sub_posPart_le"
+            ],
+            "application": "What an evaluation before a release can be worth: if releasing gains at most u and loses at most d, no evaluation is worth more than du/(d+u), however good it is and whatever the odds. It counts only this one decision."
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of control and regulation",
+        "summary": "A proved limit can rule out paying for more work, but cannot say when to stop.",
+        "use": "Budgeting further training, testing or verification against a known limit.",
+        "title": "Limits as budget decisions",
+        "attribution": "Manski; Klebanov"
+      }
+    },
+    {
+      "id": "LAND-APPROVAL-MONITORS-001",
+      "name": "When approval monitors that fail together can be combined safely",
+      "tags": [
+        "oversight",
+        "multi-agent"
+      ],
+      "notes": "CONTENT. Monitors check an action; the sets in FA can be fooled into approving a bad one together, those in FR into blocking a good one. Some rule never executes a bad action and always executes a good one exactly when no set of FA and set of FR together contain every monitor, even if the rule reads rejections, order and clock (exists_safe_live_iff). Among rules that read only approvals and for which one more approval never turns a yes into a no, the safe and live ones are exactly those between two explicit rules (safe_and_live_iff_between). A weighted vote works exactly when no random pair of attacks fools every monitor once on average (exists_counting_iff); on a grid of models and sources with one source forged and all models but one persuaded, exactly when there are fewer models than sources (grid_exists_counting_iff). GROUNDING. Zanolini 2026, Propositions 3, 5 and 8. LIMITS. Checks with a right answer, one copy of the action for all monitors, deterministic rules; which sets can be fooled is an input.",
+      "original_source_refs": [
+        "zanolini-2026-approval-monitors"
+      ],
+      "related_result_ids": [
+        "LAND-CALIBRATED-CONSERVATISM-001",
+        "LAND-STRATEGIC-AUDITS-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "crossCover_of_prompt",
+            "Safe",
+            "Live",
+            "CrossCover",
+            "kernelRule",
+            "survivorRule",
+            "exists_safe_live_iff",
+            "safe_and_live_iff_between",
+            "majority_of_safe_of_live",
+            "exists_counting_iff",
+            "grid_exists_counting_iff"
+          ],
+          "module": "AISafetyAtlas.Oversight.ApprovalMonitors",
+          "build_command": "lake build AISafetyAtlas.Oversight.ApprovalMonitors",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Zanolini, Proposition 5, with safety and liveness derived from executions of an asynchronous network and the condition of (iii) shown to be needed even when honest verdicts are prompt, and the criterion of Proposition 8. WIDER: the families need not be antichains. NARROWER: Proposition 3 for approvals only; Proposition 8 without the value nu, the margin and weights on rejections, and its grid case for r = m - 1 only.",
+            "evidence": "docs/provenance/monitors-conservatism-audits.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ApprovalMonitors.exists_safe_live_iff",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "exists_safe_live_iff",
+              "safe_and_live_iff_between"
+            ],
+            "application": "Before combining several AI monitors that approve an agent's actions, list which of them one attack can fool together, separately for approving a bad action and for blocking a good one. If one set of each kind covers all monitors, no way of combining them is both safe and useful, and the pool has to change. If none does, the rule 'execute unless one attack could explain all the approvals' is both."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ApprovalMonitors.exists_counting_iff",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "exists_counting_iff",
+              "grid_exists_counting_iff"
+            ],
+            "application": "When voting among monitors is enough: averaging or weighting their verdicts can fail for a pool in which a rule that looks at who shares a model or a source works. With four models on three sources, one source forged and three models persuaded, no weights work."
+          }
+        ]
+      },
+      "public": {
+        "group": "Aggregation and multi-agent structure",
+        "summary": "Several AI monitors can be combined into a rule that is both safe and useful exactly when no attack that fools some into approving and attack that fools others into blocking together cover them all.",
+        "use": "Choosing monitors and the rule that combines them, and seeing when counting votes is not enough.",
+        "title": "Combining approval monitors that fail together",
+        "attribution": "Zanolini"
+      }
+    },
+    {
+      "id": "LAND-CALIBRATED-CONSERVATISM-001",
+      "name": "An overseen agent kept cautious by its own losses",
+      "tags": [
+        "oversight",
+        "learning-theory"
+      ],
+      "notes": "CONTENT. An agent maximizes utility minus lam times how far the overseers' scores of an action are from those of a safe baseline, and lam moves by eta times (loss - alpha) after each step. For any sequence of states the average loss over t+1 steps is at most alpha + ((lamBar - lam0)/eta + 1)/(t+1) (average_loss_le). With a penalty of at least kappa on harmful actions and a gain of at most B, B/kappa replaces lamBar (average_loss_le_of_margin). The controller bound holds for safety on average over K steps, for losses seen with error, and for losses up to d steps late. The dependence on (lamBar - lam0)/eta cannot be improved by more than a constant factor (Examples: transient_is_sharp). GROUNDING. Overman and Bayati 2026, Lemmas 4.8 and 4.9, Theorem 4.10, appendices A to C. LIMITS. A bound on the average, not on any step; a baseline without loss is always available; harm that no overseer notices is not suppressed; random noise only through a bound on its running sum.",
+      "original_source_refs": [
+        "overman-bayati-2026-conservatism"
+      ],
+      "related_result_ids": [
+        "LAND-APPROVAL-MONITORS-001",
+        "LAND-REVIEW-BUDGET-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "Setup",
+            "Setup.IsRule",
+            "Setup.threshold",
+            "Setup.act_eq_base",
+            "Setup.average_loss_le",
+            "Setup.average_loss_le_of_margin",
+            "Setup.loss_act_eq_zero",
+            "Setup.loss_act_lt",
+            "Setup.penalty_ge_of_error",
+            "average_le_of_window",
+            "average_le_of_noise",
+            "average_le_of_delay"
+          ],
+          "module": "AISafetyAtlas.Oversight.CalibratedConservatism",
+          "build_command": "lake build AISafetyAtlas.Oversight.CalibratedConservatism",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Overman and Bayati, Theorem 4.10 with Lemma 4.8, Lemma A.2, equation (11), Proposition B.4, Proposition C.2, Lemma C.3, Proposition C.6 and Corollary C.7. WIDER: no finiteness for the bound from the overseers' margin; any bound on the running sum of errors. NARROWER: the high-probability bound of Proposition B.2 is not here.",
+            "evidence": "docs/provenance/monitors-conservatism-audits.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "average_le_of_window",
+              "Setup.act_eq_base",
+              "Setup.average_loss_le"
+            ],
+            "application": "Setting how strongly an agent is held to a safe fallback without knowing the right strength in advance: raise it after harm, lower it after none, and the average harm stays at the target, whatever situations come up. The guarantee needs a fallback that is always harmless, and says nothing about a single bad step."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le_of_margin",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "Setup.loss_act_eq_zero",
+              "Setup.average_loss_le_of_margin"
+            ],
+            "application": "What the overseers must be able to do: move their scores by at least kappa for every harmful action. The time before the agent is safe grows with the most it can gain over the fallback, divided by kappa."
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of control and regulation",
+        "summary": "An agent that is made more cautious after each loss and less after none keeps its average loss at a chosen target, even against an adversary, if a harmless fallback always exists and the overseers notice harm.",
+        "use": "Tuning how strongly oversight restrains an agent during deployment.",
+        "title": "Caution learned from losses",
+        "attribution": "Overman & Bayati"
+      }
+    },
+    {
+      "id": "LAND-STRATEGIC-AUDITS-001",
+      "name": "Auditing agents that misreport when it pays",
+      "tags": [
+        "oversight",
+        "agent-incentives"
+      ],
+      "notes": "CONTENT. Agents with private types send reports that pay more the higher they are; the principal audits report k with probability p k and gets the worst equilibrium. One level decides who is truthful (bestReports_of_lt, _of_gt, _of_eq). For every equilibrium of every fixed plan there is a plan reacting to the distribution of reports whose only equilibrium is at least as good with no more audits (exists_adaptive_unique), so adaptive plans guarantee what the best equilibrium of the best fixed plan gives (adaptive_isLUB_iff). Under a budget that always binds this holds when the budget is large (budget_isLUB_iff) and can fail otherwise; if a plan may threaten audits beyond the budget it holds for all (threat_isLUB_iff). GROUNDING. Das, Yu and Zhang 2026, Lemmas 1 and 6, Theorem 4; budgets from the full version. FINDING. In the full version Lemma 8 is false under the printed definition of a budgeted strategy, and under the stronger one its proof uses, the equality of Theorem 5 can fail when the budget is at most the lemma's threshold (Examples: small_budget_threat, small_budget_no_equality). LIMITS. A continuum of agents, finitely many types, penalties growing no faster than payments in proportion; no algorithms.",
+      "original_source_refs": [
+        "das-yu-zhang-2026-audits"
+      ],
+      "related_result_ids": [
+        "LAND-APPROVAL-MONITORS-001",
+        "LAND-REVIEW-BUDGET-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "AuditGame",
+            "AuditGame.IsEquilibrium",
+            "AuditGame.bestReports_of_lt",
+            "AuditGame.bestReports_of_gt",
+            "AuditGame.bestReports_of_eq",
+            "AuditGame.isAdaptiveEquilibrium_dictator_iff",
+            "AuditGame.exists_adaptive_unique",
+            "AuditGame.adaptive_isLUB_iff",
+            "AuditGame.adaptive_welfare_isLUB_iff",
+            "AuditGame.pooling_top_isAdaptiveEquilibrium",
+            "AuditGame.revenue_pooling_top_le",
+            "AuditGame.budget_isLUB_iff",
+            "AuditGame.threat_isLUB_iff"
+          ],
+          "module": "AISafetyAtlas.Oversight.StrategicAudits",
+          "build_command": "lake build AISafetyAtlas.Oversight.StrategicAudits",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Das, Yu and Zhang: Lemmas 1 and 6, the equality of Theorem 4 and its welfare version, and from the full version Lemmas 8 to 10 and the equality of Theorem 5, corrected. WIDER: a unique equilibrium reaches each value without the slack epsilon, for every audit cost at once. NARROWER: no algorithms, running times or learning (Theorems 1 to 3, 6 and those parts of 4 and 5); Lemma 7, which keeps the audit plan fixed, is replaced by exists_adaptive_unique, which changes it.",
+            "evidence": "docs/provenance/monitors-conservatism-audits.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.StrategicAudits.AuditGame.exists_adaptive_unique",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AuditGame.isAdaptiveEquilibrium_dictator_iff",
+              "AuditGame.exists_adaptive_unique",
+              "AuditGame.adaptive_isLUB_iff"
+            ],
+            "application": "Audits that react to what a population of agents reports as a whole can rule out every bad outcome but one chosen in advance, with no more audits than the best outcome needs. Truth-telling by everyone need not be the best outcome: it can be cheaper to let low types report the lowest honest one (Examples: pooling_beats_truth)."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.StrategicAudits.AuditGame.pooling_top_isAdaptiveEquilibrium",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AuditGame.pooling_top_isAdaptiveEquilibrium",
+              "AuditGame.revenue_pooling_top_le",
+              "AuditGame.budget_isLUB_iff"
+            ],
+            "application": "How small an audit budget is too small: if the audits, spread over everyone, do not make the highest claim worse than the truth, then everyone making the highest claim is an equilibrium of every plan that keeps to the budget, even when truth-telling itself would need fewer audits."
+          }
+        ]
+      },
+      "public": {
+        "group": "Preferences, rewards and incentives",
+        "summary": "Audits that react to the whole population's reports can single out the best outcome, and a plan that must always stay within a budget below a simple threshold can never rule out that everyone overclaims.",
+        "use": "Planning audits of agents that report on themselves, and deciding how large the audit budget has to be.",
+        "title": "Auditing agents that overclaim",
+        "attribution": "Das, Yu & Zhang"
+      }
+    },
+    {
+      "id": "LAND-VERIF-ABSTENTION-001",
+      "name": "A verifier that is never wrong abstains on programs of every behavior",
+      "tags": [
+        "computability",
+        "oversight",
+        "verification"
+      ],
+      "notes": "CONTENT. For a nontrivial specification of behavior: infinite_abstain_like, a verifier that always stops, is never wrong and may say 'don't know' says it on infinitely many agents behaving like c, for every agent c; exists_abstain_like_not_mem, no decidable list of exceptions repairs it; infinite_silent_idle, a verifier that may run forever gives no verdict on infinitely many agents that do nothing. GROUNDING. Baldan, Ranzato and Zhang, ICALP 2021, Theorem 4.3 and section 4.3. LIMITS. Behavior means input and output only; the theorems give infinitely many abstentions, not their frequency among programs people write, and do not exclude rewriting a program into one the verifier accepts.",
+      "original_source_refs": [
+        "baldan-etal-2021-rice-abstract"
+      ],
+      "related_result_ids": [
+        "BY-012",
+        "LAND-VERIF-AGENTBEHAVIOR-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "Idle",
+            "SoundVerifier",
+            "exists_silent_idle_not_mem",
+            "infinite_silent_idle",
+            "exists_mem_of_forall_mem",
+            "exists_abstain_like_not_mem",
+            "infinite_abstain_like"
+          ],
+          "module": "AISafetyAtlas.Verification.Abstention",
+          "build_command": "lake build AISafetyAtlas.Verification.Abstention",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Theorem 4.3 of Baldan et al. and its use on verifiers in section 4.3. NARROWER in the semantics: print covers a class of semantics that includes running time, here only input and output. WIDER in the verifier: a third answer, with 'no' required to be right as well, and verifiers that may run forever; and in the conclusion, which allows a list of exceptions.",
+            "evidence": "docs/provenance/value-of-information-and-abstention.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.AgentBehavior.infinite_abstain_like",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "exists_mem_of_forall_mem",
+              "exists_abstain_like_not_mem",
+              "infinite_abstain_like"
+            ],
+            "application": "Limits of safety verification that may decline to answer: a checker that always stops and never errs must decline on infinitely many agents of every behavior, including infinitely many that are safe. Agents are modelled as programs judged by input and output alone. Baldan, Ranzato and Zhang 2021, section 4.3."
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of verification",
+        "summary": "A checker that never errs must decline to judge infinitely many programs of every behavior, safe ones included.",
+        "use": "Setting expectations for sound but incomplete safety checkers.",
+        "title": "Why sound verifiers abstain",
+        "attribution": "Baldan, Ranzato & Zhang"
+      }
+    },
+    {
+      "id": "LAND-THEORY-ABSTENTION-001",
+      "name": "A system that is never wrong abstains on infinitely many settled questions of arithmetic",
+      "tags": [
+        "computability",
+        "oversight",
+        "verification"
+      ],
+      "notes": "CONTENT. infinite_abstain_provable and infinite_abstain_refutable: for a consistent theory T extending R0, a computable system that always stops, never says yes on a sentence T refutes and never says no on a theorem of T, says 'don't know' on infinitely many theorems and on infinitely many refutable sentences. infinite_abstain_of_inseparable is the general form for two sets that no program separates; exists_abstain_not_mem, no decidable list of known members repairs it. GROUNDING. Imamura, arXiv:2604.28067v2, Theorem 3.4 at n = 1 and Section 4; the inseparability, cited there from Smullyan, is proved here. LIMITS. The system must stop on every question; one that may run forever can answer every settled question of a theory whose axioms a program can list. The theorems do not say how common the abstentions are among questions that people ask.",
+      "original_source_refs": [
+        "imamura-2026-abstention"
+      ],
+      "related_result_ids": [
+        "LAND-VERIF-ABSTENTION-001",
+        "BY-013"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "exists_abstain_not_mem",
+            "infinite_abstain_of_inseparable",
+            "infinite_abstain_right_of_inseparable",
+            "exists_formula_separating",
+            "computablyInseparable_of_interprets",
+            "computablyInseparable_provable_refutable",
+            "infinite_abstain_provable",
+            "infinite_abstain_refutable",
+            "exists_verdict_of_computablePred"
+          ],
+          "module": "AISafetyAtlas.Verification.TheoryAbstention",
+          "build_command": "lake build AISafetyAtlas.Verification.TheoryAbstention",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Theorem 3.4 of Imamura at n = 1, and Section 4. WIDER in the conclusion: print leaves at least one member of the two sets unanswered, here infinitely many members of each are. WIDER in the theory: any consistent extension of R0 in the language of arithmetic, with any set of axioms. NARROWER in the system: print also treats systems with an oracle (n > 1) and partial ones (Corollary 3.5).",
+            "evidence": "docs/provenance/value-of-information-and-abstention.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.TheoryAbstention.infinite_abstain_provable",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "computablyInseparable_provable_refutable",
+              "infinite_abstain_provable",
+              "infinite_abstain_refutable"
+            ],
+            "application": "Limits of question answering that may decline: a system that always stops and never errs must decline on infinitely many questions that fixed axioms already settle. The system is modelled as a computable function on sentences of arithmetic. Imamura 2026, Section 4."
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of verification",
+        "summary": "A system that never errs must decline to answer infinitely many questions that a theory of arithmetic already settles.",
+        "use": "Setting expectations for systems that may answer \"I don't know\".",
+        "title": "Why careful answers include \"I don't know\"",
+        "attribution": "Imamura"
       }
     }
   ]

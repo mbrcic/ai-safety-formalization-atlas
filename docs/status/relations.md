@@ -5,7 +5,7 @@ The ledger as a graph. `related_result_ids` in [`registry.yaml`](../../registry.
 `relations` records *how*, and `result_shape` records what kind of statement a
 row makes at all.
 
-Coverage: **31 typed edges** across **19 rows**, and **31 rows** carry a shape, out of **144** results (77 of which record untyped adjacency).
+Coverage: **31 typed edges** across **19 rows**, and **31 rows** carry a shape, out of **159** results (92 of which record untyped adjacency).
 This is a pilot scoped to the self-knowledge cluster. An untyped row is not a
 claim that the row has no relations — it is a claim that nobody has decided them.
 

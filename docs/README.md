@@ -84,13 +84,13 @@ in the repository can detect it.
 - [MAIS source pin](provenance/mais-source-pin.md) — the commit and per-file SHA-256
   the MAIS-A2 grading is anchored to
 - [MAIS-O70 conditional verification](provenance/mais-o70-conditional-verification.md) —
-  release claim, unconditional fragment, three assumed frontiers, and validation order
+  release claim, unconditional fragment, two assumed frontiers, and validation order
 - [MAIS-O70 frontier manifest](provenance/frontier-manifest.md) — exact assumed
   propositions, consumers, source comparison, stress evidence, and debt
 - [MAIS-O70 fidelity adjudications](provenance/mais-o70-fidelity-adjudications.md) —
   the two source readings that remain drafts until a human countersigns them
 - [MAIS-O7/O77 verification](provenance/mais-o7-o77-verification.md) — source
-  receipts, volume-order fidelity, the O7 and O77(b) proofs, and the O77(a) frontier
+  receipts, volume-order fidelity, and the proofs of O7 and both parts of O77
 
 This section is a **map, not an inventory**: `provenance/` holds triage notes,
 per-source clash logs and dated audits that a reader does not need in order to

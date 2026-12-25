@@ -13,17 +13,17 @@ Statement-match is not the primary success score.
 | Metric | Current |
 |---|---:|
 | Results stating a source claim | 49 |
-| Results recording a formalization only | 95 |
-| Registry results with atlas Lean (any grade) | 111 |
+| Results recording a formalization only | 110 |
+| Registry results with atlas Lean (any grade) | 126 |
 | Claim results with statement-match (`EXACT` or `EQUIVALENT`) | 16 |
 | Claim results with workbench formalizations (`RELATED` only) | 9 |
-| Formalization records | 210 |
-| … declaring reproduction (self-attested; see methodology) | 208 |
-| Atlas Lean theorem declarations (unique names) | 381 |
-| Registry Lean declaration records | 381 |
+| Formalization records | 236 |
+| … declaring reproduction (self-attested; see methodology) | 234 |
+| Atlas Lean theorem declarations (unique names) | 412 |
+| Registry Lean declaration records | 412 |
 | … of which `WRAPPER` | 29 |
 | … of which `BRIDGE` | 37 |
-| … of which `NEW_PROOF` | 313 |
+| … of which `NEW_PROOF` | 344 |
 | … of which `REFERENCE` | 2 |
 | Registry rows whose atlas Lean is wrapper-only | 10 |
 | Registry rows with at least one `BRIDGE` declaration | 22 |
@@ -150,6 +150,21 @@ Statement-match is not the primary success score.
 | LAND-SOV-INSTITUTION-001 | A Horn derivation is not counts-as, and the proof is two theorems | `RELATED` | `AISafetyAtlas.Sovereignty.CountsAs`<br>`AISafetyAtlas.Sovereignty.Derives`<br>`AISafetyAtlas.Sovereignty.InstitutionalSetting.Separated` | `AISafetyAtlas.Sovereignty.countsAs_validates_refl_and_trans (NEW_PROOF)`<br>`AISafetyAtlas.Sovereignty.no_authority_from_ungrounded_cycles (NEW_PROOF)`<br>`AISafetyAtlas.Sovereignty.Institution.exists_recognized_not_authorized (NEW_PROOF)` |
 | LAND-BELLMAN-BDD-001 | The bounded fixed point: a discounted policy value without a finite state space | `RELATED` | `vPiBdd`<br>`vPiBdd_bellman`<br>`vPiBdd_unique`<br>`bddFixedPoint`<br>`existsUnique_bdd_fixedPoint`<br>`abs_sub_le_of_monotone_discounting` | `AISafetyAtlas.Decision.vPiBdd_eq_vPi (REFERENCE)` |
 | LAND-GOODHART-HACKABILITY-001 | Hackability: two reward functions that disagree about which policy is better | `RELATED` | `visitCount`<br>`actionEmbed`<br>`J`<br>`J_linear`<br>`sum_stateOcc_eq`<br>`Hackable`<br>`Unhackable`<br>`Simplifies`<br>`unhackable_not_transitive`<br>`unhackable_of_simplifies_common`<br>`simplifies_of_trivial` | `AISafetyAtlas.Decision.J_linear (NEW_PROOF)`<br>`AISafetyAtlas.Goodhart.unhackable_of_simplifies_common (NEW_PROOF)` |
+| LAND-GOODHART-BESTOFN-001 | Best of n under a score that some answers fool | `RELATED` | `bestOfN_right`<br>`success_exists_peak`<br>`success_tendsto_zero`<br>`accepted_le`<br>`accepted_bits_le` | `AISafetyAtlas.Goodhart.BestOfN.bestOfN_right (NEW_PROOF)`<br>`AISafetyAtlas.Goodhart.BestOfN.accepted_le (NEW_PROOF)` |
+| LAND-GOODHART-ROC-001 | Test-time scaling with an imperfect verifier | `RELATED` | `bestOfN_eq_bonAcc`<br>`bonShare_eq_bonAcc`<br>`bonAcc_tendsto_slope`<br>`bonAcc_tendsto_one`<br>`rsAcc_tendsto_slope`<br>`accAtCost_tendsto_one`<br>`bonAcc_le_rsAcc`<br>`bon_no_extrapolation`<br>`rs_no_extrapolation`<br>`exists_verifier`<br>`tendsto_regularizedOptimum`<br>`isRegularizedOptimum_iff` | `AISafetyAtlas.Goodhart.TestTimeScaling.bestOfN_eq_bonAcc (NEW_PROOF)`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_tendsto_slope (NEW_PROOF)`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.rsAcc_tendsto_slope (NEW_PROOF)`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_le_rsAcc (NEW_PROOF)`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bon_no_extrapolation (NEW_PROOF)`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.tendsto_regularizedOptimum (NEW_PROOF)` |
+| LAND-GOODHART-AUC-001 | What a verifier's AUC guarantees for best of n | `RELATED` | `range_population_eq`<br>`range_binary_population_eq`<br>`range_bestOfN_eq`<br>`bestOfN_mem_Icc` | `AISafetyAtlas.Goodhart.TestTimeScaling.range_population_eq (NEW_PROOF)`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.range_bestOfN_eq (NEW_PROOF)` |
+| LAND-GOODHART-LEVELS-001 | Best of n under a score with finitely many levels | `RELATED` | `bonShare_exists_peak`<br>`bonShare_eq_levelAcc`<br>`levelAcc_exists_peak`<br>`bonShare_le_succ`<br>`levelAcc_mono`<br>`levelAcc_turns_le`<br>`SignAlternation.exists_of_expSum` | `AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_exists_peak (NEW_PROOF)`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_le_succ (NEW_PROOF)`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.levelAcc_turns_le (NEW_PROOF)` |
+| LAND-ANSWER-BUDGET-001 | What b yes-or-no answers can be worth | `RELATED` | `posteriorValue_le`<br>`posteriorValue_le_two_pow`<br>`policyValue_le` | `AISafetyAtlas.Control.AnswerBudget.posteriorValue_le (NEW_PROOF)` |
+| LAND-VALUE-INFORMATION-001 | What a reading is worth, by the information it carries | `RELATED` | `exists_policy_integral_ge`<br>`exists_guess_le_add_sqrt_condMutualInfoKL` | `AISafetyAtlas.InformationTheory.exists_guess_le_add_sqrt_condMutualInfoKL (NEW_PROOF)` |
+| LAND-ADAPTIVE-QUESTIONS-001 | What b questions chosen as the answers come in can be worth | `RELATED` | `Protocol.columnMass_transcript_le`<br>`Protocol.posteriorValue_transcript_le`<br>`Protocol.posteriorValue_transcript_le_noisy_bits`<br>`klDiv_law_le`<br>`success_mul_log_le_of_rounds` | `AISafetyAtlas.Control.AdaptiveQuestions.Protocol.posteriorValue_transcript_le_noisy_bits (NEW_PROOF)`<br>`AISafetyAtlas.Control.AdaptiveQuestions.success_mul_log_le_of_rounds (NEW_PROOF)` |
+| LAND-AUTONOMY-TIME-001 | How long a system can run before its buffer is used up | `RELATED` | `integral_div_le_lintegral_autonomyTime`<br>`lintegral_autonomyTime_le`<br>`setLIntegral_autonomyTime_le`<br>`setIntegral_div_le_setLIntegral_autonomyTime`<br>`measureReal_autonomyTime_le` | `AISafetyAtlas.Control.AutonomyTime.lintegral_autonomyTime_le (NEW_PROOF)`<br>`AISafetyAtlas.Control.AutonomyTime.measureReal_autonomyTime_le (NEW_PROOF)` |
+| LAND-REVIEW-BUDGET-001 | How much review can pay for itself | `RELATED` | `klDiv_law_le_expectedAsked`<br>`exists_blind_integral_ge_of_asked`<br>`exists_blind_net_gain_nonpos`<br>`exists_blind_net_gain_le` | `AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_nonpos (NEW_PROOF)`<br>`AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_le (NEW_PROOF)` |
+| LAND-BUDGET-BOUNDS-001 | What a proved limit settles about paying for more work | `RELATED` | `saving_le_price`<br>`timing_upper`<br>`timing_lower`<br>`integral_posPart_sub_le`<br>`setIntegral_sub_posPart_le` | `AISafetyAtlas.Decision.BoundsAndBudgets.timing_lower (NEW_PROOF)`<br>`AISafetyAtlas.Decision.BoundsAndBudgets.setIntegral_sub_posPart_le (NEW_PROOF)` |
+| LAND-APPROVAL-MONITORS-001 | When approval monitors that fail together can be combined safely | `RELATED` | `exists_safe_live_iff`<br>`safe_and_live_iff_between`<br>`exists_counting_iff`<br>`grid_exists_counting_iff` | `AISafetyAtlas.Oversight.ApprovalMonitors.exists_safe_live_iff (NEW_PROOF)`<br>`AISafetyAtlas.Oversight.ApprovalMonitors.exists_counting_iff (NEW_PROOF)` |
+| LAND-CALIBRATED-CONSERVATISM-001 | An overseen agent kept cautious by its own losses | `RELATED` | `average_le_of_window`<br>`Setup.act_eq_base`<br>`Setup.average_loss_le`<br>`Setup.loss_act_eq_zero`<br>`Setup.average_loss_le_of_margin` | `AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le (NEW_PROOF)`<br>`AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le_of_margin (NEW_PROOF)` |
+| LAND-STRATEGIC-AUDITS-001 | Auditing agents that misreport when it pays | `RELATED` | `AuditGame.isAdaptiveEquilibrium_dictator_iff`<br>`AuditGame.exists_adaptive_unique`<br>`AuditGame.adaptive_isLUB_iff`<br>`AuditGame.pooling_top_isAdaptiveEquilibrium`<br>`AuditGame.revenue_pooling_top_le`<br>`AuditGame.budget_isLUB_iff` | `AISafetyAtlas.Oversight.StrategicAudits.AuditGame.exists_adaptive_unique (NEW_PROOF)`<br>`AISafetyAtlas.Oversight.StrategicAudits.AuditGame.pooling_top_isAdaptiveEquilibrium (NEW_PROOF)` |
+| LAND-VERIF-ABSTENTION-001 | A verifier that is never wrong abstains on programs of every behavior | `RELATED` | `exists_mem_of_forall_mem`<br>`exists_abstain_like_not_mem`<br>`infinite_abstain_like` | `AISafetyAtlas.Verification.AgentBehavior.infinite_abstain_like (NEW_PROOF)` |
+| LAND-THEORY-ABSTENTION-001 | A system that is never wrong abstains on infinitely many settled questions of arithmetic | `RELATED` | `computablyInseparable_provable_refutable`<br>`infinite_abstain_provable`<br>`infinite_abstain_refutable` | `AISafetyAtlas.Verification.TheoryAbstention.infinite_abstain_provable (NEW_PROOF)` |
 
 The generated declaration-presence checks live in
 [`AISafetyAtlas/Examples/Registry.lean`](../../AISafetyAtlas/Examples/Registry.lean).

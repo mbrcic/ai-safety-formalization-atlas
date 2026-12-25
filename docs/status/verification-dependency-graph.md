@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`61` authored declarations in `AISafetyAtlas.Verification.*` (28 theorems). Compiler-generated companions and projections are dropped.
+`79` authored declarations in `AISafetyAtlas.Verification.*` (44 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -18,11 +18,12 @@ Named in the statements of eight or more others. A change to one of these is a c
 
 | Declaration | Named by |
 |---|---|
+| `AgentBehavior.Agent` | 28 |
+| `AgentBehavior.SafetySpec` | 19 |
+| `AgentBehavior.Satisfies` | 16 |
 | `Robot.Behavior` | 12 |
-| `AgentBehavior.SafetySpec` | 12 |
-| `AgentBehavior.Agent` | 11 |
 | `FullAccess.SyntacticProperty` | 10 |
-| `AgentBehavior.Satisfies` | 10 |
+| `AgentBehavior.SpecNontrivial` | 10 |
 | `AgentBehavior.Judge` | 10 |
 | `Containment.Assumption2Harm` | 9 |
 
@@ -40,14 +41,22 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 |---|---|---|
 | `AgentBehavior.Agent` | definition | — |
 | `AgentBehavior.BehavioralSafetyVerifier` | definition | `AgentBehavior.SafetySpec` |
+| `AgentBehavior.Idle` | definition | `AgentBehavior.Agent` |
 | `AgentBehavior.Judge` | definition | — |
 | `AgentBehavior.JudgeNontrivial` | definition | `AgentBehavior.Judge` |
 | `AgentBehavior.SafetySpec` | definition | `BehavioralProperty` |
 | `AgentBehavior.Satisfies` | definition | `AgentBehavior.Agent`, `AgentBehavior.SafetySpec`, `Holds` |
+| `AgentBehavior.SoundVerifier` | definition | `AgentBehavior.Agent`, `AgentBehavior.SafetySpec`, `AgentBehavior.Satisfies` |
 | `AgentBehavior.SpecNontrivial` | definition | `AgentBehavior.SafetySpec`, `Nontrivial` |
+| `AgentBehavior.exists_abstain_like_not_mem` | theorem | `AgentBehavior.Agent`, `AgentBehavior.SafetySpec`, `AgentBehavior.Satisfies`, `AgentBehavior.SpecNontrivial` |
+| `AgentBehavior.exists_computable_gate` | theorem | `AgentBehavior.Agent` |
+| `AgentBehavior.exists_mem_of_forall_mem` | theorem | `AgentBehavior.Agent` |
+| `AgentBehavior.exists_silent_idle_not_mem` | theorem | `AgentBehavior.Agent`, `AgentBehavior.Idle`, `AgentBehavior.SafetySpec`, `AgentBehavior.SoundVerifier`, `AgentBehavior.SpecNontrivial` |
 | `AgentBehavior.halting_reduces_to_judgeSpec` | theorem | `AgentBehavior.Agent`, `AgentBehavior.Judge`, `AgentBehavior.JudgeNontrivial`, `AgentBehavior.Satisfies`, `AgentBehavior.judgeSpec` |
 | `AgentBehavior.halting_reduces_to_spec` | theorem | `AgentBehavior.Agent`, `AgentBehavior.SafetySpec`, `AgentBehavior.Satisfies`, `AgentBehavior.SpecNontrivial` |
 | `AgentBehavior.halting_reduces_to_spec_of_none_not_mem` | theorem | `AgentBehavior.Agent`, `AgentBehavior.SafetySpec`, `AgentBehavior.Satisfies`, `AgentBehavior.SpecNontrivial` |
+| `AgentBehavior.infinite_abstain_like` | theorem | `AgentBehavior.Agent`, `AgentBehavior.SafetySpec`, `AgentBehavior.Satisfies`, `AgentBehavior.SpecNontrivial` |
+| `AgentBehavior.infinite_silent_idle` | theorem | `AgentBehavior.Agent`, `AgentBehavior.Idle`, `AgentBehavior.SafetySpec`, `AgentBehavior.SoundVerifier`, `AgentBehavior.SpecNontrivial` |
 | `AgentBehavior.judgeSpec` | definition | `AgentBehavior.Judge`, `AgentBehavior.SafetySpec` |
 | `AgentBehavior.judgeSpecOutputs` | definition | `AgentBehavior.Judge`, `AgentBehavior.SafetySpec` |
 | `AgentBehavior.judgeSpecOutputs_compl_re` | theorem | `AgentBehavior.Agent`, `AgentBehavior.Judge`, `AgentBehavior.Satisfies`, `AgentBehavior.judgeSpecOutputs` |
@@ -57,6 +66,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `AgentBehavior.none_not_mem_judgeSpec` | theorem | `AgentBehavior.Judge`, `AgentBehavior.SafetySpec`, `AgentBehavior.judgeSpec` |
 | `AgentBehavior.not_exists_halting_reduction_judgeSpecOutputs` | theorem | `AgentBehavior.Agent`, `AgentBehavior.Judge`, `AgentBehavior.Satisfies`, `AgentBehavior.judgeSpecOutputs` |
 | `AgentBehavior.not_exists_halting_reduction_of_compl_re` | theorem | `AgentBehavior.Agent`, `AgentBehavior.SafetySpec`, `AgentBehavior.Satisfies` |
+| `AgentBehavior.satisfies_iff` | theorem | `AgentBehavior.Agent`, `AgentBehavior.SafetySpec`, `AgentBehavior.Satisfies` |
 | `BehavioralProperty` | definition | — |
 | `Containment.Assumption2` | definition | — |
 | `Containment.Assumption2.harmReductionPair` | definition | `Containment.Assumption2`, `Containment.Assumption2.computable_encode`, `Containment.HaltsOn`, `Containment.HarmReductionPair` |
@@ -98,4 +108,13 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Robot.alwaysSatisfies_run` | theorem | `Robot.AlwaysSatisfies`, `Robot.Behavior`, `Robot.ofBehavior` |
 | `Robot.detStateAt_ofBehavior_succ` | theorem | `Robot.Behavior`, `Robot.ofBehavior` |
 | `Robot.ofBehavior` | definition | `Robot.Behavior` |
+| `TheoryAbstention.computablyInseparable_of_interprets` | theorem | — |
+| `TheoryAbstention.computablyInseparable_provable_refutable` | theorem | — |
+| `TheoryAbstention.exists_abstain_not_mem` | theorem | — |
+| `TheoryAbstention.exists_formula_separating` | theorem | — |
+| `TheoryAbstention.exists_verdict_of_computablePred` | theorem | — |
+| `TheoryAbstention.infinite_abstain_of_inseparable` | theorem | — |
+| `TheoryAbstention.infinite_abstain_provable` | theorem | — |
+| `TheoryAbstention.infinite_abstain_refutable` | theorem | — |
+| `TheoryAbstention.infinite_abstain_right_of_inseparable` | theorem | — |
 | `rice` | theorem | `BehavioralProperty`, `HasVerifier`, `Nontrivial` |

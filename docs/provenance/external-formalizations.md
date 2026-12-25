@@ -422,6 +422,34 @@ the maintainer and read on 2026-09-11; section 25 of the coverage audit grades
 it statement by statement. Full reasoning:
 [`by001-by002-linear-systems-triage.md`](by001-by002-linear-systems-triage.md).
 
+## Lean 4: formal-papers — decision theory, information theory, monitorability (vendored)
+
+Surveyed and vendored 2026-12-24.
+[`google-deepmind/formal-papers`](https://github.com/google-deepmind/formal-papers) holds about 24,800
+papers formalized by an autonomous agent, with a shared library, PaperLib. Apache-2.0. Upstream
+expects mistakes in its statements, and no human review is recorded for the parts used here.
+
+A subset is vendored under [`vendor/FormalPapers/`](../../vendor/FormalPapers/PROVENANCE.md): six
+general files from PaperLib with their imports, an information-theory layer, and five papers: *Settling the Reward Hypothesis*
+(Bowling, Martin, Abel and Dabney, ICML 2023), *Quantifying Theoretical AI Alignment Guarantees*
+(Yachbes and Tardos, arXiv:2606.22226), *Relating Misfit to Gain in Weak-to-Strong Generalization
+Beyond the Squared Loss* (Mulgund and Pabbaraju, ICML 2025), *Analyzing and Improving
+Chain-of-Thought Monitorability Through Information Theory* (Anwar et al., arXiv:2602.18297), and
+*Minimal Oversight* (Azevedo, arXiv:2606.15563) without its first-passage times. It is kept as building material: one
+part, on random matrices, supports `AISafetyAtlas.SingularLearning.eigenvalueLaw`, and
+`AISafetyAtlas.InformationTheory.ValueOfInformation` and `AISafetyAtlas.Control.AdaptiveQuestions` import a
+file on the Kullback–Leibler divergence; it carries no Atlas grade, and it is outside the coverage figures. The provenance file lists
+the pins, the proof edits, the statements that were read against print, and what was left out. Six
+files there were written here, where the vendored statement was narrower than print or assumed
+more:
+`FormalPapers.KarlinRubin` (the textbook likelihood ratio), `FormalPapers.Agreement` (Aumann's theorem
+on any probability space), `FormalPapers.PersuasionEnvelope` (the optimal-signal theorem without an
+upper bound on the cost, and a proof that some regularity is needed),
+`FormalPapers.AdviserSignals` (the adviser bounds for arbitrary signals, not only recommendations),
+`FormalPapers.NeymanPearsonUnique` (uniqueness of the most powerful test at every size) and
+`FormalPapers.RewardHypothesisConverse` (a preference for which the reward hypothesis holds and the
+reward paper's Axiom 5 fails).
+
 ## Lean 4: Tau Ceti — the Morse lemma in a Banach space (vendored)
 
 Surveyed and vendored 2026-09-05. [`TauCetiProject/TauCeti`](https://github.com/TauCetiProject/TauCeti)

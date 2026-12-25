@@ -35,9 +35,9 @@ mathematics to AI systems.
 <!-- BEGIN GENERATED REGISTRY SCOPE -->
 | Metric | Current |
 |---|---:|
-| Declarations recorded in the registry | **381** |
+| Declarations recorded in the registry | **412** |
 | Results stating a source claim | **49** |
-| Results recording a formalization only | **95** (86 on root import) |
+| Results recording a formalization only | **110** (101 on root import) |
 | AI-system bridges (`BRIDGE` declarations) | **37**: 30 interpretation-reviewed, 7 statement-reviewed only |
 | Source-claim rows with a reviewed AI interpretation | **3** (+1 statement-reviewed only) |
 | Open conjectures | **3** |
@@ -56,8 +56,8 @@ row's own grade is never in these numbers. Detail:
 per-source reports under [`docs/status/sources/`](docs/status/sources/).
 <!-- END GENERATED REGISTRY SCOPE -->
 
-Statement coverage of the 28 graded sources is **311 `Yes` / 4 `Partial` / 209
-`No` / 42 `Beyond`**, graded against the printed text under
+Statement coverage of the 29 graded sources is **338 `Yes` / 4 `Partial` / 220
+`No` / 44 `Beyond`**, graded against the printed text under
 [SPEC v6](docs/guide/scope-grading.md) in
 [`source-coverage-audit.md`](docs/provenance/source-coverage-audit.md). Builds
 are reproducible against pinned Lean and Mathlib, and CI checks the axioms of
@@ -159,27 +159,40 @@ and no row says a submission is accepted upstream.
 
 **If the question is singular learning**, the `AISafetyAtlas.SingularLearning.*`
 modules carry the local-pair machinery for the two-layer linear network
-`x ↦ BAx` against the square loss: the local invariant as MAIS-A7 defines it, by
-the band volume `vol{|L(w') − L(w)| < ε} ≍ ε^λ (log 1/ε)^(m−1)`, together with
+`x ↦ BAx` against the square loss: the local invariant in the volume form
+`vol{|L(w') − L(w)| < ε} ≍ ε^λ (log 1/ε)^(m−1)` that MAIS-A7 gives beside its
+zeta-function definition, together with
 the elimination chart, the orbit reduction and the chamber calculus that the
 reduced-rank fibre needs. It is an off-root facade, so `import
 AISafetyAtlas.SingularLearning` is explicit rather than carried by the root.
-Three MAIS problems sit on top of it, and two of the answers are unconditional:
+Three MAIS problems sit on top of it, and two are answered with nothing assumed:
 **MAIS-O7 is false** — `isO7Counterexample` refutes the opposing-staircases
-conjecture at every positive scalar target — and **MAIS-O77(b) holds**, pair
-`(1,1)` at every point of every nonterminal critical set. The Morse lemma this
+conjecture at every positive scalar target — and **MAIS-O77 is solved**, at the
+volume-order definition it prints: the table of local pairs on the fibre, its minimal
+stratum, and the pair `(1,1)` at every point of every nonterminal critical set. Both
+answers were submitted by others; the machine-check is ours. The zeta-pole form is
+proved only under one assumption, `A7-ZETA-BRIDGE`. The Morse lemma this
 rests on is not ours: eight modules of the Tau Ceti development are vendored
 under [`vendor/TauCeti/`](vendor/TauCeti/PROVENANCE.md), Apache-2.0 and pinned.
 
+**Building material from elsewhere.** [`vendor/FormalPapers/`](vendor/FormalPapers/PROVENANCE.md)
+carries expected utility, Aumann agreement, hypothesis testing, Bayesian persuasion, runtime
+monitorability, linear programming duality, channel capacity, and five papers: *Settling the Reward
+Hypothesis*, bounds on what one can gain from a misaligned adviser, weak-to-strong generalization,
+what a monitor gains from a model's reasoning, and oversight on a review budget. Where a printed statement is false, the
+counterexample is in Lean. Most of it is from Google DeepMind's formal-papers. It is ungraded.
+Three Atlas modules rest on it: the Wishart eigenvalue law in `AISafetyAtlas.SingularLearning.EigenvalueLawProof`,
+`AISafetyAtlas.InformationTheory.ValueOfInformation` and `AISafetyAtlas.Control.AdaptiveQuestions`.
+
 **Some results in that layer are conditional, and the atlas says which.**
-MAIS-O77(a) and the first two clauses of MAIS-O70 are proved over propositions
-this tree states and does **not** prove — the real-Wishart eigenvalue law chief
-among them. A theorem `frontier → X` reads exactly as strong whether the
+The clauses of MAIS-O70 ask for exact asymptotics, and are proved over a
+proposition this tree states and does **not** prove: that exact local pairs exist.
+Their two-sided form is proved outright. A theorem `frontier → X` reads exactly as strong whether the
 frontier is true or false, and neither a green build nor a clean axiom audit
 tells the two apart, so each assumption is named, frozen, given unconditional
 stress artifacts, and recorded with who it is owed to and what discharging it
-would cost. Two of the three are owed to the *candidate solution*, which cites
-them rather than deriving them; one is owed to the printed source. The table is
+would cost. One is owed to the *candidate solution*, which cites it rather than
+deriving it; two are owed to the printed source. The table is
 [the MAIS source report](docs/status/sources/mais-2026.md), and
 `scripts/check_frontier_evidence.py` prints the whole debt on every run.
 Passing that check is not evidence a frontier is true.
@@ -226,8 +239,8 @@ table above counts registry rows, not the tree: the working tree pins far more
 public names than it records results. Three ratios a reader is entitled to
 before reading further:
 
-- **Statement coverage of the graded sources: 311 `Yes` / 4 `Partial` / 209
-  `No` / 42 `Beyond`,** across 28 sources. A `No` is a printed statement the
+- **Statement coverage of the graded sources: 338 `Yes` / 4 `Partial` / 220
+  `No` / 44 `Beyond`,** across 29 sources. A `No` is a printed statement the
   atlas does not have. The per-statement grading is
   [`source-coverage-audit.md`](docs/provenance/source-coverage-audit.md).
 - **Scope debt: 5 cells**, four `Mixed` and one `None`, are owed a closure, a
@@ -235,7 +248,7 @@ before reading further:
   record a closure. The
   standing rule is scope ≥ print, so each of those is a defect until discharged.
   `scripts/check_coverage_audit.py` computes both figures.
-- **Witness debt: 3 theorems of 3,267 are ungrounded and 31 reach no worked
+- **Witness debt: 3 theorems of 3,588 are ungrounded and 31 reach no worked
   application** under `AISafetyAtlas/Examples/`. The second is the number that
   says how much of the library the build actually exercises; the first also
   counts a registry citation, and a citation is not built. Two of the three are

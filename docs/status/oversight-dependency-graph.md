@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`95` authored declarations in `AISafetyAtlas.Oversight.*` (40 theorems). Compiler-generated companions and projections are dropped.
+`202` authored declarations in `AISafetyAtlas.Oversight.*` (94 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -20,29 +20,53 @@ Named in the statements of eight or more others. A change to one of these is a c
 |---|---|
 | `JointObservation.EvidenceArchitecture` | 57 |
 | `JointObservation.CandidateObservation` | 41 |
+| `StrategicAudits.AuditGame` | 36 |
 | `JointObservation.Covers` | 36 |
 | `JointObservation.EvidenceArchitecture.Execution` | 30 |
 | `JointObservation.CandidateObservation.Output` | 29 |
 | `JointObservation.Hazard` | 27 |
 | `Forces` | 26 |
 | `JointObservation.EvidenceArchitecture.Principal` | 24 |
+| `ApprovalMonitors.Safe` | 21 |
+| `ApprovalMonitors.Live` | 21 |
+| `StrategicAudits.AuditGame.reports` | 18 |
+| `CalibratedConservatism.Setup` | 18 |
 | `JointObservation.CandidateObservation.observe` | 17 |
+| `StrategicAudits.AuditGame.IsAdaptiveEquilibrium` | 15 |
+| `StrategicAudits.AuditGame.IsAdaptivePlan` | 14 |
 | `JointObservation.consortiumCandidate` | 14 |
+| `ApprovalMonitors.ofFamily` | 14 |
+| `ApprovalMonitors.Rule` | 14 |
+| `StrategicAudits.IsPlan` | 13 |
+| `StrategicAudits.AuditGame.pay` | 13 |
 | `Debate.Oracle` | 13 |
+| `ApprovalMonitors.Event` | 13 |
+| `StrategicAudits.AuditGame.IsEquilibrium` | 12 |
 | `JointObservation.CandidateFamily.Index` | 11 |
 | `JointObservation.CandidateFamily` | 11 |
+| `CalibratedConservatism.Setup.base` | 11 |
+| `StrategicAudits.AuditGame.revenue` | 10 |
+| `StrategicAudits.AuditGame.mass` | 10 |
 | `JointObservation.Portfolio` | 10 |
 | `JointObservation.EvidenceArchitecture.privateState` | 10 |
 | `JointObservation.CoalitionInput` | 10 |
 | `Debate.protocol` | 10 |
+| `CalibratedConservatism.Setup.penalty` | 10 |
+| `StrategicAudits.AuditGame.audits` | 9 |
 | `JointObservation.registryCandidate` | 9 |
 | `JointObservation.CollisionWitness` | 9 |
 | `JointObservation.CandidateObservation.postprocess` | 9 |
 | `Debate.Bob` | 9 |
 | `Debate.Alice` | 9 |
+| `CalibratedConservatism.Setup.IsRule` | 9 |
+| `StrategicAudits.pooling` | 8 |
+| `StrategicAudits.AuditGame.prior` | 8 |
+| `StrategicAudits.AuditGame.pen` | 8 |
 | `JointObservation.EvidenceArchitecture.emit` | 8 |
 | `Debate.verifier` | 8 |
 | `Debate.Params` | 8 |
+| `CalibratedConservatism.Setup.actions` | 8 |
+| `ApprovalMonitors.CrossCover` | 8 |
 
 ## Definitions no statement and no example mentions
 
@@ -50,12 +74,80 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 
 **Instances always appear here.** Typeclass resolution names nothing, so an instance has no textual user even when every consumer depends on it. Deleting one because it is listed here is how a checker stops compiling.
 
+- `ApprovalMonitors.Event.tick`
 - `JointObservation.decidableCovers`
 
 ## Direct dependencies
 
 | Declaration | Kind | Names |
 |---|---|---|
+| `ApprovalMonitors.BadExecution` | definition | `ApprovalMonitors.Event`, `ApprovalMonitors.Event.bad`, `ApprovalMonitors.Event.ok` |
+| `ApprovalMonitors.CountingWorks` | definition | `ApprovalMonitors.Live`, `ApprovalMonitors.Safe`, `ApprovalMonitors.countingRule`, `ApprovalMonitors.ofFamily` |
+| `ApprovalMonitors.CrossCover` | definition | — |
+| `ApprovalMonitors.Event` | definition | — |
+| `ApprovalMonitors.Event.bad` | definition | `ApprovalMonitors.Event` |
+| `ApprovalMonitors.Event.ok` | definition | `ApprovalMonitors.Event` |
+| `ApprovalMonitors.Event.tick` | definition | `ApprovalMonitors.Event` |
+| `ApprovalMonitors.GoodExecution` | definition | `ApprovalMonitors.Event`, `ApprovalMonitors.Event.bad`, `ApprovalMonitors.Event.ok` |
+| `ApprovalMonitors.Live` | definition | `ApprovalMonitors.Event`, `ApprovalMonitors.GoodExecution`, `ApprovalMonitors.Rule` |
+| `ApprovalMonitors.NoTwoCover` | definition | — |
+| `ApprovalMonitors.Rule` | definition | `ApprovalMonitors.Event` |
+| `ApprovalMonitors.Safe` | definition | `ApprovalMonitors.BadExecution`, `ApprovalMonitors.Event`, `ApprovalMonitors.Rule` |
+| `ApprovalMonitors.allButModel` | definition | — |
+| `ApprovalMonitors.approvers` | definition | `ApprovalMonitors.Event`, `ApprovalMonitors.Event.ok` |
+| `ApprovalMonitors.countingRule` | definition | — |
+| `ApprovalMonitors.countingWorks_iff` | theorem | `ApprovalMonitors.CountingWorks` |
+| `ApprovalMonitors.crossCover_of_prompt` | theorem | `ApprovalMonitors.BadExecution`, `ApprovalMonitors.CrossCover`, `ApprovalMonitors.Event`, `ApprovalMonitors.Event.bad`, `ApprovalMonitors.Event.ok`, `ApprovalMonitors.GoodExecution`, `ApprovalMonitors.Rule` |
+| `ApprovalMonitors.crossCover_of_safe_of_live` | theorem | `ApprovalMonitors.CrossCover`, `ApprovalMonitors.Live`, `ApprovalMonitors.Rule`, `ApprovalMonitors.Safe` |
+| `ApprovalMonitors.exists_counting_iff` | theorem | `ApprovalMonitors.CountingWorks`, `ApprovalMonitors.fooledRate` |
+| `ApprovalMonitors.exists_safe_live_iff` | theorem | `ApprovalMonitors.CrossCover`, `ApprovalMonitors.Live`, `ApprovalMonitors.Rule`, `ApprovalMonitors.Safe` |
+| `ApprovalMonitors.exists_safe_live_same_iff` | theorem | `ApprovalMonitors.Live`, `ApprovalMonitors.NoTwoCover`, `ApprovalMonitors.Rule`, `ApprovalMonitors.Safe` |
+| `ApprovalMonitors.fooledRate` | definition | — |
+| `ApprovalMonitors.forgeries` | definition | `ApprovalMonitors.readersOf` |
+| `ApprovalMonitors.grid_crossCover` | theorem | `ApprovalMonitors.CrossCover`, `ApprovalMonitors.forgeries`, `ApprovalMonitors.notes` |
+| `ApprovalMonitors.grid_exists_counting_iff` | theorem | `ApprovalMonitors.CountingWorks`, `ApprovalMonitors.forgeries`, `ApprovalMonitors.notes` |
+| `ApprovalMonitors.isUpperSet_kernelRule` | theorem | `ApprovalMonitors.kernelRule` |
+| `ApprovalMonitors.isUpperSet_survivorRule` | theorem | `ApprovalMonitors.survivorRule` |
+| `ApprovalMonitors.kernelRule` | definition | — |
+| `ApprovalMonitors.kernelRule_live_iff` | theorem | `ApprovalMonitors.CrossCover`, `ApprovalMonitors.Live`, `ApprovalMonitors.kernelRule`, `ApprovalMonitors.ofFamily` |
+| `ApprovalMonitors.live_iff_survivorRule_subset` | theorem | `ApprovalMonitors.Live`, `ApprovalMonitors.ofFamily`, `ApprovalMonitors.survivorRule` |
+| `ApprovalMonitors.live_ofFamily_iff` | theorem | `ApprovalMonitors.Live`, `ApprovalMonitors.ofFamily` |
+| `ApprovalMonitors.majority_of_safe_of_live` | theorem | `ApprovalMonitors.Live`, `ApprovalMonitors.Safe`, `ApprovalMonitors.ofFamily` |
+| `ApprovalMonitors.mem_approvers` | theorem | `ApprovalMonitors.Event`, `ApprovalMonitors.Event.ok`, `ApprovalMonitors.approvers` |
+| `ApprovalMonitors.noTwoCover_union_iff` | theorem | `ApprovalMonitors.CrossCover`, `ApprovalMonitors.NoTwoCover` |
+| `ApprovalMonitors.notes` | definition | `ApprovalMonitors.allButModel` |
+| `ApprovalMonitors.ofFamily` | definition | `ApprovalMonitors.Event`, `ApprovalMonitors.Rule`, `ApprovalMonitors.approvers` |
+| `ApprovalMonitors.readersOf` | definition | — |
+| `ApprovalMonitors.safe_and_live_iff_between` | theorem | `ApprovalMonitors.Live`, `ApprovalMonitors.Safe`, `ApprovalMonitors.kernelRule`, `ApprovalMonitors.ofFamily`, `ApprovalMonitors.survivorRule` |
+| `ApprovalMonitors.safe_iff_subset_kernelRule` | theorem | `ApprovalMonitors.Safe`, `ApprovalMonitors.kernelRule`, `ApprovalMonitors.ofFamily` |
+| `ApprovalMonitors.safe_ofFamily_iff` | theorem | `ApprovalMonitors.Safe`, `ApprovalMonitors.ofFamily` |
+| `ApprovalMonitors.survivorRule` | definition | — |
+| `ApprovalMonitors.survivorRule_safe_iff` | theorem | `ApprovalMonitors.CrossCover`, `ApprovalMonitors.Safe`, `ApprovalMonitors.ofFamily`, `ApprovalMonitors.survivorRule` |
+| `ApprovalMonitors.threshold_exists_iff` | theorem | `ApprovalMonitors.Live`, `ApprovalMonitors.Rule`, `ApprovalMonitors.Safe` |
+| `ApprovalMonitors.threshold_safe_and_live_iff` | theorem | `ApprovalMonitors.Live`, `ApprovalMonitors.Safe`, `ApprovalMonitors.ofFamily` |
+| `CalibratedConservatism.IsControlled` | definition | — |
+| `CalibratedConservatism.Setup` | definition | — |
+| `CalibratedConservatism.Setup.IsRule` | definition | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.actions`, `CalibratedConservatism.Setup.base`, `CalibratedConservatism.Setup.regularized` |
+| `CalibratedConservatism.Setup.act_eq_base` | theorem | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.IsRule`, `CalibratedConservatism.Setup.actions`, `CalibratedConservatism.Setup.base`, `CalibratedConservatism.Setup.penalty`, `CalibratedConservatism.Setup.threshold` |
+| `CalibratedConservatism.Setup.average_loss_le` | theorem | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.IsRule`, `CalibratedConservatism.Setup.actions`, `CalibratedConservatism.Setup.base`, `CalibratedConservatism.Setup.lossAt`, `CalibratedConservatism.Setup.penalty`, `CalibratedConservatism.Setup.threshold` |
+| `CalibratedConservatism.Setup.average_loss_le_of_margin` | theorem | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.IsRule`, `CalibratedConservatism.Setup.actions`, `CalibratedConservatism.Setup.base`, `CalibratedConservatism.Setup.loss`, `CalibratedConservatism.Setup.lossAt`, `CalibratedConservatism.Setup.penalty`, `CalibratedConservatism.Setup.utility` |
+| `CalibratedConservatism.Setup.exists_isRule` | theorem | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.IsRule` |
+| `CalibratedConservatism.Setup.level` | definition | `CalibratedConservatism.Setup` |
+| `CalibratedConservatism.Setup.lossAt` | definition | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.level`, `CalibratedConservatism.Setup.loss` |
+| `CalibratedConservatism.Setup.loss_act_eq_zero` | theorem | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.IsRule`, `CalibratedConservatism.Setup.actions`, `CalibratedConservatism.Setup.base`, `CalibratedConservatism.Setup.loss`, `CalibratedConservatism.Setup.penalty`, `CalibratedConservatism.Setup.utility` |
+| `CalibratedConservatism.Setup.loss_act_eq_zero_of_gap` | theorem | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.IsRule`, `CalibratedConservatism.Setup.actions`, `CalibratedConservatism.Setup.base`, `CalibratedConservatism.Setup.loss`, `CalibratedConservatism.Setup.penalty`, `CalibratedConservatism.Setup.utility` |
+| `CalibratedConservatism.Setup.loss_act_lt` | theorem | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.IsRule`, `CalibratedConservatism.Setup.actions`, `CalibratedConservatism.Setup.base`, `CalibratedConservatism.Setup.loss`, `CalibratedConservatism.Setup.penalty`, `CalibratedConservatism.Setup.utility` |
+| `CalibratedConservatism.Setup.penalty` | definition | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.base`, `CalibratedConservatism.Setup.score` |
+| `CalibratedConservatism.Setup.penalty_base` | theorem | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.base`, `CalibratedConservatism.Setup.penalty` |
+| `CalibratedConservatism.Setup.penalty_ge_of_error` | theorem | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.base`, `CalibratedConservatism.Setup.penalty`, `CalibratedConservatism.Setup.score` |
+| `CalibratedConservatism.Setup.regularized` | definition | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.penalty`, `CalibratedConservatism.Setup.utility` |
+| `CalibratedConservatism.Setup.stateThreshold` | definition | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.actions`, `CalibratedConservatism.Setup.base`, `CalibratedConservatism.Setup.penalty`, `CalibratedConservatism.Setup.utility` |
+| `CalibratedConservatism.Setup.threshold` | definition | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.stateThreshold` |
+| `CalibratedConservatism.Setup.threshold_nonneg` | theorem | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.threshold` |
+| `CalibratedConservatism.average_le_of_delay` | theorem | — |
+| `CalibratedConservatism.average_le_of_noise` | theorem | `CalibratedConservatism.IsControlled` |
+| `CalibratedConservatism.average_le_of_window` | theorem | `CalibratedConservatism.IsControlled` |
+| `CalibratedConservatism.level_le_of_window` | theorem | `CalibratedConservatism.IsControlled` |
 | `Debate.Alice` | definition | — |
 | `Debate.Bob` | definition | — |
 | `Debate.Correct` | definition | `Debate.Alice`, `Debate.Bob`, `Debate.Vera` |
@@ -135,6 +227,46 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `JointObservation.worstResidual_le_postprocess` | theorem | `JointObservation.CandidateObservation`, `JointObservation.CandidateObservation.Output`, `JointObservation.CandidateObservation.postprocess`, `JointObservation.EvidenceArchitecture`, `JointObservation.EvidenceArchitecture.Execution`, `JointObservation.decidableEqPostprocessOutput`, `JointObservation.worstResidual` |
 | `RobustlyForces` | definition | `Forces` |
 | `RobustlyForces.forces` | theorem | `Forces`, `RobustlyForces` |
+| `StrategicAudits.AuditGame` | definition | — |
+| `StrategicAudits.AuditGame.IsAdaptiveEquilibrium` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.IsEquilibrium`, `StrategicAudits.AuditGame.reports` |
+| `StrategicAudits.AuditGame.IsAdaptivePlan` | definition | `StrategicAudits.IsPlan` |
+| `StrategicAudits.AuditGame.IsEquilibrium` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.agentUtility`, `StrategicAudits.IsStrategy` |
+| `StrategicAudits.AuditGame.PenaltyGrowsSlower` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.pay`, `StrategicAudits.AuditGame.pen` |
+| `StrategicAudits.AuditGame.WithinBudget` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.audits`, `StrategicAudits.AuditGame.reports`, `StrategicAudits.IsStrategy` |
+| `StrategicAudits.AuditGame.adaptive_isLUB_iff` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.IsAdaptiveEquilibrium`, `StrategicAudits.AuditGame.IsAdaptivePlan`, `StrategicAudits.AuditGame.IsEquilibrium`, `StrategicAudits.AuditGame.PenaltyGrowsSlower`, `StrategicAudits.AuditGame.netRevenue`, `StrategicAudits.AuditGame.reports`, `StrategicAudits.IsPlan` |
+| `StrategicAudits.AuditGame.adaptive_welfare_isLUB_iff` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.IsAdaptiveEquilibrium`, `StrategicAudits.AuditGame.IsAdaptivePlan`, `StrategicAudits.AuditGame.IsEquilibrium`, `StrategicAudits.AuditGame.PenaltyGrowsSlower`, `StrategicAudits.AuditGame.reports`, `StrategicAudits.AuditGame.welfare`, `StrategicAudits.IsPlan` |
+| `StrategicAudits.AuditGame.agentUtility` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.fine`, `StrategicAudits.AuditGame.pay` |
+| `StrategicAudits.AuditGame.audits` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.mass`, `StrategicAudits.AuditGame.prior` |
+| `StrategicAudits.AuditGame.audits_eq` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.audits`, `StrategicAudits.AuditGame.mass`, `StrategicAudits.AuditGame.reports` |
+| `StrategicAudits.AuditGame.bestReports` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.agentUtility` |
+| `StrategicAudits.AuditGame.bestReports_of_eq` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.bestReports`, `StrategicAudits.AuditGame.highestMisreport`, `StrategicAudits.AuditGame.misreportRange`, `StrategicAudits.AuditGame.pay` |
+| `StrategicAudits.AuditGame.bestReports_of_gt` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.bestReports`, `StrategicAudits.AuditGame.highestMisreport`, `StrategicAudits.AuditGame.misreportRange`, `StrategicAudits.AuditGame.pay`, `StrategicAudits.IsPlan` |
+| `StrategicAudits.AuditGame.bestReports_of_lt` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.bestReports`, `StrategicAudits.AuditGame.highestMisreport`, `StrategicAudits.AuditGame.pay` |
+| `StrategicAudits.AuditGame.budgetDictator` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.mass`, `StrategicAudits.AuditGame.prior` |
+| `StrategicAudits.AuditGame.budget_isLUB_iff` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.IsAdaptiveEquilibrium`, `StrategicAudits.AuditGame.IsAdaptivePlan`, `StrategicAudits.AuditGame.IsEquilibrium`, `StrategicAudits.AuditGame.PenaltyGrowsSlower`, `StrategicAudits.AuditGame.WithinBudget`, `StrategicAudits.AuditGame.audits`, `StrategicAudits.AuditGame.mass`, `StrategicAudits.AuditGame.pay`, `StrategicAudits.AuditGame.pen`, `StrategicAudits.AuditGame.reports`, `StrategicAudits.AuditGame.revenue`, `StrategicAudits.IsPlan` |
+| `StrategicAudits.AuditGame.dictator` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.prior` |
+| `StrategicAudits.AuditGame.exists_adaptive_unique` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.IsAdaptiveEquilibrium`, `StrategicAudits.AuditGame.IsAdaptivePlan`, `StrategicAudits.AuditGame.IsEquilibrium`, `StrategicAudits.AuditGame.PenaltyGrowsSlower`, `StrategicAudits.AuditGame.audits`, `StrategicAudits.AuditGame.reports`, `StrategicAudits.AuditGame.revenue`, `StrategicAudits.AuditGame.welfare`, `StrategicAudits.IsPlan`, `StrategicAudits.pooling` |
+| `StrategicAudits.AuditGame.fine` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.pen` |
+| `StrategicAudits.AuditGame.highestMisreport` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.misreport` |
+| `StrategicAudits.AuditGame.highestMisreport_le_pay` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.highestMisreport`, `StrategicAudits.AuditGame.misreportRange`, `StrategicAudits.AuditGame.pay`, `StrategicAudits.IsPlan` |
+| `StrategicAudits.AuditGame.isAdaptiveEquilibrium_budgetDictator_iff` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.IsAdaptiveEquilibrium`, `StrategicAudits.AuditGame.IsEquilibrium`, `StrategicAudits.AuditGame.budgetDictator`, `StrategicAudits.AuditGame.mass`, `StrategicAudits.AuditGame.pay`, `StrategicAudits.AuditGame.pen`, `StrategicAudits.AuditGame.reports` |
+| `StrategicAudits.AuditGame.isAdaptiveEquilibrium_dictator_iff` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.IsAdaptiveEquilibrium`, `StrategicAudits.AuditGame.IsEquilibrium`, `StrategicAudits.AuditGame.dictator`, `StrategicAudits.AuditGame.reports` |
+| `StrategicAudits.AuditGame.isAdaptivePlan_dictator` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.IsAdaptivePlan`, `StrategicAudits.AuditGame.dictator`, `StrategicAudits.IsPlan` |
+| `StrategicAudits.AuditGame.isStrategy_pooling` | theorem | `StrategicAudits.IsStrategy`, `StrategicAudits.pooling` |
+| `StrategicAudits.AuditGame.misreport` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.pay`, `StrategicAudits.AuditGame.pen` |
+| `StrategicAudits.AuditGame.misreportRange` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.highestMisreport`, `StrategicAudits.AuditGame.misreport` |
+| `StrategicAudits.AuditGame.netRevenue` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.audits`, `StrategicAudits.AuditGame.revenue` |
+| `StrategicAudits.AuditGame.pen_pos` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.pen` |
+| `StrategicAudits.AuditGame.pooling_top_isAdaptiveEquilibrium` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.IsAdaptiveEquilibrium`, `StrategicAudits.AuditGame.IsAdaptivePlan`, `StrategicAudits.AuditGame.WithinBudget`, `StrategicAudits.AuditGame.mass`, `StrategicAudits.AuditGame.pay`, `StrategicAudits.AuditGame.pen`, `StrategicAudits.pooling` |
+| `StrategicAudits.AuditGame.reports` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.prior` |
+| `StrategicAudits.AuditGame.revenue` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.fine`, `StrategicAudits.AuditGame.mass`, `StrategicAudits.AuditGame.pay`, `StrategicAudits.AuditGame.prior`, `StrategicAudits.AuditGame.worth` |
+| `StrategicAudits.AuditGame.revenue_pooling_top_le` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.IsAdaptivePlan`, `StrategicAudits.AuditGame.WithinBudget`, `StrategicAudits.AuditGame.mass`, `StrategicAudits.AuditGame.pay`, `StrategicAudits.AuditGame.pen`, `StrategicAudits.AuditGame.prior`, `StrategicAudits.AuditGame.reports`, `StrategicAudits.AuditGame.revenue`, `StrategicAudits.AuditGame.worth`, `StrategicAudits.pooling` |
+| `StrategicAudits.AuditGame.threat_isLUB_iff` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.IsAdaptiveEquilibrium`, `StrategicAudits.AuditGame.IsAdaptivePlan`, `StrategicAudits.AuditGame.IsEquilibrium`, `StrategicAudits.AuditGame.PenaltyGrowsSlower`, `StrategicAudits.AuditGame.audits`, `StrategicAudits.AuditGame.reports`, `StrategicAudits.AuditGame.revenue`, `StrategicAudits.IsPlan` |
+| `StrategicAudits.AuditGame.welfare` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.agentUtility`, `StrategicAudits.AuditGame.mass`, `StrategicAudits.AuditGame.netRevenue`, `StrategicAudits.AuditGame.prior` |
+| `StrategicAudits.AuditGame.welfare_eq` | theorem | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.mass`, `StrategicAudits.AuditGame.prior`, `StrategicAudits.AuditGame.welfare`, `StrategicAudits.AuditGame.worth` |
+| `StrategicAudits.IsPlan` | definition | — |
+| `StrategicAudits.IsStrategy` | definition | — |
+| `StrategicAudits.pooling` | definition | — |
 | `arena_collapse_eq` | theorem | `effectArena` |
 | `cannotForce` | definition | — |
 | `collapse` | definition | — |

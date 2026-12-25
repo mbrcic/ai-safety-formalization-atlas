@@ -92,7 +92,7 @@ example : Prop := AISafetyAtlas.Conjectures.MAIS.maisO38_polynomialSamplesSuffic
 example : Prop := AISafetyAtlas.Conjectures.MAIS.O7CounterexampleAtEveryScale
 #check @AISafetyAtlas.Conjectures.MAIS.IsO7Counterexample
 
--- CONJ-028 (target, OPEN)
+-- CONJ-028 (target, RESOLVED)
 #check @AISafetyAtlas.Conjectures.MAIS.IsO77SourceFiberVolumeOrderTable
 #check @AISafetyAtlas.Conjectures.MAIS.IsO77SourceFiberVolumeOrderTable
 #check @AISafetyAtlas.Conjectures.MAIS.IsO77MinimizerCharacterization

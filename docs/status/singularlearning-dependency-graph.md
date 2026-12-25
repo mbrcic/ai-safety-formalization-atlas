@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`1217` authored declarations in `AISafetyAtlas.SingularLearning.*` (1000 theorems). Compiler-generated companions and projections are dropped.
+`1219` authored declarations in `AISafetyAtlas.SingularLearning.*` (1002 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -34,7 +34,6 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `rrrLoss` | 23 |
 | `matrixQuadForm` | 23 |
 | `froIP` | 23 |
-| `EigenvalueLawStatement` | 23 |
 | `canonicalA` | 22 |
 | `volumeScale` | 21 |
 | `sublevelVolume` | 21 |
@@ -486,11 +485,12 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `doubling` | definition | — |
 | `dyadicShell` | definition | — |
 | `dyadicShell_subset_ball` | theorem | `dyadicShell` |
+| `eigenvalueLaw` | theorem | `EigenvalueLawStatement` |
 | `eigenvalueLawStatement_iff` | theorem | `EigenvalueLawStatement`, `chamberAbsVandermonde` |
-| `eigenvalueLaw_chamberJFull_pos` | theorem | `EigenvalueLawStatement`, `chamberJFull` |
-| `eigenvalueLaw_normalisation` | theorem | `EigenvalueLawStatement`, `chamberJFull` |
-| `eigenvalueLaw_one_one` | theorem | `EigenvalueLawStatement`, `chamberJFull` |
-| `eigenvalueLaw_ratio` | theorem | `EigenvalueLawStatement`, `chamberJFull` |
+| `eigenvalueLaw_chamberJFull_pos` | theorem | `chamberJFull` |
+| `eigenvalueLaw_normalisation` | theorem | `chamberJFull` |
+| `eigenvalueLaw_one_one` | theorem | `chamberJFull` |
+| `eigenvalueLaw_ratio` | theorem | `chamberJFull` |
 | `eigenvalues_mul_transpose_nonneg` | theorem | `posSemidef_mul_transpose` |
 | `eigenvalues_transpose_mul_nonneg` | theorem | `posSemidef_transpose_mul` |
 | `elimAIdx` | definition | `finSplit` |
@@ -783,8 +783,8 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `gammaOne_pos` | theorem | `gammaOne` |
 | `gammaTail` | definition | — |
 | `gammaTail_nonneg` | theorem | `gammaTail` |
-| `gaussianLaplace_residualGerm_eq_chamber` | theorem | `EigenvalueLawStatement`, `chamberJFull`, `residualGerm` |
-| `gaussianLaplace_residualGerm_eq_chamber_tall` | theorem | `EigenvalueLawStatement`, `chamberJFull`, `residualGerm` |
+| `gaussianLaplace_residualGerm_eq_chamber` | theorem | `chamberJFull`, `residualGerm` |
+| `gaussianLaplace_residualGerm_eq_chamber_tall` | theorem | `chamberJFull`, `residualGerm` |
 | `gaussianLaplace_residualGerm_eq_det` | theorem | `frobeniusSq`, `residualGerm` |
 | `gaussianLaplace_residualGerm_one` | theorem | `residualGerm`, `scalarJ` |
 | `gaussianLaplace_residualGerm_one_one_two` | theorem | `residualGerm`, `twoJ` |
@@ -832,11 +832,11 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `hasLocalVolumeOrder_of_gaussianLaplace` | theorem | `HasLocalVolumeOrder`, `laplaceScale` |
 | `hasLocalVolumeOrder_quadraticGerm` | theorem | `HasLocalVolumeOrder`, `quadraticGerm` |
 | `hasLocalVolumeOrder_quadraticGerm_add` | theorem | `HasLocalVolumeOrder`, `quadraticGerm` |
-| `hasLocalVolumeOrder_residualGerm` | theorem | `EigenvalueLawStatement`, `HasLocalVolumeOrder`, `chamberMinExponent`, `chamberResonanceCount`, `residualGerm` |
-| `hasLocalVolumeOrder_residualGerm_min` | theorem | `EigenvalueLawStatement`, `HasLocalVolumeOrder`, `chamberMinExponent`, `chamberResonanceCount`, `residualGerm` |
+| `hasLocalVolumeOrder_residualGerm` | theorem | `HasLocalVolumeOrder`, `chamberMinExponent`, `chamberResonanceCount`, `residualGerm` |
+| `hasLocalVolumeOrder_residualGerm_min` | theorem | `HasLocalVolumeOrder`, `chamberMinExponent`, `chamberResonanceCount`, `residualGerm` |
 | `hasLocalVolumeOrder_residualGerm_one` | theorem | `HasLocalVolumeOrder`, `residualGerm` |
 | `hasLocalVolumeOrder_residualGerm_one_one_two` | theorem | `HasLocalVolumeOrder`, `residualGerm` |
-| `hasLocalVolumeOrder_residualGerm_tall` | theorem | `EigenvalueLawStatement`, `HasLocalVolumeOrder`, `chamberMinExponent`, `chamberResonanceCount`, `residualGerm` |
+| `hasLocalVolumeOrder_residualGerm_tall` | theorem | `HasLocalVolumeOrder`, `chamberMinExponent`, `chamberResonanceCount`, `residualGerm` |
 | `hasLocalVolumeOrder_rrrLoss_canonical` | theorem | `HasLocalVolumeOrder`, `canonicalA`, `canonicalB`, `chartGerm`, `elimGauge`, `elimH`, `elimN`, `elimP`, `elimQ`, `matrixPairCoords`, `matrixPairEquiv`, `partialIdMatrix`, `rrrLoss` |
 | `hasLocalVolumeOrder_rrrLoss_coords` | theorem | `HasEliminationChartAt`, `HasLocalVolumeOrder`, `chartGerm`, `matrixPairCoords`, `matrixPairEquiv`, `rrrLoss` |
 | `hasLocalVolumeOrder_rrrLoss_of_canonical` | theorem | `HasLocalVolumeOrder`, `canonicalA`, `canonicalB`, `matrixPairCoords`, `matrixPairEquiv`, `partialIdMatrix`, `rrrLoss` |
@@ -969,6 +969,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `le_norm_add_sq` | theorem | — |
 | `le_span_of_basis_mem` | theorem | — |
 | `le_sublevelVolume_add` | theorem | `euclideanProdEquiv`, `sublevelVolume` |
+| `lintegral_eigenvalues_gram` | theorem | `chamberAbsVandermonde`, `isHermitian_gram` |
 | `lossGerm_coupling_at_zero` | theorem | — |
 | `lossGerm_eq_quadForm` | theorem | — |
 | `lt_card_filter_iff` | theorem | — |

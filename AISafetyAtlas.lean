@@ -21,6 +21,14 @@ public import AISafetyAtlas.Examples.Order.FinsetRefinement
 public import AISafetyAtlas.Compositional
 public import AISafetyAtlas.Compositional.AgentNetwork
 public import AISafetyAtlas.Control
+public import AISafetyAtlas.Control.AnswerBudget
+public import AISafetyAtlas.Examples.Control.AnswerBudget
+public import AISafetyAtlas.Control.AdaptiveQuestions
+public import AISafetyAtlas.Examples.Control.AdaptiveQuestions
+public import AISafetyAtlas.Control.AutonomyTime
+public import AISafetyAtlas.Examples.Control.AutonomyTime
+public import AISafetyAtlas.Control.ReviewBudget
+public import AISafetyAtlas.Examples.Control.ReviewBudget
 public import AISafetyAtlas.Control.OversightBudget
 public import AISafetyAtlas.Examples.Control.OversightBudget
 public import AISafetyAtlas.Examples.Control.RegulationCheck
@@ -31,6 +39,7 @@ public import AISafetyAtlas.Decision.EpisodicValue
 public import AISafetyAtlas.Decision.DiscountedValue
 public import AISafetyAtlas.Decision.Occupancy
 public import AISafetyAtlas.Decision.OccupancyHistory
+public import AISafetyAtlas.Decision.BoundsAndBudgets
 public import AISafetyAtlas.Examples.Wireheading.DelusionBox
 public import AISafetyAtlas.Examples.Wireheading.SelfMod
 public import AISafetyAtlas.Examples.Wireheading.ProgramPrior
@@ -50,6 +59,7 @@ public import AISafetyAtlas.Examples.Decision.Expect
 public import AISafetyAtlas.Examples.Decision.BoundedValue
 public import AISafetyAtlas.Examples.Decision.EpisodicValue
 public import AISafetyAtlas.Examples.Decision.Occupancy
+public import AISafetyAtlas.Examples.Decision.BoundsAndBudgets
 public import AISafetyAtlas.Explainability
 public import AISafetyAtlas.Fairness.RiskAssignment
 public import AISafetyAtlas.Fairness.Tradeoff
@@ -58,6 +68,24 @@ public import AISafetyAtlas.Goodhart.Regressional
 public import AISafetyAtlas.Examples.Goodhart.Regressional
 public import AISafetyAtlas.Goodhart.Overoptimization
 public import AISafetyAtlas.Examples.Goodhart.Overoptimization
+public import AISafetyAtlas.Goodhart.BestOfN
+public import AISafetyAtlas.Examples.Goodhart.BestOfN
+public import AISafetyAtlas.Goodhart.TestTimeScaling.Curve
+public import AISafetyAtlas.Goodhart.TestTimeScaling.Concave
+public import AISafetyAtlas.Goodhart.TestTimeScaling.Roc
+public import AISafetyAtlas.Goodhart.TestTimeScaling.Ties
+public import AISafetyAtlas.Goodhart.TestTimeScaling.Rejection
+public import AISafetyAtlas.Goodhart.TestTimeScaling.Realize
+public import AISafetyAtlas.Goodhart.TestTimeScaling.Extrapolate
+public import AISafetyAtlas.Goodhart.TestTimeScaling.Mixture
+public import AISafetyAtlas.Goodhart.TestTimeScaling.PiecewiseLinear
+public import AISafetyAtlas.Goodhart.TestTimeScaling.RewardLimit
+public import AISafetyAtlas.Goodhart.TestTimeScaling.AucRange
+public import AISafetyAtlas.Goodhart.TestTimeScaling.AucPopulation
+public import AISafetyAtlas.Goodhart.TestTimeScaling.FiniteLevels
+public import AISafetyAtlas.Goodhart.TestTimeScaling.SignChanges
+public import AISafetyAtlas.Examples.Goodhart.TestTimeScaling
+public import AISafetyAtlas.Examples.Goodhart.VerifierQuality
 public import AISafetyAtlas.Goodhart.Extremal
 public import AISafetyAtlas.Examples.Goodhart.Extremal
 public import AISafetyAtlas.Goodhart.RegulatoryTarget
@@ -120,6 +148,8 @@ public import AISafetyAtlas.InformationTheory.CountableDataProcessing
 public import AISafetyAtlas.InformationTheory.Determinism
 public import AISafetyAtlas.InformationTheory.Fano
 public import AISafetyAtlas.InformationTheory.MutualInfoKL
+public import AISafetyAtlas.InformationTheory.ValueOfInformation
+public import AISafetyAtlas.Examples.InformationTheory.ValueOfInformation
 public import AISafetyAtlas.Knowledge.Embedded
 public import AISafetyAtlas.Knowledge.Embedded.Composition
 public import AISafetyAtlas.Knowledge.Embedded.Finite
@@ -137,6 +167,12 @@ public import AISafetyAtlas.Knowledge.Access
 public import AISafetyAtlas.Logic
 public import AISafetyAtlas.Oversight.JointObservation
 public import AISafetyAtlas.Oversight.VarietyBound
+public import AISafetyAtlas.Oversight.ApprovalMonitors
+public import AISafetyAtlas.Examples.Oversight.ApprovalMonitors
+public import AISafetyAtlas.Oversight.CalibratedConservatism
+public import AISafetyAtlas.Examples.Oversight.CalibratedConservatism
+public import AISafetyAtlas.Oversight.StrategicAudits
+public import AISafetyAtlas.Examples.Oversight.StrategicAudits
 public import AISafetyAtlas.Oversight.VarietyCheck
 public import AISafetyAtlas.Preference
 public import AISafetyAtlas.Preference.Complexity
@@ -270,6 +306,10 @@ public import AISafetyAtlas.SocialChoice.Utility
 public import AISafetyAtlas.Examples.SocialChoice.Utility
 public import AISafetyAtlas.Verification
 public import AISafetyAtlas.Verification.AgentBehavior
+public import AISafetyAtlas.Verification.Abstention
+public import AISafetyAtlas.Examples.Verification.Abstention
+public import AISafetyAtlas.Verification.TheoryAbstention
+public import AISafetyAtlas.Examples.Verification.TheoryAbstention
 public import AISafetyAtlas.Verification.Containment
 public import AISafetyAtlas.Verification.Robot
 public import AISafetyAtlas.Verification.RobotRun
@@ -328,6 +368,17 @@ of them; import one directly when only its result is wanted.
 
 | Import | Domain |
 |---|---|
+| `AISafetyAtlas.Control.AnswerBudget` | What answers from outside can be worth: a channel multiplies the best expected gain by at most the sum over answers of the largest probability any goal gives that answer, for every prior over goals and every nonnegative gain. So `b` yes-or-no answers multiply it by at most `2 ^ b`, a blind channel by `1`, and private randomness does not help (Alvim et al. 2012, Theorem 5.1, beyond finite spaces) |
+| `AISafetyAtlas.Examples.Control.AnswerBudget` | One bit about which of two equally likely goals holds, wrong with probability `p`: the bound is attained at every `p` up to `1/2`, so a truthful bit doubles success from `1/2` to `1` and a fair coin buys nothing |
+| `AISafetyAtlas.Control.AdaptiveQuestions` | Questions chosen as the answers come in: `b` of them, each of `columnMass` at most `M`, multiply the best expected gain by at most `M ^ b`, and `n` answers of Shannon capacity `c` add at most `√(n * c / 2)` to a gain in `[0, 1]` |
+| `AISafetyAtlas.Examples.Control.AdaptiveQuestions` | Two adaptive truthful answers find one of four goals, which attains the factor `4`; one noisy bit shows the constant in `√(c / 2)` cannot be improved |
+| `AISafetyAtlas.Control.AutonomyTime` | How long a random buffer lasts: at least `E[X 0] / δ` steps on average when the surviving runs lose at most `δ` per step and the average size of a step is bounded, at most `(E[X 0] + c) / δ` when they lose at least `δ` and overshoot by at most `c`, and, for a buffer that starts at `b` and never rises above `b`, an early end by step `n` has probability at most `δ * n / b` |
+| `AISafetyAtlas.Examples.Control.AutonomyTime` | Gaussian losses of any variance; a sudden failure, which attains all three bounds; and growing survivors, for which the lower bound fails without a bound on the size of a step |
+| `AISafetyAtlas.Control.ReviewBudget` | How much review can pay for itself: when each answer carries at most `c` and costs `k`, an overseer that chooses its questions and when to stop as it goes gains at most `c / (8 * k)` after paying, and nothing once it buys `c / (2 * k ^ 2)` answers on average |
+| `AISafetyAtlas.Examples.Control.ReviewBudget` | Noisy answers about one bit: both constants are best possible, and asking again only after a "no" buys `3 / 2` answers on average |
+| `AISafetyAtlas.Decision.BoundsAndBudgets` | What a proved limit settles about paying for more work: work that costs at least the gap cannot pay; below that, a plain yes or no can be wrong by `min a⁻ b⁺`; no rule that reads only values and limits can time the exit; and no test before a yes-or-no choice is worth more than `d * u / (d + u)` |
+| `AISafetyAtlas.Examples.Decision.BoundsAndBudgets` | An error rate with a proved floor, ten rounds of work with no good moment to stop, and a test whose worth attains the bound |
+| `AISafetyAtlas.InformationTheory.ValueOfInformation` | What a reading is worth on top of what is already seen, for gains in `[0, 1]`: at most `√(I / 2)` with `I` the conditional mutual information of goal and reading. In particular for a monitor that also reads a model's reasoning |
 | `AISafetyAtlas.Control.RequisiteVariety` | Ashby's law: counting, logarithmic and entropy forms, and the sensor bound |
 | `AISafetyAtlas.Control.RegulationCheck` | The counting law decided on a finite table, with the agreement theorem behind `atlas-check`'s `regulation` kind. A `true` verdict witnesses that Ashby's column hypothesis is satisfiable at that table |
 | `AISafetyAtlas.Control.ChannelRate` | Ashby §9/12 and §9/15: channel capacity as an entropy rate, and the entropy of a length of Markov chain |
@@ -368,6 +419,19 @@ the result is not proved here.
 | `AISafetyAtlas.Examples.Goodhart.Regressional` | A fair coin flip for the goal and another for the noise, threshold `1/2`: selected mass `3/4`, expected gap `1/2` unconditionally against `2/3` conditionally, all exact. Also shows the cut set has to be proper -- at goal value `1` the state is selected whatever the noise does |
 | `AISafetyAtlas.Goodhart.Overoptimization` | Zhuang and Hadfield-Menell Theorem 1 at print's binders: a proxy utility built from a nonempty strict subset of the attributes, completely optimized along a feasible convergent path, leaves every attribute it omits at that attribute's lower bound. The core is wider -- an arbitrary attribute type and a maximizer in place of the sequence -- and two corollaries say what it costs: the limit is the pointwise least feasible state carrying its proxy attributes, so the proxy-goal gap there is maximal on its own level set |
 | `AISafetyAtlas.Examples.Goodhart.Overoptimization` | Two attributes on a unit budget, the first of them the proxy, optimized along `![1 - Real.exp (-t), Real.exp (-t)]`: the unmentioned attribute lands on its floor, the principal's utility falls from `2` to `1` and the proxy-goal gap rises from `-2` to `0`, exactly. Also the empty proxy attribute set, where every hypothesis but nonemptiness holds and the conclusion fails |
+| `AISafetyAtlas.Goodhart.BestOfN` | Best of `n` by a score that a share `δ` of the answers fools: the kept answer is right with probability `(1 - δ) ^ n - (1 - δ - P) ^ n`, which rises to a single peak and then falls to `0`. For any score, `n` draws multiply success by at most `n`, and a verdict by at most one over its false positive rate. Arbitrary probability space, arbitrary tie-breaking |
+| `AISafetyAtlas.Examples.Goodhart.BestOfN` | One answer in 100 is right and one in 1,000 fools the score: success is 1% at one draw, above 71% at its peak of 239 draws and below 37% at 1,000 |
+| `AISafetyAtlas.Goodhart.TestTimeScaling.Curve` | Best of `N` with an imperfect verifier, read off its ROC curve: accuracy as an integral, its limit in `N` -- `1`, or a ceiling set by the slope of the curve at `0` -- and the gain from the second sample. This and the next nine modules follow Dorner, Chen, Cruz and Yang, ICLR 2026 |
+| `AISafetyAtlas.Goodhart.TestTimeScaling.Concave` | Under a concave ROC curve another sample never lowers best-of-`N` accuracy |
+| `AISafetyAtlas.Goodhart.TestTimeScaling.Roc` | The ROC curve of a score, and the proof that best of `N` under that score has the accuracy `Curve` studies, for every score without atoms among the wrong answers |
+| `AISafetyAtlas.Goodhart.TestTimeScaling.Ties` | Scores with ties broken at random: a little noise leaves best of `N` unchanged and makes the ROC curve piecewise linear; without it the formula is wrong for a constant score |
+| `AISafetyAtlas.Goodhart.TestTimeScaling.Rejection` | Rejection sampling with a threshold: mean number of samples, accuracy, slope of accuracy in cost, ceiling, and at least the accuracy of best of `N` at the same mean cost when the curve is concave |
+| `AISafetyAtlas.Goodhart.TestTimeScaling.Realize` | Every right-continuous ROC curve is the curve of some randomized verifier of any given generator, with scores in `[0, 1]` that have a density |
+| `AISafetyAtlas.Goodhart.TestTimeScaling.Extrapolate` | Accuracy at small compute is compatible with accuracy `0` and with accuracy `1` at large compute, for rejection sampling exactly and for best of `N` up to any `ε` |
+| `AISafetyAtlas.Goodhart.TestTimeScaling.Mixture` | Best-of-`N` accuracy as an integral of the inverse curve |
+| `AISafetyAtlas.Goodhart.TestTimeScaling.PiecewiseLinear` | Concave polygons are the curves whose best-of-`N` failure is a mixture of powers `x ^ (N - 1)`, in both directions |
+| `AISafetyAtlas.Goodhart.TestTimeScaling.RewardLimit` | Reward minus `β` times the divergence from the base model has one optimum, the exponentially tilted law, which tends to rejection sampling as `β` goes to `0` |
+| `AISafetyAtlas.Examples.Goodhart.TestTimeScaling` | A model that is right half the time and a verifier with curve `min 1 (2 F)`: best of two is right with probability `5/8`, a threshold that costs two samples on average with `2/3`, and `2/3` is the ceiling of both. Two other verifiers of the same model look like it to within `1/100` at up to 100 samples and end at `0` and at `1` |
 | `AISafetyAtlas.Goodhart.Extremal` | Extremal Goodhart, both of Manheim and Garrabrant's sub-variants: selection above the proxy's bound on the region where the goal-proxy relationship was fitted lands only outside that region, and there the observations underdetermine the goal by any amount you name -- for every goal fitting the learned relationship, a second one fits equally well, agrees with it on the whole observed region and is off by a prescribed constant on the whole selection event. Print's Change in Regime model is transcribed as `regimeGoal` and shown to realise that underdetermination, with the extrapolation error equal to the difference of its two offsets. Atlas-original, like `AISafetyAtlas.Goodhart.Regressional`: the paper numbers no statement |
 | `AISafetyAtlas.Examples.Goodhart.Extremal` | Print's own two examples, exactly: the underfitted cubic `x + x ^ 3 / 10`, within `1/10` of the linear fit on `[-1, 1]` and off by `100` at the selected state `10`; and the wind-speed instrument reading `5` low above its design tolerance of `30`, right at a measured `20` and wrong by exactly `5` at a measured `40`. Both selection events are shown non-empty |
 | `AISafetyAtlas.Goodhart.RegulatoryTarget` | Bridge: a bright-line rule over a measured indicator. Because a bar sits above everything its evidence base exhibits, every certified system is one that evidence never covered, and there the fitted indicator-risk link permits the risk to be off by any amount named. Raising the bar moves the certified set further from the evidence, not closer. The positive half is stated first: inside the evidence base the indicator predicts risk to the tolerance it was fitted at |
@@ -391,9 +455,17 @@ below arrives with it.
 |---|---|
 | `AISafetyAtlas.Verification` | Behavioral verification core |
 | `AISafetyAtlas.Verification.AgentBehavior` | Downstream consumer of `Verification.rice` |
+| `AISafetyAtlas.Verification.Abstention` | A verifier that always stops and is never wrong says "don't know" on infinitely many agents of every behavior; one that may run forever is silent on infinitely many agents that do nothing. No list of exceptions repairs either |
+| `AISafetyAtlas.Verification.TheoryAbstention` | A system that always stops and is never wrong says "don't know" on infinitely many theorems of a consistent theory that extends the weak arithmetic `R₀`, and on infinitely many sentences that the theory refutes; the general form is for any two sets that no program separates |
 | `AISafetyAtlas.Verification.Containment` | Alfonseca et al. Theorem 1: no total decider for an arbitrary effect predicate |
 | `AISafetyAtlas.Verification.Robot` | Verification limits for reactive robot programs |
 | `AISafetyAtlas.Verification.FullAccess` | Bridge: two questions about one source at maximal access -- an extensional one no total verifier answers, and a syntactic one a verifier does. What Rice bounds is the behavioral half, and what fails is extensionality, not access |
+| `AISafetyAtlas.Oversight.ApprovalMonitors` | When monitors that can be fooled together can be combined: a safe and live rule exists exactly when no approve-fooled and reject-fooled set together contain every monitor; the safe and live rules are an explicit interval; and an exact criterion for when a weighted vote is one of them |
+| `AISafetyAtlas.Examples.Oversight.ApprovalMonitors` | Pools of three and four monitors, and the grid of four models on three sources, where a safe and live rule exists and no weighted vote is one |
+| `AISafetyAtlas.Oversight.CalibratedConservatism` | An agent made more cautious after losses keeps its average loss at a target against any sequence of states, also when losses are seen with error or late; and what the overseers must notice for this |
+| `AISafetyAtlas.Examples.Oversight.CalibratedConservatism` | A tempting harmful action, which shows that the transient term is needed, and three awkward feedback signals |
+| `AISafetyAtlas.Oversight.StrategicAudits` | Audits of agents that misreport when it pays: a plan that reacts to the reports can single out an outcome as good as any equilibrium of any fixed plan, and what an audit budget changes |
+| `AISafetyAtlas.Examples.Oversight.StrategicAudits` | A game with two types: no fixed plan is best, and two counterexamples about small budgets |
 | `AISafetyAtlas.Oversight.VarietyBound` | Bridge: seeing and doing are independent oversight capacities, proved in both directions. Not re-exported by `Oversight.JointObservation` |
 | `AISafetyAtlas.Oversight.VarietyCheck` | The executable side of that bridge, with its agreement theorem. Backs `atlas-check`'s `variety` kind |
 

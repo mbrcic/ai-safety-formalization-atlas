@@ -62,8 +62,8 @@ An *unconditional* exact asymptotic. The analytic work below is the two-sided *o
 every result there carries `O70ExactLocalPairsExist` — through `isO70RankTable_of_volumeOrder`
 for P1 and P2, and directly for P3, where it is what produces a point of the fiber to compare
 against. That hypothesis is a frontier and is not proved anywhere in the atlas.
-`EigenvalueLawStatement` is the other frontier, and it is a hypothesis of every result in the
-last three sections. Both remain assumed, so MAIS-O70 is not resolved here.
+So MAIS-O70 is not resolved here. The eigenvalue law of the Wishart ensemble, which the candidate
+also cites, is proved: `eigenvalueLaw`.
 -/
 
 namespace AISafetyAtlas.Conjectures.MAIS
@@ -240,19 +240,18 @@ candidate's `residualMinCost / 2` and `residualMultiplicity`, at `k = min h n` a
 `d = max h n`. On the wide shape `h ≤ n` those are `h` and `n`, so the rewrite is immediate. -/
 
 /-- **Theorem 8.1, in the candidate's table.** The local pair of `‖YX‖²_F` at the origin is
-`(½ minₜ c_t, #argmin)`, at every positive shape, conditional on `O70-EIGEN-LAW` and nothing
-else.
+`(½ minₜ c_t, #argmin)`, at every positive shape.
 
-No ordering between `h` and `n` is assumed: the wide case is the frontier read directly and the
-tall case is the frontier read at the transposed matrix, and both land at `k = min h n`,
+No ordering between `h` and `n` is assumed: the wide case is the eigenvalue law read directly and the
+tall case is the law read at the transposed matrix, and both land at `k = min h n`,
 `d = max h n`, which is where the candidate's table is indexed. -/
-public theorem hasLocalVolumeOrder_residualGerm_table (hEigen : EigenvalueLawStatement)
+public theorem hasLocalVolumeOrder_residualGerm_table
     (p n h : ℕ) (hp : 0 < p) (hn : 0 < n) (hh : 0 < h) :
     HasLocalVolumeOrder (residualGerm p n h) 0
       ((residualMinCost p n h : ℝ) / 2) (residualMultiplicity p n h) := by
   rw [← chamberMinExponent_eq_residualMinCost p n h,
     residualMultiplicity_eq_chamberResonanceCount_succ p n h]
-  exact hasLocalVolumeOrder_residualGerm_min hEigen p n h hp hn hh
+  exact hasLocalVolumeOrder_residualGerm_min p n h hp hn hh
 
 /-! ## The printed table at the canonical representative
 
@@ -296,8 +295,8 @@ the multiplicity is the number of residual minimisers — which is exactly `o70P
 
 The three positivity hypotheses are the nondegeneracy of the residual shape; the degenerate
 shapes have their own pair (`hasLocalVolumeOrder_chartGerm_residual_zero`) and a different
-printed value. `hEigen` is the Wishart frontier and the only hypothesis that is not arithmetic. -/
-public theorem hasLocalVolumeOrder_rrrLoss_canonical_table (hEigen : EigenvalueLawStatement)
+printed value. -/
+public theorem hasLocalVolumeOrder_rrrLoss_canonical_table
     {M N H r a b : ℕ} (hra : r ≤ a) (hrb : r ≤ b) (hab : a + b ≤ H + r)
     (haN : a ≤ N) (hbM : b ≤ M)
     (hp : 0 < M - b) (hn : 0 < N - a) (hh : 0 < H + r - a - b) :
@@ -306,7 +305,7 @@ public theorem hasLocalVolumeOrder_rrrLoss_canonical_table (hEigen : EigenvalueL
         ((matrixPairEquiv M N H).symm x).2)
       (matrixPairCoords (canonicalA N H a b r) (canonicalB M H b r))
       ((o70Lambda M N H r a b : ℚ) : ℝ) (o70Multiplicity M N H r a b) := by
-  have hres := hasLocalVolumeOrder_residualGerm_table hEigen (M - b) (N - a) (H + r - a - b)
+  have hres := hasLocalVolumeOrder_residualGerm_table (M - b) (N - a) (H + r - a - b)
     hp hn hh
   have hlamR : (0 : ℝ) < (residualMinCost (M - b) (N - a) (H + r - a - b) : ℝ) / 2 := by
     have := residualMinCost_pos (p := M - b) (n := N - a) (h := H + r - a - b) hp hn hh
@@ -414,7 +413,7 @@ positivity of `M`, `N` and `H` is spent: `elimQ = a(M − b) + bN` vanishes only
 which forces `r = 0` and residual shape `(M, N, H)`, and that shape is degenerate only if one of
 `M`, `N`, `H` is zero. So an empty transverse block and an empty residual block never occur
 together, and the degenerate branch always has a nonempty transverse block to fall back on. -/
-public theorem hasLocalVolumeOrder_rrrLoss_canonical_table_all (hEigen : EigenvalueLawStatement)
+public theorem hasLocalVolumeOrder_rrrLoss_canonical_table_all
     {M N H r a b : ℕ} (hM : 0 < M) (hN : 0 < N) (hH : 0 < H) (hra : r ≤ a) (hrb : r ≤ b)
     (hab : a + b ≤ H + r) (haN : a ≤ N) (hbM : b ≤ M) :
     HasLocalVolumeOrder
@@ -455,7 +454,7 @@ public theorem hasLocalVolumeOrder_rrrLoss_canonical_table_all (hEigen : Eigenva
     exact hloss
   · simp only [not_or] at hdeg
     obtain ⟨hp, hn, hh⟩ := hdeg
-    exact hasLocalVolumeOrder_rrrLoss_canonical_table hEigen hra hrb hab haN hbM
+    exact hasLocalVolumeOrder_rrrLoss_canonical_table hra hrb hab haN hbM
       (Nat.pos_of_ne_zero hp) (Nat.pos_of_ne_zero hn) (Nat.pos_of_ne_zero hh)
 
 /-! ## The order-level table
@@ -468,7 +467,7 @@ own quantifier.
 -/
 
 /-- **Gate BΘ.** The candidate's table is the local volume order of the reduced-rank loss at
-every factorization of every truth matrix, under the Wishart frontier and nothing else.
+every factorization of every truth matrix.
 
 The chain is print's section 10 in order: step 1 is the orbit reduction
 (`hasLocalVolumeOrder_rrrLoss_of_canonical`), which normalises the truth matrix at the same time
@@ -478,7 +477,7 @@ because the action preserves the product; steps 2 to 6 are the chart and the blo
 This is the two-sided *order* relation, not print's exact asymptotic. Upgrading it to
 `IsO70RankTable` is `isO70RankTable_of_volumeOrder` and needs `O70ExactLocalPairsExist`, which
 remains a frontier. -/
-public theorem isO70VolumeOrderTable_o70Pair (hEigen : EigenvalueLawStatement) :
+public theorem isO70VolumeOrderTable_o70Pair :
     IsO70VolumeOrderTable o70Pair := by
   intro M N H hM hN hH C A B hC
   have hra : C.rank ≤ A.rank := by rw [← hC]; exact Matrix.rank_mul_le_right B A
@@ -489,21 +488,21 @@ public theorem isO70VolumeOrderTable_o70Pair (hEigen : EigenvalueLawStatement) :
     simpa using Matrix.rank_le_card_width A
   have hbM : B.rank ≤ M := by
     simpa using Matrix.rank_le_card_height B
-  have hcan := hasLocalVolumeOrder_rrrLoss_canonical_table_all hEigen hM hN hH hra hrb hab haN hbM
+  have hcan := hasLocalVolumeOrder_rrrLoss_canonical_table_all hM hN hH hra hrb hab haN hbM
   exact hasLocalVolumeOrder_rrrLoss_of_canonical hC hra hrb hab hcan
 
-/-- **P2 under both frontiers.** The order table upgrades to print's exact table as soon as
+/-- **P2, if exact local pairs exist.** The order table upgrades to print's exact table as soon as
 exact local pairs are known to exist — the value-free hypothesis `O70ExactLocalPairsExist`, which
 assumes nothing about *what* the pair is. -/
-public theorem isO70RankTable_o70Pair (hEigen : EigenvalueLawStatement)
+public theorem isO70RankTable_o70Pair
     (hex : O70ExactLocalPairsExist) : IsO70RankTable o70Pair :=
-  isO70RankTable_of_volumeOrder o70Pair hex (isO70VolumeOrderTable_o70Pair hEigen)
+  isO70RankTable_of_volumeOrder o70Pair hex (isO70VolumeOrderTable_o70Pair)
 
-/-- **P1 under both frontiers.** The local pair depends only on the three ranks, witnessed by the
+/-- **P1, if exact local pairs exist.** The local pair depends only on the three ranks, witnessed by the
 printed table rather than by an anonymous existential. -/
-public theorem o70DependsOnRanksOnly_of_frontiers (hEigen : EigenvalueLawStatement)
+public theorem o70DependsOnRanksOnly_of_frontiers
     (hex : O70ExactLocalPairsExist) : O70DependsOnRanksOnly :=
-  ⟨o70Pair, isO70RankTable_o70Pair hEigen hex⟩
+  ⟨o70Pair, isO70RankTable_o70Pair hex⟩
 
 /-! ## P3 at the germs
 
@@ -512,13 +511,12 @@ construction. This characterises it against the actual germs, which is print's c
 on which the local coefficient attains its minimum over the zero fiber.
 -/
 
-/-- **P3 under both frontiers, at the germs.** A stratum lies in the candidate's minimiser set
+/-- **P3, if exact local pairs exist, at the germs.** A stratum lies in the candidate's minimiser set
 exactly when the actual local coefficient there is a lower bound for the local coefficient
 everywhere on the zero fiber of the same truth matrix.
 
-The two frontiers enter for different reasons. `hEigen` identifies the actual local coefficient
-with the table, through `isO70VolumeOrderTable_o70Pair` and `exactLocalPair_eq_volumeOrder`. `hex`
-is used only in the `←` direction, to produce an actual point of the fiber at the stratum where
+The actual local coefficient is the table's, by `isO70VolumeOrderTable_o70Pair` and
+`exactLocalPair_eq_volumeOrder`, with nothing assumed. `hex` is used only in the `←` direction, to produce an actual point of the fiber at the stratum where
 the printed value is attained; without it the minimality hypothesis would have nothing to compare
 against and the direction would fail.
 
@@ -530,8 +528,7 @@ need.
 The arithmetic is `o70_fiber_minimum_correct`, which is unconditional.
 `exists_factorization_of_feasible` is what turns the attaining stratum from an arithmetic tuple
 into an actual pair of matrices. -/
-public theorem isO70MinimizerCharacterization_o70Minimizers
-    (hEigen : EigenvalueLawStatement) (hex : O70ExactLocalPairsExist) :
+public theorem isO70MinimizerCharacterization_o70Minimizers (hex : O70ExactLocalPairsExist) :
     IsO70MinimizerCharacterization o70Minimizers := by
   intro M N H hM hN hH C A B hC lam m hpair
   have hadm : AdmissibleRankData M N H C.rank A.rank B.rank := by
@@ -539,7 +536,7 @@ public theorem isO70MinimizerCharacterization_o70Minimizers
     rwa [hC] at h
   have hlam : lam = ((o70Lambda M N H C.rank A.rank B.rank : ℚ) : ℝ) :=
     (exactLocalPair_eq_volumeOrder hpair
-      (isO70VolumeOrderTable_o70Pair hEigen M N H hM hN hH C A B hC)).1
+      (isO70VolumeOrderTable_o70Pair M N H hM hN hH C A B hC)).1
   obtain ⟨hlb, a, b, habm, hattain⟩ :=
     o70_fiber_minimum_correct M N H C.rank hM hN hH hadm.2.2.2.1
   simp only [o70Pair] at hlb hattain
@@ -550,7 +547,7 @@ public theorem isO70MinimizerCharacterization_o70Minimizers
       rwa [hC'] at h
     have hlam' : lam' = ((o70Lambda M N H C.rank A'.rank B'.rank : ℚ) : ℝ) :=
       (exactLocalPair_eq_volumeOrder hpair'
-        (isO70VolumeOrderTable_o70Pair hEigen M N H hM hN hH C A' B' hC')).1
+        (isO70VolumeOrderTable_o70Pair M N H hM hN hH C A' B' hC')).1
     simp only [o70Minimizers, Set.mem_ofPred_eq, O70RankStratum.Admissible] at hmem
     rw [hlam, hlam', hmem.2]
     exact_mod_cast hlb A'.rank B'.rank hadm'
@@ -561,7 +558,7 @@ public theorem isO70MinimizerCharacterization_o70Minimizers
     obtain ⟨lam', m', hpair'⟩ := hex M N H hM hN hH C A' B' hC'
     have hlam' : lam' = ((o70Lambda M N H C.rank A'.rank B'.rank : ℚ) : ℝ) :=
       (exactLocalPair_eq_volumeOrder hpair'
-        (isO70VolumeOrderTable_o70Pair hEigen M N H hM hN hH C A' B' hC')).1
+        (isO70VolumeOrderTable_o70Pair M N H hM hN hH C A' B' hC')).1
     have hle := hmin A' B' hC' lam' m' hpair'
     rw [hlam, hlam', hA', hB'] at hle
     rw [← hattain]
@@ -574,21 +571,19 @@ volume form is equivalent. Everything above is about the volume form. `O70ZetaPo
 that substitution and does not prove it; this is what it buys.
 -/
 
-/-- **The candidate's table is the zeta pair too, under three hypotheses.** `isO70RankTable_o70Pair`
+/-- **The candidate's table is the zeta pair too, under two hypotheses.** `isO70RankTable_o70Pair`
 gives the volume pair; the bridge carries it to print's threshold and pole order.
 
-The three binders are not the same kind of debt. `EigenvalueLawStatement` (Muirhead 3.2.1/3.2.17
-after James 1954) and `O70ExactLocalPairsExist` (the candidate's own section 13 names it as the
-single non-elementary citation in the derivation) are results the *candidate* cites, so assuming
-them leaves its derivation inside the cone. `O70ZetaPoleBridge` is a gap between the atlas and the
+The two binders are not the same kind of debt. `O70ExactLocalPairsExist` (the candidate's own
+section 13 names it as the single non-elementary citation in the derivation) is a result the
+*candidate* cites, so assuming it leaves its derivation inside the cone. `O70ZetaPoleBridge` is a gap between the atlas and the
 *problem statement's* own primary definition — print asserts it, citing `[lau2023]`, and the
 candidate's Lemma 6.1(ii) reaches only `C^∞` compactly supported weights, not print's sharp ball.
 
 The neutral branch, on which the bridge would be false rather than unproved, is unreachable here:
 `not_eventually_rrrLossCoords_eq_zero_of_pos` is unconditional and needs no factorization
 hypothesis, and the bridge's own quantifiers already carry the positivity that invokes it. -/
-public theorem hasZetaPoleOrder_o70Pair (hbridge : O70ZetaPoleBridge)
-    (hEigen : EigenvalueLawStatement) (hex : O70ExactLocalPairsExist)
+public theorem hasZetaPoleOrder_o70Pair (hbridge : O70ZetaPoleBridge) (hex : O70ExactLocalPairsExist)
     (M N H : ℕ) (hM : 0 < M) (hN : 0 < N) (hH : 0 < H)
     (C : Matrix (Fin M) (Fin N) ℝ) (A : Matrix (Fin H) (Fin N) ℝ)
     (B : Matrix (Fin M) (Fin H) ℝ) (hC : B * A = C) :
@@ -596,7 +591,7 @@ public theorem hasZetaPoleOrder_o70Pair (hbridge : O70ZetaPoleBridge)
       (((o70Pair M N H C.rank A.rank B.rank).1 : ℚ) : ℝ)
       (o70Pair M N H C.rank A.rank B.rank).2 :=
   hbridge M N H hM hN hH C A B hC _ _
-    (isO70RankTable_o70Pair hEigen hex M N H hM hN hH C A B hC)
+    (isO70RankTable_o70Pair hex M N H hM hN hH C A B hC)
 
 /-- **The O70 germ is real-analytic.** Print's `def:local` takes the local pair of a nonnegative
 *real-analytic* `K`. `rrrLoss_nonneg` supplies the first adjective and this the second, so the
