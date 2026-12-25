@@ -337,7 +337,7 @@ def tree_at(ref: str) -> dict[str, str]:
 
 def working_tree() -> dict[str, str]:
     return {
-        str(path.relative_to(ROOT)): path.read_text(encoding="utf-8")
+        path.relative_to(ROOT).as_posix(): path.read_text(encoding="utf-8")
         for path in sorted((ROOT / SOURCES).rglob("*.lean"))
     }
 
