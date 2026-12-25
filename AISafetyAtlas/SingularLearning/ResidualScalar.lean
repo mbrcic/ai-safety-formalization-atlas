@@ -3,7 +3,7 @@ module
 public import AISafetyAtlas.SingularLearning.ResidualLaplace
 
 /-!
-# The scalar residual germ, unconditionally
+# The scalar residual germ, by hand
 
 `ResidualLaplace.lean` reduces the Gaussian-weighted Laplace transform of `residualGerm p n h`
 to an integral over `X` alone, and that reduction — `gaussianLaplace_residualGerm_eq_det` — is
@@ -17,16 +17,16 @@ number, the determinant is `1 + T x²`, and the integral is
 
 which this module sandwiches between two multiples of `T^{-1/2} log T` by an elementary split at
 `|x| = T^{-1/2}`. Feeding those bounds to `hasLocalVolumeOrder_of_gaussianLaplace`, itself
-frontier-free, gives the local pair of `x²y²` with **no hypothesis at all**.
+free of the law, gives the local pair of `x²y²` without it.
 
 ## Why this shape and not another
 
 `residualGerm 1 1 1` is `‖YX‖²_F` at `1×1`, that is `x²y²`. It is the smallest germ in the
 family whose multiplicity is `2` rather than `1`, and it is the verification plan's V2b: the
 anti-vacuity witness that shows `HasLocalVolumeOrder` is inhabited somewhere *singular*, not
-only at the regular quadratic of `hasExactLocalPair_quadraticGerm`. Proved under
-`EigenvalueLawStatement` it could not serve that purpose, because a witness standing behind a
-hypothesis with no known inhabitant is not a witness.
+only at the regular quadratic of `hasExactLocalPair_quadraticGerm`. It is also a
+check on the general table, `hasLocalVolumeOrder_residualGerm_table`, which reaches the same pair
+through the eigenvalue law.
 
 ## The estimate
 
@@ -446,11 +446,8 @@ hypothesis**: `hasLocalVolumeOrder_of_gaussianLaplace` is frontier-free,
 `gaussianLaplace_residualGerm_eq_det` is frontier-free, and the remaining one-dimensional
 estimate is the elementary split above.
 
-This is the verification plan's V2b. It matters that it is unconditional: the point of an
-anti-vacuity witness is to show the relation is inhabited at a *singular* germ, and a witness
-proved under `EigenvalueLawStatement` — a hypothesis with no known inhabitant — could not show
-that. `hasExactLocalPair_quadraticGerm` covers the regular case, multiplicity one; this is the
-first singular one. -/
+This is the verification plan's V2b: it shows that the relation is inhabited at a *singular* germ.
+`hasExactLocalPair_quadraticGerm` covers the regular case, multiplicity one. -/
 public theorem hasLocalVolumeOrder_residualGerm_one :
     HasLocalVolumeOrder (residualGerm 1 1 1) 0 (1 / 2) 2 := by
   have hπ : 0 < Real.sqrt Real.pi := Real.sqrt_pos.mpr Real.pi_pos

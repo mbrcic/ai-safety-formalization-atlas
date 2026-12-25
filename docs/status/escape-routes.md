@@ -5,7 +5,7 @@ Every obstruction in this ledger rules something out. This page records, for the
 rows where anyone has decided it, **what you weaken to get out from under it** —
 and how much of that weakening the atlas actually establishes.
 
-Coverage: **12 routes** across **6 rows**, out of **144** results. **5** FORMALIZED, **2** STATED, **5** NAMED_ONLY.
+Coverage: **12 routes** across **6 rows**, out of **159** results. **5** FORMALIZED, **2** STATED, **5** NAMED_ONLY.
 
 **A row with no route here is not a claim that its result is inescapable.** It is
 a claim that nobody has decided the routes, exactly as an untyped row in

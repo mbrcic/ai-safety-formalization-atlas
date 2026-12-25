@@ -211,8 +211,9 @@ def read_lean_header(path: Path, chunk: int = 16384) -> str:
         head = handle.read(chunk)
         if len(head) < chunk:
             return head
-    header = lean_import_header(head)
-    if len(header) < len(head):
+    # The chunk can end inside a line. Only whole lines say whether the header is over.
+    whole_lines = head[: head.rfind("\n") + 1].rstrip()
+    if len(lean_import_header(whole_lines)) < len(whole_lines):
         return head
     return path.read_text(encoding="utf-8")
 

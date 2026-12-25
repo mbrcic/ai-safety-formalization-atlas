@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-13T08:07:39Z",
-  "source_fingerprint": "d44f8e3b3be1035d1c9b7a0fdaf8747a280adee6dc7d5358f44a23131925b3e2",
+  "generated_at": "2026-12-25T13:43:11Z",
+  "source_fingerprint": "3d5ba4e9861b89f059b99eb4d572ab2a9aba5b781d8dffca8dfe85380c47bd8a",
   "records": {
     "abramsky-zvesper-2010-lawvere-bk": {
       "input_fingerprint": "dfa19ffb17522e5ff53096980965c9725b79a002377731944c4a462de5900ec8",
@@ -63,6 +63,201 @@
         "outcome": "RIGHTS_RECORDED",
         "details": "Per-paper license link on the arXiv abstract page.",
         "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "related_dois": [],
+      "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
+    },
+    "alladin-etal-2026-more-sampling-hurt": {
+      "input_fingerprint": "31b468bf49ae216839a2e6bf8ccd4f0127ebfbe3846f1296f28b273992ab9a29",
+      "provider": "html",
+      "lookup_status": "OK",
+      "checked_url": "https://zenodo.org/records/24727509",
+      "checked_on": "2026-12-24T19:03:17Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "doi:10.5281/zenodo.24727509",
+          "source_value": "doi:10.5281/zenodo.24727509",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "When Does More Sampling Hurt? The Shape of Best-of-N Accuracy under an Imperfect Verifier,",
+          "source_value": "When Does More Sampling Hurt? The Shape of Best-of-N Accuracy under an Imperfect Verifier",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "M. A. Alladin, S. D. Bharata and N. Rajput",
+          "source_value": "Alladin, Muttaqi Ahmad; Bharata, Sai Dhanush; Rajput, Nalin",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "version 2, preprint, Zenodo, 2026",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://doi.org/10.5281/zenodo.24727509",
+          "source_value": "https://zenodo.org/records/24727509",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Explicit license link on source page (Creative Commons Attribution 4.0 International).",
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": "Crossref returned HTTP 404; checked the source locator instead."
+    },
+    "alvim-etal-2012-g-leakage": {
+      "input_fingerprint": "2ee256f3744002ffabb4a2075dda8d5427a8a1a6664e0cfebb022c5b379f4b43",
+      "provider": "crossref",
+      "lookup_status": "OK",
+      "checked_url": "https://api.crossref.org/v1/works/10.1109%2Fcsf.2012.26",
+      "checked_on": "2026-12-24T19:03:17Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "doi:10.1109/csf.2012.26",
+          "source_value": "doi:10.1109/csf.2012.26",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Measuring Information Leakage Using Generalized Gain Functions,",
+          "source_value": "Measuring Information Leakage Using Generalized Gain Functions",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "M. S. Alvim, K. Chatzikokolakis, C. Palamidessi and G. Smith",
+          "source_value": "M'rio S. Alvim; Kostas Chatzikokolakis; Catuscia Palamidessi; Geoffrey Smith",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2012",
+          "source_value": "2012-6",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "in 2012 IEEE 25th Computer Security Foundations Symposium, pp. 265–279, 2012",
+          "source_value": "2012 IEEE 25th Computer Security Foundations Symposium",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "265–279",
+          "source_value": "265-279",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://doi.org/10.1109/CSF.2012.26",
+          "source_value": "https://doi.org/10.1109/CSF.2012.26",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "NO_EXPLICIT_RIGHTS",
+        "details": "Crossref returned no explicit license or rights metadata.",
+        "url": ""
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
+    "anwar-etal-2026-cot-monitorability": {
+      "input_fingerprint": "492ba27606a82be9ebabca5de579c7440b39e59923c582508122f8f709ad64e8",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2602.18297",
+      "checked_on": "2026-12-25T00:25:35Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2602.18297",
+          "source_value": "arxiv:2602.18297",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Analyzing and Improving Chain-of-Thought Monitorability Through Information Theory,",
+          "source_value": "Analyzing and Improving Chain-of-Thought Monitorability Through Information Theory",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "U. Anwar, T. Bakker, D. Kianfar, C. Pinneri and C. Louizos",
+          "source_value": "Usman Anwar; Tim Bakker; Dana Kianfar; Cristina Pinneri; Christos Louizos",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2026-02-20T15:50:30Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2602.18297",
+          "source_value": "https://arxiv.org/abs/2602.18297",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
       },
       "related_dois": [],
       "status": "NO_AUTOMATED_FOLLOWUP",
@@ -992,6 +1187,136 @@
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
+    "azevedo-2026-minimal-oversight": {
+      "input_fingerprint": "640933f6605549030b0e91e8c9734736961c31ad4fe5b0f18addcea10c819074",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2606.15563",
+      "checked_on": "2026-12-25T00:47:04Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2606.15563",
+          "source_value": "arxiv:2606.15563",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Minimal Oversight: Uncertainty-Aware Governance for Delegated AI Systems,",
+          "source_value": "Minimal Oversight: Uncertainty-Aware Governance for Delegated AI Systems",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "C. Azevedo",
+          "source_value": "Carlos R. B. Azevedo",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2026-06-04T22:29:45Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2606.15563",
+          "source_value": "https://arxiv.org/abs/2606.15563",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
+    "baldan-etal-2021-rice-abstract": {
+      "input_fingerprint": "7a12960e2d05bedd8adbff10d128f80bf3ceb66874ff7df82322fe1cdf9dbbfb",
+      "provider": "html",
+      "lookup_status": "OK",
+      "checked_url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2021.117",
+      "checked_on": "2026-12-25T00:25:36Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "doi:10.4230/lipics.icalp.2021.117",
+          "source_value": "doi:10.4230/lipics.icalp.2021.117",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "A Rice's Theorem for Abstract Semantics,",
+          "source_value": "A Rice’s Theorem for Abstract Semantics",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "P. Baldan, F. Ranzato and L. Zhang",
+          "source_value": "Baldan, Paolo; Ranzato, Francesco; Zhang, Linpeng",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2021",
+          "source_value": "2021",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "in 48th International Colloquium on Automata, Languages, and Programming (ICALP 2021), LIPIcs vol. 198, article 117, 2021",
+          "source_value": "48th International Colloquium on Automata, Languages, and Programming (ICALP 2021)",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "vol. 198",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "117:1–117:19",
+          "outcome": "MISSING_IN_CATALOGUE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://doi.org/10.4230/LIPIcs.ICALP.2021.117",
+          "source_value": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2021.117",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": "Crossref returned HTTP 404; checked the source locator instead."
+    },
     "brandenburger-keisler-2006": {
       "input_fingerprint": "474d207385053a7d0d45b32e0c05e7ced432825b3a2ac9062ba47a1efafd44ed",
       "provider": "crossref",
@@ -1607,6 +1932,136 @@
         "outcome": "RIGHTS_RECORDED",
         "details": "Explicit license link on source page (LICENSE).",
         "url": "https://github.com/danlyng/Econlib/blob/main/LICENSE"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
+    "das-yu-zhang-2026-audits": {
+      "input_fingerprint": "137d129f3d9da8f8b9bd752bcdc3e6a94ec2ccd947c6d4c3cc4e40dcd41c41c5",
+      "provider": "crossref",
+      "lookup_status": "OK",
+      "checked_url": "https://api.crossref.org/v1/works/10.1609%2Faaai.v40i20.38722",
+      "checked_on": "2026-12-25T12:21:03Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "doi:10.1609/aaai.v40i20.38722",
+          "source_value": "doi:10.1609/aaai.v40i20.38722",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Optimally auditing adversarial agents,",
+          "source_value": "Optimally Auditing Adversarial Agents",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "S. Das, F.-Y. Yu, and Y. Zhang",
+          "source_value": "Sanmay Das; Fang-Yi Yu; Yuang Zhang",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2026-3-14",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_value": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "vol. 40, no. 20",
+          "source_value": "vol. 40, no. 20",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "16787–16794",
+          "source_value": "16787-16794",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://doi.org/10.1609/aaai.v40i20.38722",
+          "source_value": "https://doi.org/10.1609/aaai.v40i20.38722",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "NO_EXPLICIT_RIGHTS",
+        "details": "Crossref returned no explicit license or rights metadata.",
+        "url": ""
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
+    "dorner-etal-2026-roc-n-reroll": {
+      "input_fingerprint": "3b5a3b8f363f745a3cc448fc1717d7d1933a42302881dde9df91ccc84df61e9a",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2507.12399v3",
+      "checked_on": "2026-12-24T19:03:18Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2507.12399v3",
+          "source_value": "arxiv:2507.12399v3",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "ROC-n-reroll: How verifier imperfection affects test-time scaling,",
+          "source_value": "ROC-n-reroll: How verifier imperfection affects test-time scaling",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "F. E. Dorner, Y. Chen, A. F. Cruz and F. Yang",
+          "source_value": "Florian E. Dorner; Yatong Chen; André F. Cruz; Fanny Yang",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2026-08-17T15:56:15Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "in International Conference on Learning Representations (ICLR), 2026",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2507.12399v3",
+          "source_value": "https://arxiv.org/abs/2507.12399v3",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
@@ -2233,6 +2688,71 @@
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
+    "imamura-2026-abstention": {
+      "input_fingerprint": "c3a1372fde422a543c6a257496721ee99ef58875f90f37be071e2446da7819b9",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2604.28067",
+      "checked_on": "2026-12-25T12:57:33Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2604.28067",
+          "source_value": "arxiv:2604.28067",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Hallucination, Abstention, and Computable Inseparability,",
+          "source_value": "Hallucination, abstention, and computable inseparability",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "T. Imamura",
+          "source_value": "Takuma Imamura",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2026-04-30T16:16:30Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2604.28067",
+          "source_value": "https://arxiv.org/abs/2604.28067",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "related_dois": [],
+      "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
+    },
     "jones-sergot-1996-institutionalised-power": {
       "input_fingerprint": "e9134b7dd8110348bf01afa3416cf8d3380b19c42b70af1f2d38e9bae0be4131",
       "provider": "crossref",
@@ -2435,6 +2955,150 @@
       "status": "NO_AUTOMATED_FOLLOWUP",
       "notes": ""
     },
+    "klebanov-2024-graph-convex-hull": {
+      "input_fingerprint": "050896fad265a57a66cd30bf15583425cd06b4c1a4de4af2a8fc1aa1b06c13a2",
+      "provider": "crossref",
+      "lookup_status": "OK",
+      "checked_url": "https://api.crossref.org/v1/works/10.1112%2Fblms.13116",
+      "checked_on": "2026-12-25T11:41:49Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "doi:10.1112/blms.13116",
+          "source_value": "doi:10.1112/blms.13116",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Graph convex hull bounds as generalized Jensen inequalities,",
+          "source_value": "Graph convex hull bounds as generalized Jensen inequalities",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "I. Klebanov",
+          "source_value": "Ilja Klebanov",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2024",
+          "source_value": "2024-10",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "Bulletin of the London Mathematical Society",
+          "source_value": "Bulletin of the London Mathematical Society",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "vol. 56, no. 10",
+          "source_value": "vol. 56, no. 10",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "3061–3074",
+          "source_value": "3061-3074",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://doi.org/10.1112/blms.13116",
+          "source_value": "https://doi.org/10.1112/blms.13116",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Crossref rights metadata (vor)",
+        "url": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "entries": [
+          {
+            "url": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+            "content_version": "vor",
+            "start": "2024-07-05T00:00:00Z"
+          }
+        ]
+      },
+      "related_dois": [],
+      "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
+    },
+    "kotzing-krejca-2018-additive-drift": {
+      "input_fingerprint": "24d3e9709d50827dc664980afeab57a11c73cd72969a0cff1c544c8757c6f214",
+      "provider": "crossref",
+      "lookup_status": "OK",
+      "checked_url": "https://api.crossref.org/v1/works/10.1007%2F978-3-319-99259-4_8",
+      "checked_on": "2026-12-25T00:47:05Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "doi:10.1007/978-3-319-99259-4_8",
+          "source_value": "doi:10.1007/978-3-319-99259-4_8",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "First-Hitting Times Under Additive Drift,",
+          "source_value": "First-Hitting Times Under Additive Drift",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "T. Kötzing and M. S. Krejca",
+          "source_value": "Timo Kötzing; Martin S. Krejca",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2018",
+          "source_value": "2018",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "in Parallel Problem Solving from Nature – PPSN XV, LNCS vol. 11102, pp. 92–104, 2018",
+          "source_value": "Lecture Notes in Computer Science",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "vol. 11102",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "92–104",
+          "source_value": "92-104",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://doi.org/10.1007/978-3-319-99259-4_8",
+          "source_value": "https://doi.org/10.1007/978-3-319-99259-4_8",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Crossref rights metadata (unspecified)",
+        "url": "http://www.springer.com/tdm",
+        "entries": [
+          {
+            "url": "http://www.springer.com/tdm",
+            "content_version": "unspecified",
+            "start": "2018-01-01T00:00:00Z"
+          }
+        ]
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
     "lawvere-1969-diagonal-ccc": {
       "input_fingerprint": "adb4425ec9489005d5a04127fe9d0361e4b53ca5bb8ab7218254c775e6b2d023",
       "provider": "crossref",
@@ -2506,6 +3170,71 @@
       "related_dois": [],
       "status": "NEEDS_HUMAN",
       "notes": ""
+    },
+    "li-2026-exact-price-imperfect-verifier": {
+      "input_fingerprint": "c5e36169668648e449a0c8c05af682cb2569383f75c5a86fb6e5a30379405e6d",
+      "provider": "html",
+      "lookup_status": "OK",
+      "checked_url": "https://zenodo.org/records/24693576",
+      "checked_on": "2026-12-24T19:03:19Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "doi:10.5281/zenodo.24693576",
+          "source_value": "doi:10.5281/zenodo.24693576",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "The Exact Price of an Imperfect Verifier,",
+          "source_value": "The Exact Price of an Imperfect Verifier",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "C. Li",
+          "source_value": "Li, Chengrui",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "version 2, preprint, Zenodo, 2026",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://doi.org/10.5281/zenodo.24693576",
+          "source_value": "https://zenodo.org/records/24693576",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Explicit license link on source page (Creative Commons Attribution 4.0 International).",
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": "Crossref returned HTTP 404; checked the source locator instead."
     },
     "lin-wonham-1988-observability": {
       "input_fingerprint": "1b4dd55becd8da76508cd8cc531d25bd692ac6a1c82f2d83363bd94f365c2380",
@@ -3812,6 +4541,218 @@
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
+    "manski-2008-partial-innovation": {
+      "input_fingerprint": "0b271f07a1905bdbe4cef66df9763f8c69de2ee64a49ef3406970ca1574ff098",
+      "provider": "crossref",
+      "lookup_status": "OK",
+      "checked_url": "https://api.crossref.org/v1/works/10.1920%2Fwp.cem.2008.1008",
+      "checked_on": "2026-12-25T11:41:50Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "doi:10.1920/wp.cem.2008.1008",
+          "source_value": "doi:10.1920/wp.cem.2008.1008",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Adaptive partial policy innovation: coping with ambiguity through diversification,",
+          "source_value": "Adaptive partial policy innovation: coping with ambiguity through diversification",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "C. F. Manski",
+          "source_value": "Charles F. Manski",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2008",
+          "source_value": "2008-4-22",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "cemmap working paper CWP10/08, Institute for Fiscal Studies, 2008",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://doi.org/10.1920/wp.cem.2008.1008",
+          "source_value": "https://doi.org/10.1920/wp.cem.2008.1008",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "NO_EXPLICIT_RIGHTS",
+        "details": "Crossref returned no explicit license or rights metadata.",
+        "url": ""
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
+    "mestel-2019-interactive-leakage": {
+      "input_fingerprint": "213c6aaa52e113fe9118eee6606e8738f4cd429ac7f380e9499ebb231bebe916",
+      "provider": "crossref",
+      "lookup_status": "OK",
+      "checked_url": "https://api.crossref.org/v1/works/10.1109%2Fcsf.2019.00035",
+      "checked_on": "2026-12-25T00:25:36Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "doi:10.1109/csf.2019.00035",
+          "source_value": "doi:10.1109/csf.2019.00035",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Quantifying Information Flow in Interactive Systems,",
+          "source_value": "Quantifying Information Flow in Interactive Systems",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "D. Mestel",
+          "source_value": "David Mestel",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2019",
+          "source_value": "2019-6",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "in 2019 IEEE 32nd Computer Security Foundations Symposium, 2019",
+          "source_value": "2019 IEEE 32nd Computer Security Foundations Symposium (CSF)",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "414-41413",
+          "outcome": "MISSING_IN_CATALOGUE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://doi.org/10.1109/CSF.2019.00035",
+          "source_value": "https://doi.org/10.1109/CSF.2019.00035",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Crossref rights metadata (vor)",
+        "url": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+        "entries": [
+          {
+            "url": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+            "content_version": "vor",
+            "start": "2019-06-01T00:00:00Z"
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-009",
+            "content_version": "stm-asf",
+            "start": "2019-06-01T00:00:00Z"
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-001",
+            "content_version": "stm-asf",
+            "start": "2019-06-01T00:00:00Z"
+          }
+        ]
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
+    "overman-bayati-2026-conservatism": {
+      "input_fingerprint": "3b1fd7a2a7c61d220281e3318f9c1d040db3c4ce5f6854d9f9043a7a2e908bf4",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2605.28807",
+      "checked_on": "2026-12-25T12:21:03Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2605.28807",
+          "source_value": "arxiv:2605.28807",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Calibrating conservatism for scalable oversight,",
+          "source_value": "Calibrating Conservatism for Scalable Oversight",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "W. Overman and M. Bayati",
+          "source_value": "William Overman; Mohsen Bayati",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2026-05-27T17:56:47Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2605.28807",
+          "source_value": "https://arxiv.org/abs/2605.28807",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "related_dois": [],
+      "status": "NO_AUTOMATED_FOLLOWUP",
       "notes": ""
     },
     "pearl-2009-causality": {
@@ -8846,6 +9787,71 @@
       "status": "NO_AUTOMATED_FOLLOWUP",
       "notes": ""
     },
+    "xu-raginsky-2017-generalization": {
+      "input_fingerprint": "4024c3b9985fc3c030da3034f3b0a865d7f980783bbdee4e3f4439b7eaf34bbf",
+      "provider": "html",
+      "lookup_status": "OK",
+      "checked_url": "https://proceedings.neurips.cc/paper/2017/hash/ad71c82b22f4f65b9398f76d8be4c615-Abstract.html",
+      "checked_on": "2026-12-25T00:25:37Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Information-theoretic analysis of generalization capability of learning algorithms,",
+          "source_value": "Information-theoretic analysis of generalization capability of learning algorithms",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "A. Xu and M. Raginsky",
+          "source_value": "Xu, Aolin; Raginsky, Maxim",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2017",
+          "source_value": "2017",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "in Advances in Neural Information Processing Systems 30, 2017",
+          "source_value": "Advances in Neural Information Processing Systems",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "vol. 30",
+          "outcome": "MISSING_IN_CATALOGUE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://proceedings.neurips.cc/paper/2017/hash/ad71c82b22f4f65b9398f76d8be4c615-Abstract.html",
+          "source_value": "https://proceedings.neurips.cc/paper/2017/hash/ad71c82b22f4f65b9398f76d8be4c615-Abstract.html",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "NO_EXPLICIT_RIGHTS",
+        "details": "No explicit rights or license metadata was found in the source HTML.",
+        "url": "https://proceedings.neurips.cc/paper/2017/hash/ad71c82b22f4f65b9398f76d8be4c615-Abstract.html"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
     "yanofsky-2003-lawvere": {
       "input_fingerprint": "71616b0b8c307728b667b5548683f1235ee75233f5a0048acd81c40bdd6764c2",
       "provider": "crossref",
@@ -8913,6 +9919,71 @@
             "start": "2014-01-15T00:00:00Z"
           }
         ]
+      },
+      "related_dois": [],
+      "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
+    },
+    "zanolini-2026-approval-monitors": {
+      "input_fingerprint": "8c61b85342cc15b931f031982dc66668129f6118848bc794ceac169d330d86d0",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2610.29178",
+      "checked_on": "2026-12-25T12:21:06Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2610.29178",
+          "source_value": "arxiv:2610.29178",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Correlated failures of AI approval monitors,",
+          "source_value": "Correlated Failures of AI Approval Monitors",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "L. Zanolini",
+          "source_value": "Luca Zanolini",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2026-10-21T04:09:37Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2610.29178",
+          "source_value": "https://arxiv.org/abs/2610.29178",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
       },
       "related_dois": [],
       "status": "NO_AUTOMATED_FOLLOWUP",

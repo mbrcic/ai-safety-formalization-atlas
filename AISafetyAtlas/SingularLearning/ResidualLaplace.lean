@@ -2,6 +2,7 @@ module
 
 public import AISafetyAtlas.SingularLearning.ResidualGerm
 public import AISafetyAtlas.SingularLearning.EigenvalueLaw
+import AISafetyAtlas.SingularLearning.EigenvalueLawProof
 public import Mathlib.MeasureTheory.Integral.Pi
 public import Mathlib.MeasureTheory.Integral.Prod
 
@@ -17,7 +18,7 @@ and returns the local pair. This module computes `L_G` for the residual germ, wh
 
 ## The computation
 
-Two steps, and only the second is a frontier.
+Two steps.
 
 * **`gaussianLaplace_residualGerm_eq_det`** is unconditional. Transport the integral from
   Euclidean coordinates to the matrix pair — `matrixPairEquiv` is measure preserving and an
@@ -27,13 +28,12 @@ Two steps, and only the second is a frontier.
       L_G(T) = π^{ph/2} ∫_{ℝ^{h×n}} e^{-‖X‖²_F} det(1 + T·X Xᵀ)^{-p/2} dX .
 
 * **`gaussianLaplace_residualGerm_eq_chamber`** applies `EigenvalueLawStatement` to the
-  remaining `X`-integral, at the shape `k = h ≤ n = d`. This is the only step that leaves the
-  atlas's proved cone, and the hypothesis is visible in the statement.
+  remaining `X`-integral, at the shape `k = h ≤ n = d`. The law is proved, as `eigenvalueLaw`.
 
-The wide case `h ≤ n` is the one the frontier is stated for, following the candidate's own
+The wide case `h ≤ n` is the one the law is stated for, following the candidate's own
 reduction ("replacing `X` by `Xᵀ` if `h > n` changes neither `‖X‖_F` nor `G(X)` nor the law of
 the entries"). The transposed case needs a measure-preserving transpose on the entry space and
-`det_one_add_smul_gram_comm`; it is not done here.
+`det_one_add_smul_gram_comm`.
 
 ## Integrability
 
@@ -176,24 +176,23 @@ public theorem gaussianLaplace_residualGerm_eq_det (p n h : ℕ) {T : ℝ} (hT :
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun X => ?_)
   ring
 
-/-! ## The frontier step -/
+/-! ## The eigenvalue law -/
 
 /-- **The Gaussian-weighted Laplace transform as a chamber integral.**
 
 The remaining `X`-integral is exactly what `EigenvalueLawStatement` evaluates, at the wide shape
 `k = h ≤ n = d`. The normalising constant `Z` is produced once and serves every `T`, which is
-how the frontier is stated.
+how the law is stated.
 
-This is print's Proposition 8.13. The frontier hypothesis is visible in the type; nothing else
-in the chain leaves the atlas's proved cone. -/
-public theorem gaussianLaplace_residualGerm_eq_chamber (hEigen : EigenvalueLawStatement)
+This is print's Proposition 8.13. -/
+public theorem gaussianLaplace_residualGerm_eq_chamber
     (p n h : ℕ) (hh : 0 < h) (hhn : h ≤ n) :
     ∃ Z : ℝ, 0 < Z ∧ ∀ T : ℝ, 0 ≤ T →
       ∫ w : EuclideanSpace ℝ (Fin (h * n + p * h)),
           Real.exp (-T * residualGerm p n h w) * Real.exp (-‖w‖ ^ 2)
         = Real.pi ^ ((p * h : ℝ) / 2) * Z
           * chamberJFull h T (((n : ℝ) - h - 1) / 2) ((p : ℝ) / 2) := by
-  obtain ⟨Z, hZ, hlaw⟩ := hEigen h n hh hhn
+  obtain ⟨Z, hZ, hlaw⟩ := eigenvalueLaw h n hh hhn
   refine ⟨Z, hZ, fun T hT => ?_⟩
   rw [gaussianLaplace_residualGerm_eq_det p n h hT]
   have hX : ∫ X : Matrix (Fin h) (Fin n) ℝ,
@@ -271,16 +270,15 @@ private theorem hasLocalVolumeOrder_of_chamber {p n h k : ℕ} {α Z : ℝ}
           * (T ^ (-chamberMinExponent k α ρ)
               * Real.log T ^ chamberResonanceCount k α ρ) := by ring
 
-/-- **Theorem 8.1**, at the wide shape `h ≤ n`, conditional on `O70-EIGEN-LAW`.
+/-- **Theorem 8.1**, at the wide shape `h ≤ n`.
 
-The local pair of `‖Y X‖²_F` at the origin is `(E⋆, N⋆)` — print's `(λ₀, m₀)`. The frontier
-hypothesis is the only one; everything else in the chain is proved in the atlas. -/
-public theorem hasLocalVolumeOrder_residualGerm (hEigen : EigenvalueLawStatement)
+The local pair of `‖Y X‖²_F` at the origin is `(E⋆, N⋆)` — print's `(λ₀, m₀)`. -/
+public theorem hasLocalVolumeOrder_residualGerm
     (p n h : ℕ) (hp : 0 < p) (hh : 0 < h) (hhn : h ≤ n) :
     HasLocalVolumeOrder (residualGerm p n h) 0
       (chamberMinExponent h (((n : ℝ) - h - 1) / 2) ((p : ℝ) / 2))
       (chamberResonanceCount h (((n : ℝ) - h - 1) / 2) ((p : ℝ) / 2) + 1) := by
-  obtain ⟨Z, hZ, hlap⟩ := gaussianLaplace_residualGerm_eq_chamber hEigen p n h hh hhn
+  obtain ⟨Z, hZ, hlap⟩ := gaussianLaplace_residualGerm_eq_chamber p n h hh hhn
   refine hasLocalVolumeOrder_of_chamber ?_ hh hp hZ hlap
   have : (h : ℝ) ≤ n := by exact_mod_cast hhn
   linarith
@@ -297,7 +295,7 @@ three are elementary:
 * `det(1 + T·XᵀX) = det(1 + T·XXᵀ)`, Sylvester's identity, already proved as
   `det_one_add_smul_gram_comm`.
 
-So the tall case is not a second frontier — it is the same frontier read at the transposed
+So the tall case is not a second law — it is the same law read at the transposed
 matrix. -/
 
 /-- Transposition, as a measurable equivalence of the two entry spaces. It is the coordinate
@@ -338,16 +336,16 @@ public theorem integral_det_transpose (n h : ℕ) (T ρ : ℝ) :
   simp only [matrixTransposeEquiv_apply, frobeniusSq_transpose, Matrix.transpose_transpose]
   rw [← det_one_add_smul_gram_comm]
 
-/-- **Proposition 8.13 at the tall shape `n ≤ h`.** The same frontier, read at the transposed
+/-- **Proposition 8.13 at the tall shape `n ≤ h`.** The same law, read at the transposed
 matrix. -/
-public theorem gaussianLaplace_residualGerm_eq_chamber_tall (hEigen : EigenvalueLawStatement)
+public theorem gaussianLaplace_residualGerm_eq_chamber_tall
     (p n h : ℕ) (hn : 0 < n) (hnh : n ≤ h) :
     ∃ Z : ℝ, 0 < Z ∧ ∀ T : ℝ, 0 ≤ T →
       ∫ w : EuclideanSpace ℝ (Fin (h * n + p * h)),
           Real.exp (-T * residualGerm p n h w) * Real.exp (-‖w‖ ^ 2)
         = Real.pi ^ ((p * h : ℝ) / 2) * Z
           * chamberJFull n T (((h : ℝ) - n - 1) / 2) ((p : ℝ) / 2) := by
-  obtain ⟨Z, hZ, hlaw⟩ := hEigen n h hn hnh
+  obtain ⟨Z, hZ, hlaw⟩ := eigenvalueLaw n h hn hnh
   refine ⟨Z, hZ, fun T hT => ?_⟩
   rw [gaussianLaplace_residualGerm_eq_det p n h hT,
     show (-(p : ℝ) / 2) = -((p : ℝ) / 2) from neg_div 2 (p : ℝ),
@@ -362,20 +360,20 @@ public theorem gaussianLaplace_residualGerm_eq_chamber_tall (hEigen : Eigenvalue
   ring
 
 /-- **Theorem 8.1 at the tall shape `n ≤ h`.** -/
-public theorem hasLocalVolumeOrder_residualGerm_tall (hEigen : EigenvalueLawStatement)
+public theorem hasLocalVolumeOrder_residualGerm_tall
     (p n h : ℕ) (hp : 0 < p) (hn : 0 < n) (hnh : n ≤ h) :
     HasLocalVolumeOrder (residualGerm p n h) 0
       (chamberMinExponent n (((h : ℝ) - n - 1) / 2) ((p : ℝ) / 2))
       (chamberResonanceCount n (((h : ℝ) - n - 1) / 2) ((p : ℝ) / 2) + 1) := by
-  obtain ⟨Z, hZ, hlap⟩ := gaussianLaplace_residualGerm_eq_chamber_tall hEigen p n h hn hnh
+  obtain ⟨Z, hZ, hlap⟩ := gaussianLaplace_residualGerm_eq_chamber_tall p n h hn hnh
   refine hasLocalVolumeOrder_of_chamber ?_ hn hp hZ hlap
   have : (n : ℝ) ≤ h := by exact_mod_cast hnh
   linarith
 
-/-- **Theorem 8.1 at every shape.** The wide case is the frontier read directly; the tall case
-is the frontier read at the transposed matrix. Both give the pair at `k = min h n`,
+/-- **Theorem 8.1 at every shape.** The wide case is the eigenvalue law read directly; the tall
+case is the law read at the transposed matrix. Both give the pair at `k = min h n`,
 `d = max h n`. -/
-public theorem hasLocalVolumeOrder_residualGerm_min (hEigen : EigenvalueLawStatement)
+public theorem hasLocalVolumeOrder_residualGerm_min
     (p n h : ℕ) (hp : 0 < p) (hn : 0 < n) (hh : 0 < h) :
     HasLocalVolumeOrder (residualGerm p n h) 0
       (chamberMinExponent (min h n)
@@ -384,8 +382,8 @@ public theorem hasLocalVolumeOrder_residualGerm_min (hEigen : EigenvalueLawState
         ((((max h n : ℕ) : ℝ) - (min h n : ℕ) - 1) / 2) ((p : ℝ) / 2) + 1) := by
   rcases le_total h n with hle | hle
   · rw [min_eq_left hle, max_eq_right hle]
-    exact hasLocalVolumeOrder_residualGerm hEigen p n h hp hh hle
+    exact hasLocalVolumeOrder_residualGerm p n h hp hh hle
   · rw [min_eq_right hle, max_eq_left hle]
-    exact hasLocalVolumeOrder_residualGerm_tall hEigen p n h hp hn hle
+    exact hasLocalVolumeOrder_residualGerm_tall p n h hp hn hle
 
 end AISafetyAtlas.SingularLearning

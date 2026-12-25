@@ -31,8 +31,8 @@ factor.  Nothing else fixes the order.
 
 The residual pair is a *hypothesis* here, not an import: proving it needs
 `hasLocalVolumeOrder_residualGerm_table`, which lives above this module in the dependency
-order and carries the Wishart frontier.  Keeping it a hypothesis makes this module frontier-free
-and reusable at any residual pair.
+order and rests on the eigenvalue law.  Keeping it a hypothesis makes this module independent of
+that law and reusable at any residual pair.
 -/
 
 namespace AISafetyAtlas.SingularLearning

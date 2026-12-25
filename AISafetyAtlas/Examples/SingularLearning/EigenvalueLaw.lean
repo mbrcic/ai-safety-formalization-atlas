@@ -1,14 +1,13 @@
 module
 
-public import AISafetyAtlas.SingularLearning.EigenvalueLaw
+public import AISafetyAtlas.SingularLearning.EigenvalueLawProof
 
 /-!
-# Worked models: the `O70-EIGEN-LAW` frontier
+# Worked models: the eigenvalue law of the real Wishart ensemble
 
-`EigenvalueLawStatement` is a hypothesis, not a theorem, so the examples here are of two kinds:
-checks that the proposition is well-formed and says what print says, and consequences that a
-malformed transcription would fail. **None of them inhabits the proposition**, and none is
-evidence that it holds.
+Checks that `EigenvalueLawStatement` says what print says, the law for a test function that is not a
+determinant, and consequences of `eigenvalueLaw`. The one that tests the weight and the exponent is the
+ratio at `k = 2`: it does not contain the constant `Z`.
 -/
 
 namespace AISafetyAtlas.Examples.SingularLearning
@@ -18,7 +17,7 @@ open MeasureTheory Matrix
 
 /-! ### The determinant really is the eigenvalue product
 
-The frontier is stated through `det (1 + T · X Xᵀ)` rather than through a `Fin k`-indexed vector
+The law is stated through `det (1 + T · X Xᵀ)` rather than through a `Fin k`-indexed vector
 of eigenvalues. These check that the choice hides nothing. -/
 
 /-- On a diagonal Gram matrix the determinant is visibly `∏ (1 + T sᵢ)`. -/
@@ -36,7 +35,7 @@ example {k : ℕ} {A : Matrix (Fin k) (Fin k) ℝ} (hA : A.IsHermitian) (T : ℝ
     (1 + T • A).det = ∏ i, (1 + T * hA.eigenvalues i) :=
   det_one_add_smul_eq_prod_eigenvalues hA T
 
-/-- The Gram matrix is Hermitian, so the identity applies where the frontier uses it. -/
+/-- The Gram matrix is Hermitian, so the identity applies where the law uses it. -/
 example {k d : ℕ} (X : Matrix (Fin k) (Fin d) ℝ) : (X * Xᵀ).IsHermitian :=
   isHermitian_gram X
 
@@ -65,24 +64,56 @@ example : (((3 : ℕ) : ℝ) - (3 : ℕ) - 1) / 2 = -(1/2) := by norm_num
 /-- And it is `0` exactly one step up, at `d = k + 1`. -/
 example : (((4 : ℕ) : ℝ) - (3 : ℕ) - 1) / 2 = 0 := by norm_num
 
-/-! ### Consequences, assuming the frontier -/
+/-! ### Consequences -/
+
+/-- The law holds. -/
+example : EigenvalueLawStatement := eigenvalueLaw
 
 /-- The normalisation at `T = 0`. -/
-example (hEigen : EigenvalueLawStatement) {k d : ℕ} (hk : 0 < k) (hkd : k ≤ d) :
+example {k d : ℕ} (hk : 0 < k) (hkd : k ≤ d) :
     ∃ Z : ℝ, 0 < Z ∧
       ∫ X : Fin k → Fin d → ℝ, Real.exp (-∑ i, ∑ j, X i j ^ 2)
         = Z * chamberJFull k 0 (((d : ℝ) - k - 1) / 2) 0 :=
-  eigenvalueLaw_normalisation hEigen hk hkd
+  eigenvalueLaw_normalisation hk hkd
 
 /-- `J(0)` is finite and positive, read off the proposition rather than assumed separately. -/
-example (hEigen : EigenvalueLawStatement) :
+example :
     0 < chamberJFull 2 0 (((5 : ℕ) : ℝ) - (2 : ℕ) - 1) 0 ∨
       0 < chamberJFull 2 0 ((((5 : ℕ) : ℝ) - (2 : ℕ) - 1) / 2) 0 :=
-  Or.inr (eigenvalueLaw_chamberJFull_pos hEigen (k := 2) (d := 5) (by norm_num) (by norm_num))
+  Or.inr (eigenvalueLaw_chamberJFull_pos (k := 2) (d := 5) (by norm_num) (by norm_num))
 
 /-- The `1 × 1` check: `Z · J(0) = √π` at exponent `−1/2`. -/
-example (hEigen : EigenvalueLawStatement) :
+example :
     ∃ Z : ℝ, 0 < Z ∧ Z * chamberJFull 1 0 (-(1/2)) 0 = Real.sqrt Real.pi :=
-  eigenvalueLaw_one_one hEigen
+  eigenvalueLaw_one_one
+
+/-- **The largest eigenvalue.** At the indicator of `{s | ∀ i, s i ≤ t}` the general law gives the mass that
+the Gaussian weight puts on `2 × 3` matrices whose Gram matrix has no eigenvalue above `t`. Here the
+exponent is `0`. -/
+example (t : ℝ) : ∃ Z : ℝ, 0 < Z ∧
+    ∫⁻ X : Fin 2 → Fin 3 → ℝ, ENNReal.ofReal (Real.exp (-∑ i, ∑ j, X i j ^ 2)) *
+        {s : Fin 2 → ℝ | ∀ i, s i ≤ t}.indicator 1 (isHermitian_gram (Matrix.of X)).eigenvalues =
+      ENNReal.ofReal Z * ∫⁻ s in Set.univ.pi fun _ : Fin 2 => Set.Ioi (0 : ℝ),
+        ENNReal.ofReal (Real.exp (-∑ i, s i) * (∏ i, s i ^ ((((3 : ℕ) : ℝ) - (2 : ℕ) - 1) / 2)) *
+          chamberAbsVandermonde s) * {s : Fin 2 → ℝ | ∀ i, s i ≤ t}.indicator 1 s := by
+  obtain ⟨Z, hZ, h⟩ := lintegral_eigenvalues_gram (k := 2) (D := 3) (by norm_num) (by norm_num)
+  refine ⟨Z, hZ, h _ (measurable_one.indicator ?_) fun σ s => ?_⟩
+  · exact measurableSet_setOfPred.2 (Measurable.forall fun i =>
+      measurableSet_setOfPred.1 (measurableSet_le (measurable_pi_apply i) measurable_const))
+  · have : (s ∘ σ ∈ {s : Fin 2 → ℝ | ∀ i, s i ≤ t}) ↔ s ∈ {s : Fin 2 → ℝ | ∀ i, s i ≤ t} :=
+      ⟨fun h i => by simpa using h (σ.symm i), fun h i => h (σ i)⟩
+    by_cases hs : s ∈ {s : Fin 2 → ℝ | ∀ i, s i ≤ t}
+    · rw [Set.indicator_of_mem hs, Set.indicator_of_mem (this.2 hs)]; rfl
+    · rw [Set.indicator_of_notMem hs, Set.indicator_of_notMem fun h => hs (this.1 h)]
+
+/-- **A test without the constant**, at `k = 2`, `d = 2`: the law at `T = 1` against the law at `T = 0`. -/
+example :
+    (∫ X : Fin 2 → Fin 2 → ℝ, Real.exp (-∑ i, ∑ j, X i j ^ 2)
+        * (1 + (1 : ℝ) • (Matrix.of X * (Matrix.of X)ᵀ)).det ^ (-(1 : ℝ)))
+      * chamberJFull 2 0 ((((2 : ℕ) : ℝ) - (2 : ℕ) - 1) / 2) 0
+    = (∫ X : Fin 2 → Fin 2 → ℝ, Real.exp (-∑ i, ∑ j, X i j ^ 2)
+        * (1 + (0 : ℝ) • (Matrix.of X * (Matrix.of X)ᵀ)).det ^ (-(0 : ℝ)))
+      * chamberJFull 2 1 ((((2 : ℕ) : ℝ) - (2 : ℕ) - 1) / 2) 1 :=
+  eigenvalueLaw_ratio (by norm_num) le_rfl zero_le_one le_rfl zero_le_one le_rfl
 
 end AISafetyAtlas.Examples.SingularLearning

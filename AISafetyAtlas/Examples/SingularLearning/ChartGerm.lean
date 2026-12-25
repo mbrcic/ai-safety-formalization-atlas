@@ -8,7 +8,7 @@ public import AISafetyAtlas.SingularLearning.ChartGerm
 Three checks: the germ really is print's `comparisonGerm` at an explicit point, the gauge block
 really is ignored, and the pair assembles from the two block pairs.  The residual pair is a
 hypothesis throughout, exactly as in the library module — nothing here depends on the Wishart
-frontier.
+eigenvalue law.
 -/
 
 namespace AISafetyAtlas.Examples.SingularLearning

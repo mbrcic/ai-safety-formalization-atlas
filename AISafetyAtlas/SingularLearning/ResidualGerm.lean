@@ -49,7 +49,7 @@ space and the same `D`.
 
 The asymptotics. `hasLocalVolumeOrder_residualGerm` — the theorem that the local pair is
 `(E⋆, N⋆)` — needs
-Proposition 8.9, the `O70-EIGEN-LAW` frontier, Corollary 8.16, Lemma 8.6 and the Tauberian
+Proposition 8.9, the eigenvalue law, Corollary 8.16, Lemma 8.6 and the Tauberian
 transfer, and is assembled elsewhere.
 -/
 

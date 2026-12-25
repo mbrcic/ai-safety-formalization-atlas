@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 The scalar MAIS issue #5 candidate reduces its origin calculation to the two-sided band of
 the bilinear form `x₀y₀ + x₁y₁`.  Squaring that form gives
 `residualGerm 1 1 2`.  This module computes the latter germ's local volume order without the
-`EigenvalueLawStatement` frontier and then transfers the result through the square map.
+eigenvalue law of the Wishart ensemble and then transfers the result through the square map.
 
 The only integral left after `gaussianLaplace_residualGerm_eq_det` is radial on `ℝ²`:
 

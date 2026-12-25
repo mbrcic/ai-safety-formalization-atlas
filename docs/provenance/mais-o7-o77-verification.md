@@ -82,7 +82,7 @@ bridge, or hypothesis already containing the candidate answer occurs.
 Thus MAIS-O7 is formally refuted at the operational two-sided volume-order
 reading. The result does not prove the wider all-saddle statement in O77(b).
 
-## O77(a): reused conditional order theorem and unconditional arithmetic
+## O77(a): the order theorem of O70, reused
 
 The issue #12 candidate explicitly says part (a) overlaps the MAIS-O70 solution
 in issue #3. `o77Pair M N H r a b` is therefore definitionally
@@ -90,20 +90,13 @@ in issue #3. `o77Pair M N H r a b` is therefore definitionally
 new work.
 
 `isO77SourceFiberVolumeOrderTable_o77Pair` checks the submitted table at the
-exact A7 target class. It is conditional on one proposition:
+exact A7 target class, with nothing assumed. The one classical input is the
+eigenvalue law of the real Wishart ensemble, which the O70 candidate cites to
+Muirhead; it is proved as `eigenvalueLaw`. The stronger
+target-uniform theorem `isO77FiberVolumeOrderTable_o77Pair` does not require
+distinct singular values.
 
-```lean
-EigenvalueLawStatement
-```
-
-That proposition is the already registered O70-EIGEN-LAW frontier: the real
-Wishart eigenvalue density and Jacobian cited by the O70 candidate to Muirhead
-after James. It supplies no O77 table entry, rank dependence, or local-pair
-conclusion. The stronger target-uniform theorem
-`isO77FiberVolumeOrderTable_o77Pair` uses the same single hypothesis and does
-not require distinct singular values.
-
-The following parts are unconditional:
+These parts do not use the eigenvalue law:
 
 - the residual-shape and regular-coordinate identities;
 - the table's attained minimum at the printed Aoyagi--Watanabe value;
@@ -124,18 +117,17 @@ says nothing about germs. Print's clause is about germs — `MAIS-O77.md` fixes
 Aoyagi–Watanabe value, and `λ` there is the realized local invariant.
 `isO77MinimizerCharacterization_o77Minimizers` is that reading: a stratum lies
 in the set exactly when the two-sided pair actually realized at its points has
-the least coefficient realized anywhere on the same fiber. It is conditional on
-`EigenvalueLawStatement` and on nothing else — the fiber table supplies a
+the least coefficient realized anywhere on the same fiber. Nothing is assumed:
+the fiber table supplies a
 realized pair at every factorization, and `volumeOrder_unique` pins its value,
 so unlike the O70 counterpart no existence frontier enters. `zeroFrame` and the
 `Set.univ` refutation in `AISafetyAtlas/Examples/Conjectures/MAIS/O77.lean` show
 the predicate has an inhabited hypothesis and is not satisfied by every set.
 
-This is a conditional formal verification of O77(a) at volume order, not an
-unconditional verification of the zeta-pole local pair. Reading the table as
+This is a formal verification of O77(a) at volume order, not a verification of
+the zeta-pole local pair. Reading the table as
 A7's own zeta pair adds `A7-ZETA-BRIDGE` on top, which is what
-`o77_fiber_zeta_pair` carries; it is the one clause in this document that needs
-both frontiers.
+`o77_fiber_zeta_pair` carries.
 
 ## O77(b): faithful statement, unconditionally verified
 
@@ -396,9 +388,9 @@ built in this tree — `exists_gromoll_meyer_splitting` for equation (9) and
 narrowing above is used: the theorem is stated over the whole parameter space,
 and no proposition is assumed.
 
-The atlas still does not call issue #12's complete-solution claim verified,
-because the claim covers both clauses and part (a) remains conditional on
-`EigenvalueLawStatement`. Part (b) alone is unconditional.
+Both clauses are now proved with nothing assumed, so issue #12's
+complete-solution claim is verified at the volume-order definition that
+`MAIS-O77.md` prints. The zeta-pole definition of the agenda is not covered.
 
 ## Candidate step to obligation, for part (b)
 
@@ -563,14 +555,14 @@ The material is suitable for public review only with the following labels:
 
 - O7: **unconditionally machine-checked negative resolution at operational
   two-sided volume order**;
-- O77(a): **conditionally machine-checked at operational volume order**, with
-  the single inherited O70-EIGEN-LAW frontier visible;
+- O77(a): **unconditionally machine-checked at operational two-sided volume
+  order**, table and minimal stratum;
 - O77(b): **unconditionally machine-checked at operational two-sided volume
   order**, by `o77AllSaddlesHavePairOne_holds`, at print's own quantifiers and
   with no assumed proposition;
-- issue #12 overall: **not yet a formally verified complete solution** — the
-  claim covers both clauses, and (a) still rests on O70-EIGEN-LAW.
+- issue #12 overall: **both clauses formally verified at volume order**; the
+  zeta-pole form rests on A7-ZETA-BRIDGE.
 
 Human countersignature should review the mathematical fidelity of the source
-surfaces and the ownership of O70-EIGEN-LAW. It must not be described as a
+surfaces. It must not be described as a
 kernel check, and the kernel check must not be described as human acceptance.

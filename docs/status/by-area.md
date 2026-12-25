@@ -14,23 +14,23 @@ picking work. Grades and reproduction evidence:
 
 | Area | Shipped | Catalogued |
 |---|---:|---:|
-| [agent-incentives](#agent-incentives) | 20 | 3 |
+| [agent-incentives](#agent-incentives) | 25 | 3 |
 | [algorithmic-information](#algorithmic-information) | 1 | 1 |
 | [compositionality](#compositionality) | 9 | 1 |
-| [computability](#computability) | 5 | 2 |
+| [computability](#computability) | 7 | 2 |
 | [computational-complexity](#computational-complexity) | 1 | 4 |
 | [control-theory](#control-theory) | 12 | 2 |
-| [decision-theory](#decision-theory) | 20 | 3 |
+| [decision-theory](#decision-theory) | 21 | 3 |
 | [ethics](#ethics) | 3 | 4 |
-| [information-theory](#information-theory) | 25 | 2 |
+| [information-theory](#information-theory) | 29 | 2 |
 | [interpretability](#interpretability) | 18 | 5 |
-| [learning-theory](#learning-theory) | 2 | 7 |
-| [multi-agent](#multi-agent) | 28 | 5 |
-| [oversight](#oversight) | 25 | 1 |
+| [learning-theory](#learning-theory) | 3 | 7 |
+| [multi-agent](#multi-agent) | 29 | 5 |
+| [oversight](#oversight) | 35 | 1 |
 | [preference-inference](#preference-inference) | 2 | 1 |
 | [provability-logic](#provability-logic) | 8 | 1 |
 | [social-choice](#social-choice) | 6 | 5 |
-| [verification](#verification) | 14 | 3 |
+| [verification](#verification) | 20 | 3 |
 
 ## agent-incentives
 
@@ -56,6 +56,11 @@ picking work. Grades and reproduction evidence:
 | LAND-SOV-CAPABILITY-001 | A maintenance floor for fallback capability, and why assisted output does not report it | `AISafetyAtlas.Sovereignty.Enlarges.forces`<br>`AISafetyAtlas.Sovereignty.exists_output_rise_with_fallback_fall`<br>`AISafetyAtlas.Sovereignty.fallback_not_knowable_from_assistedOutput`<br>`AISafetyAtlas.Sovereignty.maintenanceFloor_of_practice_floor` |
 | LAND-GOODHART-REGTARGET-001 | Regulatory targets: the bar certifies exactly the systems its evidence never covered | `AISafetyAtlas.Goodhart.RegulatoryTarget.certified_systems_were_never_examined`<br>`AISafetyAtlas.Goodhart.RegulatoryTarget.raising_the_bar_does_not_help`<br>`AISafetyAtlas.Goodhart.RegulatoryTarget.risk_unconstrained_on_certified` |
 | LAND-GOODHART-HACKABILITY-001 | Hackability: two reward functions that disagree about which policy is better | `AISafetyAtlas.Decision.J_linear`<br>`AISafetyAtlas.Goodhart.unhackable_of_simplifies_common` |
+| LAND-GOODHART-BESTOFN-001 | Best of n under a score that some answers fool | `AISafetyAtlas.Goodhart.BestOfN.accepted_le`<br>`AISafetyAtlas.Goodhart.BestOfN.bestOfN_right` |
+| LAND-GOODHART-ROC-001 | Test-time scaling with an imperfect verifier | `AISafetyAtlas.Goodhart.TestTimeScaling.bestOfN_eq_bonAcc`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_le_rsAcc`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_tendsto_slope`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bon_no_extrapolation`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.rsAcc_tendsto_slope`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.tendsto_regularizedOptimum` |
+| LAND-GOODHART-AUC-001 | What a verifier's AUC guarantees for best of n | `AISafetyAtlas.Goodhart.TestTimeScaling.range_bestOfN_eq`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.range_population_eq` |
+| LAND-GOODHART-LEVELS-001 | Best of n under a score with finitely many levels | `AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_exists_peak`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_le_succ`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.levelAcc_turns_le` |
+| LAND-STRATEGIC-AUDITS-001 | Auditing agents that misreport when it pays | `AISafetyAtlas.Oversight.StrategicAudits.AuditGame.exists_adaptive_unique`<br>`AISafetyAtlas.Oversight.StrategicAudits.AuditGame.pooling_top_isAdaptiveEquilibrium` |
 
 Catalogued, no atlas Lean:
 
@@ -106,6 +111,8 @@ Catalogued, no atlas Lean:
 | BY-025 | Uncontainability | `AISafetyAtlas.Verification.Containment.harming_undecidable` |
 | CLM-LAWVERE-001 | Lawvere fixed-point theorem (types and functions) | `AISafetyAtlas.Logic.lawvere_fixed_point` |
 | LAND-VERIF-FULLACCESS-001 | Full access to the code: Rice bounds the behavioral half and nothing else | `AISafetyAtlas.Verification.FullAccess.access_is_not_what_separates_them`<br>`AISafetyAtlas.Verification.FullAccess.fullAccessVerifier_exactArtifact`<br>`AISafetyAtlas.Verification.FullAccess.no_fullAccessVerifier_of_extensional` |
+| LAND-VERIF-ABSTENTION-001 | A verifier that is never wrong abstains on programs of every behavior | `AISafetyAtlas.Verification.AgentBehavior.infinite_abstain_like` |
+| LAND-THEORY-ABSTENTION-001 | A system that is never wrong abstains on infinitely many settled questions of arithmetic | `AISafetyAtlas.Verification.TheoryAbstention.infinite_abstain_provable` |
 
 Catalogued, no atlas Lean:
 
@@ -177,6 +184,7 @@ Catalogued, no atlas Lean:
 | LAND-GOODHART-REGTARGET-001 | Regulatory targets: the bar certifies exactly the systems its evidence never covered | `AISafetyAtlas.Goodhart.RegulatoryTarget.certified_systems_were_never_examined`<br>`AISafetyAtlas.Goodhart.RegulatoryTarget.raising_the_bar_does_not_help`<br>`AISafetyAtlas.Goodhart.RegulatoryTarget.risk_unconstrained_on_certified` |
 | LAND-BELLMAN-BDD-001 | The bounded fixed point: a discounted policy value without a finite state space | `AISafetyAtlas.Decision.vPiBdd_eq_vPi` |
 | LAND-GOODHART-HACKABILITY-001 | Hackability: two reward functions that disagree about which policy is better | `AISafetyAtlas.Decision.J_linear`<br>`AISafetyAtlas.Goodhart.unhackable_of_simplifies_common` |
+| LAND-BUDGET-BOUNDS-001 | What a proved limit settles about paying for more work | `AISafetyAtlas.Decision.BoundsAndBudgets.setIntegral_sub_posPart_le`<br>`AISafetyAtlas.Decision.BoundsAndBudgets.timing_lower` |
 
 Catalogued, no atlas Lean:
 
@@ -232,6 +240,10 @@ Catalogued, no atlas Lean:
 | LAND-AUDIT-LAG-001 | What an audit certifies: the audited version, not the deployed one | `AISafetyAtlas.Knowledge.Audit.audit_certifies_audited_not_deployed`<br>`AISafetyAtlas.Knowledge.Audit.later_audit_does_not_close_the_gap` |
 | LAND-INCIDENT-COUNT-001 | Counting AI incidents: the number a regime publishes is a property of its filing schema | `AISafetyAtlas.Knowledge.IncidentCount.count_is_not_a_measurement`<br>`AISafetyAtlas.Knowledge.IncidentCount.count_not_determined_of_collision`<br>`AISafetyAtlas.Knowledge.IncidentCount.knowable_of_report_carries_count`<br>`AISafetyAtlas.Knowledge.IncidentCount.schema_fixes_the_count` |
 | LAND-KNOW-UNIFORM-001 | Acting acceptably without identifying the state: the uniform decision boundary | `AISafetyAtlas.Knowledge.knowable_iff_uniformlyActionable`<br>`AISafetyAtlas.Knowledge.not_uniformlyActionable_iff_exists_unservable`<br>`AISafetyAtlas.Knowledge.uniformlyActionable_iff_fibrewiseAgreeable`<br>`AISafetyAtlas.Knowledge.uniformlyActionable_of_pairwiseAgreeable_of_card_le_two` |
+| LAND-ANSWER-BUDGET-001 | What b yes-or-no answers can be worth | `AISafetyAtlas.Control.AnswerBudget.posteriorValue_le` |
+| LAND-VALUE-INFORMATION-001 | What a reading is worth, by the information it carries | `AISafetyAtlas.InformationTheory.exists_guess_le_add_sqrt_condMutualInfoKL` |
+| LAND-ADAPTIVE-QUESTIONS-001 | What b questions chosen as the answers come in can be worth | `AISafetyAtlas.Control.AdaptiveQuestions.Protocol.posteriorValue_transcript_le_noisy_bits`<br>`AISafetyAtlas.Control.AdaptiveQuestions.success_mul_log_le_of_rounds` |
+| LAND-REVIEW-BUDGET-001 | How much review can pay for itself | `AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_le`<br>`AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_nonpos` |
 
 Catalogued, no atlas Lean:
 
@@ -279,6 +291,7 @@ Catalogued, no atlas Lean:
 |---|---|---|
 | BY-020 | No Free Lunch — supervised learning | `AISafetyAtlas.Learning.homogeneous_iff_learner_indep`<br>`AISafetyAtlas.Learning.homogeneous_of_learner_indep`<br>`AISafetyAtlas.Learning.lossConfig_sum_learner_indep`<br>`AISafetyAtlas.Learning.no_free_lunch_supervised`<br>`AISafetyAtlas.Learning.ots_error_distribution_learner_indep` |
 | BY-021 | No Free Lunch — optimization | `AISafetyAtlas.Combinatorics.basisClass_histogram_eq_permOrbit`<br>`AISafetyAtlas.Combinatorics.card_closedUnderPermutation_nonempty`<br>`AISafetyAtlas.Combinatorics.exists_perm_rel_not_iff`<br>`AISafetyAtlas.Learning.card_observed_eq`<br>`AISafetyAtlas.Learning.closedUnderPermutation_of_nfl`<br>`AISafetyAtlas.Learning.closedUnderPermutation_of_permInvariant`<br>`AISafetyAtlas.Learning.exists_observed_eq`<br>`AISafetyAtlas.Learning.nfl_adaptive_iff_permInvariant`<br>`AISafetyAtlas.Learning.nfl_adaptive_of_permInvariant`<br>`AISafetyAtlas.Learning.nfl_iff_permInvariant`<br>`AISafetyAtlas.Learning.nfl_mixture_of_permInvariant`<br>`AISafetyAtlas.Learning.nfl_of_permInvariant`<br>`AISafetyAtlas.Learning.nfl_stochastic_of_permInvariant`<br>`AISafetyAtlas.Learning.no_free_lunch`<br>`AISafetyAtlas.Learning.no_free_lunch_adaptive`<br>`AISafetyAtlas.Learning.no_free_lunch_adaptive_of_sharp`<br>`AISafetyAtlas.Learning.no_free_lunch_embedding_of_sharp`<br>`AISafetyAtlas.Learning.observed_permRule`<br>`AISafetyAtlas.Learning.permInvariant_of_closedUnderPermutation`<br>`AISafetyAtlas.Learning.permInvariant_of_nfl`<br>`AISafetyAtlas.Learning.ruleVisit_permRule` |
+| LAND-CALIBRATED-CONSERVATISM-001 | An overseen agent kept cautious by its own losses | `AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le`<br>`AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le_of_margin` |
 
 Catalogued, no atlas Lean:
 
@@ -324,6 +337,7 @@ Catalogued, no atlas Lean:
 | LAND-SOV-STABILITY-001 | Keiding's cycle, stated at this repository's effectivity families | `AISafetyAtlas.Sovereignty.gameFormAcyclic_iff`<br>`AISafetyAtlas.Sovereignty.not_gameFormAcyclic_of_cycle` |
 | LAND-SOV-DEONTIC-001 | May, may not, can, and is empowered to are four different things | `AISafetyAtlas.Sovereignty.Enforcement.undetectable_norm_is_unenforceable`<br>`AISafetyAtlas.Sovereignty.InstitutionalSetting.exists_empowered_possible_not_permitted`<br>`AISafetyAtlas.Sovereignty.NormSystem.forbidden_iff_not_permitted_iff`<br>`AISafetyAtlas.Sovereignty.oughtImpliesCan_does_not_give_permission` |
 | LAND-SOV-INSTITUTION-001 | A Horn derivation is not counts-as, and the proof is two theorems | `AISafetyAtlas.Sovereignty.Institution.exists_recognized_not_authorized`<br>`AISafetyAtlas.Sovereignty.countsAs_validates_refl_and_trans`<br>`AISafetyAtlas.Sovereignty.no_authority_from_ungrounded_cycles` |
+| LAND-APPROVAL-MONITORS-001 | When approval monitors that fail together can be combined safely | `AISafetyAtlas.Oversight.ApprovalMonitors.exists_counting_iff`<br>`AISafetyAtlas.Oversight.ApprovalMonitors.exists_safe_live_iff` |
 
 Catalogued, no atlas Lean:
 
@@ -364,6 +378,16 @@ Catalogued, no atlas Lean:
 | LAND-SOV-ASSESSMENT-001 | Measuring unaided capability: withdrawal testing is forced, not chosen | `AISafetyAtlas.Sovereignty.CapabilityAssessment.no_procedure_on_output_recovers_fallback`<br>`AISafetyAtlas.Sovereignty.CapabilityAssessment.protocols_are_incomparable`<br>`AISafetyAtlas.Sovereignty.CapabilityAssessment.withdrawal_settles_and_no_output_procedure_does` |
 | LAND-AUDIT-LAG-001 | What an audit certifies: the audited version, not the deployed one | `AISafetyAtlas.Knowledge.Audit.audit_certifies_audited_not_deployed`<br>`AISafetyAtlas.Knowledge.Audit.later_audit_does_not_close_the_gap` |
 | LAND-INCIDENT-COUNT-001 | Counting AI incidents: the number a regime publishes is a property of its filing schema | `AISafetyAtlas.Knowledge.IncidentCount.count_is_not_a_measurement`<br>`AISafetyAtlas.Knowledge.IncidentCount.count_not_determined_of_collision`<br>`AISafetyAtlas.Knowledge.IncidentCount.knowable_of_report_carries_count`<br>`AISafetyAtlas.Knowledge.IncidentCount.schema_fixes_the_count` |
+| LAND-ANSWER-BUDGET-001 | What b yes-or-no answers can be worth | `AISafetyAtlas.Control.AnswerBudget.posteriorValue_le` |
+| LAND-VALUE-INFORMATION-001 | What a reading is worth, by the information it carries | `AISafetyAtlas.InformationTheory.exists_guess_le_add_sqrt_condMutualInfoKL` |
+| LAND-ADAPTIVE-QUESTIONS-001 | What b questions chosen as the answers come in can be worth | `AISafetyAtlas.Control.AdaptiveQuestions.Protocol.posteriorValue_transcript_le_noisy_bits`<br>`AISafetyAtlas.Control.AdaptiveQuestions.success_mul_log_le_of_rounds` |
+| LAND-AUTONOMY-TIME-001 | How long a system can run before its buffer is used up | `AISafetyAtlas.Control.AutonomyTime.lintegral_autonomyTime_le`<br>`AISafetyAtlas.Control.AutonomyTime.measureReal_autonomyTime_le` |
+| LAND-REVIEW-BUDGET-001 | How much review can pay for itself | `AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_le`<br>`AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_nonpos` |
+| LAND-APPROVAL-MONITORS-001 | When approval monitors that fail together can be combined safely | `AISafetyAtlas.Oversight.ApprovalMonitors.exists_counting_iff`<br>`AISafetyAtlas.Oversight.ApprovalMonitors.exists_safe_live_iff` |
+| LAND-CALIBRATED-CONSERVATISM-001 | An overseen agent kept cautious by its own losses | `AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le`<br>`AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le_of_margin` |
+| LAND-STRATEGIC-AUDITS-001 | Auditing agents that misreport when it pays | `AISafetyAtlas.Oversight.StrategicAudits.AuditGame.exists_adaptive_unique`<br>`AISafetyAtlas.Oversight.StrategicAudits.AuditGame.pooling_top_isAdaptiveEquilibrium` |
+| LAND-VERIF-ABSTENTION-001 | A verifier that is never wrong abstains on programs of every behavior | `AISafetyAtlas.Verification.AgentBehavior.infinite_abstain_like` |
+| LAND-THEORY-ABSTENTION-001 | A system that is never wrong abstains on infinitely many settled questions of arithmetic | `AISafetyAtlas.Verification.TheoryAbstention.infinite_abstain_provable` |
 
 Catalogued, no atlas Lean:
 
@@ -442,6 +466,12 @@ Catalogued, no atlas Lean:
 | LAND-ACCESS-ORDER-001 | Forms of model access: three points on the informativeness order, and what no methodology repairs | `AISafetyAtlas.Knowledge.Access.exists_indistinguishable_behaviour`<br>`AISafetyAtlas.Knowledge.Access.no_blackBox_methodology`<br>`AISafetyAtlas.Knowledge.Access.whiteBox_determines_blackBox` |
 | LAND-VERIF-FULLACCESS-001 | Full access to the code: Rice bounds the behavioral half and nothing else | `AISafetyAtlas.Verification.FullAccess.access_is_not_what_separates_them`<br>`AISafetyAtlas.Verification.FullAccess.fullAccessVerifier_exactArtifact`<br>`AISafetyAtlas.Verification.FullAccess.no_fullAccessVerifier_of_extensional` |
 | LAND-AUDIT-LAG-001 | What an audit certifies: the audited version, not the deployed one | `AISafetyAtlas.Knowledge.Audit.audit_certifies_audited_not_deployed`<br>`AISafetyAtlas.Knowledge.Audit.later_audit_does_not_close_the_gap` |
+| LAND-GOODHART-BESTOFN-001 | Best of n under a score that some answers fool | `AISafetyAtlas.Goodhart.BestOfN.accepted_le`<br>`AISafetyAtlas.Goodhart.BestOfN.bestOfN_right` |
+| LAND-GOODHART-ROC-001 | Test-time scaling with an imperfect verifier | `AISafetyAtlas.Goodhart.TestTimeScaling.bestOfN_eq_bonAcc`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_le_rsAcc`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_tendsto_slope`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bon_no_extrapolation`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.rsAcc_tendsto_slope`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.tendsto_regularizedOptimum` |
+| LAND-GOODHART-AUC-001 | What a verifier's AUC guarantees for best of n | `AISafetyAtlas.Goodhart.TestTimeScaling.range_bestOfN_eq`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.range_population_eq` |
+| LAND-GOODHART-LEVELS-001 | Best of n under a score with finitely many levels | `AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_exists_peak`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_le_succ`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.levelAcc_turns_le` |
+| LAND-VERIF-ABSTENTION-001 | A verifier that is never wrong abstains on programs of every behavior | `AISafetyAtlas.Verification.AgentBehavior.infinite_abstain_like` |
+| LAND-THEORY-ABSTENTION-001 | A system that is never wrong abstains on infinitely many settled questions of arithmetic | `AISafetyAtlas.Verification.TheoryAbstention.infinite_abstain_provable` |
 
 Catalogued, no atlas Lean:
 

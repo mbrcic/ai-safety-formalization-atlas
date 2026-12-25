@@ -12,9 +12,9 @@ sections check that identity at the strata where both sides can be evaluated by 
 boundaries of the index range.
 
 The last two sections restate the gates. Gate BΘ is `isO70VolumeOrderTable_o70Pair`, the
-two-sided volume order under the eigenvalue law alone; Gate BExact is the three printed clauses
-together, under that law and `O70ExactLocalPairsExist`. Both frontiers stay visible as binders on
-every example there, and neither is proved in the atlas.
+two-sided volume order, with nothing assumed; Gate BExact is the three printed clauses together,
+under `O70ExactLocalPairsExist`. That frontier stays visible as a binder on every example there,
+and it is not proved in the atlas.
 -/
 
 namespace AISafetyAtlas.Examples.Conjectures.MAIS
@@ -129,11 +129,11 @@ example (p n h : ℕ) : residualGerm p n h 0 = 0 := by
 
 /-! ### Theorem 8.1 in the candidate's table -/
 
-/-- **The residual pair is the candidate's residual table**, conditional on `O70-EIGEN-LAW`. -/
-example (hEigen : EigenvalueLawStatement) (p n h : ℕ) (hp : 0 < p) (hn : 0 < n) (hh : 0 < h) :
+/-- **The residual pair is the candidate's residual table.** -/
+example (p n h : ℕ) (hp : 0 < p) (hn : 0 < n) (hh : 0 < h) :
     HasLocalVolumeOrder (residualGerm p n h) 0
       ((residualMinCost p n h : ℝ) / 2) (residualMultiplicity p n h) :=
-  hasLocalVolumeOrder_residualGerm_table hEigen p n h hp hn hh
+  hasLocalVolumeOrder_residualGerm_table p n h hp hn hh
 
 /-- **The scalar germ.** At `(p, n, h) = (1, 1, 1)` the candidate's table gives
 `minₜ c_t = 1` and multiplicity `2`, so the pair is `(1/2, 2)` — the case that carries a
@@ -143,53 +143,46 @@ example : residualMinCost 1 1 1 = 1 ∧ residualMultiplicity 1 1 1 = 2 := by
   · decide
   · decide
 
-/-- **A cross-check on the whole conditional chain.** The two routes to the pair of `x²y²` share
+/-- **A cross-check on the whole chain.** The two routes to the pair of `x²y²` share
 no machinery: one runs through the Wishart eigenvalue law, Proposition 8.9, the chamber
 calculus and the Tauberian bridge; the other splits a single one-dimensional integral by hand.
 `volumeOrder_unique` says a germ has at most one local volume order, so the arithmetic below is
-*derived* from the two analytic facts rather than computed — and had the chamber calculus or
-the exponent bridge been wrong at this shape, this would instead be a refutation of
-`EigenvalueLawStatement`.
-
-That is real V7 evidence for `O70-EIGEN-LAW`: a place where the frontier's consequences are
-checkable against something proved without it. -/
-example (hEigen : EigenvalueLawStatement) :
+*derived* from the two analytic facts rather than computed. -/
+example :
     (residualMinCost 1 1 1 : ℝ) / 2 = 1 / 2 ∧ residualMultiplicity 1 1 1 = 2 :=
   volumeOrder_unique
-    (hasLocalVolumeOrder_residualGerm_table hEigen 1 1 1 one_pos one_pos one_pos)
+    (hasLocalVolumeOrder_residualGerm_table 1 1 1 one_pos one_pos one_pos)
     hasLocalVolumeOrder_residualGerm_one
 
-/-- **The same pair, the conditional way.** `residualGerm 1 1 1` is `x²y²`, and its local pair
-is now available *unconditionally* as
-`AISafetyAtlas.SingularLearning.hasLocalVolumeOrder_residualGerm_one` — that is the verification
-plan's V2b, and it is what makes the anti-vacuity witness worth anything, since a witness
-standing behind a hypothesis with no known inhabitant witnesses nothing.
+/-- **The same pair, from the general table.** `residualGerm 1 1 1` is `x²y²`, and its local pair
+is also proved by hand, as
+`AISafetyAtlas.SingularLearning.hasLocalVolumeOrder_residualGerm_one`.
 
 This example is kept because it is the `p = n = h = 1` instance of the *general* table
 `hasLocalVolumeOrder_residualGerm_table`, and agreement between the two is a real check: the
 general route runs through the Wishart eigenvalue law and the chamber calculus, the
-unconditional one through an elementary split of a single one-dimensional integral. They meet
+other one through an elementary split of a single one-dimensional integral. They meet
 at `(1/2, 2)`. -/
-example (hEigen : EigenvalueLawStatement) :
+example :
     HasLocalVolumeOrder (residualGerm 1 1 1) 0 ((1 : ℝ) / 2) 2 := by
-  have h := hasLocalVolumeOrder_residualGerm_table hEigen 1 1 1 one_pos one_pos one_pos
+  have h := hasLocalVolumeOrder_residualGerm_table 1 1 1 one_pos one_pos one_pos
   rw [show residualMinCost 1 1 1 = 1 from by decide,
     show residualMultiplicity 1 1 1 = 2 from by decide] at h
   simpa using h
 
 /-- **A wide shape.** `(p, n, h) = (3, 5, 2)`: `k = 2`, and the table's minimum is `6` with a
 unique minimiser, so the pair is `(3, 1)`. -/
-example (hEigen : EigenvalueLawStatement) :
+example :
     HasLocalVolumeOrder (residualGerm 3 5 2) 0 ((residualMinCost 3 5 2 : ℝ) / 2)
       (residualMultiplicity 3 5 2) :=
-  hasLocalVolumeOrder_residualGerm_table hEigen 3 5 2 (by norm_num) (by norm_num) (by norm_num)
+  hasLocalVolumeOrder_residualGerm_table 3 5 2 (by norm_num) (by norm_num) (by norm_num)
 
-/-- **A tall shape**, `n < h`: the frontier is read at the transposed matrix, and the table is
+/-- **A tall shape**, `n < h`: the eigenvalue law is read at the transposed matrix, and the table is
 indexed at `k = min h n = 2` all the same. -/
-example (hEigen : EigenvalueLawStatement) :
+example :
     HasLocalVolumeOrder (residualGerm 3 2 5) 0 ((residualMinCost 3 2 5 : ℝ) / 2)
       (residualMultiplicity 3 2 5) :=
-  hasLocalVolumeOrder_residualGerm_table hEigen 3 2 5 (by norm_num) (by norm_num) (by norm_num)
+  hasLocalVolumeOrder_residualGerm_table 3 2 5 (by norm_num) (by norm_num) (by norm_num)
 
 /-- **The residual objective is strictly positive** at every admissible index once the shape is
 nondegenerate — checked here at the endpoint, where the factored form loses its first term. -/
@@ -199,13 +192,13 @@ example : 0 < residualCost 3 5 2 2 :=
 /-- **The printed table at a canonical representative.** `(M, N, H, r, a, b) = (3, 3, 4, 1, 2, 2)`
 is feasible and its residual shape `(1, 1, 1)` is nondegenerate, so the loss at
 `(canonicalA, canonicalB)` has the printed pair. -/
-example (hEigen : EigenvalueLawStatement) :
+example :
     HasLocalVolumeOrder
       (fun x => rrrLoss (partialIdMatrix 3 3 1) ((matrixPairEquiv 3 3 4).symm x).1
         ((matrixPairEquiv 3 3 4).symm x).2)
       (matrixPairCoords (canonicalA 3 4 2 2 1) (canonicalB 3 4 2 1))
       ((o70Lambda 3 3 4 1 2 2 : ℚ) : ℝ) (o70Multiplicity 3 3 4 1 2 2) :=
-  hasLocalVolumeOrder_rrrLoss_canonical_table hEigen (by norm_num) (by norm_num) (by norm_num)
+  hasLocalVolumeOrder_rrrLoss_canonical_table (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- And the printed value there is `(9/2, 2)`: the transverse block contributes
@@ -231,24 +224,24 @@ example (n h : ℕ) : residualMinCost 0 n h = 0 ∧ residualMultiplicity 0 n h =
     residualMultiplicity_eq_one_of_degenerate (Or.inl rfl)⟩
 
 /-- **Gate BΘ, restated.** -/
-example (hEigen : EigenvalueLawStatement) : IsO70VolumeOrderTable o70Pair :=
-  isO70VolumeOrderTable_o70Pair hEigen
+example : IsO70VolumeOrderTable o70Pair :=
+  isO70VolumeOrderTable_o70Pair
 
 /-- **The table at the zero factorization.** `C = 0`, `A = 0`, `B = 0` at `M = N = H = 1`: every
 rank is zero, so the stratum is `(r, a, b) = (0, 0, 0)`, the transverse block is empty and the
 residual shape is `(1, 1, 1)`. -/
-example (hEigen : EigenvalueLawStatement) :
+example :
     HasLocalVolumeOrder (rrrLossCoords 1 1 1 0) (matrixPairCoords 0 0)
       (((o70Pair 1 1 1 (0 : Matrix (Fin 1) (Fin 1) ℝ).rank
           (0 : Matrix (Fin 1) (Fin 1) ℝ).rank (0 : Matrix (Fin 1) (Fin 1) ℝ).rank).1 : ℚ) : ℝ)
       (o70Pair 1 1 1 (0 : Matrix (Fin 1) (Fin 1) ℝ).rank
         (0 : Matrix (Fin 1) (Fin 1) ℝ).rank (0 : Matrix (Fin 1) (Fin 1) ℝ).rank).2 :=
-  isO70VolumeOrderTable_o70Pair hEigen 1 1 1 one_pos one_pos one_pos 0 0 0 (by simp)
+  isO70VolumeOrderTable_o70Pair 1 1 1 one_pos one_pos one_pos 0 0 0 (by simp)
 
-/-- **P1 and P2 under both frontiers.** -/
-example (hEigen : EigenvalueLawStatement) (hex : O70ExactLocalPairsExist) :
+/-- **P1 and P2, if exact local pairs exist.** -/
+example (hex : O70ExactLocalPairsExist) :
     IsO70RankTable o70Pair ∧ O70DependsOnRanksOnly :=
-  ⟨isO70RankTable_o70Pair hEigen hex, o70DependsOnRanksOnly_of_frontiers hEigen hex⟩
+  ⟨isO70RankTable_o70Pair hex, o70DependsOnRanksOnly_of_frontiers hex⟩
 
 
 /-! ### The semantic anchor at `N = M = H = 2`
@@ -262,14 +255,13 @@ fibre, against `sublevelVolume` on a metric ball and nothing more abstract.
 The point is genuinely singular — `B = 0` kills every direction of `A` — and it is not the
 degenerate branch of `HasLocalVolumeOrder`, since the exponent is `2 > 0`.
 
-`hEigen` stays visible. This is Gate BΘ strength: the order relation, conditional on the
-Wishart frontier. Upgrading it to `HasExactLocalPair` would additionally need
+This is Gate BΘ strength: the order relation. Upgrading it to `HasExactLocalPair` would need
 `O70ExactLocalPairsExist`, and belongs to Gate BExact. -/
-example (hEigen : EigenvalueLawStatement) :
+example :
     HasLocalVolumeOrder (rrrLossCoords 2 2 2 (0 : Matrix (Fin 2) (Fin 2) ℝ))
       (matrixPairCoords (1 : Matrix (Fin 2) (Fin 2) ℝ) (0 : Matrix (Fin 2) (Fin 2) ℝ))
       (2 : ℝ) 1 := by
-  have h := isO70VolumeOrderTable_o70Pair hEigen 2 2 2 (by norm_num) (by norm_num) (by norm_num)
+  have h := isO70VolumeOrderTable_o70Pair 2 2 2 (by norm_num) (by norm_num) (by norm_num)
     (0 : Matrix (Fin 2) (Fin 2) ℝ) (1 : Matrix (Fin 2) (Fin 2) ℝ)
     (0 : Matrix (Fin 2) (Fin 2) ℝ) (by simp)
   have hval : o70Pair 2 2 2 0 2 0 = (2, 1) := by
@@ -282,20 +274,19 @@ example (hEigen : EigenvalueLawStatement) :
 
 /-! ### Gate BExact
 
-The three printed clauses together, under the two hypotheses the candidate itself cites and
-proves nowhere: `EigenvalueLawStatement` (Muirhead 3.2.1/3.2.17, after James 1954) and
-`O70ExactLocalPairsExist` (the paper's own section 13 names it the single non-elementary
-citation in the derivation). Everything the candidate derives is inside the proof.
+The three printed clauses together, under `O70ExactLocalPairsExist`, which the candidate cites and
+proves nowhere: its own section 13 names it the single non-elementary citation in the derivation.
+Everything the candidate derives is inside the proof, and so is the eigenvalue law it cites.
 -/
 
-/-- **MAIS-O70's three clauses, conditional on the two citations.** P1 is the rank dependence,
+/-- **MAIS-O70's three clauses, conditional on one citation.** P1 is the rank dependence,
 P2 the table, P3 the characterisation of the minimising strata at the germs. -/
-example (hEigen : EigenvalueLawStatement) (hex : O70ExactLocalPairsExist) :
+example (hex : O70ExactLocalPairsExist) :
     O70DependsOnRanksOnly ∧ IsO70RankTable o70Pair
       ∧ IsO70MinimizerCharacterization o70Minimizers :=
-  ⟨o70DependsOnRanksOnly_of_frontiers hEigen hex,
-    isO70RankTable_o70Pair hEigen hex,
-    isO70MinimizerCharacterization_o70Minimizers hEigen hex⟩
+  ⟨o70DependsOnRanksOnly_of_frontiers hex,
+    isO70RankTable_o70Pair hex,
+    isO70MinimizerCharacterization_o70Minimizers hex⟩
 
 /-- **The printed gap, semantically.** `Examples/Conjectures/MAIS/O70.lean` computes
 `o70Lambda 2 2 2 0 2 0 = 2` and `awLambda 2 2 2 0 = 3/2`, an arithmetic gap. Read through P3 it is
@@ -308,7 +299,7 @@ pair from the frontier, and read its value off the order table at ranks `(0, 0, 
 evidence that P3 adds deductive strength. What it does show is that the right-hand side of the
 characterisation is not always true, which is what the next example turns into an anti-vacuity
 witness. -/
-example (hEigen : EigenvalueLawStatement) (hex : O70ExactLocalPairsExist) :
+example (hex : O70ExactLocalPairsExist) :
     ∃ (A' B' : Matrix (Fin 2) (Fin 2) ℝ) (lam' : ℝ) (m' : ℕ),
       B' * A' = 0 ∧
         HasExactLocalPair (rrrLossCoords 2 2 2 0) (matrixPairCoords A' B') lam' m' ∧
@@ -317,11 +308,11 @@ example (hEigen : EigenvalueLawStatement) (hex : O70ExactLocalPairsExist) :
     hex 2 2 2 (by norm_num) (by norm_num) (by norm_num)
       (0 : Matrix (Fin 2) (Fin 2) ℝ) (1 : Matrix (Fin 2) (Fin 2) ℝ)
       (0 : Matrix (Fin 2) (Fin 2) ℝ) (by simp)
-  have hchar := isO70MinimizerCharacterization_o70Minimizers hEigen hex 2 2 2
+  have hchar := isO70MinimizerCharacterization_o70Minimizers hex 2 2 2
     (by norm_num) (by norm_num) (by norm_num)
     (0 : Matrix (Fin 2) (Fin 2) ℝ) (1 : Matrix (Fin 2) (Fin 2) ℝ)
     (0 : Matrix (Fin 2) (Fin 2) ℝ) (by simp) lam m hpair
-  have horder := isO70VolumeOrderTable_o70Pair hEigen 2 2 2
+  have horder := isO70VolumeOrderTable_o70Pair 2 2 2
     (by norm_num) (by norm_num) (by norm_num)
     (0 : Matrix (Fin 2) (Fin 2) ℝ) (1 : Matrix (Fin 2) (Fin 2) ℝ)
     (0 : Matrix (Fin 2) (Fin 2) ℝ) (by simp)
@@ -358,7 +349,7 @@ coefficient `2` to be a lower bound over the fiber, while the balanced factoriza
 the same truth matrix has coefficient `3/2`.
 
 This is also the only place the `→` direction of the characterisation is exercised. -/
-example (hEigen : EigenvalueLawStatement) (hex : O70ExactLocalPairsExist) :
+example (hex : O70ExactLocalPairsExist) :
     ¬ IsO70MinimizerCharacterization (Set.univ : Set O70RankStratum) := by
   intro h
   obtain ⟨lam, m, hpair⟩ :=
@@ -373,11 +364,11 @@ example (hEigen : EigenvalueLawStatement) (hex : O70ExactLocalPairsExist) :
       (0 : Matrix (Fin 2) (Fin 2) ℝ) (1 : Matrix (Fin 2) (Fin 2) ℝ)
       (0 : Matrix (Fin 2) (Fin 2) ℝ) (by simp) lam m hpair).mp (Set.mem_univ _)
     (0 : Matrix (Fin 2) (Fin 2) ℝ) (0 : Matrix (Fin 2) (Fin 2) ℝ) (by simp) lam₀ m₀ hpair₀
-  have horder := isO70VolumeOrderTable_o70Pair hEigen 2 2 2
+  have horder := isO70VolumeOrderTable_o70Pair 2 2 2
     (by norm_num) (by norm_num) (by norm_num)
     (0 : Matrix (Fin 2) (Fin 2) ℝ) (1 : Matrix (Fin 2) (Fin 2) ℝ)
     (0 : Matrix (Fin 2) (Fin 2) ℝ) (by simp)
-  have horder₀ := isO70VolumeOrderTable_o70Pair hEigen 2 2 2
+  have horder₀ := isO70VolumeOrderTable_o70Pair 2 2 2
     (by norm_num) (by norm_num) (by norm_num)
     (0 : Matrix (Fin 2) (Fin 2) ℝ) (0 : Matrix (Fin 2) (Fin 2) ℝ)
     (0 : Matrix (Fin 2) (Fin 2) ℝ) (by simp)
@@ -406,18 +397,17 @@ example (hEigen : EigenvalueLawStatement) (hex : O70ExactLocalPairsExist) :
 by the zeta function first and calls the volume form equivalent. Under the substitution named
 `O70ZetaPoleBridge`, the candidate's table is the zeta pair as well.
 
-Three binders now, not two, and the third is different in kind: `EigenvalueLawStatement` and
-`O70ExactLocalPairsExist` are results the candidate cites, so assuming them leaves its own
-derivation intact. `O70ZetaPoleBridge` is a gap between the atlas and the problem statement's own
+Two binders now, not one, and the second is different in kind: `O70ExactLocalPairsExist` is a
+result the candidate cites, so assuming it leaves its own derivation intact. `O70ZetaPoleBridge` is a gap between the atlas and the problem statement's own
 primary definition — print asserts it, citing `[lau2023]`, and neither the candidate nor the atlas
 proves it for print's sharp ball. Whether `[lau2023]` reaches a sharp-ball cutoff has not been
 checked here; the source is named in the manifest and not pinned. -/
-example (hbridge : O70ZetaPoleBridge) (hEigen : EigenvalueLawStatement)
+example (hbridge : O70ZetaPoleBridge)
     (hex : O70ExactLocalPairsExist) :
     HasZetaPoleOrder (rrrLossCoords 2 2 2 (0 : Matrix (Fin 2) (Fin 2) ℝ))
       (matrixPairCoords (1 : Matrix (Fin 2) (Fin 2) ℝ) (0 : Matrix (Fin 2) (Fin 2) ℝ))
       (2 : ℝ) 1 := by
-  have h := hasZetaPoleOrder_o70Pair hbridge hEigen hex 2 2 2
+  have h := hasZetaPoleOrder_o70Pair hbridge hex 2 2 2
     (by norm_num) (by norm_num) (by norm_num)
     (0 : Matrix (Fin 2) (Fin 2) ℝ) (1 : Matrix (Fin 2) (Fin 2) ℝ)
     (0 : Matrix (Fin 2) (Fin 2) ℝ) (by simp)
