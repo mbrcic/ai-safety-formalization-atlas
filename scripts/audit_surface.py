@@ -95,7 +95,6 @@ SURFACES: tuple[Surface, ...] = (
             "AISafetyAtlas/SingularLearning/ZetaPair.lean",
             "AISafetyAtlas/SingularLearning/Loss.lean",
             "AISafetyAtlas/SingularLearning/AoyagiWatanabe.lean",
-            "AISafetyAtlas/SingularLearning/EigenvalueLaw.lean",
         ),
         conclusion_roots=(
             "IsO70RankTable",
@@ -107,14 +106,12 @@ SURFACES: tuple[Surface, ...] = (
             "o70Minimizers",
         ),
         hypothesis_roots=(
-            "EigenvalueLawStatement",
-            "eigenvalueLawStatement_iff",
             "O70ExactLocalPairsExist",
             "o70ExactLocalPairsExist_iff",
             "O70ZetaPoleBridge",
             "o70ZetaPoleBridge_iff",
         ),
-        note="conditional: the three frontiers are assumed, not proved",
+        note="conditional: the two frontiers are assumed, not proved",
     ),
     Surface(
         key="MAIS-O77",
@@ -137,7 +134,6 @@ SURFACES: tuple[Surface, ...] = (
             "AISafetyAtlas/Conjectures/MAIS/O77.lean",
             "AISafetyAtlas/Conjectures/MAIS/A7Zeta.lean",
             "AISafetyAtlas/SingularLearning/LocalPair.lean",
-            "AISafetyAtlas/SingularLearning/EigenvalueLaw.lean",
         ),
         conclusion_roots=(
             "IsO77SourceFiberVolumeOrderTable",
@@ -154,12 +150,10 @@ SURFACES: tuple[Surface, ...] = (
             "IsO77SaddleRungPoint",
         ),
         hypothesis_roots=(
-            "EigenvalueLawStatement",
-            "eigenvalueLawStatement_iff",
             "A7ZetaVolumeBridge",
             "a7ZetaVolumeBridge_iff",
         ),
-        note="part (b) unconditional; part (a) assumes the Wishart eigenvalue law",
+        note="both parts unconditional at volume order; the zeta form assumes A7-ZETA-BRIDGE",
     ),
     Surface(
         key="MAIS-O7",

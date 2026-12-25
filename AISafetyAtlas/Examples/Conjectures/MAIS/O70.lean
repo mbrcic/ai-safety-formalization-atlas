@@ -28,15 +28,13 @@ degenerate point exceeds the global one.
 This is the arithmetic half of the semantic anchor. The other half — the two-sided
 volume order of the actual loss germ at `(I₂, 0)`, against `sublevelVolume` on a
 metric ball — is the last example in
-`AISafetyAtlas/Examples/Conjectures/MAIS/O70Proof.lean`, and it carries
-`EigenvalueLawStatement` as a visible hypothesis.
+`AISafetyAtlas/Examples/Conjectures/MAIS/O70Proof.lean`.
 
 What is still **not** proved *unconditionally* is the *exact* claim: that the
 local learning coefficient of that germ equals `2` in the sense of
 `HasExactLocalPair`, with a constant and an asymptotic rather than two-sided
 bounds. `isO70RankTable_o70Pair` delivers it, but it needs
-`O70ExactLocalPairsExist` on top of the eigenvalue law, and neither frontier is
-formalized.
+`O70ExactLocalPairsExist`, which is not proved.
 
 ## The support gap in the scalar model
 
@@ -122,7 +120,7 @@ printed value a *minimum* rather than merely a number that some strata hit.
 
 The same set also satisfies `IsO70MinimizerCharacterization`, which quantifies
 over the actual germs instead of the table; that one is not bookkeeping, and it
-is proved in `O70Proof.lean` under both frontier hypotheses. -/
+is proved in `O70Proof.lean` under `O70ExactLocalPairsExist`. -/
 
 example : IsO70AWValueStratumTable o70Pair o70Minimizers :=
   o70_aw_value_strata_correct
@@ -140,8 +138,8 @@ law, no exact-local-pair existence, no Aoyagi–Watanabe hypothesis.
 
 It is a claim about the *candidate table*, not about the model's actual local
 learning coefficients. Identifying the two is the analytic layer;
-`O70Proof.lean` does it, but only under the two frontier hypotheses, so nothing
-unconditional here reaches the actual germs. -/
+`O70Proof.lean` does it: for the two-sided volume order with no hypothesis, and for
+the exact pair under `O70ExactLocalPairsExist`. -/
 
 /-- Every factorization's candidate value is at least the printed Aoyagi–Watanabe value. The
 theorem is `awLambda_le_of_factorization` in `O70Proof.lean`; restated here so that the worked

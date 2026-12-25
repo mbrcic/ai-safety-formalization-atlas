@@ -6,25 +6,29 @@ proposition, where it comes from, how the atlas's version compares with the
 printed one, what the risk is, and — named individually, not by gate — every
 declaration that consumes it.
 
-**The three are not the same kind of thing.** `O70-EIGEN-LAW` and
-`O70-EXACT-LOCAL` are results the *candidate solution* cites and the atlas
-assumes in its place: the gap they mark is between the atlas and the candidate's
-own citations. `O70-ZETA-BRIDGE` is a gap between the atlas and the **problem
+**They are not the same kind of thing.** `O70-EXACT-LOCAL` is a result the
+*candidate solution* cites and the atlas assumes in its place: the gap it marks
+is between the atlas and the candidate's own citation. `O70-ZETA-BRIDGE`, like
+`A7-ZETA-BRIDGE` for MAIS-O7 and MAIS-O77, is a gap between the atlas and the **problem
 statement's own primary definition** of the object under study — it is print,
 not the candidate, that asserts the proposition, and the atlas works throughout
-in the form print calls equivalent rather than the form print defines first. A
-reader who groups all three together will misread the third.
+in the form print calls equivalent rather than the form print defines first.
 
-**None of the three is proved anywhere in the atlas, and the atlas holds no
+**None of them is proved anywhere in the atlas, and the atlas holds no
 unconditional inhabitant of any of them.** No stress evidence below is a proof
 that the antecedent is inhabited. `CONJ-026` is `OPEN`.
 
 ---
 
-## O70-EIGEN-LAW
+## Discharged: the Wishart eigenvalue law
 
-**Lean.** `AISafetyAtlas.SingularLearning.EigenvalueLawStatement`,
-[`AISafetyAtlas/SingularLearning/EigenvalueLaw.lean`](../../AISafetyAtlas/SingularLearning/EigenvalueLaw.lean).
+`O70-EIGEN-LAW` was a frontier of this manifest. It is now a theorem,
+`AISafetyAtlas.SingularLearning.eigenvalueLaw`
+([`EigenvalueLawProof.lean`](../../AISafetyAtlas/SingularLearning/EigenvalueLawProof.lean)),
+of type `EigenvalueLawStatement`, and no declaration takes it as a hypothesis.
+The same file proves the law for every measurable symmetric test function, which is
+the candidate's Proposition 8.11 as printed (`lintegral_eigenvalues_gram`).
+The statement and its frozen surface `eigenvalueLawStatement_iff` did not change.
 
 **Statement.** For every wide shape `k ≤ d` with `0 < k` there is a single
 `Z > 0`, quantified *before* `ρ` and `T`, such that for all `ρ ≥ 0` and `T ≥ 0`
@@ -36,148 +40,27 @@ that the antecedent is inhabited. `CONJ-026` is `OPEN`.
 with `J` the integral over the full positive orthant `(0,∞)^k` of
 `e^{−Σ sᵢ} · (∏ sᵢ^α) · |Vandermonde(s)| · ∏ (1 + T sᵢ)^{−ρ}`.
 
-The frozen surface is `eigenvalueLawStatement_iff`, which is `Iff.rfl` and
-expands `chamberJFull` into the orthant integral, the weight exponent, the
-Vandermonde factor and the `(1 + T sᵢ)^{−ρ}` product, so none of those sits
-behind the definition.
+**Proof.** The route is not the one the candidate cites. The candidate (MAIS
+issue #3) cites Muirhead, *Aspects of Multivariate Statistical Theory* (Wiley,
+1982), Theorems 3.2.1 and 3.2.17: the Wishart density and the Jacobian of the
+eigenvalue decomposition. The proof here reduces a Gaussian matrix to bidiagonal
+form by Householder reflections and changes variables from a tridiagonal matrix
+to its eigenvalues and spectral weights. That part is six files of Google
+DeepMind's `formal-papers`, vendored with small changes under
+[`vendor/FormalPapers/`](../../vendor/FormalPapers/PROVENANCE.md).
 
-**Source.** The candidate (MAIS issue #3) cites Muirhead, *Aspects of
-Multivariate Statistical Theory*, Theorems 3.2.1 and 3.2.17, after James (1954):
-the real Wishart density together with the Jacobian of the eigenvalue
-decomposition.
+**Scope against the citation.** Only wide shapes `k ≤ d`, and `Z` is
+existentially quantified where the citation gives the multivariate-gamma value.
+Muirhead was not opened, so the two theorem numbers are the candidate's and are
+unchecked; its section 13 says it did not check them either. The proof does not
+depend on them.
 
-**Pinning gap: unpinned, and unpinnable from here.** Muirhead is a copyrighted
-monograph — *Aspects of Multivariate Statistical Theory*, Robb J. Muirhead,
-Wiley Series in Probability and Mathematical Statistics, John Wiley & Sons, 1982
-(ISBN 0-471-09442-0), reissued by Wiley-Interscience in 2005 (ISBN
-978-0-471-76985-9). It is not open access, no copy has been supplied, and none
-was obtained, so it has **not** been fetched or hashed into the pinned
-literature directory and nobody here has opened it. What is recorded, and
-nothing beyond it: Theorem 3.2.1 is cited for the real Wishart density (going
-back to Wishart, *Biometrika* 20A(1–2) (1928), 32–52) and Theorem 3.2.17 for the
-Jacobian of the eigenvalue decomposition (going back to James, *Ann. Math.
-Statist.* 25(1) (1954), 40–75), both said to be in the book's Chapter 3.2. The
-candidate cites the 1982 Wiley printing; the 2005 reissue is recorded here only
-so a reader who finds that printing knows it is a different object, and this
-file has not checked that the two carry the same numbering.
-
-**The candidate carries the same gap, and says so.** Its §13 states that the two
-theorem numbers "follow standard citation practice for the 1982 edition and were
-not checked against a printed copy", and that no page is given for James
-"because none was verified". The numbers above are therefore a citation of a
-citation, checked at neither end. That changes no grade:
-`EigenvalueLawStatement` quantifies its constant existentially and never names
-the multivariate-gamma value, so no atlas declaration would break if a number
-were wrong — but no atlas declaration confirms one either, and the risk below
-stays exactly where it is.
-
-**Match grade.** *Narrower in shape, weaker in the constant.* Narrower: the
-atlas quantifies only over wide shapes `k ≤ d`, which is all the O70 chain
-consumes, where the cited source is stated without that restriction. Weaker: `Z`
-is existentially quantified rather than given the source's explicit
-multivariate-gamma value. For a hypothesis, weaker is the safe direction — the
-atlas assumes less than the source supplies — but it also means no single
-`(T, ρ)` can detect a wrong constant, which is why the evidence below is built
-around ratios in which `Z` cancels.
-
-The exponent `(d − k − 1)/2` is formed in `ℝ`. At `d = k = 1` it is `−1/2`;
-formed with `ℕ`-subtraction it would be `0`, and `J(0)` would be `1` rather than
-`Γ(1/2)`. The frozen statement distinguishes the two.
-
-**Nothing supplies it, which is why the debt is availability and not effort.**
-`NC-011` in [`docs/provenance/formalization-search.json`](formalization-search.json)
-searched all six baseline corpora at their pinned revisions for the result and
-for the apparatus a proof would need. Mathlib at the revision this repository
-pins, the Isabelle AFP release `2026-02-06` — identified by recomputing the
-archive digest the corpora record already carried — the Rocq undecidability
-library, HOL4, HOL Light and the Agda standard library have, between them, no
-Wishart density, no eigenvalue-decomposition Jacobian, no coarea formula, and no
-Haar measure on the orthogonal group that a change of variables could run over.
-The single recorded candidate is a false positive and is annotated as one: HOL
-Light's `Multivariate/gamma.ml` matched on its path, and is the single-variable
-Gamma function rather than the `Γ_p` that normalises the Wishart density.
-
-The one signal worth watching is outside the corpora and is recorded in that
-check's scope limits rather than as evidence: Tau Ceti's roadmap states
-`nonsingularWishartMeasure` and `choleskyJacobianDensity` as targets, every one
-of them `sorry`, and reaches the density on symmetric matrices by the Cholesky
-route without stating the eigenvalue Jacobian at all — so even the one project
-that has written this down as a goal has not written down the harder half.
-
-**Risk: high.** It is the analytic core of the residual-germ theorem, and it is
-cited rather than derived.
-
-**Consumers.** Seventeen named declarations take it as a hypothesis. The count and
-every line number below were measured from the sources rather than carried in a
-table; `hasZetaPoleOrder_o70Pair` is among them, and takes all three frontiers.
-
-| declaration | file |
-|---|---|
-| `hasLocalVolumeOrder_residualGerm_table` | `Conjectures/MAIS/O70Proof.lean:249` |
-| `hasLocalVolumeOrder_rrrLoss_canonical_table` | `Conjectures/MAIS/O70Proof.lean:300` |
-| `hasLocalVolumeOrder_rrrLoss_canonical_table_all` | `Conjectures/MAIS/O70Proof.lean:417` |
-| `isO70VolumeOrderTable_o70Pair` | `Conjectures/MAIS/O70Proof.lean:481` |
-| `isO70RankTable_o70Pair` | `Conjectures/MAIS/O70Proof.lean:498` |
-| `o70DependsOnRanksOnly_of_frontiers` | `Conjectures/MAIS/O70Proof.lean:504` |
-| `isO70MinimizerCharacterization_o70Minimizers` | `Conjectures/MAIS/O70Proof.lean:533` |
-| `hasZetaPoleOrder_o70Pair` | `Conjectures/MAIS/O70Proof.lean:590` |
-| `gaussianLaplace_residualGerm_eq_chamber` | `SingularLearning/ResidualLaplace.lean:189` |
-| `hasLocalVolumeOrder_residualGerm` | `SingularLearning/ResidualLaplace.lean:278` |
-| `gaussianLaplace_residualGerm_eq_chamber_tall` | `SingularLearning/ResidualLaplace.lean:343` |
-| `hasLocalVolumeOrder_residualGerm_tall` | `SingularLearning/ResidualLaplace.lean:365` |
-| `hasLocalVolumeOrder_residualGerm_min` | `SingularLearning/ResidualLaplace.lean:378` |
-| `eigenvalueLaw_normalisation` | `SingularLearning/EigenvalueLaw.lean:187` |
-| `eigenvalueLaw_chamberJFull_pos` | `SingularLearning/EigenvalueLaw.lean:201` |
-| `eigenvalueLaw_one_one` | `SingularLearning/EigenvalueLaw.lean:219` |
-| `eigenvalueLaw_ratio` | `SingularLearning/EigenvalueLaw.lean:244` |
-
-`eigenvalueLawStatement_iff` mentions it but is the frozen surface, not a
-consumer, and the `EigenvalueLawStatement` definition itself is not one either.
-The last four rows are stress evidence, not part of the O70 chain.
-`hasZetaPoleOrder_o70Pair` is the one declaration in the atlas that takes all
-three frontiers at once, so it appears in this table, in `O70-EXACT-LOCAL`'s and
-in `O70-ZETA-BRIDGE`'s; it is not part of the P1/P2/P3 chain either.
-
-`example`s are counted separately and are not in the table, because an example
-is a use of the frontier and not something anything else can stand on.
-Twenty-one take the hypothesis: twelve in
-`Examples/Conjectures/MAIS/O70Proof.lean`, six in
-`Examples/SingularLearning/ResidualLaplace.lean` and three in
-`Examples/SingularLearning/EigenvalueLaw.lean`. One further example, in
-`Examples/SingularLearning/EigenvalueLaw.lean`, restates the frozen surface, so
-it states the proposition rather than assuming it.
-
-**V7 stress evidence.**
-
-* Proved anchors: `eigenvalueLaw_normalisation` (the `T = 0` normalisation),
-  `eigenvalueLaw_chamberJFull_pos` (`J(0)` finite and positive, read off the
-  proposition rather than assumed), `eigenvalueLaw_one_one` (the `1×1`
-  specialization, pinning the `ℝ`-formed exponent), and `eigenvalueLaw_ratio`,
-  the `Z`-free cross-multiplied identity that is the only anchor exercising
-  `T > 0` and `ρ > 0`.
-* Numerical probe:
-  [`scripts/reproduce_eigenvalue_law_probe.py`](../../scripts/reproduce_eigenvalue_law_probe.py),
-  stdlib only, deterministically seeded. At `k = 1` it is exact, pinning
-  `Z = π^(d/2)/Γ(d/2)` and finding it constant across five `(T, ρ)` to machine
-  precision at `d ∈ {1,2,3,5}`. At `k = 2` — the smallest shape whose
-  Vandermonde is not `1` — it is Monte-Carlo, and it measures its own power:
-  the ratio is constant to about `10⁻³` with the Vandermonde and moves by about
-  `0.26` with it deleted.
-* Cross-check against a frontier-free result:
-  `AISafetyAtlas.SingularLearning.hasLocalVolumeOrder_residualGerm_one` proves the
-  local pair of `x²y²` with no hypothesis at all, by an elementary split of one
-  one-dimensional integral. The conditional chain reaches the same germ through
-  the eigenvalue law, Proposition 8.9, the chamber calculus and the Tauberian
-  bridge. `volumeOrder_unique` forces the two answers to agree, so the example in
-  `Examples/Conjectures/MAIS/O70Proof.lean` *derives* `(1/2, 2)` from the two
-  analytic facts rather than computing it — and had the chamber calculus or the
-  exponent bridge been wrong at that shape, the same example would be a
-  refutation of `EigenvalueLawStatement`. This is the only place where a
-  consequence of the frontier is checkable against something proved without it.
-* Limitations: the probe covers `k ∈ {1,2}` and `d ≤ 5`; its `k = 2` arm is
-  statistical and rejects gross shape errors, not small ones. No anchor and no
-  probe reaches `k > 2`, and the cross-check is at one shape.
-  **None of this inhabits the proposition.**
+**Independent checks, kept.** The numerical script
+[`scripts/reproduce_eigenvalue_law_probe.py`](../../scripts/reproduce_eigenvalue_law_probe.py);
+and `hasLocalVolumeOrder_residualGerm_one`, which finds the local pair of `x²y²`
+without the law and agrees with the chain that uses it. `eigenvalueLaw_ratio` is a
+consequence of the law, not a check of it: an identity without `Z` that a wrong weight
+would change.
 
 ---
 
@@ -192,7 +75,7 @@ every truth matrix `C` with a factorization `B * A = C`, there exist `lam` and
 It asserts that *some* exact local pair exists and never what it is — assuming
 the value would assume the candidate's own contribution.
 
-The frozen surface is `o70ExactLocalPairsExist_iff` (`Conjectures/MAIS/O70.lean:818`), `Iff.rfl`,
+The frozen surface is `o70ExactLocalPairsExist_iff` (`Conjectures/MAIS/O70.lean`), `Iff.rfl`,
 which expands `HasExactLocalPair` rather than naming it, putting the degenerate
 `(0,1)` branch, the countable exceptional set of radii and the radius quantifier
 on the lock instead of behind it.
@@ -286,20 +169,18 @@ The match grade and the risk immediately above and below are unchanged,
 still `OPEN`.
 
 **Risk: high.** Its V7 package rules out the trivial satisfaction of the
-hypothesis but offers no positive evidence that it holds, where the eigenvalue
-law has four anchors and a probe that could have falsified it and did not.
+hypothesis but offers no positive evidence that it holds.
 
-**Consumers.** Six declarations take it as a hypothesis. The count and every
-line number below were measured from the sources rather than carried in a table.
+**Consumers.** Six declarations take it as a hypothesis.
 
 | declaration | file |
 |---|---|
-| `exactLocalPair_nondegenerate_of_frontier` | `Conjectures/MAIS/O70.lean:923` |
-| `isO70RankTable_of_volumeOrder` | `Conjectures/MAIS/O70.lean:940` |
-| `isO70RankTable_o70Pair` | `Conjectures/MAIS/O70Proof.lean:498` |
-| `o70DependsOnRanksOnly_of_frontiers` | `Conjectures/MAIS/O70Proof.lean:504` |
-| `isO70MinimizerCharacterization_o70Minimizers` | `Conjectures/MAIS/O70Proof.lean:533` |
-| `hasZetaPoleOrder_o70Pair` | `Conjectures/MAIS/O70Proof.lean:590` |
+| `exactLocalPair_nondegenerate_of_frontier` | `Conjectures/MAIS/O70.lean` |
+| `isO70RankTable_of_volumeOrder` | `Conjectures/MAIS/O70.lean` |
+| `isO70RankTable_o70Pair` | `Conjectures/MAIS/O70Proof.lean` |
+| `o70DependsOnRanksOnly_of_frontiers` | `Conjectures/MAIS/O70Proof.lean` |
+| `isO70MinimizerCharacterization_o70Minimizers` | `Conjectures/MAIS/O70Proof.lean` |
+| `hasZetaPoleOrder_o70Pair` | `Conjectures/MAIS/O70Proof.lean` |
 
 `o70ExactLocalPairsExist_iff` mentions it but is the frozen surface, and the
 `O70ExactLocalPairsExist` definition itself is not a consumer.
@@ -308,7 +189,7 @@ Two rows are in the table but not in the O70 chain. The first,
 `exactLocalPair_nondegenerate_of_frontier`, takes the frontier only to read a
 property off whatever witnesses it supplies, and asserts nothing about the
 model — see the V7 section below. The last, `hasZetaPoleOrder_o70Pair`, takes
-this frontier alongside the other two and restates P2's table in print's zeta
+this frontier alongside `O70-ZETA-BRIDGE` and restates P2's table in print's zeta
 normalization; it is `O70-ZETA-BRIDGE`'s only consumer and is discussed there.
 The remaining three are the chain.
 
@@ -363,7 +244,7 @@ The definitions it is phrased in terms of — `zetaIntegral`,
 which since this revision holds definitions and a recorded counterexample and no
 claim of its own.
 
-**Not the same kind of frontier as the two above.** Those are results the
+**Not the same kind of frontier as the one above.** That is a result the
 candidate cites. This one is the substitution the atlas makes for print's *own*
 primary definition. `MAIS-A6.tex` `def:local` fixes `λ(w*)` and `m(w*)` as "the
 threshold and pole order, in the sense of `thm:zeta`, of
@@ -431,7 +312,7 @@ excludes the same germ. Both halves of that are pinned in
 about the family rather than a clause a reader has to check.
 
 The frozen surface is `o70ZetaPoleBridge_iff`
-(`Conjectures/MAIS/O70.lean:725`), `Iff.rfl`, which expands *both*
+(`Conjectures/MAIS/O70.lean`), `Iff.rfl`, which expands *both*
 `HasExactLocalPair` and `HasZetaPoleOrder` rather than naming them, so the
 degenerate `(0,1)` branch, the countable exceptional set of radii, the
 analyticity clause and the sign of the order all sit on the lock rather than
@@ -624,12 +505,11 @@ that what remains holds. It is also the caution this whole file rests on — a
 frontier can be stated, locked and written up while false, with the defect in a
 quantifier rather than in a proof, so that no build fails on it.
 
-**Consumers.** One declaration takes it as a hypothesis. The count and the line
-number below were measured from the sources.
+**Consumers.** One declaration takes it as a hypothesis.
 
 | declaration | file |
 |---|---|
-| `hasZetaPoleOrder_o70Pair` | `Conjectures/MAIS/O70Proof.lean:590` |
+| `hasZetaPoleOrder_o70Pair` | `Conjectures/MAIS/O70Proof.lean` |
 
 `o70ZetaPoleBridge_iff` mentions it but is the frozen surface, not a consumer,
 and the `O70ZetaPoleBridge` definition itself is not one either.
@@ -637,10 +517,9 @@ and the `O70ZetaPoleBridge` definition itself is not one either.
 That row is not in the P1/P2/P3 chain, and nothing in that chain consumes this
 frontier: it is the one place the atlas says anything at all in print's
 *primary* normalization — it restates P2's table as a zeta pair and so carries
-three binders where the rest of the chain carries two. Those three binders are
-all three frontiers — `O70ZetaPoleBridge`, `EigenvalueLawStatement` and
-`O70ExactLocalPairsExist` — so this same declaration appears in the consumer
-tables of the two sections above as well.
+two binders where the rest of the chain carries one. The two are
+`O70ZetaPoleBridge` and `O70ExactLocalPairsExist`, so this same declaration
+appears in the consumer table of `O70-EXACT-LOCAL` as well.
 
 One `example` takes the hypothesis, in
 `Examples/Conjectures/MAIS/O70Proof.lean`; it is that theorem's semantic
@@ -669,7 +548,7 @@ Lean refutation.
 
 The shape is that the branch on which any such bridge is *false* is unreachable
 at every instance this one quantifies over, and that this is established without
-either of the other two frontiers.
+the other O70 frontier.
 `not_eventually_rrrLossCoords_eq_zero_of_pos` holds at every positive shape and
 every `(C, A, B)` with no factorization hypothesis, and is unconditional
 outright; `rrrLoss_nonneg` is unconditional too. In a general form these
@@ -724,7 +603,7 @@ frontier's family, and there is still no inhabitant of `HasZetaPoleOrder` at an
 O70 germ — singular or regular. The candidate's proof covers a different weight
 class than print's sharp ball, and `[lau2023]`, now pinned, yielded a correction
 to a reading rather than a proof of anything — see the pinning note above. There
-is no numerical probe, and unlike the eigenvalue law there is nothing here that
+is no numerical probe, and there is nothing here that
 could have falsified the proposition and did not — what there is instead is a
 *wider* proposition that is false. **Nothing here inhabits the proposition.**
 
@@ -744,15 +623,15 @@ read as evidence that it holds.
 ## Gate BExact is closed
 
 The three clauses MAIS-O70 prints are now all inhabited in Lean, each under
-`O70-EIGEN-LAW` and `O70-EXACT-LOCAL` and nothing else — in the volume
+`O70-EXACT-LOCAL` and nothing else — in the volume
 normalization throughout; `O70-ZETA-BRIDGE` is what carries P2 into print's
 primary one, and no clause of the gate consumes it.
 P1 is `o70DependsOnRanksOnly_of_frontiers`,
 P2 is `isO70RankTable_o70Pair`, and P3 — the clause that was missing — is
 `isO70MinimizerCharacterization_o70Minimizers`
-(`Conjectures/MAIS/O70Proof.lean:533`), which inhabits
+(`Conjectures/MAIS/O70Proof.lean`), which inhabits
 `IsO70MinimizerCharacterization o70Minimizers`
-(`Conjectures/MAIS/O70.lean:786`). The three conjoined under the two frontiers,
+(`Conjectures/MAIS/O70.lean`). The three conjoined under that frontier,
 and a semantic consequence of P3 at `M = N = H = 2`, are exhibited at the end of
 `Examples/Conjectures/MAIS/O70Proof.lean`. The P3 theorem is kernel-checked at
 `{propext, Classical.choice, Quot.sound}`.
@@ -764,8 +643,8 @@ B.rank⟩` lie in the given set exactly when `lam ≤ lam'` for every other poin
 the zero fiber of the same `C` that has an exact pair. No table and no number
 occurs in it. `IsO70AWValueStratumTable o70Pair o70Minimizers` — the table-level
 version — holds by definitional unfolding and so carries no content. The proof on
-file consumes both `EigenvalueLawStatement` and `O70ExactLocalPairsExist`, which
-is why both appear in its binder list; that no route with less could inhabit it
+file consumes `O70ExactLocalPairsExist`, which is why it appears in its binder
+list; that no route with less could inhabit it
 is not claimed, and has no witness either way. The frontier is used in the `←`
 direction, to produce an actual point of the fiber at the attaining stratum, and
 it is assumed at full strength while this proof calls it once.
@@ -778,34 +657,37 @@ with an inadmissible stratum adjoined satisfies it too — pinning every
 `s : O70RankStratum` is `IsO70AWValueStratumTable`'s job, and the two predicates
 are complementary rather than alternatives. And `HasExactLocalPair` occurs in it
 in hypothesis position only, so were exact pairs to exist nowhere every `S` would
-satisfy it vacuously. That is why the anti-vacuity witness matters: under the two
-hypotheses `Set.univ` does *not* satisfy it, proved at the end of
+satisfy it vacuously. That is why the anti-vacuity witness matters: under the
+hypothesis `Set.univ` does *not* satisfy it, proved at the end of
 `Examples/Conjectures/MAIS/O70Proof.lean`. Without that witness the P3 theorem
 would be conditional on a proposition that, if false, makes its own conclusion
 empty.
 
-**Closing the gate discharged nothing.** Both hypotheses are still assumed, both
-match grades and both risk levels above are unchanged, and both remain results
-the candidate paper cites rather than proves. `CONJ-026` is `OPEN`. What is now
-true is only that the atlas has no remaining O70 clause that is unstated or
-unproved *given* the two citations: in the volume normalization, the gap between
-the atlas and the printed theorem is exactly those two propositions and nothing
-else. The normalization itself is the third gap, `O70-ZETA-BRIDGE`, and it is
-not a citation of the candidate's but print's own "Equivalently".
+**Closing the gate did not discharge the frontier.** `O70ExactLocalPairsExist` is
+still assumed, and remains a result the candidate paper cites rather than proves.
+`CONJ-026` is `OPEN`. The atlas has no remaining O70 clause that is unstated or
+unproved *given* that citation: in the volume normalization, the gap between the
+atlas and the printed theorem is exactly that proposition and nothing else. The
+normalization itself is the second gap, `O70-ZETA-BRIDGE`, and it is not a citation of the candidate's but print's own "Equivalently".
 
 ---
 
 ## What is unconditional
 
 For contrast, and so the conditional results are not read as covering more than
-they do, these carry neither hypothesis:
+they do, these carry no frontier hypothesis:
+
+* `isO70VolumeOrderTable_o70Pair` — the candidate's table at the two-sided volume
+  order, at every factorization of every truth matrix. It says what the local
+  pair of the model is up to constant factors; exact asymptotics are what
+  `O70-EXACT-LOCAL` adds.
 
 * `o70_fiber_minimum_correct` — `awLambda` is a lower bound for the candidate
   table on every admissible rank stratum, and is attained.
 * `o70_aw_value_strata_correct` — the minimiser-set characterisation *against
   the table*. The characterisation against the germs, which is print's own
   clause, is `isO70MinimizerCharacterization_o70Minimizers`, and it is
-  conditional on both frontiers.
+  conditional on `O70-EXACT-LOCAL`.
 * `awLambda_le_of_factorization`, `awLambda_le_on_fiber` — the same bound
   carried to actual matrices.
 * `isEliminationChart_of_feasible` — Theorem 5.1 at every feasible stratum.
@@ -833,8 +715,8 @@ they do, these carry neither hypothesis:
 * the whole localization and Tauberian chain: `LayerCake`, `DyadicLocalization`,
   `TauberianLog`, `Tauberian`.
 
-These are claims about the *candidate table* and about the analytic machinery,
-never about the model's actual local learning coefficients.
+Apart from the first, these are claims about the *candidate table* and about the
+analytic machinery, not about the model's actual local learning coefficients.
 
 ## A7-ZETA-BRIDGE
 

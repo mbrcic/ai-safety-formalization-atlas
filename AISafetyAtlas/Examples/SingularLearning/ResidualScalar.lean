@@ -9,7 +9,7 @@ public import AISafetyAtlas.SingularLearning.ResidualScalar
 `hasLocalVolumeOrder_residualGerm_one` gives its local pair unconditionally. These check the
 pieces the estimate is built from, at the boundary values where a wrong constant would show.
 
-Nothing here uses `sorry` or an added axiom, and nothing here assumes `EigenvalueLawStatement`.
+Nothing here uses the eigenvalue law of the Wishart ensemble, on which the general case rests.
 -/
 
 namespace AISafetyAtlas.Examples.SingularLearning

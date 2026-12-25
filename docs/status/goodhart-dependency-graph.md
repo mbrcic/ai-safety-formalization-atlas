@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`92` authored declarations in `AISafetyAtlas.Goodhart.*` (63 theorems). Compiler-generated companions and projections are dropped.
+`281` authored declarations in `AISafetyAtlas.Goodhart.*` (211 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -18,21 +18,40 @@ Named in the statements of eight or more others. A change to one of these is a c
 
 | Declaration | Named by |
 |---|---|
+| `TestTimeScaling.IsRocCurve` | 50 |
+| `TestTimeScaling.bonAcc` | 31 |
+| `BestOfN.success` | 29 |
 | `selected` | 25 |
+| `BestOfN.draws` | 25 |
 | `Extremal.selectedAt` | 22 |
+| `TestTimeScaling.roc` | 18 |
 | `Extremal.FitsOn` | 18 |
+| `BestOfN.KeepsBest` | 18 |
 | `gap` | 17 |
+| `TestTimeScaling.cost` | 17 |
 | `feasibleStates` | 16 |
 | `restrictAttrs` | 15 |
+| `TestTimeScaling.rsAcc` | 15 |
 | `RegulatoryTarget.RegulatoryScheme.evidenceBase` | 15 |
 | `goal` | 13 |
 | `Unhackable` | 13 |
 | `RegulatoryTarget.RegulatoryScheme.indicator` | 13 |
 | `selectedGe` | 12 |
+| `TestTimeScaling.reject` | 12 |
+| `TestTimeScaling.levelAcc` | 12 |
+| `TestTimeScaling.bestCase` | 12 |
+| `TestTimeScaling.accept` | 12 |
+| `TestTimeScaling.IsLevelCDF` | 12 |
+| `TestTimeScaling.bonShare` | 10 |
+| `TestTimeScaling.RightCont` | 10 |
 | `StrictMonoCoord` | 10 |
 | `RegulatoryTarget.RegulatoryScheme` | 10 |
+| `TestTimeScaling.finiteCost` | 9 |
 | `RegulatoryTarget.certified` | 9 |
 | `Trivial` | 8 |
+| `TestTimeScaling.smooth` | 8 |
+| `TestTimeScaling.noise` | 8 |
+| `TestTimeScaling.auc` | 8 |
 | `Simplifies` | 8 |
 
 ## Definitions no statement and no example mentions
@@ -41,12 +60,32 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 
 **Instances always appear here.** Typeclass resolution names nothing, so an instance has no textual user even when every consumer depends on it. Deleting one because it is listed here is how a checker stops compiling.
 
-None.
+- `TestTimeScaling.marked`
+- `TestTimeScaling.regReward`
 
 ## Direct dependencies
 
 | Declaration | Kind | Names |
 |---|---|---|
+| `BestOfN.FooledBy` | definition | — |
+| `BestOfN.KeepsBest` | definition | — |
+| `BestOfN.accepted_bits_le` | theorem | — |
+| `BestOfN.accepted_le` | theorem | — |
+| `BestOfN.bestOfN_fooled` | theorem | `BestOfN.FooledBy`, `BestOfN.KeepsBest`, `BestOfN.draws` |
+| `BestOfN.bestOfN_right` | theorem | `BestOfN.FooledBy`, `BestOfN.KeepsBest`, `BestOfN.draws`, `BestOfN.success` |
+| `BestOfN.draws` | definition | — |
+| `BestOfN.draws_forall_mem` | theorem | `BestOfN.draws` |
+| `BestOfN.selected_le` | theorem | `BestOfN.draws` |
+| `BestOfN.success` | definition | — |
+| `BestOfN.success_exists_peak` | theorem | `BestOfN.success` |
+| `BestOfN.success_le_exp` | theorem | `BestOfN.success` |
+| `BestOfN.success_lt_succ_iff` | theorem | `BestOfN.success` |
+| `BestOfN.success_one` | theorem | `BestOfN.success` |
+| `BestOfN.success_one_lt_two_iff` | theorem | `BestOfN.success` |
+| `BestOfN.success_succ_le_of_le` | theorem | `BestOfN.success` |
+| `BestOfN.success_succ_succ_lt` | theorem | `BestOfN.success` |
+| `BestOfN.success_tendsto_one` | theorem | `BestOfN.success` |
+| `BestOfN.success_tendsto_zero` | theorem | `BestOfN.success` |
 | `CompleteOptimization` | definition | `feasibleStates`, `restrictAttrs` |
 | `Equivalent` | definition | — |
 | `Extremal.CollapsesOn` | definition | — |
@@ -84,6 +123,176 @@ None.
 | `StrictMonoCoord` | definition | — |
 | `StrongCompleteOptimization` | definition | `feasibleStates`, `restrictAttrs` |
 | `StrongCompleteOptimization.completeOptimization` | theorem | `CompleteOptimization`, `StrongCompleteOptimization` |
+| `TestTimeScaling.InvertsReject` | definition | `TestTimeScaling.reject` |
+| `TestTimeScaling.IsConcavePolygon` | definition | — |
+| `TestTimeScaling.IsConcavePolygonToOne` | definition | — |
+| `TestTimeScaling.IsLevelCDF` | definition | — |
+| `TestTimeScaling.IsLevelCDF.lt_one` | theorem | `TestTimeScaling.IsLevelCDF` |
+| `TestTimeScaling.IsLevelCDF.pos` | theorem | `TestTimeScaling.IsLevelCDF` |
+| `TestTimeScaling.IsLevelCDF.strictMonoOn` | theorem | `TestTimeScaling.IsLevelCDF` |
+| `TestTimeScaling.IsPopulation` | definition | — |
+| `TestTimeScaling.IsPopulation.bestOfN_eq` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `TestTimeScaling.IsPopulation` |
+| `TestTimeScaling.IsPopulation.isProbabilityMeasure` | theorem | `TestTimeScaling.IsPopulation` |
+| `TestTimeScaling.IsPopulation.two_mul_moment` | theorem | `TestTimeScaling.IsPopulation`, `TestTimeScaling.pairAuc` |
+| `TestTimeScaling.IsRegularizedOptimum` | definition | — |
+| `TestTimeScaling.IsRocCurve` | definition | — |
+| `TestTimeScaling.IsRocCurve.le_one` | theorem | `TestTimeScaling.IsRocCurve` |
+| `TestTimeScaling.IsRocCurve.nonneg` | theorem | `TestTimeScaling.IsRocCurve` |
+| `TestTimeScaling.RightCont` | definition | — |
+| `TestTimeScaling.RisesThenFalls` | definition | — |
+| `TestTimeScaling.SignAlternation` | definition | — |
+| `TestTimeScaling.SignAlternation.congr` | theorem | `TestTimeScaling.SignAlternation` |
+| `TestTimeScaling.SignAlternation.exists_of_expSum` | theorem | `TestTimeScaling.SignAlternation` |
+| `TestTimeScaling.SignAlternation.length_le_signChanges` | theorem | `TestTimeScaling.SignAlternation`, `TestTimeScaling.signChanges` |
+| `TestTimeScaling.accAtCost` | definition | `TestTimeScaling.cost`, `TestTimeScaling.finiteCost`, `TestTimeScaling.rsAcc` |
+| `TestTimeScaling.accAtCost_cost` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.accAtCost`, `TestTimeScaling.cost`, `TestTimeScaling.finiteCost`, `TestTimeScaling.rsAcc` |
+| `TestTimeScaling.accAtCost_hasDerivWithinAt` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.accAtCost`, `TestTimeScaling.cost`, `TestTimeScaling.finiteCost` |
+| `TestTimeScaling.accAtCost_hasDerivWithinAt_one` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.accAtCost`, `TestTimeScaling.cost`, `TestTimeScaling.finiteCost` |
+| `TestTimeScaling.accAtCost_slope_nonneg` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.finiteCost` |
+| `TestTimeScaling.accAtCost_slope_pos` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.finiteCost` |
+| `TestTimeScaling.accAtCost_tendsto` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.accAtCost`, `TestTimeScaling.cost`, `TestTimeScaling.rsAcc` |
+| `TestTimeScaling.accAtCost_tendsto_one` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.accAtCost`, `TestTimeScaling.cost` |
+| `TestTimeScaling.accept` | definition | — |
+| `TestTimeScaling.acceptRate` | definition | — |
+| `TestTimeScaling.acceptRate_eq` | theorem | `TestTimeScaling.acceptRate`, `TestTimeScaling.reject` |
+| `TestTimeScaling.acceptRate_pos` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.acceptRate` |
+| `TestTimeScaling.acceptRate_strictMonoOn` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.acceptRate` |
+| `TestTimeScaling.accept_antitone` | theorem | `TestTimeScaling.accept` |
+| `TestTimeScaling.accept_continuous` | theorem | `TestTimeScaling.accept` |
+| `TestTimeScaling.accept_eq` | theorem | `TestTimeScaling.accept`, `TestTimeScaling.fpr`, `TestTimeScaling.tpr` |
+| `TestTimeScaling.accept_le_one` | theorem | `TestTimeScaling.accept` |
+| `TestTimeScaling.accept_nonneg` | theorem | `TestTimeScaling.accept` |
+| `TestTimeScaling.accept_smooth` | theorem | `TestTimeScaling.accept`, `TestTimeScaling.noise`, `TestTimeScaling.smooth` |
+| `TestTimeScaling.area_between` | theorem | `TestTimeScaling.between` |
+| `TestTimeScaling.auc` | definition | — |
+| `TestTimeScaling.auc_eq_area` | theorem | `TestTimeScaling.auc`, `TestTimeScaling.roc` |
+| `TestTimeScaling.auc_mem_Icc` | theorem | `TestTimeScaling.auc` |
+| `TestTimeScaling.auc_smooth` | theorem | `TestTimeScaling.auc`, `TestTimeScaling.noise`, `TestTimeScaling.smooth` |
+| `TestTimeScaling.auc_tie_null` | theorem | — |
+| `TestTimeScaling.auroc_eq` | theorem | `TestTimeScaling.roc` |
+| `TestTimeScaling.belowLevel` | definition | — |
+| `TestTimeScaling.bestCase` | definition | — |
+| `TestTimeScaling.bestCase_sub_success_three` | theorem | `BestOfN.success`, `TestTimeScaling.bestCase` |
+| `TestTimeScaling.bestCase_tendsto_one` | theorem | `TestTimeScaling.bestCase` |
+| `TestTimeScaling.bestOfN_eq_bonAcc` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `TestTimeScaling.bonAcc`, `TestTimeScaling.roc` |
+| `TestTimeScaling.bestOfN_mem_Icc` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `BestOfN.success`, `TestTimeScaling.auc`, `TestTimeScaling.bestCase` |
+| `TestTimeScaling.bestOfN_smooth` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `TestTimeScaling.bonShare`, `TestTimeScaling.noise`, `TestTimeScaling.smooth` |
+| `TestTimeScaling.bestOfN_wrong` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws` |
+| `TestTimeScaling.between` | definition | — |
+| `TestTimeScaling.bonAcc` | definition | `TestTimeScaling.reject` |
+| `TestTimeScaling.bonAcc_between_one` | theorem | `TestTimeScaling.bestCase`, `TestTimeScaling.between`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.bonAcc_between_zero` | theorem | `BestOfN.success`, `TestTimeScaling.between`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.bonAcc_congr` | theorem | `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.bonAcc_eq_integral_inv` | theorem | `TestTimeScaling.InvertsReject`, `TestTimeScaling.IsRocCurve`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.bonAcc_le_of_crossing` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.bonAcc_le_rsAcc` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.bonAcc`, `TestTimeScaling.cost`, `TestTimeScaling.rsAcc` |
+| `TestTimeScaling.bonAcc_mem_Icc` | theorem | `BestOfN.success`, `TestTimeScaling.IsRocCurve`, `TestTimeScaling.bestCase`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.bonAcc_mono` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.bonAcc_one` | theorem | `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.bonAcc_step` | theorem | `BestOfN.success`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.bonAcc_tendsto_one` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.bonAcc_tendsto_slope` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.bonAcc_two_sub` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.bonShare` | definition | `BestOfN.draws`, `TestTimeScaling.top` |
+| `TestTimeScaling.bonShare_const_two` | theorem | `TestTimeScaling.bonShare` |
+| `TestTimeScaling.bonShare_eq_bonAcc` | theorem | `TestTimeScaling.bonAcc`, `TestTimeScaling.bonShare`, `TestTimeScaling.noise`, `TestTimeScaling.roc`, `TestTimeScaling.smooth` |
+| `TestTimeScaling.bonShare_eq_levelAcc` | theorem | `TestTimeScaling.belowLevel`, `TestTimeScaling.bonShare`, `TestTimeScaling.levelAcc`, `TestTimeScaling.reliability` |
+| `TestTimeScaling.bonShare_exists_peak` | theorem | `TestTimeScaling.RisesThenFalls`, `TestTimeScaling.bonShare`, `TestTimeScaling.reliability` |
+| `TestTimeScaling.bonShare_le_succ` | theorem | `TestTimeScaling.bonShare`, `TestTimeScaling.reliability` |
+| `TestTimeScaling.bonShare_mem_Icc` | theorem | `BestOfN.success`, `TestTimeScaling.auc`, `TestTimeScaling.bestCase`, `TestTimeScaling.bonShare` |
+| `TestTimeScaling.bon_no_extrapolation` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.RightCont`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.concaveOn_graft` | theorem | `TestTimeScaling.graft` |
+| `TestTimeScaling.cond_accept_eq_rsAcc` | theorem | `TestTimeScaling.fpr`, `TestTimeScaling.roc`, `TestTimeScaling.rsAcc`, `TestTimeScaling.tpr` |
+| `TestTimeScaling.constant_score_roc` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `TestTimeScaling.bonAcc`, `TestTimeScaling.roc` |
+| `TestTimeScaling.cost` | definition | `TestTimeScaling.acceptRate` |
+| `TestTimeScaling.cost_strictAntiOn` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.cost`, `TestTimeScaling.finiteCost` |
+| `TestTimeScaling.draws_first_accepted` | theorem | `BestOfN.draws` |
+| `TestTimeScaling.exists_accept_eq` | theorem | `TestTimeScaling.accept` |
+| `TestTimeScaling.exists_between_eq` | theorem | `BestOfN.success`, `TestTimeScaling.bestCase`, `TestTimeScaling.between`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.exists_curve_of_mixture` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.exists_mixture` | theorem | `TestTimeScaling.IsConcavePolygon`, `TestTimeScaling.IsRocCurve`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.exists_mixture_of_corners_to_one` | theorem | `TestTimeScaling.IsConcavePolygonToOne`, `TestTimeScaling.IsRocCurve`, `TestTimeScaling.bonAcc` |
+| `TestTimeScaling.exists_signAlternation` | theorem | `TestTimeScaling.SignAlternation`, `TestTimeScaling.signChanges` |
+| `TestTimeScaling.exists_threshold` | theorem | `TestTimeScaling.fpr`, `TestTimeScaling.roc`, `TestTimeScaling.tpr` |
+| `TestTimeScaling.exists_verifier` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.RightCont`, `TestTimeScaling.roc` |
+| `TestTimeScaling.exists_verifier_bonAcc` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `TestTimeScaling.IsRocCurve`, `TestTimeScaling.RightCont`, `TestTimeScaling.bonAcc`, `TestTimeScaling.roc` |
+| `TestTimeScaling.finiteCost` | definition | `TestTimeScaling.acceptRate` |
+| `TestTimeScaling.fpr` | definition | `TestTimeScaling.accept` |
+| `TestTimeScaling.graft` | definition | — |
+| `TestTimeScaling.graft_agree` | theorem | `TestTimeScaling.cost`, `TestTimeScaling.graft`, `TestTimeScaling.rsAcc` |
+| `TestTimeScaling.graft_cost_gt` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.cost`, `TestTimeScaling.graft` |
+| `TestTimeScaling.graft_of_ge` | theorem | `TestTimeScaling.graft` |
+| `TestTimeScaling.graft_of_lt` | theorem | `TestTimeScaling.graft` |
+| `TestTimeScaling.hasSum_samples` | theorem | `BestOfN.draws`, `TestTimeScaling.accept`, `TestTimeScaling.cost`, `TestTimeScaling.fpr`, `TestTimeScaling.roc`, `TestTimeScaling.tpr` |
+| `TestTimeScaling.integral_affine_pow` | theorem | — |
+| `TestTimeScaling.invertsReject_of_rightInv` | theorem | `TestTimeScaling.InvertsReject`, `TestTimeScaling.IsRocCurve`, `TestTimeScaling.reject` |
+| `TestTimeScaling.isLevelCDF_belowLevel` | theorem | `TestTimeScaling.IsLevelCDF`, `TestTimeScaling.belowLevel` |
+| `TestTimeScaling.isRegularizedOptimum_iff` | theorem | `TestTimeScaling.IsRegularizedOptimum` |
+| `TestTimeScaling.isRocCurve_between` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.between` |
+| `TestTimeScaling.isRocCurve_graft` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.graft` |
+| `TestTimeScaling.isRocCurve_roc` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.roc` |
+| `TestTimeScaling.le_integral_of_reject_eq` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.reject` |
+| `TestTimeScaling.levelAcc` | definition | — |
+| `TestTimeScaling.levelAcc_eq` | theorem | `TestTimeScaling.IsLevelCDF`, `TestTimeScaling.levelAcc` |
+| `TestTimeScaling.levelAcc_exists_peak` | theorem | `TestTimeScaling.IsLevelCDF`, `TestTimeScaling.RisesThenFalls`, `TestTimeScaling.levelAcc` |
+| `TestTimeScaling.levelAcc_mono` | theorem | `TestTimeScaling.IsLevelCDF`, `TestTimeScaling.levelAcc` |
+| `TestTimeScaling.levelAcc_one` | theorem | `TestTimeScaling.levelAcc` |
+| `TestTimeScaling.levelAcc_succ_sub` | theorem | `TestTimeScaling.IsLevelCDF`, `TestTimeScaling.levelAcc`, `TestTimeScaling.levelGain` |
+| `TestTimeScaling.levelAcc_tendsto` | theorem | `TestTimeScaling.IsLevelCDF`, `TestTimeScaling.levelAcc` |
+| `TestTimeScaling.levelAcc_three` | theorem | `TestTimeScaling.IsLevelCDF`, `TestTimeScaling.levelAcc` |
+| `TestTimeScaling.levelAcc_turns_le` | theorem | `TestTimeScaling.IsLevelCDF`, `TestTimeScaling.SignAlternation`, `TestTimeScaling.levelAcc`, `TestTimeScaling.signChanges` |
+| `TestTimeScaling.levelGain` | definition | — |
+| `TestTimeScaling.levelGain_succ_neg` | theorem | `TestTimeScaling.IsLevelCDF`, `TestTimeScaling.RisesThenFalls`, `TestTimeScaling.levelGain` |
+| `TestTimeScaling.map_accept_eq` | theorem | `TestTimeScaling.accept` |
+| `TestTimeScaling.marked` | definition | — |
+| `TestTimeScaling.mem_top` | theorem | `TestTimeScaling.top` |
+| `TestTimeScaling.no_atom_of_ac` | theorem | — |
+| `TestTimeScaling.noise` | definition | — |
+| `TestTimeScaling.noise_ae` | theorem | `TestTimeScaling.noise` |
+| `TestTimeScaling.pairAuc` | definition | — |
+| `TestTimeScaling.pairAuc_eq_auc` | theorem | `TestTimeScaling.IsPopulation`, `TestTimeScaling.auc`, `TestTimeScaling.pairAuc` |
+| `TestTimeScaling.prod_real` | theorem | — |
+| `TestTimeScaling.range_bestOfN_eq` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `BestOfN.success`, `TestTimeScaling.auc`, `TestTimeScaling.bestCase` |
+| `TestTimeScaling.range_binary_population_eq` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `BestOfN.success`, `TestTimeScaling.IsPopulation`, `TestTimeScaling.bestCase`, `TestTimeScaling.pairAuc` |
+| `TestTimeScaling.range_population_eq` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `BestOfN.success`, `TestTimeScaling.IsPopulation`, `TestTimeScaling.bestCase`, `TestTimeScaling.pairAuc` |
+| `TestTimeScaling.regReward` | definition | — |
+| `TestTimeScaling.reject` | definition | — |
+| `TestTimeScaling.reject_antitoneOn` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.reject` |
+| `TestTimeScaling.reject_convexOn` | theorem | `TestTimeScaling.reject` |
+| `TestTimeScaling.reject_le` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.reject` |
+| `TestTimeScaling.reject_le_one` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.reject` |
+| `TestTimeScaling.reject_nonneg` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.reject` |
+| `TestTimeScaling.reject_one` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.reject` |
+| `TestTimeScaling.reject_pow_intervalIntegrable` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.reject` |
+| `TestTimeScaling.reliability` | definition | — |
+| `TestTimeScaling.rightCont_between` | theorem | `TestTimeScaling.RightCont`, `TestTimeScaling.between` |
+| `TestTimeScaling.rightCont_graft` | theorem | `TestTimeScaling.RightCont`, `TestTimeScaling.graft` |
+| `TestTimeScaling.rightCont_roc` | theorem | `TestTimeScaling.RightCont`, `TestTimeScaling.roc` |
+| `TestTimeScaling.roc` | definition | `TestTimeScaling.fpr`, `TestTimeScaling.tpr` |
+| `TestTimeScaling.roc_nonneg` | theorem | `TestTimeScaling.roc` |
+| `TestTimeScaling.roc_smooth` | theorem | `TestTimeScaling.noise`, `TestTimeScaling.roc`, `TestTimeScaling.smooth` |
+| `TestTimeScaling.rsAcc` | definition | `TestTimeScaling.acceptRate` |
+| `TestTimeScaling.rsAcc_eq` | theorem | `TestTimeScaling.cost`, `TestTimeScaling.rsAcc` |
+| `TestTimeScaling.rsAcc_of_affine` | theorem | `TestTimeScaling.acceptRate`, `TestTimeScaling.cost`, `TestTimeScaling.rsAcc` |
+| `TestTimeScaling.rsAcc_tendsto_one` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.rsAcc` |
+| `TestTimeScaling.rsAcc_tendsto_slope` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.rsAcc` |
+| `TestTimeScaling.rsAcc_zero` | theorem | `TestTimeScaling.cost`, `TestTimeScaling.rsAcc` |
+| `TestTimeScaling.rs_no_extrapolation` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.RightCont`, `TestTimeScaling.rsAcc` |
+| `TestTimeScaling.rs_no_extrapolation_concave` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.RightCont`, `TestTimeScaling.rsAcc` |
+| `TestTimeScaling.signChanges` | definition | `TestTimeScaling.SignAlternation` |
+| `TestTimeScaling.slope_nonneg` | theorem | `TestTimeScaling.IsRocCurve` |
+| `TestTimeScaling.smooth` | definition | — |
+| `TestTimeScaling.smooth_absolutelyContinuous` | theorem | `TestTimeScaling.noise`, `TestTimeScaling.smooth` |
+| `TestTimeScaling.smooth_measurable` | theorem | `TestTimeScaling.smooth` |
+| `TestTimeScaling.success_eq_bestCase_two` | theorem | `BestOfN.success`, `TestTimeScaling.bestCase` |
+| `TestTimeScaling.tangent_nonneg` | theorem | `TestTimeScaling.IsRocCurve` |
+| `TestTimeScaling.tangent_pos` | theorem | `TestTimeScaling.IsRocCurve`, `TestTimeScaling.finiteCost` |
+| `TestTimeScaling.tendsto_accept_atBot` | theorem | `TestTimeScaling.accept` |
+| `TestTimeScaling.tendsto_regularizedOptimum` | theorem | `TestTimeScaling.IsRegularizedOptimum` |
+| `TestTimeScaling.tie_null` | theorem | `BestOfN.draws` |
+| `TestTimeScaling.top` | definition | — |
+| `TestTimeScaling.tpr` | definition | `TestTimeScaling.accept` |
+| `TestTimeScaling.tpr_le_roc` | theorem | `TestTimeScaling.fpr`, `TestTimeScaling.roc`, `TestTimeScaling.tpr` |
 | `Trivial` | definition | — |
 | `TrivialSimplification` | definition | `Simplifies`, `Trivial` |
 | `Unhackable` | definition | `Hackable` |

@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`215` authored declarations in `AISafetyAtlas.Control.*` (163 theorems). Compiler-generated companions and projections are dropped.
+`276` authored declarations in `AISafetyAtlas.Control.*` (205 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -19,17 +19,27 @@ Named in the statements of eight or more others. A change to one of these is a c
 | Declaration | Named by |
 |---|---|
 | `plantOutcome` | 45 |
+| `AdaptiveQuestions.Answers` | 30 |
+| `AdaptiveQuestions.instMeasurableSpaceAnswers` | 28 |
 | `entropyReduction` | 23 |
 | `controlLoss` | 21 |
+| `AdaptiveQuestions.fairCoin` | 20 |
 | `admittedOutcomes` | 19 |
+| `AutonomyTime.autonomyTime` | 19 |
+| `AdaptiveQuestions.law` | 19 |
 | `IsPerfectRegulator` | 17 |
 | `minControlLoss` | 15 |
 | `OversightBudget.Oversight.hazard` | 15 |
 | `Purified` | 14 |
+| `AdaptiveQuestions.Protocol` | 14 |
+| `AnswerBudget.priorValue` | 13 |
 | `traj` | 12 |
+| `ReviewBudget.expectedAsked` | 12 |
+| `AnswerBudget.posteriorValue` | 12 |
 | `kernelOpenLoopReductionAt` | 11 |
 | `OversightBudget.Oversight.reading` | 11 |
 | `OversightBudget.Oversight.outcome` | 11 |
+| `AnswerBudget.columnMass` | 11 |
 | `purifySeed` | 10 |
 | `purifiedState` | 10 |
 | `ofWeights` | 10 |
@@ -56,6 +66,58 @@ None.
 
 | Declaration | Kind | Names |
 |---|---|---|
+| `AdaptiveQuestions.Answers` | definition | — |
+| `AdaptiveQuestions.Protocol` | definition | — |
+| `AdaptiveQuestions.Protocol.AtMost` | definition | `AdaptiveQuestions.Protocol` |
+| `AdaptiveQuestions.Protocol.Every` | definition | `AdaptiveQuestions.Protocol` |
+| `AdaptiveQuestions.Protocol.Every.imp` | theorem | `AdaptiveQuestions.Protocol`, `AdaptiveQuestions.Protocol.Every` |
+| `AdaptiveQuestions.Protocol.ask` | definition | `AdaptiveQuestions.Protocol` |
+| `AdaptiveQuestions.Protocol.columnMass_transcript_le` | theorem | `AdaptiveQuestions.Protocol`, `AdaptiveQuestions.Protocol.factor`, `AdaptiveQuestions.Protocol.transcript`, `AnswerBudget.columnMass` |
+| `AdaptiveQuestions.Protocol.done` | definition | `AdaptiveQuestions.Protocol` |
+| `AdaptiveQuestions.Protocol.factor` | definition | `AdaptiveQuestions.Protocol` |
+| `AdaptiveQuestions.Protocol.factor_le_pow` | theorem | `AdaptiveQuestions.Protocol`, `AdaptiveQuestions.Protocol.AtMost`, `AdaptiveQuestions.Protocol.Every`, `AdaptiveQuestions.Protocol.factor`, `AnswerBudget.columnMass` |
+| `AdaptiveQuestions.Protocol.posteriorValue_transcript_le` | theorem | `AdaptiveQuestions.Protocol`, `AdaptiveQuestions.Protocol.AtMost`, `AdaptiveQuestions.Protocol.Every`, `AdaptiveQuestions.Protocol.transcript`, `AnswerBudget.columnMass`, `AnswerBudget.posteriorValue`, `AnswerBudget.priorValue` |
+| `AdaptiveQuestions.Protocol.posteriorValue_transcript_le_noisy_bits` | theorem | `AdaptiveQuestions.Protocol`, `AdaptiveQuestions.Protocol.AtMost`, `AdaptiveQuestions.Protocol.Every`, `AdaptiveQuestions.Protocol.transcript`, `AnswerBudget.posteriorValue`, `AnswerBudget.priorValue` |
+| `AdaptiveQuestions.Protocol.transcript` | definition | `AdaptiveQuestions.Protocol` |
+| `AdaptiveQuestions.Protocol.transcript_le_one` | theorem | `AdaptiveQuestions.Protocol`, `AdaptiveQuestions.Protocol.Every`, `AdaptiveQuestions.Protocol.transcript` |
+| `AdaptiveQuestions.Protocol.tsum_transcript` | theorem | `AdaptiveQuestions.Protocol`, `AdaptiveQuestions.Protocol.Every`, `AdaptiveQuestions.Protocol.transcript` |
+| `AdaptiveQuestions.blindLaw` | definition | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers` |
+| `AdaptiveQuestions.exists_blind_integral_ge_of_rounds` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law` |
+| `AdaptiveQuestions.fairCoin` | definition | — |
+| `AdaptiveQuestions.instMeasurableSpaceAnswers` | definition | `AdaptiveQuestions.Answers` |
+| `AdaptiveQuestions.isProbabilityMeasure_blindLaw` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.blindLaw`, `AdaptiveQuestions.instMeasurableSpaceAnswers` |
+| `AdaptiveQuestions.isProbabilityMeasure_law` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law` |
+| `AdaptiveQuestions.klDiv_fairCoin` | theorem | `AdaptiveQuestions.fairCoin` |
+| `AdaptiveQuestions.klDiv_law_le` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.blindLaw`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law` |
+| `AdaptiveQuestions.klDiv_law_succ_le` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.blindLaw`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law` |
+| `AdaptiveQuestions.law` | definition | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers` |
+| `AdaptiveQuestions.success_mul_log_le_of_rounds` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law` |
+| `AnswerBudget.columnMass` | definition | — |
+| `AnswerBudget.columnMass_const` | theorem | `AnswerBudget.columnMass` |
+| `AnswerBudget.columnMass_le_card` | theorem | `AnswerBudget.columnMass` |
+| `AnswerBudget.columnMass_le_of_noisy_bit` | theorem | `AnswerBudget.columnMass` |
+| `AnswerBudget.iSup_lintegral_mul_le` | theorem | `AnswerBudget.priorValue` |
+| `AnswerBudget.policyValue` | definition | — |
+| `AnswerBudget.policyValue_le` | theorem | `AnswerBudget.columnMass`, `AnswerBudget.policyValue`, `AnswerBudget.priorValue` |
+| `AnswerBudget.posteriorValue` | definition | — |
+| `AnswerBudget.posteriorValue_le` | theorem | `AnswerBudget.columnMass`, `AnswerBudget.posteriorValue`, `AnswerBudget.priorValue` |
+| `AnswerBudget.posteriorValue_le_card` | theorem | `AnswerBudget.posteriorValue`, `AnswerBudget.priorValue` |
+| `AnswerBudget.posteriorValue_le_of_blind` | theorem | `AnswerBudget.posteriorValue`, `AnswerBudget.priorValue` |
+| `AnswerBudget.posteriorValue_le_two_pow` | theorem | `AnswerBudget.posteriorValue`, `AnswerBudget.priorValue` |
+| `AnswerBudget.priorValue` | definition | — |
+| `AutonomyTime.autonomyTime` | definition | — |
+| `AutonomyTime.div_le_lintegral_autonomyTime_drain` | theorem | `AutonomyTime.autonomyTime`, `AutonomyTime.drain` |
+| `AutonomyTime.drain` | definition | — |
+| `AutonomyTime.integral_div_le_lintegral_autonomyTime` | theorem | `AutonomyTime.autonomyTime` |
+| `AutonomyTime.lintegral_autonomyTime` | theorem | `AutonomyTime.autonomyTime` |
+| `AutonomyTime.lintegral_autonomyTime_drain_le` | theorem | `AutonomyTime.autonomyTime`, `AutonomyTime.drain` |
+| `AutonomyTime.lintegral_autonomyTime_le` | theorem | `AutonomyTime.autonomyTime` |
+| `AutonomyTime.lt_autonomyTime_iff` | theorem | `AutonomyTime.autonomyTime` |
+| `AutonomyTime.measurableSet_lt_autonomyTime` | theorem | `AutonomyTime.autonomyTime` |
+| `AutonomyTime.measureReal_autonomyTime_le` | theorem | `AutonomyTime.autonomyTime` |
+| `AutonomyTime.nonpos_of_autonomyTime_eq` | theorem | `AutonomyTime.autonomyTime` |
+| `AutonomyTime.setIntegral_div_le_setLIntegral_autonomyTime` | theorem | `AutonomyTime.autonomyTime` |
+| `AutonomyTime.setLIntegral_autonomyTime_le` | theorem | `AutonomyTime.autonomyTime` |
 | `FactorsThrough` | definition | — |
 | `IsInputPolicy` | definition | — |
 | `IsInputPolicy.condIndep` | theorem | `IsInputPolicy` |
@@ -70,6 +132,15 @@ None.
 | `OversightBudget.oversight_reduction_le_budget` | theorem | `IsPlant`, `OversightBudget.Oversight`, `OversightBudget.Oversight.hazard`, `OversightBudget.Oversight.outcome`, `OversightBudget.Oversight.reading`, `entropyReduction`, `openLoopMax` |
 | `PerfectlyObservable` | definition | — |
 | `Purified` | definition | — |
+| `ReviewBudget.exists_blind_integral_ge_of_asked` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law`, `ReviewBudget.expectedAsked` |
+| `ReviewBudget.exists_blind_net_gain_le` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law`, `ReviewBudget.expectedAsked` |
+| `ReviewBudget.exists_blind_net_gain_nonpos` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law`, `ReviewBudget.expectedAsked` |
+| `ReviewBudget.expectedAsked` | definition | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law` |
+| `ReviewBudget.expectedAsked_le` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `ReviewBudget.expectedAsked` |
+| `ReviewBudget.expectedAsked_nonneg` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `ReviewBudget.expectedAsked` |
+| `ReviewBudget.expectedAsked_univ` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `ReviewBudget.expectedAsked` |
+| `ReviewBudget.klDiv_law_le_expectedAsked` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.blindLaw`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law`, `ReviewBudget.expectedAsked` |
+| `ReviewBudget.success_mul_log_le_of_asked` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law`, `ReviewBudget.expectedAsked` |
 | `achievedVariety` | definition | `admittedOutcomes` |
 | `admittedOutcomes` | definition | — |
 | `admittedOutcomes_of_isPerfectRegulator` | theorem | `IsPerfectRegulator`, `admittedOutcomes` |

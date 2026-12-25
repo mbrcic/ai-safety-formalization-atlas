@@ -88,6 +88,10 @@ public abbrev SafetySpec := AISafetyAtlas.Verification.BehavioralProperty
 public def Satisfies (spec : SafetySpec) (agent : Agent) : Prop :=
   AISafetyAtlas.Verification.Holds spec agent
 
+/-- An agent satisfies a specification when its behavior is one the specification allows. -/
+public theorem satisfies_iff (spec : SafetySpec) (agent : Agent) :
+    Satisfies spec agent ↔ eval agent ∈ spec := Iff.rfl
+
 /-- The specification accepts at least one representable agent and rejects another. -/
 public abbrev SpecNontrivial (spec : SafetySpec) : Prop :=
   AISafetyAtlas.Verification.Nontrivial spec
@@ -170,6 +174,17 @@ private theorem eval_gate_of_not_dom {M c k : Code} {i : ℕ}
     eval (Code.curry k (Encodable.encode M)) = fun _ => Part.none := by
   funext x
   rw [hk, Part.eq_none_iff'.mpr h, Part.bind_none]
+
+/-- For every agent `c` and input `i` there is a computable map `M ↦ M′` such that `M′` behaves as
+`c` when `M` halts on `i`, and never returns anything when it does not. -/
+public theorem exists_computable_gate (c : Agent) (i : ℕ) :
+    ∃ f : Agent → Agent, Computable f ∧ ∀ M,
+      ((eval M i).Dom → eval (f M) = eval c) ∧
+        (¬ (eval M i).Dom → eval (f M) = fun _ => Part.none) := by
+  obtain ⟨k, hk⟩ := exists_gate c i
+  exact ⟨fun M => Code.curry k (Encodable.encode M),
+    (primrec₂_curry.comp (Primrec.const k) Primrec.encode).to_comp,
+    fun _ => ⟨eval_gate_of_dom hk, eval_gate_of_not_dom hk⟩⟩
 
 /--
 **Print's literal `M′`, where the nowhere-defined behaviour lacks the property**

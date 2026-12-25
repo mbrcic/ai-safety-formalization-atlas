@@ -3716,6 +3716,85 @@ for** — and the honest place to record that is the row's scope-delta field, wh
 says so.
 
 
+## 29. Dorner, Chen, Cruz & Yang 2026, ICLR → `AISafetyAtlas.Goodhart.TestTimeScaling.Curve`
+
+**Graded for the first time on 2026-12-24.** Held as
+`dorner-chen-cruz-yang-published-iclr-2026-roc-n-reroll.pdf`, sha256 `6df61576…`,
+42 pp., the published ICLR text. Statements in the main text, Appendix B and
+Definition 3 were read from rendered images of pages 3 to 8, 17 and 37; the proofs
+in Appendix C by text extraction. arXiv v3 numbers the propositions differently.
+The Lean is ten of the modules under one directory, all hosted by `LAND-GOODHART-ROC-001`.
+
+**Three readings shape the grades below.**
+
+*Discrete scores.* Assumption 1 allows a score that is discrete or has a density.
+With the curve of Definition 1, Proposition 4 is false for a score that never
+varies: `constant_score_roc` computes `π²` from equation (10) where the accuracy is
+`π`. Print changes the curve for such scores. The proof of Lemma 2 sends discrete scores to Appendix
+D, which is there to extend the theory *"via a small modification to the definition
+of the ROC curve"* and takes the values of a discrete score to lie *"in a finite set
+`S`"*. The rows below read *ROC curve* that way for discrete scores. Under
+Definition 1 to the letter, the first Proposition 4 row would be `Refuted`. That is the
+ICLR text. arXiv v3 lets a threshold in Definition 1 accept tied answers at random, which
+joins the points of the curve in the same way, and drops Assumption 1.
+
+*A verifier with this curve.* Print's existence claims (Propositions 3 and 6 and
+the converse of Theorem 2) are proved in print by drawing a curve. The Lean states
+them for curves too, and `exists_verifier` supplies the verifier: for any
+generator, a score in `[0, 1]` with a density, which may depend on private
+randomness as print's own smoothed score does.
+
+*Limits in cost.* Limits as the cost approaches its largest value are stated along
+the false positive rate going to `0` from above; `accAtCost_tendsto` turns them
+into limits in cost.
+
+| # | printed statement | atlas | Cov. | Scope | note |
+|---|---|---|---|---|---|
+| **Def. 1**, eq. (1), p.3 | the ROC curve *T(F) = max{T(g, h) : h ∈ H(f), F(g, h) ≤ F}*, attained by the classifier *h_F*; it is non-strictly increasing | `roc`, `tpr`, `fpr`, `isRocCurve_roc`, `exists_threshold`, `rightCont_roc` | Yes | Same | print's maximum is a supremum here, and `exists_threshold` attains it at every rate strictly between `0` and `1` when no score has positive probability among the wrong answers. `rightCont_roc` needs no such condition. Scores and thresholds are real rather than in `[0, 1]`; for print's scores the extra thresholds accept everything or nothing and change no value |
+| eqs. (2), (3), p.4 | rejection sampling returns an answer from the base law given acceptance; best of `N` returns the highest-scoring of `N` independent answers, *"with ties broken randomly"* | `draws`, `KeepsBest`, `bonShare`, `cond_accept_eq_rsAcc` | Yes | Same | `KeepsBest` allows any choice among equals, `bonShare` is the uniform choice |
+| eq. (4), p.4 | the number of samples is geometric and its mean is *C(F) = 1 / (T(F)π + F(1 − π))*, strictly decreasing in *F* | `cost`, `draws_first_accepted`, `hasSum_samples`, `cost_strictAntiOn` | Yes | Same | the mean is the sum over `k` of `k + 1` times the probability that the first acceptance is at draw `k + 1` |
+| eqs. (5), (6), p.4 | accuracy *T(F)π / (T(F)π + F(1 − π))*, and as a function of cost *C · π · T(F(C))* | `rsAcc`, `cond_accept_eq_rsAcc`, `rsAcc_eq`, `accAtCost`, `accAtCost_cost` | Yes | Same | — |
+| **Prop. 1**, p.5 | where *T′(F)* exists, *dA/dC = π(1 − π)(T(F) − F T′(F)) / (1 + πT′(F) − π)*; nonnegative for a concave curve, positive for a strictly concave one | `accAtCost_hasDerivWithinAt`, `accAtCost_slope_nonneg`, `accAtCost_slope_pos` | Yes | **Wider** | the formula also holds for one-sided slopes, so at the corners of a polygon, where print's derivative does not exist: the curve `min 1 (2 F)` at `1/2`. The cost has to be finite at the point, as print's *C(F)* does |
+| p.5 | *"when the ROC curve T(F) is piecewise linear, so is the accuracy A(C)"* | `rsAcc_of_affine` | Yes | Same | accuracy is affine in cost on every piece |
+| eq. (7), p.5 | the slope at *C = 1* is *π(π − 1)(1 − T′(1)) / (π − 1 − πT′(1))* | `accAtCost_hasDerivWithinAt_one` | Yes | Same | print's two cases, slope `π` at *T′(1) = 0* and slope `0` at *T′(1) = 1*, are arithmetic from it |
+| p.5 and Lemma 1, p.20 | where *T(F) = αF* the accuracy is *απ / (απ + 1 − π)* at every cost | `rsAcc_of_affine` | Yes | Same | the piece through the origin, constant `0` |
+| **Prop. 2**, p.6 | if *T(0) = 0* and *T* is continuously differentiable near `0`, accuracy tends to *T′(0)π / (T′(0)π + 1 − π)* as cost grows; if *T(0) > 0* the largest cost is finite and accuracy there is `1` and is the limit | `rsAcc_tendsto_slope`, `rsAcc_tendsto_one`, `rsAcc_zero`, `accAtCost_tendsto`, `accAtCost_tendsto_one` | Yes | **Wider** | only a right derivative at `0` is asked for. A concave polygon whose corners approach `0` has one and is not differentiable near `0` |
+| **Prop. 3**, part 1, p.6 | given the accuracies up to budget *B < C_max* with *A(B) > 0*, consistent verifiers have limits `0` and `1` | `rs_no_extrapolation`, `exists_verifier` | Yes | Same | the budget is the cost at a rate `b`; the two curves agree with the given one on `[b, 1]` |
+| **Prop. 3**, part 2, p.6 | if the curve is concave and accuracy still rises at *B*, consistent verifiers with concave curves have limits *A(B)* and `1` | `rs_no_extrapolation_concave`, `exists_verifier` | Yes | Same | the slope of accuracy at *B* from below is written with the right derivative of the curve, through Proposition 1 |
+| **Assumption 1**, p.6 | the law of the scores is discrete or has a density | `bestOfN_eq_bonAcc`, `bonShare_eq_bonAcc`, `exists_verifier` | Yes | **Wider** | in its place, no single score has positive probability among the wrong answers, or distinct scores keep a least distance. This reads *discrete* as finitely many values, as Appendix D does; discrete scores whose values accumulate are not covered. A score that is `1` on right answers and uniform on wrong ones is covered and is neither discrete nor has a density |
+| *H(1, 1)*, p.7 | the chance that a right answer outscores a wrong one is the area under the curve | `auroc_eq`, `auc_smooth`, `auc_eq_area` | Yes | **Wider** | same scores as in the row above; with ties, half credit for a tie |
+| **Prop. 4**, eq. (10), p.7 | for *N ≥ 2* the accuracy of best of `N` is *1 − (1 − π)N ∫₀¹ ψ(F)^{N−1} dF* with *ψ(F) = (1 − π)(1 − F) + π(1 − T(F))* | `bestOfN_eq_bonAcc`, `bonShare_eq_bonAcc`, `reject`, `bonAcc` | Yes | **Wider** | from `N = 1`, and with the weaker assumption two rows up. Discrete scores with the curve of Appendix D, read as explained above |
+| **Prop. 4**, second part, p.7, and **Prop. 9**, p.21 | if the curve is concave the accuracy does not decrease in `N`; hence more samples can hurt only when it is not concave | `bonAcc_mono`, `bonAcc_step` | Yes | **Wider** | no density. The step curve of `bonAcc_step` is one where they do hurt: `success_exists_peak` |
+| p.7 | for a perfect verifier the formula gives *1 − (1 − π)^N* | `bonAcc_step`, `bonAcc_congr` | Yes | **Wider** | the case of no fooling answers |
+| §5.1, p.7 | *ACC(g₂) − ACC(g₁) = π² + 2π(1 − π)H(1, 1) − π* | `bonAcc_two_sub`, `auroc_eq`, `auc_smooth`, `auc_eq_area` | Yes | **Wider** | *H(1, 1)* enters as the area. The assumption is weaker as above |
+| **Prop. 5**, p.7 | if the curve is concave, rejection sampling at the rate whose cost is `N` is at least as accurate as best of `N` | `bonAcc_le_rsAcc` | Yes | **Wider** | no density |
+| **Theorem 1**, p.7 | with *T* continuously differentiable near `0`, best of `N` tends to `1` if *T(0) > 0* and to *T′(0)π / (T′(0)π + 1 − π)* if *T(0) = 0* | `bonAcc_tendsto_one`, `bonAcc_tendsto_slope` | Yes | **Wider** | no regularity when *T(0) > 0*, a right derivative at `0` otherwise |
+| **Prop. 6**, p.8 | if best of `N` tends to *c < 1*, then for all `n` and *ε* verifiers within *ε* of it up to `n` samples have limits `0` and `1`; the second can keep a concave curve concave | `bon_no_extrapolation`, `exists_verifier` | Yes | **Wider** | *c < 1* is not needed, and the limit need not exist. The verifiers have densities, so they satisfy Assumption 1 |
+| **Prop. 7**, eq. (11), p.17 | for a concave curve the accuracy is *1 − (1 − π)(N² − N) ∫ ψ⁻¹(a) a^{N−2} da* over *[0, 1 − πT(0)]* | `bonAcc_eq_integral_inv`, `invertsReject_of_rightInv` | Yes | **Wider** | concavity is not needed. Stated at `n + 2` draws, which is print's *N ≥ 2* |
+| **Theorem 2**, eq. (12), p.17 | for a piecewise linear concave curve the accuracy is *1 − (1 − π) ∑ wᵢ xᵢ^{N−1}* with positive weights of sum `1`, *xᵢ ≤ 1* and *∑ wᵢ / xᵢ ≤ 1 / (1 − π)* | `exists_mixture_of_corners_to_one`, `IsConcavePolygonToOne`, `exists_mixture`, `IsConcavePolygon` | Yes | **Wider** | no density. Print's proof orders the pieces from *F = 0* to *F = 1*, so infinitely many corners approach `1`: the first theorem. The second lets them approach `0` |
+| **Theorem 2**, converse, p.17 | every such mixture is the accuracy of a verifier with a concave curve | `exists_curve_of_mixture`, `exists_verifier` | Yes | **Wider** | weights may be `0` |
+| **Prop. 8**, p.17 | on a discrete space, the optimum of reward minus *β* times the divergence from the base law tends, as *β → 0*, to the base law given acceptance | `tendsto_regularizedOptimum`, `isRegularizedOptimum_iff` | Yes | **Wider** | any measurable space and any event. That the optimum exists and is unique is proved, for every bounded reward |
+| **Def. 3**, p.37 | the smoothed score *f̃ = f + (ε/2)ξ* with *ξ* uniform on *[−1, 1]*, and that it has a density | `smooth`, `noise`, `smooth_absolutelyContinuous` | Yes | Same | for any measurable score |
+| App. D, p.37 | the curve of *f̃* joins the points of the curve of *f* by straight lines, and a threshold for *f̃* accepts as a mixture of two neighbouring thresholds for *f* | `roc_smooth`, `accept_smooth` | Yes | **Wider** | only a least distance around the one score is needed |
+| App. D, p.37 | best of `N` is right as often under *f̃* as under *f* with ties broken at random | `bestOfN_smooth` | Yes | **Wider** | finitely many values replaced by a least distance between values |
+| eq. (9), p.7 | the accuracy is the mean of *H(N − p, p)* over a binomial `p` | — | No | — | print's route to Proposition 4. The proof here conditions on nothing and goes through the law of the share of wrong answers that outscore a wrong one |
+| Lemma 2, p.22 | *H(k, p)* as an integral over the curve | — | No | — | same route. The case *k = p = 1* is `auroc_eq` |
+| Lemma 3, p.24 | the limit of *H(E[n − p], E[p])* | — | No | — | print's route to Theorem 1 |
+| Lemma 4, p.26 | *H(n − p, p)* increases in *p* | — | No | — | the same |
+| Lemma 5, p.27 | *∫ ψ^{N−1} = (N − 1) ∫ ψ⁻¹(a) a^{N−2} da* for a convex decreasing *ψ* | — | No | — | proved only for the *ψ* of a curve, inside `bonAcc_eq_integral_inv` |
+| Lemma 6, p.29 | the same integral as a mean under a Beta law | — | No | — | a rewriting that nothing here uses |
+| Claim 2, p.30 | concave polygons, their *ψ* and its inverse are described by three equivalent lists of conditions | — | No | — | print's route to Theorem 2 |
+| Def. 2 and Lemma 7, p.31 | convex decreasing functions between the two extreme ones are the convex combinations of hinge functions | — | No | — | the same. Both directions of Theorem 2 are proved from sums over corners |
+| Remark 1, p.33 | the norm of the accuracy operator on *L¹* is *(1 − π)N(N − 1)* | — | No | — | about print's approximation argument |
+| Lemma 8, p.34 | convex combinations of hinge functions are dense in *L¹* | — | No | — | print's route to Propositions 6 and 9 |
+| App. B.1, p.16 | the mean number of tokens is the mean number of samples times the mean tokens per sample, by Wald's equation | — | No | — | the atlas counts samples |
+| — | every right-continuous curve is the curve of some verifier of any given generator, with scores in `[0, 1]` that have a density | `exists_verifier`, `exists_verifier_bonAcc` | — | Beyond | print takes this for granted where it says *"a verifier with this ROC curve"* |
+| — | with the curve of Definition 1 in the ICLR text, equation (10) gives `π²` for two draws under a constant score, whose accuracy is `π` | `constant_score_roc` | — | Beyond | print changes the curve in Appendix D without giving an instance that forces it |
+
+**27 Yes, 0 Partial, 11 No, 2 Beyond**, over 40 rows. All 11 `No` rows but the token
+count are steps of print's proofs that the proofs here do not take.
+
+
 ## Totals
 
 | source | Yes | Partial | No | Beyond |
@@ -3748,7 +3827,8 @@ says so.
 | Skalse, Howe, Krasheninnikov & Krueger 2022 | 5 | 0 | 13 | 0 |
 | Wooldridge & van der Hoek 2005 | 15 | 0 | 12 | 1 |
 | Alfonseca, Cebrian, Fernández Anta, Coviello, Abeliuk & Rahwan 2021 | 6 | 0 | 13 | 0 |
-| **total** | **311** | **4** | **209** | **42** |
+| Dorner, Chen, Cruz & Yang 2026 | 27 | 0 | 11 | 2 |
+| **total** | **338** | **4** | **220** | **44** |
 
 **Orseau & Ring 2011 is new on 2026-09-10** and is the thirteenth source. Its
 non-`No` rows were all §2, which it shares verbatim with Ring & Orseau 2011 — so

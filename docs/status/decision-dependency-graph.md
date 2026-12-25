@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`144` authored declarations in `AISafetyAtlas.Decision.*` (99 theorems). Compiler-generated companions and projections are dropped.
+`168` authored declarations in `AISafetyAtlas.Decision.*` (114 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -35,9 +35,11 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `MDP.run` | 15 |
 | `vPiTerm` | 13 |
 | `bellmanPolicyOp` | 13 |
+| `BoundsAndBudgets.regret` | 12 |
 | `vStar` | 11 |
 | `vPiStopped` | 11 |
 | `stateOcc` | 11 |
+| `BoundsAndBudgets.Run` | 11 |
 | `detStateAt` | 9 |
 | `visitCount` | 8 |
 | `bellmanOptOp` | 8 |
@@ -54,6 +56,30 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 
 | Declaration | Kind | Names |
 |---|---|---|
+| `BoundsAndBudgets.Rule` | definition | — |
+| `BoundsAndBudgets.Run` | definition | — |
+| `BoundsAndBudgets.Run.Sound` | definition | `BoundsAndBudgets.Run` |
+| `BoundsAndBudgets.Run.seen` | definition | `BoundsAndBudgets.Run`, `BoundsAndBudgets.Run.L`, `BoundsAndBudgets.Run.U` |
+| `BoundsAndBudgets.StopAt` | definition | `BoundsAndBudgets.Rule`, `BoundsAndBudgets.Run`, `BoundsAndBudgets.Run.seen` |
+| `BoundsAndBudgets.bestFixedRule` | definition | `BoundsAndBudgets.Rule` |
+| `BoundsAndBudgets.integral_posPart_sub_le` | theorem | — |
+| `BoundsAndBudgets.le_max_regret` | theorem | `BoundsAndBudgets.regret` |
+| `BoundsAndBudgets.min_le_max_regret` | theorem | `BoundsAndBudgets.regret` |
+| `BoundsAndBudgets.next_step_minimax` | theorem | `BoundsAndBudgets.regret` |
+| `BoundsAndBudgets.regret` | definition | — |
+| `BoundsAndBudgets.regret_le` | theorem | `BoundsAndBudgets.regret` |
+| `BoundsAndBudgets.regret_le_min` | theorem | `BoundsAndBudgets.regret` |
+| `BoundsAndBudgets.regret_mix_le` | theorem | `BoundsAndBudgets.regret` |
+| `BoundsAndBudgets.regret_one_eq` | theorem | `BoundsAndBudgets.regret` |
+| `BoundsAndBudgets.regret_zero_eq` | theorem | `BoundsAndBudgets.regret` |
+| `BoundsAndBudgets.saving_le_price` | theorem | — |
+| `BoundsAndBudgets.setIntegral_sub_posPart_le` | theorem | — |
+| `BoundsAndBudgets.stopTime` | definition | `BoundsAndBudgets.Rule`, `BoundsAndBudgets.Run`, `BoundsAndBudgets.StopAt` |
+| `BoundsAndBudgets.stopTime_congr` | theorem | `BoundsAndBudgets.Rule`, `BoundsAndBudgets.Run`, `BoundsAndBudgets.Run.L`, `BoundsAndBudgets.Run.U`, `BoundsAndBudgets.stopTime` |
+| `BoundsAndBudgets.stopTime_le` | theorem | `BoundsAndBudgets.Rule`, `BoundsAndBudgets.Run`, `BoundsAndBudgets.stopTime` |
+| `BoundsAndBudgets.timing_lower` | theorem | `BoundsAndBudgets.Rule`, `BoundsAndBudgets.Run`, `BoundsAndBudgets.Run.L`, `BoundsAndBudgets.Run.Sound`, `BoundsAndBudgets.Run.U`, `BoundsAndBudgets.stopTime`, `BoundsAndBudgets.totalCost` |
+| `BoundsAndBudgets.timing_upper` | theorem | `BoundsAndBudgets.Run`, `BoundsAndBudgets.Run.L`, `BoundsAndBudgets.Run.Sound`, `BoundsAndBudgets.Run.U`, `BoundsAndBudgets.bestFixedRule`, `BoundsAndBudgets.stopTime`, `BoundsAndBudgets.totalCost` |
+| `BoundsAndBudgets.totalCost` | definition | `BoundsAndBudgets.Run`, `BoundsAndBudgets.Run.U` |
 | `DetPolicy` | definition | `History` |
 | `History` | definition | — |
 | `History.lastObs` | definition | `History` |

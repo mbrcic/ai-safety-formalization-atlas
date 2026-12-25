@@ -660,6 +660,20 @@ def test_no_markdown_table_repeats_a_row_key() -> None:
     assert not offenders, "\n".join(offenders)
 
 
+def test_header_read_survives_a_chunk_that_ends_inside_the_imports(tmp_path: Path) -> None:
+    """An import list longer than the chunk is read in full, wherever the chunk ends."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import validate_registry as registry
+
+    names = [f"Atlas.M{i}" for i in range(12)]
+    source = "module\n\n" + "".join(f"public import {n}\n" for n in names) + "\ndef x := 0\n"
+    path = tmp_path / "Root.lean"
+    path.write_text(source, encoding="utf-8", newline="\n")
+    for chunk in range(1, len(source) + 2):
+        header = registry.read_lean_header(path, chunk)
+        assert registry.local_imports(header, set(names)) == set(names), chunk
+
+
 def test_bounded_import_scan_finds_the_same_closure() -> None:
     """The header-bounded import scan must equal a full-file scan.
 

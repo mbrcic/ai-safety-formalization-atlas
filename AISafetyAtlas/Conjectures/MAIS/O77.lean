@@ -14,7 +14,7 @@ names exchanged.
 
 This is the statement and arithmetic layer.  `o77Pair` is the submitted table;
 defining it asserts nothing about the analytic claim.  The order-level proof is
-in `O77Proof.lean` and visibly retains `EigenvalueLawStatement`.
+in `O77Proof.lean`.
 
 The two notes write the same table two ways.  Issue #3 gives the zero-target
 pair as a discrete minimisation over an integer index, which is what `o70Pair`
@@ -309,8 +309,8 @@ value.  So the germ-level clause costs exactly what the table costs, and
 nothing more.
 
 *`HasO77FiberPairAt` occurs in hypothesis position*, so a set could satisfy
-this vacuously were the fiber pair nowhere realized.  It is realized — under
-`EigenvalueLawStatement`, everywhere on the fiber — and
+this vacuously were the fiber pair nowhere realized.  It is realized,
+everywhere on the fiber, and
 `Examples/Conjectures/MAIS/O77.lean` shows the predicate has teeth by refuting
 it for `Set.univ`. -/
 @[expose] public def IsO77MinimizerCharacterization (S : Set O77RankStratum) : Prop :=
@@ -344,10 +344,6 @@ assumed here and would add nothing if it were: a zero input or output dimension
 forces `frame.target.rank = 0`, hence `r = 0`, and `IsO77SaddleRungPoint` then
 has no inhabitant because it requires `k < r`.  So the excluded models are
 already empty, and the surface is exactly print's.
-
-Part (a)'s `IsO77SourceFiberVolumeOrderTable` does carry both, and the asymmetry
-is real rather than an oversight: its proof passes them to the O70 fiber table,
-where `rem:conventions` excludes the vacuous model outright.
 
 Part (a)'s `IsO77SourceFiberVolumeOrderTable` keeps both, and the asymmetry is
 real rather than an oversight: its proof passes them to the O70 fiber table,

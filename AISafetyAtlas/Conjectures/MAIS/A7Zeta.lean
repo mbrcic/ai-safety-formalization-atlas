@@ -150,10 +150,8 @@ public theorem o7_zeta_refutation (hBridge : A7ZetaVolumeBridge) {s : ℝ}
 
 /-! ## MAIS-O77(a) in print's own definition
 
-Part (a) is the one clause that needs **both** frontiers, and it is stated here
-so that the exposure is legible rather than inferred: the volume-order table
-already rests on `EigenvalueLawStatement`, and reading it as A7's pair adds
-`A7ZetaVolumeBridge` on top.
+The volume-order table of part (a) is proved with nothing assumed. Reading it as
+A7's pair adds `A7ZetaVolumeBridge`.
 
 `0 < lam` is print's own exclusion again, and here it is **derived** rather than
 assumed: a factorization forces its rank stratum admissible, and `o70Lambda_pos`
@@ -162,9 +160,8 @@ quantifies over every exact factorization, with no side condition a caller has
 to discharge. -/
 
 /-- **MAIS-O77(a)'s table as A7's zeta pair**, at every exact factorization of
-every certified target, conditional on both the Wishart eigenvalue law and the
-zeta bridge. -/
-public theorem o77_fiber_zeta_pair (hEigen : EigenvalueLawStatement)
+every certified target, conditional on the zeta bridge. -/
+public theorem o77_fiber_zeta_pair
     (hBridge : A7ZetaVolumeBridge) {M N H r : ℕ} (hM : 0 < M) (hN : 0 < N)
     (hrH : r < H) (frame : O77SpectralFrame M N r)
     (A : Matrix (Fin H) (Fin M) ℝ) (B : Matrix (Fin N) (Fin H) ℝ)
@@ -183,7 +180,7 @@ public theorem o77_fiber_zeta_pair (hEigen : EigenvalueLawStatement)
     simpa only [o77Pair, o70Pair] using o70Lambda_pos N M H r A.rank B.rank hadm
   have hpos : 0 < (((o77Pair M N H r A.rank B.rank).1 : ℚ) : ℝ) := by exact_mod_cast hposQ
   exact hBridge N M H hN hM hH frame.target (matrixPairCoords A B) _ _ hpos
-    (isO77SourceFiberVolumeOrderTable_o77Pair hEigen M N H r hM hN hrH frame A B hBA).1
+    (isO77SourceFiberVolumeOrderTable_o77Pair M N H r hM hN hrH frame A B hBA).1
 
 /-! ## MAIS-O77(b) in print's own definition -/
 

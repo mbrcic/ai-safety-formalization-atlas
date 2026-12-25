@@ -9,6 +9,7 @@ public import AISafetyAtlas.SingularLearning.ChartAssembly
 public import AISafetyAtlas.SingularLearning.TauberianLog
 public import AISafetyAtlas.SingularLearning.LayerCake
 public import AISafetyAtlas.SingularLearning.EigenvalueLaw
+public import AISafetyAtlas.SingularLearning.EigenvalueLawProof
 public import AISafetyAtlas.SingularLearning.ResidualGerm
 public import AISafetyAtlas.SingularLearning.ResidualLaplace
 public import AISafetyAtlas.SingularLearning.ResidualScalar
@@ -74,25 +75,23 @@ an actual loss germ:
 * the Laplace and Tauberian bridge — `LaplaceScale`, `GaussianQuadratic`,
   `LayerCake`, `DyadicLocalization`, `Tauberian`, `TauberianLog`, `ResidualGerm`,
   `ResidualLaplace`, `ResidualScalar`;
-* the chamber calculus — `ChamberIntegral`, `GramSpectrum`, `EigenvalueLaw`.
+* the chamber calculus — `ChamberIntegral`, `GramSpectrum`, `EigenvalueLaw`,
+  `EigenvalueLawProof`.
 
-Two things are still **not** here. The agreement of the two normalizations of the
+One thing is still **not** here: the agreement of the two normalizations of the
 local pair: `ZetaPair` does state the zeta function `zetaIntegral`, print's
 primary pole-order reading `HasZetaPoleOrder`, and the weaker real-axis bound
 `HasZetaRealAxisOrder` that the candidate proves for a sharp ball — but every
 result the atlas proves is proved about the ball-volume form, and the bridge
 between the two, `O70ZetaPoleBridge`, is what `MAIS-A6.tex` `def:local` asserts
 with its "Equivalently" and what the atlas states as a hypothesis and proves
-nowhere. And `EigenvalueLaw`'s `EigenvalueLawStatement` is a
-hypothesis, not a theorem — everything downstream of it carries it as a visible
-binder.
+nowhere.
 
-One germ of the family does not need the hypothesis at all. `ResidualScalar` proves the local
-pair of `residualGerm 1 1 1`, that is `x²y²`, unconditionally: the reduction
-`gaussianLaplace_residualGerm_eq_det` carries no frontier, at `1×1` the determinant integral is
+One germ of the family does not need the eigenvalue law. `ResidualScalar` proves the local
+pair of `residualGerm 1 1 1`, that is `x²y²`, by hand: after the reduction
+`gaussianLaplace_residualGerm_eq_det`, at `1×1` the determinant integral is
 a single one-dimensional integral, and an elementary split at `|x| = T^{-1/2}` brackets it
-between two multiples of `T^{-1/2} log T`. That is the first *singular* germ in the atlas with
-an unconditional local pair.
+between two multiples of `T^{-1/2} log T`.
 
 `awLambda` remains *transcribed arithmetic*; that it is the global learning
 coefficient of the model is Aoyagi–Watanabe's theorem, and it is not formalized

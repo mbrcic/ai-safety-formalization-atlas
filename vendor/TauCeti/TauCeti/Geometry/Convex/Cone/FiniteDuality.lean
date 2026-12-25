@@ -1,0 +1,154 @@
+/-
+Copyright (c) 2026 Mei contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Codex
+-/
+module
+
+public import TauCeti.Geometry.Convex.Cone.Alternative
+public import Mathlib.Geometry.Convex.Cone.DualFinite
+public import Mathlib.Data.Fintype.Option
+
+/-!
+# Algebraic separation and bipolarity for finitely generated cones
+
+Tucker's theorem supplies a separating functional for a point outside a finitely
+generated pointed cone. Applying it to the generators and the negative of the
+point avoids any assumption that the cone is already known to be closed.
+
+Consequently every finitely generated cone equals its algebraic bipolar for the
+evaluation pairing. The statements hold over an arbitrary linearly ordered field
+and in arbitrary dimension; no topology or salience is required.
+
+In the same generality, Farkas' lemma for finitely many linear functionals
+(`TauCeti.forall_apply_nonpos_iff_exists_sum_smul_add_sum_smul_eq`) says that a
+functional `c` is nonpositive on `{d | ∀ i, a i d ≤ 0, ∀ j, b j d = 0}` exactly when
+`c = ∑ i, μ i • a i + ∑ j, ν j • b j` with `μ ≥ 0`. It follows by separation in the
+finite-dimensional span of the functionals, where every functional is evaluation at a
+vector.
+
+## Provenance
+
+Adapted from `Mei/Geometry/Convex/Cone/FiniteDuality.lean` in
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+`68536122a97fed8e87bc6870b9427151971b9ab2`, licensed under Apache 2.0. The Farkas lemma for
+finitely many linear functionals was added in Tau Ceti.
+-/
+
+public section
+
+namespace PointedCone
+
+variable {K V : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+  [AddCommGroup V] [Module K V] {C : PointedCone K V} {x : V}
+
+/-- A point outside a finitely generated cone is strictly separated from it by
+an algebraic linear functional that is nonnegative on the cone. -/
+theorem _root_.Submodule.FG.exists_cone_dual_nonneg_and_lt_zero (hC : C.FG) (hx : x ∉ C) :
+    ∃ f : Module.Dual K V, (∀ y ∈ C, 0 ≤ f y) ∧ f x < 0 := by
+  classical
+  obtain ⟨s, hs⟩ := hC
+  let a : Option s → V := fun j => j.elim (-x) Subtype.val
+  obtain ⟨c, f, hc, hsum, hf, hpos⟩ :=
+    TauCeti.exists_nonneg_sum_smul_eq_zero_and_coeff_add_dual_pos_at (K := K) a none
+  have hsC : (s : Set V) ⊆ C := by
+    rw [← hs]
+    exact Submodule.subset_span
+  have hc0 : c none = 0 := by
+    by_contra hne
+    have hp : 0 < c none := lt_of_le_of_ne (hc none) (Ne.symm hne)
+    have hbase : (∑ j : s, c (some j) • (j : V)) ∈ C :=
+      C.sum_mem fun j _ => PointedCone.smul_mem C (hc (some j)) (hsC j.property)
+    have heq : (∑ j : s, c (some j) • (j : V)) = c none • x := by
+      have h := hsum
+      simp only [Fintype.sum_option, a, Option.elim_none, Option.elim_some, smul_neg] at h
+      exact (neg_add_eq_zero.mp h).symm
+    apply hx
+    apply (PointedCone.smul_mem_iff C hp).mp
+    rw [← heq]
+    exact hbase
+  have hfC : ∀ y ∈ C, 0 ≤ f y := by
+    have hfmem : f ∈ dual (LinearMap.id : Module.Dual K V →ₗ[K] Module.Dual K V).flip
+        (s : Set V) := fun y hy => hf (some ⟨y, hy⟩)
+    rw [← dual_hull, hull, hs] at hfmem
+    exact fun _ hy => hfmem hy
+  refine ⟨f, hfC, ?_⟩
+  have h : 0 < -f x := by simpa only [hc0, zero_add, a, Option.elim_none, map_neg] using hpos
+  exact neg_pos.mp h
+
+/-- A finitely generated cone equals its algebraic bipolar under evaluation.
+This statement does not require finite dimensionality or topological closedness. -/
+@[simp]
+theorem _root_.Submodule.FG.cone_dual_dual_flip_id (hC : C.FG) :
+    dual (LinearMap.id : Module.Dual K V →ₗ[K] Module.Dual K V)
+      (dual (LinearMap.id : Module.Dual K V →ₗ[K] Module.Dual K V).flip C) = C := by
+  apply le_antisymm
+  · intro x hx
+    by_contra hxC
+    obtain ⟨f, hf, hfx⟩ := hC.exists_cone_dual_nonneg_and_lt_zero hxC
+    have hfmem : f ∈ dual (LinearMap.id : Module.Dual K V →ₗ[K] Module.Dual K V).flip C :=
+      fun _ hy => hf _ hy
+    exact (not_le_of_gt hfx) (hx hfmem)
+  · exact subset_dual_dual
+
+end PointedCone
+
+namespace TauCeti
+
+open Set
+
+variable {K V ι κ : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+  [AddCommGroup V] [Module K V] [Fintype ι] [Fintype κ]
+
+/-- **Farkas' lemma for finitely many linear functionals.** A linear functional `c` is
+nonpositive on the cone `{d | ∀ i, a i d ≤ 0, ∀ j, b j d = 0}` if and only if
+`c = ∑ i, μ i • a i + ∑ j, ν j • b j` with `μ ≥ 0`. No finite dimensionality is assumed. -/
+theorem forall_apply_nonpos_iff_exists_sum_smul_add_sum_smul_eq (a : ι → Module.Dual K V)
+    (b : κ → Module.Dual K V) (c : Module.Dual K V) :
+    (∀ d, (∀ i, a i d ≤ 0) → (∀ j, b j d = 0) → c d ≤ 0) ↔
+      ∃ μ : ι → K, 0 ≤ μ ∧ ∃ ν : κ → K, ∑ i, μ i • a i + ∑ j, ν j • b j = c := by
+  refine ⟨fun H ↦ ?_, fun ⟨μ, hμ, ν, hc⟩ d ha hb ↦ ?_⟩
+  swap
+  · simp only [← hc, LinearMap.add_apply, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul,
+      hb, mul_zero, Finset.sum_const_zero, add_zero]
+    exact Finset.sum_nonpos fun i _ ↦ mul_nonpos_of_nonneg_of_nonpos (hμ i) (ha i)
+  classical
+  -- Work in the finite-dimensional span `W` of `c`, the `a i`, the `b j` and the `-b j`, where
+  -- every linear functional is evaluation at some vector.
+  let e : ι ⊕ κ ⊕ κ → Module.Dual K V := Sum.elim a (Sum.elim b (-b))
+  let W := Submodule.span K (insert c (range e))
+  have : FiniteDimensional K W := FiniteDimensional.span_of_finite K ((finite_range e).insert c)
+  let e' : ι ⊕ κ ⊕ κ → W := fun k ↦
+    ⟨e k, Submodule.subset_span (mem_insert_of_mem _ (mem_range_self k))⟩
+  let c' : W := ⟨c, Submodule.subset_span (mem_insert _ _)⟩
+  -- By separation, `c` lies in the cone generated by the `a i`, the `b j` and the `-b j`.
+  have hc : c' ∈ PointedCone.hull K (range e') := by
+    by_contra hcC
+    have hfg : (PointedCone.hull K (range e')).FG := Submodule.fg_span (finite_range e')
+    obtain ⟨y, hy, hyc⟩ := Submodule.FG.exists_cone_dual_nonneg_and_lt_zero (V := W) hfg hcC
+    obtain ⟨q, hq⟩ := (Subspace.quotDualCoannihilatorToDual_bijective W).2 y
+    obtain ⟨d, rfl⟩ := Submodule.Quotient.mk_surjective _ q
+    have hyd (w : W) : y w = (w : Module.Dual K V) d := by
+      rw [← hq, Submodule.quotDualCoannihilatorToDual_apply]
+    have he (k : ι ⊕ κ ⊕ κ) : 0 ≤ e k d := hyd (e' k) ▸ hy _ (Submodule.subset_span ⟨k, rfl⟩)
+    refine (H (-d) (fun i ↦ ?_) (fun j ↦ ?_)).not_gt ?_
+    · simpa [e] using he (.inl i)
+    · have h₁ := he (.inr (.inl j))
+      have h₂ := he (.inr (.inr j))
+      simp only [e, Sum.elim_inr, Sum.elim_inl, Pi.neg_apply, LinearMap.neg_apply] at h₁ h₂
+      simp only [map_neg, neg_eq_zero]
+      linarith
+    · simpa [c'] using hyd c' ▸ hyc
+  -- Read off the coefficients of `c`.
+  obtain ⟨t, ht⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 hc
+  refine ⟨fun i ↦ t (.inl i), fun i ↦ (t (.inl i)).2,
+    fun j ↦ t (.inr (.inl j)) - t (.inr (.inr j)), ?_⟩
+  have ht' := congrArg Subtype.val ht
+  simp only [Fintype.sum_sum_type, Submodule.coe_add, Submodule.coe_sum,
+    Submodule.coe_smul_of_tower, e', e, c', Sum.elim_inl, Sum.elim_inr, Pi.neg_apply,
+    smul_neg] at ht'
+  rw [← ht']
+  simp only [sub_eq_add_neg, add_smul, neg_smul, Nonneg.coe_smul, Finset.sum_add_distrib,
+    Finset.sum_neg_distrib]
+
+end TauCeti

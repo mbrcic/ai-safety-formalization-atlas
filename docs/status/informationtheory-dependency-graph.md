@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`155` authored declarations in `AISafetyAtlas.InformationTheory.*` (121 theorems). Compiler-generated companions and projections are dropped.
+`163` authored declarations in `AISafetyAtlas.InformationTheory.*` (129 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -22,8 +22,8 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `IsMarkovChain` | 42 |
 | `errorProb` | 41 |
 | `mutualInfoKL` | 33 |
+| `condMutualInfoKL` | 22 |
 | `channelCapacity` | 20 |
-| `condMutualInfoKL` | 18 |
 | `IsPrefixCode` | 18 |
 | `encodeNat` | 17 |
 | `errorPair` | 13 |
@@ -91,6 +91,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `condMutualInfoKL` | definition | `condLaw` |
 | `condMutualInfoKL_comm` | theorem | `condMutualInfoKL` |
 | `condMutualInfoKL_le_mutualInfoKL` | theorem | `IsMarkovChain`, `condMutualInfoKL`, `mutualInfoKL` |
+| `condMutualInfoKL_ne_top` | theorem | `condMutualInfoKL` |
 | `condMutualInfo_le_mutualInfo` | theorem | `IsMarkovChain` |
 | `encodeBoolList` | definition | `CodeSym`, `CodeSym.ofBool`, `CodeSym.sep` |
 | `encodeBoolList_takeWhile` | theorem | `CodeSym`, `CodeSym.isDigit`, `CodeSym.ofBool`, `CodeSym.sep`, `encodeBoolList` |
@@ -114,6 +115,9 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `errorPair` | definition | `errorIndicator` |
 | `errorProb` | definition | — |
 | `errorProb_mode_le_of_indepFun` | theorem | `errorProb` |
+| `exists_blind_integral_ge` | theorem | — |
+| `exists_guess_le_add_sqrt_condMutualInfoKL` | theorem | `condMutualInfoKL` |
+| `exists_policy_integral_ge` | theorem | — |
 | `fano` | theorem | `errorPair`, `errorProb` |
 | `fano_le_log_two_add` | theorem | `errorPair`, `errorProb` |
 | `fano_of_embedding` | theorem | `errorPair`, `errorProb` |
@@ -126,6 +130,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `hasSum_condEntropy_pair` | theorem | — |
 | `hasSum_condEntropy_pair_of_summable` | theorem | — |
 | `instFiniteRangeErrorPair` | theorem | `errorPair` |
+| `integral_le_integral_add_sqrt` | theorem | — |
 | `isMarkovChain_comm` | theorem | `IsMarkovChain` |
 | `isMarkovChain_comp` | theorem | `IsMarkovChain` |
 | `isMarkovChain_comp_countable` | theorem | `IsMarkovChain` |
@@ -146,6 +151,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `map_pair_eq_compProd_condLaw` | theorem | `condLaw` |
 | `measurable_errorIndicator` | theorem | `errorIndicator` |
 | `measurable_errorPair` | theorem | `errorPair` |
+| `measureReal_mul_log_le` | theorem | — |
 | `measure_factorizes_of_isMarkovChain` | theorem | `IsMarkovChain` |
 | `measure_preimage_inter_eq_tsum` | theorem | — |
 | `mutualInfoKL` | definition | — |
@@ -190,6 +196,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `preimage_errorIndicator_true` | theorem | `errorIndicator` |
 | `rnDeriv_singleton` | theorem | — |
 | `sparseExponents` | definition | — |
+| `success_mul_log_le` | theorem | — |
 | `sum_errorPair_true` | theorem | `errorPair`, `errorProb` |
 | `sum_sum_mul_negMulLog_cond_le_entropy` | theorem | — |
 | `summable_measureReal_map_singleton` | theorem | — |
@@ -198,3 +205,4 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `summable_negMulLog_of_finiteRange` | theorem | — |
 | `takeWhile_digits_append` | theorem | `CodeSym`, `CodeSym.isDigit`, `CodeSym.sep` |
 | `tsum_mul_negMulLog_cond_le_entropy` | theorem | — |
+| `two_mul_sq_integral_sub_le_klDiv` | theorem | — |

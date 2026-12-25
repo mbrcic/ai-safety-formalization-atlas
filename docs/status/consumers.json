@@ -1,8 +1,8 @@
 {
   "counts": {
-    "declarations": 381,
-    "examples_only": 321,
-    "load_bearing": 60,
+    "declarations": 412,
+    "examples_only": 349,
+    "load_bearing": 63,
     "no_consumer": 0
   },
   "declarations": {
@@ -357,11 +357,67 @@
       "origin": "BY-012",
       "tier": "load-bearing"
     },
+    "AISafetyAtlas.Control.AdaptiveQuestions.Protocol.posteriorValue_transcript_le_noisy_bits": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Control.AdaptiveQuestions",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ADAPTIVE-QUESTIONS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Control.AdaptiveQuestions.success_mul_log_le_of_rounds": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Control.AdaptiveQuestions",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ADAPTIVE-QUESTIONS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Control.AnswerBudget.posteriorValue_le": {
+      "consumers": [
+        "AISafetyAtlas.Control.AdaptiveQuestions",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ANSWER-BUDGET-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Control.AutonomyTime.lintegral_autonomyTime_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Control.AutonomyTime",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-AUTONOMY-TIME-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Control.AutonomyTime.measureReal_autonomyTime_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Control.AutonomyTime",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-AUTONOMY-TIME-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Control.OversightBudget.oversight_reduction_le_budget": {
       "consumers": [
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "BY-005",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Control.ReviewBudget",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-REVIEW-BUDGET-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_nonpos": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Control.ReviewBudget",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-REVIEW-BUDGET-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Control.ashby_logVariety_ge": {
@@ -687,6 +743,22 @@
       "origin": "BY-004",
       "tier": "load-bearing"
     },
+    "AISafetyAtlas.Decision.BoundsAndBudgets.setIntegral_sub_posPart_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Decision.BoundsAndBudgets",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-BUDGET-BOUNDS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Decision.BoundsAndBudgets.timing_lower": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Decision.BoundsAndBudgets",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-BUDGET-BOUNDS-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Decision.J_linear": {
       "consumers": [
         "AISafetyAtlas.Examples.Decision.Occupancy",
@@ -970,6 +1042,21 @@
       "origin": "BY-010",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Goodhart.BestOfN.accepted_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-BESTOFN-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.BestOfN.bestOfN_right": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.BestOfN",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-BESTOFN-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Goodhart.Extremal.fits_underdetermined_off_observed": {
       "consumers": [
         "AISafetyAtlas.Examples.Goodhart.Extremal",
@@ -1001,6 +1088,99 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-GOODHART-REGTARGET-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bestOfN_eq_bonAcc": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.TestTimeScaling",
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Goodhart.TestTimeScaling.AucPopulation",
+        "AISafetyAtlas.Goodhart.TestTimeScaling.AucRange",
+        "AISafetyAtlas.Goodhart.TestTimeScaling.Realize",
+        "AISafetyAtlas.Goodhart.TestTimeScaling.Ties"
+      ],
+      "origin": "LAND-GOODHART-ROC-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_le_rsAcc": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.TestTimeScaling",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-ROC-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_tendsto_slope": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.TestTimeScaling",
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Goodhart.TestTimeScaling.Extrapolate"
+      ],
+      "origin": "LAND-GOODHART-ROC-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_exists_peak": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.VerifierQuality",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-LEVELS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_le_succ": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.VerifierQuality",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-LEVELS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bon_no_extrapolation": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.TestTimeScaling",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-ROC-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.levelAcc_turns_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.VerifierQuality",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-LEVELS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.range_bestOfN_eq": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.VerifierQuality",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-AUC-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.range_population_eq": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.VerifierQuality",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-AUC-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.rsAcc_tendsto_slope": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.TestTimeScaling",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-ROC-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.tendsto_regularizedOptimum": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.TestTimeScaling",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-ROC-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Goodhart.gap_selection_ge": {
@@ -1214,6 +1394,14 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-FANO-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.InformationTheory.exists_guess_le_add_sqrt_condMutualInfoKL": {
+      "consumers": [
+        "AISafetyAtlas.Examples.InformationTheory.ValueOfInformation",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-VALUE-INFORMATION-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.InformationTheory.fano": {
@@ -2161,6 +2349,38 @@
       "origin": "BY-016",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Oversight.ApprovalMonitors.exists_counting_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.ApprovalMonitors",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-APPROVAL-MONITORS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.ApprovalMonitors.exists_safe_live_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.ApprovalMonitors",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-APPROVAL-MONITORS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.CalibratedConservatism",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-CALIBRATED-CONSERVATISM-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le_of_margin": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.CalibratedConservatism",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-CALIBRATED-CONSERVATISM-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Oversight.Debate.alice_fast": {
       "consumers": [
         "AISafetyAtlas.Examples.Oversight.Debate",
@@ -2231,6 +2451,22 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-AUDIT-REGISTRY-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.StrategicAudits.AuditGame.exists_adaptive_unique": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.StrategicAudits",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-STRATEGIC-AUDITS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.StrategicAudits.AuditGame.pooling_top_isAdaptiveEquilibrium": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.StrategicAudits",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-STRATEGIC-AUDITS-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Oversight.exists_cannotForce_false_and_forces": {
@@ -2913,6 +3149,14 @@
       "origin": "LAND-SOV-COMM-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Verification.AgentBehavior.infinite_abstain_like": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Examples.Verification.Abstention"
+      ],
+      "origin": "LAND-VERIF-ABSTENTION-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Verification.AgentBehavior.no_behavioral_safety_verifier": {
       "consumers": [
         "AISafetyAtlas.Examples.PublicAPI",
@@ -2969,6 +3213,14 @@
         "AISafetyAtlas.Examples.Verification.RobotRun"
       ],
       "origin": "LAND-VERIF-ROBOTRUN-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Verification.TheoryAbstention.infinite_abstain_provable": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Examples.Verification.TheoryAbstention"
+      ],
+      "origin": "LAND-THEORY-ABSTENTION-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Verification.rice": {
@@ -3105,7 +3357,13 @@
     "AISafetyAtlas.Computability.halting_re",
     "AISafetyAtlas.Computability.nonhalting_not_re",
     "AISafetyAtlas.Computability.rice",
+    "AISafetyAtlas.Control.AdaptiveQuestions.Protocol.posteriorValue_transcript_le_noisy_bits",
+    "AISafetyAtlas.Control.AdaptiveQuestions.success_mul_log_le_of_rounds",
+    "AISafetyAtlas.Control.AutonomyTime.lintegral_autonomyTime_le",
+    "AISafetyAtlas.Control.AutonomyTime.measureReal_autonomyTime_le",
     "AISafetyAtlas.Control.OversightBudget.oversight_reduction_le_budget",
+    "AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_le",
+    "AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_nonpos",
     "AISafetyAtlas.Control.ashby_logVariety_ge",
     "AISafetyAtlas.Control.ashby_logVariety_ge_mul",
     "AISafetyAtlas.Control.ashby_variety_ge_isSharp",
@@ -3138,6 +3396,8 @@
     "AISafetyAtlas.Control.minControlLoss_nonneg",
     "AISafetyAtlas.Control.mutualInfo_prod_eq_of_sensorLoss_eq_zero",
     "AISafetyAtlas.Control.perfectlyObservable_iff_sensorLoss_eq_zero",
+    "AISafetyAtlas.Decision.BoundsAndBudgets.setIntegral_sub_posPart_le",
+    "AISafetyAtlas.Decision.BoundsAndBudgets.timing_lower",
     "AISafetyAtlas.Decision.J_linear",
     "AISafetyAtlas.Decision.vPiBdd_eq_vPi",
     "AISafetyAtlas.Examples.Causal.DecisionNetwork.figIsUnmediated",
@@ -3171,9 +3431,20 @@
     "AISafetyAtlas.Fairness.perfect_prediction_or_equal_base_rates_of_approx",
     "AISafetyAtlas.Fairness.print_perfectPrediction_of_populated",
     "AISafetyAtlas.Fairness.sum_score_eq_\u03bc",
+    "AISafetyAtlas.Goodhart.BestOfN.accepted_le",
+    "AISafetyAtlas.Goodhart.BestOfN.bestOfN_right",
     "AISafetyAtlas.Goodhart.RegulatoryTarget.certified_systems_were_never_examined",
     "AISafetyAtlas.Goodhart.RegulatoryTarget.raising_the_bar_does_not_help",
     "AISafetyAtlas.Goodhart.RegulatoryTarget.risk_unconstrained_on_certified",
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_le_rsAcc",
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_exists_peak",
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_le_succ",
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bon_no_extrapolation",
+    "AISafetyAtlas.Goodhart.TestTimeScaling.levelAcc_turns_le",
+    "AISafetyAtlas.Goodhart.TestTimeScaling.range_bestOfN_eq",
+    "AISafetyAtlas.Goodhart.TestTimeScaling.range_population_eq",
+    "AISafetyAtlas.Goodhart.TestTimeScaling.rsAcc_tendsto_slope",
+    "AISafetyAtlas.Goodhart.TestTimeScaling.tendsto_regularizedOptimum",
     "AISafetyAtlas.Goodhart.gap_selection_ge",
     "AISafetyAtlas.Goodhart.unhackable_of_simplifies_common",
     "AISafetyAtlas.Goodhart.zhuang_hadfield_menell_theorem_one",
@@ -3195,6 +3466,7 @@
     "AISafetyAtlas.Inference.prop8_bound_sharp",
     "AISafetyAtlas.InformationTheory.condMutualInfo_le_mutualInfo",
     "AISafetyAtlas.InformationTheory.entropy_le_fano",
+    "AISafetyAtlas.InformationTheory.exists_guess_le_add_sqrt_condMutualInfoKL",
     "AISafetyAtlas.InformationTheory.fano",
     "AISafetyAtlas.InformationTheory.fano_of_embedding",
     "AISafetyAtlas.InformationTheory.fano_of_log_le",
@@ -3290,6 +3562,10 @@
     "AISafetyAtlas.Logic.lawvere_fixed_point",
     "AISafetyAtlas.Logic.loeb",
     "AISafetyAtlas.Logic.tarski_undefinability",
+    "AISafetyAtlas.Oversight.ApprovalMonitors.exists_counting_iff",
+    "AISafetyAtlas.Oversight.ApprovalMonitors.exists_safe_live_iff",
+    "AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le",
+    "AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le_of_margin",
     "AISafetyAtlas.Oversight.Debate.alice_fast",
     "AISafetyAtlas.Oversight.Debate.bob_fast",
     "AISafetyAtlas.Oversight.Debate.completeness",
@@ -3298,6 +3574,8 @@
     "AISafetyAtlas.Oversight.Debate.vera_fast",
     "AISafetyAtlas.Oversight.JointObservation.consortium_covers_of_registry_covers",
     "AISafetyAtlas.Oversight.JointObservation.not_registry_covers_of_emit_collision",
+    "AISafetyAtlas.Oversight.StrategicAudits.AuditGame.exists_adaptive_unique",
+    "AISafetyAtlas.Oversight.StrategicAudits.AuditGame.pooling_top_isAdaptiveEquilibrium",
     "AISafetyAtlas.Oversight.exists_cannotForce_false_and_forces",
     "AISafetyAtlas.Oversight.forces_of_constant_effect",
     "AISafetyAtlas.Oversight.forces_of_constant_effect_of_not_knowable",
@@ -3375,6 +3653,7 @@
     "AISafetyAtlas.Sovereignty.safetyKernel_subset_of_adversaryLe",
     "AISafetyAtlas.Sovereignty.sov1_of_retainsFamily_singleton",
     "AISafetyAtlas.Sovereignty.transmitsZeroError_iff_exists_code",
+    "AISafetyAtlas.Verification.AgentBehavior.infinite_abstain_like",
     "AISafetyAtlas.Verification.AgentBehavior.no_behavioral_safety_verifier",
     "AISafetyAtlas.Verification.Containment.harming_undecidable",
     "AISafetyAtlas.Verification.FullAccess.access_is_not_what_separates_them",
@@ -3382,6 +3661,7 @@
     "AISafetyAtlas.Verification.FullAccess.no_fullAccessVerifier_of_extensional",
     "AISafetyAtlas.Verification.Robot.action_safety_unverifiable",
     "AISafetyAtlas.Verification.Robot.alwaysSatisfies_run",
+    "AISafetyAtlas.Verification.TheoryAbstention.infinite_abstain_provable",
     "AISafetyAtlas.Wireheading.AgentEquations.value_runHistory_eq_of_agree_on_window",
     "AISafetyAtlas.Wireheading.CRMDP.Model.everitt_theorem_eleven",
     "AISafetyAtlas.Wireheading.GoalPreservation.scheduleModel_optimalAt",
