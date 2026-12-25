@@ -4619,7 +4619,7 @@
       "lean_artifact": null,
       "ai_safety_relevance": "The survey identifies this result as relevant to limits on AI; no direct real-system implication is asserted here.",
       "ai_interpretation_status": "HUMAN_REVIEW",
-      "notes": "Statement-level equivalence to each cited source remains subject to source comparison.",
+      "notes": "Statement-level equivalence to each cited source remains subject to source comparison. This row is about settings where free lunches exist: continuous spaces (Auger and Teytaud) and coevolution (Wolpert and Macready). The Isabelle proof No_Free_Lunch_ML has a similar name but is a different result, about learning from too few examples, so it is not a lead for this row. It is recorded as LAND-NFL-001; see docs/provenance/ct2-nfl-triage.md.",
       "formal_library_search": {
         "searched_on": "2026-07-28",
         "evidence_file": "docs/provenance/formalization-search.json",
