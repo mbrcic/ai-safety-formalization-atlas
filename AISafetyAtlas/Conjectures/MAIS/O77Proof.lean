@@ -6,14 +6,15 @@ public import AISafetyAtlas.SingularLearning.HessianBlock
 public import AISafetyAtlas.SingularLearning.LossExpansion
 
 /-!
-# MAIS-O77(a) — conditional verification
+# MAIS-O77(a) — verification
 
 This module proves the issue #12 fiber table by the exact reuse the candidate
 claims: exchange the input and output dimension names and apply the O70
 order-level theorem.  Centering at a factorization is proved to recover the
 nonnegative loss, and the generic strict/weak bridge supplies A7's printed
-strict band.  The only unproved binder is `EigenvalueLawStatement`.  Neither
-`O70ExactLocalPairsExist` nor `O70ZetaPoleBridge` is used.
+strict band.  Nothing is assumed: the eigenvalue law of the Wishart ensemble, on
+which the O70 theorem rests, is proved, and neither `O70ExactLocalPairsExist` nor
+`O70ZetaPoleBridge` is used.
 -/
 
 namespace AISafetyAtlas.Conjectures.MAIS
@@ -22,12 +23,11 @@ open AISafetyAtlas.SingularLearning
 
 /-- **MAIS-O77(a), order-level verification.**  At every factorization of
 every target of rank strictly below the hidden width, the submitted table is
-the local two-sided volume order, conditional only on the inherited Wishart
-eigenvalue law. -/
-public theorem isO77FiberVolumeOrderTable_o77Pair (hEigen : EigenvalueLawStatement) :
+the local two-sided volume order. -/
+public theorem isO77FiberVolumeOrderTable_o77Pair :
     IsO77FiberVolumeOrderTable o77Pair := by
   intro M N H hM hN hH C _hr A B hC
-  have hraw := isO70VolumeOrderTable_o70Pair hEigen N M H hN hM hH C A B hC
+  have hraw := isO70VolumeOrderTable_o70Pair N M H hN hM hH C A B hC
   have hz : o77LossCoords M N H C (matrixPairCoords A B) = 0 := by
     rw [o77LossCoords, rrrLossCoords, matrixPairCoords,
       LinearEquiv.symm_apply_apply, rrrLoss_eq_sum_sq, hC]
@@ -49,27 +49,24 @@ public theorem isO77FiberVolumeOrderTable_o77Pair (hEigen : EigenvalueLawStateme
 /-- The stronger target-uniform result specializes to the exact distinct-mode
 class printed in MAIS-A7.  The frame contributes only `target_rank` here; no
 spectral or saddle data are smuggled into the O77(a) proof. -/
-public theorem isO77SourceFiberVolumeOrderTable_o77Pair
-    (hEigen : EigenvalueLawStatement) :
+public theorem isO77SourceFiberVolumeOrderTable_o77Pair :
     IsO77SourceFiberVolumeOrderTable o77Pair := by
   intro M N H r hM hN hrH frame A B hBA
   have hH : 0 < H := by omega
-  have h := isO77FiberVolumeOrderTable_o77Pair hEigen M N H hM hN hH
+  have h := isO77FiberVolumeOrderTable_o77Pair M N H hM hN hH
     frame.target (by simpa [frame.target_rank] using hrH) A B hBA
   simpa only [frame.target_rank] using h
 
 /-- Consequently, at the operational two-sided order, the fiber invariant
 depends only on `(rank A, rank B)`. -/
-public theorem o77FiberDependsOnRanksOnlyAtVolumeOrder
-    (hEigen : EigenvalueLawStatement) : O77FiberDependsOnRanksOnlyAtVolumeOrder :=
-  ⟨o77Pair, isO77FiberVolumeOrderTable_o77Pair hEigen⟩
+public theorem o77FiberDependsOnRanksOnlyAtVolumeOrder : O77FiberDependsOnRanksOnlyAtVolumeOrder :=
+  ⟨o77Pair, isO77FiberVolumeOrderTable_o77Pair⟩
 
 /-- **MAIS-O77(a)'s minimal stratum, verified at the germs.**  The candidate's
 stratum set is exactly the set on which the two-sided pair actually realized
 over the fiber attains its least coefficient.
 
-The only binder is `EigenvalueLawStatement`, the same one the table costs.  The
-`←` direction needs a point of the fiber at the attaining stratum, and gets it
+Nothing is assumed.  The `←` direction needs a point of the fiber at the attaining stratum, and gets it
 from `exists_factorization_of_feasible` together with the table itself; no
 existence frontier is assumed, which is where this departs from
 `isO70MinimizerCharacterization_o70Minimizers`.
@@ -77,8 +74,7 @@ existence frontier is assumed, which is where this departs from
 `volumeOrder_unique` is what makes the hypothesis `HasO77FiberPairAt ... lam m`
 usable: it is unconditional, so an arbitrary realized pair at a point is forced
 to be the table's value there rather than merely bounded by it. -/
-public theorem isO77MinimizerCharacterization_o77Minimizers
-    (hEigen : EigenvalueLawStatement) :
+public theorem isO77MinimizerCharacterization_o77Minimizers :
     IsO77MinimizerCharacterization o77Minimizers := by
   intro M N H r hM hN hrH frame A B hBA lam m hpair
   have hH : 0 < H := Nat.lt_of_le_of_lt (Nat.zero_le r) hrH
@@ -88,7 +84,7 @@ public theorem isO77MinimizerCharacterization_o77Minimizers
     exact h
   have hlam : lam = (((o77Pair M N H r A.rank B.rank).1 : ℚ) : ℝ) :=
     (volumeOrder_unique hpair.1
-      (isO77SourceFiberVolumeOrderTable_o77Pair hEigen M N H r hM hN hrH frame A B hBA).1).1
+      (isO77SourceFiberVolumeOrderTable_o77Pair M N H r hM hN hrH frame A B hBA).1).1
   obtain ⟨hlb, a, b, habm, hattain⟩ :=
     o77_fiber_minimum_correct M N H r hM hN hH hadm.2.2.2.1
   constructor
@@ -99,7 +95,7 @@ public theorem isO77MinimizerCharacterization_o77Minimizers
       exact h
     have hlam' : lam' = (((o77Pair M N H r A'.rank B'.rank).1 : ℚ) : ℝ) :=
       (volumeOrder_unique hpair'.1
-        (isO77SourceFiberVolumeOrderTable_o77Pair hEigen M N H r hM hN hrH
+        (isO77SourceFiberVolumeOrderTable_o77Pair M N H r hM hN hrH
           frame A' B' hBA').1).1
     simp only [o77Minimizers, Set.mem_ofPred_eq, O77RankStratum.Admissible] at hmem
     rw [hlam, hlam', hmem.2]
@@ -111,7 +107,7 @@ public theorem isO77MinimizerCharacterization_o77Minimizers
       exists_factorization_of_feasible (H := H) frame.target
         (by rw [frame.target_rank]; exact habm.2.2.2.2)
     have hle := hmin A' B' hBA' _ _
-      (isO77SourceFiberVolumeOrderTable_o77Pair hEigen M N H r hM hN hrH frame A' B' hBA')
+      (isO77SourceFiberVolumeOrderTable_o77Pair M N H r hM hN hrH frame A' B' hBA')
     rw [hlam, hA', hB'] at hle
     rw [← hattain]
     exact_mod_cast hle

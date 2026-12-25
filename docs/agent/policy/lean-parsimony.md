@@ -29,3 +29,19 @@ foundation may land ahead of its consumers when all four hold:
 
 A foundation is a `LAND-` artifact row, never headline coverage, and carries no
 statement-match grade against a source it does not state.
+
+**Vendored building material may land with no consumer, theorems included.** The
+four conditions above govern what is written here. A pinned copy of someone
+else's library under `vendor/` may land ahead of any use when all of these hold:
+
+1. **General.** The material is a tool or a standard theory that several topics
+   could use, or a whole paper on AI safety. A case study is cited instead.
+2. **Absent.** Neither the pinned dependencies nor the Atlas has it. Search first,
+   as in [`lean-reuse-sources.md`](lean-reuse-sources.md).
+3. **Measured.** The full import closure is counted before copying, and the
+   `PROVENANCE.md` records pins, licence, every proof edit, and what was left out.
+4. **Ungraded and uncounted.** It carries no Atlas grade and stays out of the
+   coverage figures. `PROVENANCE.md` says which statements were read against
+   print. One found false is refuted in Lean, and the repair is stated beside it.
+
+Remove it when a dependency supplies it, or when it no longer earns its build time.

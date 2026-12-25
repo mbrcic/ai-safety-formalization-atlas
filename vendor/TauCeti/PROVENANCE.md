@@ -12,6 +12,40 @@
 | Scope | The Morse lemma in a Banach space and its dependency cone. Eight modules, 1,396 lines. Not the rest of Tau Ceti (4,430 files, 1.02M lines). |
 | Build target | Yes — `[[lean_lib]] TauCeti`, `srcDir = "vendor/TauCeti"`, in `scripts/lean_build_targets.txt` |
 
+## Support modules for FormalPapers
+
+A further 26 files support [`../FormalPapers`](../FormalPapers/PROVENANCE.md), two of them also
+support `AISafetyAtlas.Verification.TheoryAbstention`, and `KullbackLeibler/ChainRule` also supports
+`AISafetyAtlas.Control.AdaptiveQuestions`. They come from a later revision,
+`8da081f38942c3b2b4930ac863f772106d6ef9d8` (Lean `v4.37.0`), unless the list says otherwise. The table
+above and the audit below cover only the Morse modules. No statement changed.
+
+- **Computability**: `DFAO`, `Enumeration/Domain` and `Inseparable`, byte-identical. The last two carry
+  the abstention theorem.
+- **Finite sums and cones**: `Algebra/BigOperators/Finset/OffDiagonal`,
+  `Algebra/BigOperators/Finset/WeightedVariance`, `Algebra/BigOperators/Ring/Finset`,
+  `Algebra/Ring/Parity`, `Data/Matrix/DotProduct` and `Geometry/Convex/Cone/Alternative`,
+  byte-identical; `Geometry/Convex/Cone/FiniteDuality`, with a proof edit.
+- **Probability**: `ProbabilityMassFunction/Finite` and `ProbabilityMassFunction/Marginal`, each with a
+  proof edit; `KullbackLeibler/ChainRule`, which differs in one import;
+  `KullbackLeibler/ChangeOfReference` and `MeasurableSpace/Option`, byte-identical; and
+  `Probability/Moments/Tilted`, byte-identical to revision `d91980bdc255e6e50506be147ad9bcb88eb9fcc0`
+  (Lean `v4.36.0`).
+- **Excerpts**, six files: `Data/EReal/Operations`, `Probability/Quantile` (with five lemmas of
+  `Probability/Cdf`), and `Analysis/Convex/` `Conjugate`, `StdSimplex`, `EffectiveDomain/Basic` and
+  `FenchelMoreau`. Each keeps upstream's module name and the text of the declarations used, and drops
+  the rest.
+- `Analysis/Convex/Caratheodory`, whole and unedited.
+- `Compat/StdSimplexTopology`: text of Mathlib `v4.37.0`, which this Mathlib lacks.
+- `Compat/RnDerivCompProd`: one lemma that this Mathlib lacks, with a proof written here.
+- `MeasureTheory/Measure/TotalVariation/Basic`: **written here**, under upstream's name. Later
+  Mathlib defines the total variation distance as the variation of `μ - ν`. This file defines it by
+  the Jordan decomposition of `μ - ν` and proves the one identity that is used. Both take values in
+  `[0, 2]` for probability measures. That they agree is standard, and is not proved here.
+
+These files were not read against print, apart from the definitions that the FormalPapers statements
+use.
+
 ## Why vendored rather than required
 
 Tau Ceti pins Lean `v4.34.0-rc2` on Mathlib `master`. This repository pins

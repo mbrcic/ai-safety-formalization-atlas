@@ -1,7 +1,7 @@
 {
   "generated_by": "scripts/check_statement_freeze.py --write",
   "note": "Signature hashes of ledger-graded statements. A diff here is a schema event: say which way fidelity moved and re-grade the row.",
-  "count": 411,
+  "count": 444,
   "declarations": {
     "AISafetyAtlas.Causal.DecisionNetwork.mem_parents_utility_of_isUnmediated": {
       "file": "AISafetyAtlas/Causal/DecisionNetwork.lean",
@@ -299,9 +299,37 @@
       "file": "AISafetyAtlas/Conjectures/StochasticComplexity.lean",
       "sha256": "91e54d3cf9fcd88f"
     },
+    "AISafetyAtlas.Control.AdaptiveQuestions.Protocol.posteriorValue_transcript_le_noisy_bits": {
+      "file": "AISafetyAtlas/Control/AdaptiveQuestions.lean",
+      "sha256": "7893c0f589882a0f"
+    },
+    "AISafetyAtlas.Control.AdaptiveQuestions.success_mul_log_le_of_rounds": {
+      "file": "AISafetyAtlas/Control/AdaptiveQuestions.lean",
+      "sha256": "27ed72d11ab81fbc"
+    },
+    "AISafetyAtlas.Control.AnswerBudget.posteriorValue_le": {
+      "file": "AISafetyAtlas/Control/AnswerBudget.lean",
+      "sha256": "a52d46c1fc30cf08"
+    },
+    "AISafetyAtlas.Control.AutonomyTime.lintegral_autonomyTime_le": {
+      "file": "AISafetyAtlas/Control/AutonomyTime.lean",
+      "sha256": "1a2a182234cb1788"
+    },
+    "AISafetyAtlas.Control.AutonomyTime.measureReal_autonomyTime_le": {
+      "file": "AISafetyAtlas/Control/AutonomyTime.lean",
+      "sha256": "78d6e22a4c6c9f95"
+    },
     "AISafetyAtlas.Control.OversightBudget.oversight_reduction_le_budget": {
       "file": "AISafetyAtlas/Control/OversightBudget.lean",
       "sha256": "527170a95e9396dd"
+    },
+    "AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_le": {
+      "file": "AISafetyAtlas/Control/ReviewBudget.lean",
+      "sha256": "913150117be90a69"
+    },
+    "AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_nonpos": {
+      "file": "AISafetyAtlas/Control/ReviewBudget.lean",
+      "sha256": "f524280f732643d8"
     },
     "AISafetyAtlas.Control.ashby_logVariety_ge": {
       "file": "AISafetyAtlas/Control/VarietyCounting.lean",
@@ -467,6 +495,14 @@
       "file": "AISafetyAtlas/Control/VarietyCounting.lean",
       "sha256": "0608318e920e0723"
     },
+    "AISafetyAtlas.Decision.BoundsAndBudgets.setIntegral_sub_posPart_le": {
+      "file": "AISafetyAtlas/Decision/BoundsAndBudgets.lean",
+      "sha256": "958a44ceaf0c27a3"
+    },
+    "AISafetyAtlas.Decision.BoundsAndBudgets.timing_lower": {
+      "file": "AISafetyAtlas/Decision/BoundsAndBudgets.lean",
+      "sha256": "ac60209a2886ad87"
+    },
     "AISafetyAtlas.Decision.J_linear": {
       "file": "AISafetyAtlas/Decision/Occupancy.lean",
       "sha256": "4d0672538beb37bd"
@@ -615,6 +651,14 @@
       "file": "AISafetyAtlas/Fairness/RiskAssignment.lean",
       "sha256": "9bbb0848a7ae7e19"
     },
+    "AISafetyAtlas.Goodhart.BestOfN.accepted_le": {
+      "file": "AISafetyAtlas/Goodhart/BestOfN.lean",
+      "sha256": "724bb7961143b267"
+    },
+    "AISafetyAtlas.Goodhart.BestOfN.bestOfN_right": {
+      "file": "AISafetyAtlas/Goodhart/BestOfN.lean",
+      "sha256": "7847d710f66ea1fc"
+    },
     "AISafetyAtlas.Goodhart.Extremal.fits_underdetermined_off_observed": {
       "file": "AISafetyAtlas/Goodhart/Extremal.lean",
       "sha256": "c172014ef216dfdb"
@@ -630,6 +674,50 @@
     "AISafetyAtlas.Goodhart.RegulatoryTarget.risk_unconstrained_on_certified": {
       "file": "AISafetyAtlas/Goodhart/RegulatoryTarget.lean",
       "sha256": "2fc87f2318ada84b"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bestOfN_eq_bonAcc": {
+      "file": "AISafetyAtlas/Goodhart/TestTimeScaling/Roc.lean",
+      "sha256": "aaaf3a8c6cfcf490"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_le_rsAcc": {
+      "file": "AISafetyAtlas/Goodhart/TestTimeScaling/Rejection.lean",
+      "sha256": "9f280799c44923a0"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_tendsto_slope": {
+      "file": "AISafetyAtlas/Goodhart/TestTimeScaling/Curve.lean",
+      "sha256": "d16b8c1fc57a313b"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_exists_peak": {
+      "file": "AISafetyAtlas/Goodhart/TestTimeScaling/FiniteLevels.lean",
+      "sha256": "8f161d6a079a8fb7"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_le_succ": {
+      "file": "AISafetyAtlas/Goodhart/TestTimeScaling/FiniteLevels.lean",
+      "sha256": "b784d0058765ec5e"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.bon_no_extrapolation": {
+      "file": "AISafetyAtlas/Goodhart/TestTimeScaling/Extrapolate.lean",
+      "sha256": "02964cfb58e868ed"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.levelAcc_turns_le": {
+      "file": "AISafetyAtlas/Goodhart/TestTimeScaling/SignChanges.lean",
+      "sha256": "1c01ea9a153fb4cc"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.range_bestOfN_eq": {
+      "file": "AISafetyAtlas/Goodhart/TestTimeScaling/AucRange.lean",
+      "sha256": "b5dc4e6c92c6c6d6"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.range_population_eq": {
+      "file": "AISafetyAtlas/Goodhart/TestTimeScaling/AucPopulation.lean",
+      "sha256": "289ec683af2f0a94"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.rsAcc_tendsto_slope": {
+      "file": "AISafetyAtlas/Goodhart/TestTimeScaling/Rejection.lean",
+      "sha256": "defca43a2915c091"
+    },
+    "AISafetyAtlas.Goodhart.TestTimeScaling.tendsto_regularizedOptimum": {
+      "file": "AISafetyAtlas/Goodhart/TestTimeScaling/RewardLimit.lean",
+      "sha256": "38554ead826371a6"
     },
     "AISafetyAtlas.Goodhart.gap_selection_ge": {
       "file": "AISafetyAtlas/Goodhart/Regressional.lean",
@@ -703,6 +791,14 @@
       "file": "AISafetyAtlas/Inference/PhysicalKnowledge.lean",
       "sha256": "ef82fa94d020154b"
     },
+    "AISafetyAtlas.Inference.prop12_repaired": {
+      "file": "AISafetyAtlas/Inference/Complexity/EntropyBound.lean",
+      "sha256": "d678bda0fdfa60ef"
+    },
+    "AISafetyAtlas.Inference.prop8_bound_sharp": {
+      "file": "AISafetyAtlas/Inference/Stochastic/Sharpness.lean",
+      "sha256": "77fd281fb8a84fff"
+    },
     "AISafetyAtlas.InformationTheory.channelCapacity_eq_of_card_eq_pow": {
       "file": "AISafetyAtlas/InformationTheory/ChannelCapacity.lean",
       "sha256": "4750531b5ddab002"
@@ -726,6 +822,10 @@
     "AISafetyAtlas.InformationTheory.entropy_le_fano": {
       "file": "AISafetyAtlas/InformationTheory/Fano.lean",
       "sha256": "2d9ba1288b69f7de"
+    },
+    "AISafetyAtlas.InformationTheory.exists_guess_le_add_sqrt_condMutualInfoKL": {
+      "file": "AISafetyAtlas/InformationTheory/ValueOfInformation.lean",
+      "sha256": "7ff9a96b44eb99bf"
     },
     "AISafetyAtlas.InformationTheory.fano": {
       "file": "AISafetyAtlas/InformationTheory/Fano.lean",
@@ -1187,6 +1287,22 @@
       "file": "AISafetyAtlas/Logic.lean",
       "sha256": "47ddfb4ed43bd2ff"
     },
+    "AISafetyAtlas.Oversight.ApprovalMonitors.exists_counting_iff": {
+      "file": "AISafetyAtlas/Oversight/ApprovalMonitors.lean",
+      "sha256": "b996a69251af7bc1"
+    },
+    "AISafetyAtlas.Oversight.ApprovalMonitors.exists_safe_live_iff": {
+      "file": "AISafetyAtlas/Oversight/ApprovalMonitors.lean",
+      "sha256": "265692e8d4b3cf7b"
+    },
+    "AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le": {
+      "file": "AISafetyAtlas/Oversight/CalibratedConservatism.lean",
+      "sha256": "faa21634cb9ca5de"
+    },
+    "AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le_of_margin": {
+      "file": "AISafetyAtlas/Oversight/CalibratedConservatism.lean",
+      "sha256": "46895f80a4571ad6"
+    },
     "AISafetyAtlas.Oversight.Debate.alice_fast": {
       "file": "AISafetyAtlas/Oversight/Debate.lean",
       "sha256": "2319af7cc79b8a89"
@@ -1222,6 +1338,14 @@
     "AISafetyAtlas.Oversight.JointObservation.not_registry_covers_of_emit_collision": {
       "file": "AISafetyAtlas/Oversight/JointObservation/Registry.lean",
       "sha256": "1b39a3c8778889e6"
+    },
+    "AISafetyAtlas.Oversight.StrategicAudits.AuditGame.exists_adaptive_unique": {
+      "file": "AISafetyAtlas/Oversight/StrategicAudits.lean",
+      "sha256": "df98c5b1e684fd28"
+    },
+    "AISafetyAtlas.Oversight.StrategicAudits.AuditGame.pooling_top_isAdaptiveEquilibrium": {
+      "file": "AISafetyAtlas/Oversight/StrategicAudits.lean",
+      "sha256": "007e3e4e3b800041"
     },
     "AISafetyAtlas.Oversight.exists_cannotForce_false_and_forces": {
       "file": "AISafetyAtlas/Oversight/VarietyCheck.lean",
@@ -1571,6 +1695,10 @@
       "file": "AISafetyAtlas/Sovereignty/Communication.lean",
       "sha256": "aa0b86011ffa88a7"
     },
+    "AISafetyAtlas.Verification.AgentBehavior.infinite_abstain_like": {
+      "file": "AISafetyAtlas/Verification/Abstention.lean",
+      "sha256": "1c9ba6cd657c0870"
+    },
     "AISafetyAtlas.Verification.AgentBehavior.no_behavioral_safety_verifier": {
       "file": "AISafetyAtlas/Verification/AgentBehavior.lean",
       "sha256": "0ecaea67d08c9344"
@@ -1598,6 +1726,10 @@
     "AISafetyAtlas.Verification.Robot.alwaysSatisfies_run": {
       "file": "AISafetyAtlas/Verification/RobotRun.lean",
       "sha256": "6659e2467673478a"
+    },
+    "AISafetyAtlas.Verification.TheoryAbstention.infinite_abstain_provable": {
+      "file": "AISafetyAtlas/Verification/TheoryAbstention.lean",
+      "sha256": "c3e9980d912a64b9"
     },
     "AISafetyAtlas.Verification.rice": {
       "file": "AISafetyAtlas/Verification.lean",

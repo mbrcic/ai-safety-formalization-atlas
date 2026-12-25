@@ -10,15 +10,16 @@ It is written to stand alone: everything it refers to is in this repository.
 
 ## 1. The claim, stated once
 
-**A Lean-verified derivation of the candidate's P1, P2 and P3 from two named
-hypotheses.** All three of the printed problem's clauses are inhabited in Lean,
-each conditional on `EigenvalueLawStatement` and `O70ExactLocalPairsExist` and
-nothing else, throughout in the ball-volume normalization. The restatement of P2
+**A Lean-verified derivation of the candidate's P1, P2 and P3 from one named
+hypothesis.** All three of the printed problem's clauses are inhabited in Lean,
+each conditional on `O70ExactLocalPairsExist` and nothing else, throughout in the
+ball-volume normalization. The two-sided volume order of the same table is proved
+with nothing assumed. The restatement of P2
 in the problem statement's *primary*, zeta-pole normalization additionally
 assumes `O70ZetaPoleBridge`.
 
-**None of the three hypotheses is proved in the atlas, and the atlas holds no
-unconditional inhabitant of any of them.** `CONJ-026` is `OPEN`, in
+**Neither hypothesis is proved in the atlas, and the atlas holds no
+unconditional inhabitant of either.** `CONJ-026` is `OPEN`, in
 [`conjectures.yaml`](../../conjectures.yaml), and this branch does not change
 that. Nothing here is a claim that MAIS-O70 has been solved, resolved or fully
 formally verified; what is verified is an implication, together with an
@@ -33,10 +34,10 @@ Every name below is a `public theorem` and resolves in
 
 | clause | declaration | binders | file |
 |---|---|---|---|
-| P1 — the pair depends only on the ranks | `AISafetyAtlas.Conjectures.MAIS.o70DependsOnRanksOnly_of_frontiers` | eigenvalue law, exact-local | [`Conjectures/MAIS/O70Proof.lean`](../../AISafetyAtlas/Conjectures/MAIS/O70Proof.lean) |
-| P2 — the resulting table | `AISafetyAtlas.Conjectures.MAIS.isO70RankTable_o70Pair` | eigenvalue law, exact-local | [same](../../AISafetyAtlas/Conjectures/MAIS/O70Proof.lean) |
-| P3 — the minimising strata, at the germs | `AISafetyAtlas.Conjectures.MAIS.isO70MinimizerCharacterization_o70Minimizers` | eigenvalue law, exact-local | [same](../../AISafetyAtlas/Conjectures/MAIS/O70Proof.lean) |
-| P2 in print's primary normalization | `AISafetyAtlas.Conjectures.MAIS.hasZetaPoleOrder_o70Pair` | eigenvalue law, exact-local, **zeta bridge** | [same](../../AISafetyAtlas/Conjectures/MAIS/O70Proof.lean) |
+| P1 — the pair depends only on the ranks | `AISafetyAtlas.Conjectures.MAIS.o70DependsOnRanksOnly_of_frontiers` | exact-local | [`Conjectures/MAIS/O70Proof.lean`](../../AISafetyAtlas/Conjectures/MAIS/O70Proof.lean) |
+| P2 — the resulting table | `AISafetyAtlas.Conjectures.MAIS.isO70RankTable_o70Pair` | exact-local | [same](../../AISafetyAtlas/Conjectures/MAIS/O70Proof.lean) |
+| P3 — the minimising strata, at the germs | `AISafetyAtlas.Conjectures.MAIS.isO70MinimizerCharacterization_o70Minimizers` | exact-local | [same](../../AISafetyAtlas/Conjectures/MAIS/O70Proof.lean) |
+| P2 in print's primary normalization | `AISafetyAtlas.Conjectures.MAIS.hasZetaPoleOrder_o70Pair` | exact-local, **zeta bridge** | [same](../../AISafetyAtlas/Conjectures/MAIS/O70Proof.lean) |
 
 The source-facing correctness propositions registered positionally for P1--P3 are —
 `AISafetyAtlas.Conjectures.MAIS.O70DependsOnRanksOnly`,
@@ -56,7 +57,7 @@ so it does not pin the set — that is
 `AISafetyAtlas.Conjectures.MAIS.IsO70AWValueStratumTable`'s job, and the two are
 complementary. It also takes `HasExactLocalPair` in hypothesis position only, so
 were exact pairs to exist nowhere, every set would satisfy it vacuously. The
-anti-vacuity witness — under the two hypotheses, `Set.univ` does *not* satisfy it
+anti-vacuity witness — under the hypothesis, `Set.univ` does *not* satisfy it
 — is at the end of
 [`Examples/Conjectures/MAIS/O70Proof.lean`](../../AISafetyAtlas/Examples/Conjectures/MAIS/O70Proof.lean).
 
@@ -68,6 +69,8 @@ These carry no frontier hypothesis at all.
 
 | what | declaration |
 |---|---|
+| the candidate's table at the two-sided volume order, at every factorization of every truth matrix | `AISafetyAtlas.Conjectures.MAIS.isO70VolumeOrderTable_o70Pair` |
+| the eigenvalue law of the real Wishart ensemble, which the candidate cites as its Proposition 8.11: for every symmetric test function, and at the test functions that are used | `AISafetyAtlas.SingularLearning.lintegral_eigenvalues_gram`, `AISafetyAtlas.SingularLearning.eigenvalueLaw` |
 | P3's arithmetic half: the printed Aoyagi–Watanabe value is the attained minimum of the candidate table over the admissible strata | `AISafetyAtlas.Conjectures.MAIS.o70_fiber_minimum_correct` |
 | the realisation theorem: every feasible rank stratum is realised by an actual factorization of the given truth matrix | `AISafetyAtlas.SingularLearning.exists_factorization_of_feasible` |
 | the local pair of the first *singular* germ of the family, `x²y²`, by an elementary one-dimensional split | `AISafetyAtlas.SingularLearning.hasLocalVolumeOrder_residualGerm_one` |
@@ -82,23 +85,17 @@ carried to actual matrices
 feasible stratum (`AISafetyAtlas.SingularLearning.isEliminationChart_of_feasible`),
 and the whole localization and Tauberian chain.
 
-These are claims about the *candidate table* and about the analytic machinery.
-None of them is a claim about the model's actual local learning coefficients.
+The first is a claim about the model's local pair, up to constant factors. The
+others are claims about the *candidate table* and about the analytic machinery.
 
 ---
 
-## 4. The three frontier hypotheses
+## 4. The two frontier hypotheses
 
 Full statements, match grades, risk assessments, stress evidence and
 per-declaration consumer tables are in
 [`frontier-manifest.md`](frontier-manifest.md). One line each here.
 
-* **`O70-EIGEN-LAW`** — `AISafetyAtlas.SingularLearning.EigenvalueLawStatement`,
-  in [`SingularLearning/EigenvalueLaw.lean`](../../AISafetyAtlas/SingularLearning/EigenvalueLaw.lean):
-  the real-Wishart density together with the eigenvalue Jacobian, which the
-  candidate **cites** to Muirhead Theorems 3.2.1 and 3.2.17 after James (1954).
-  It is the analytic core of the residual-germ theorem and every conditional
-  result above stands on it.
 * **`O70-EXACT-LOCAL`** — `AISafetyAtlas.Conjectures.MAIS.O70ExactLocalPairsExist`,
   in [`Conjectures/MAIS/O70.lean`](../../AISafetyAtlas/Conjectures/MAIS/O70.lean):
   the value-free claim that *some* exact local pair exists at these germs, which
@@ -112,21 +109,16 @@ per-declaration consumer tables are in
   form equivalent. Print asserts it; neither the candidate nor the atlas proves it
   for print's sharp ball. Only `hasZetaPoleOrder_o70Pair` consumes it.
 
-A reader who groups all three together will misread the third.
-
 **Consumers, measured on this tree** over `AISafetyAtlas/` with `Examples/`
-excluded (`grep -rn ": EigenvalueLawStatement)" --include=*.lean AISafetyAtlas`
-and the two analogues): seventeen declarations carry the eigenvalue law, six
-carry the exact-local hypothesis, one carries the bridge. The manifest tabulates
-them and books the three-binder theorem `hasZetaPoleOrder_o70Pair` under the
-bridge only, so its per-frontier tables list sixteen and five.
+excluded (`grep -rn ": O70ExactLocalPairsExist)" --include=*.lean AISafetyAtlas`
+and its analogue): six declarations carry the exact-local hypothesis and one,
+`hasZetaPoleOrder_o70Pair`, carries the bridge as well.
 
-Each frontier has a **frozen surface** — `eigenvalueLawStatement_iff`,
-`o70ExactLocalPairsExist_iff`, `o70ZetaPoleBridge_iff` — an `Iff.rfl` that writes
+Each frontier has a **frozen surface** — `o70ExactLocalPairsExist_iff`, `o70ZetaPoleBridge_iff` — an `Iff.rfl` that writes
 out every quantifier with `HasExactLocalPair` and `HasZetaPoleOrder` expanded
 rather than named, so the degenerate branch, the countable exceptional set of
 radii, the analyticity clause and the sign of the pole order sit on the lock
-rather than behind it. All three are registered in
+rather than behind it. Both are registered in
 `scripts/check_statement_freeze.py`.
 
 ---
@@ -192,10 +184,9 @@ Stdlib only, deterministically seeded. Fifteen checks, ending with `PASS: every
 check above succeeded.` At `k = 1` it is exact and pins `Z = π^(d/2)/Γ(d/2)`
 constant across five `(T, ρ)` at `d ∈ {1,2,3,5}`; at `k = 2` it is Monte-Carlo
 and measures its own power — the ratio is constant to about `10⁻³` with the
-Vandermonde and moves by about `0.26` with it deleted. It is a **falsification
-attempt on `O70-EIGEN-LAW` that failed to falsify**, over `k ∈ {1,2}` and
-`d ≤ 5`. It is **not** a proof and **not** an inhabitant; passing does not make
-the frontier true, and it bears on neither of the other two frontiers.
+Vandermonde and moves by about `0.26` with it deleted. It is a **numerical
+check of `eigenvalueLaw`, independent of its proof**, over `k ∈ {1,2}` and
+`d ≤ 5`. It bears on neither frontier.
 
 **Ledger, prose and shape checks.**
 
@@ -271,9 +262,11 @@ missing, is [`AISafetyAtlas/SingularLearning.lean`](../../AISafetyAtlas/Singular
    [`ChamberIntegral.lean`](../../AISafetyAtlas/SingularLearning/ChamberIntegral.lean)
    is the candidate's Appendix A end to end and is the largest module on the
    branch; [`EigenvalueLaw.lean`](../../AISafetyAtlas/SingularLearning/EigenvalueLaw.lean)
-   is where the frontier is stated, frozen, and given its four proved anchors;
+   is where the Wishart eigenvalue law is stated and frozen, and
+   [`EigenvalueLawProof.lean`](../../AISafetyAtlas/SingularLearning/EigenvalueLawProof.lean)
+   is where it is proved;
    [`ResidualLaplace.lean`](../../AISafetyAtlas/SingularLearning/ResidualLaplace.lean)
-   is where it is spent. The Abelian/Tauberian bridge that turns a Laplace
+   is where it is used. The Abelian/Tauberian bridge that turns a Laplace
    transform back into a sublevel volume is
    [`Tauberian.lean`](../../AISafetyAtlas/SingularLearning/Tauberian.lean) and
    `TauberianLog.lean`, and
@@ -281,7 +274,7 @@ missing, is [`AISafetyAtlas/SingularLearning.lean`](../../AISafetyAtlas/Singular
    is the one germ done without any of it.
 4. **O70 assembly.**
    [`Conjectures/MAIS/O70.lean`](../../AISafetyAtlas/Conjectures/MAIS/O70.lean) —
-   statements, candidate answers, the three frontier definitions and their frozen
+   statements, candidate answers, the two frontier definitions and their frozen
    surfaces — then
    [`O70Proof.lean`](../../AISafetyAtlas/Conjectures/MAIS/O70Proof.lean), which is
    print's section 10 in order and ends with the four theorems of §2.
@@ -328,9 +321,9 @@ after a rename.
 Stated plainly, because a conditional verification is only as useful as its
 boundary is legible.
 
-* **One primary citation remains unpinned.** Muirhead (`O70-EIGEN-LAW`) is a
-  copyrighted monograph nobody in this review opened, so the candidate's theorem
-  numbers remain unchecked. Greenblatt, Lin and both versions of `[lau2023]` are
+* **One primary citation remains unpinned.** Muirhead, cited for the Wishart
+  eigenvalue law, is a copyrighted monograph nobody in this review opened, so the
+  candidate's theorem numbers remain unchecked. The law itself is proved. Greenblatt, Lin and both versions of `[lau2023]` are
   now bibliographically identified and SHA-256 pinned in the frontier manifest;
   their PDFs live in the sibling evidence store and are not distributed by this
   repository. Watanabe (2009), to which `[lau2023]` delegates the continuation
@@ -366,9 +359,7 @@ boundary is legible.
   require rewriting the Lean statements it governs before any grade attached to
   them could stand — it would not falsify a proved theorem, but it would change
   what the proved theorem is about.
-* **Evidence is asymmetric across the three frontiers.** `O70-EIGEN-LAW` has four
-  proved anchors and a probe that could have falsified it and did not;
-  `O70-EXACT-LOCAL` has only a negative result — its cheap `(0,1)` branch is
+* **Evidence is thin on both frontiers.** `O70-EXACT-LOCAL` has only a negative result — its cheap `(0,1)` branch is
   closed off everywhere, unconditionally — and no positive evidence at all;
   `O70-ZETA-BRIDGE` has no O70 anchor, no probe and no inhabitant. The atlas now
   proves `HasZetaPoleOrder` for the unrelated quadratic germ `x₀²`, showing only

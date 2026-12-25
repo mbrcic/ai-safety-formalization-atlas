@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Numerical stress evidence for the O70-EIGEN-LAW frontier (candidate Prop 8.11).
+"""Numerical check of the Wishart eigenvalue law (candidate Prop 8.11).
 
-This is V7 evidence for `AISafetyAtlas.SingularLearning.EigenvalueLawStatement`.
-It is **not** a proof and not an inhabitant: it is a falsification attempt. Every
-kernel-checked anchor in `EigenvalueLaw.lean` other than `eigenvalueLaw_ratio`
+`AISafetyAtlas.SingularLearning.eigenvalueLaw` proves the law. This script tests
+the same identity numerically, independently of the proof. Every consequence in
+`EigenvalueLawProof.lean` other than `eigenvalueLaw_ratio`
 instantiates `T = 0` and `rho = 0`, which never exercises the weight exponent
 under `T`, the factor prod (1 + T s_i)^(-rho), or the Vandermonde factor. This
 script exercises all three.
 
-The frontier says: for every wide shape k <= d there is a single positive Z,
+The law says: for every wide shape k <= d there is a single positive Z,
 quantified BEFORE rho and T, with
 
     int_{R^{k x d}} e^{-|X|_F^2} det(1 + T X X^T)^{-rho} dX
@@ -202,8 +202,8 @@ def probe_k2() -> None:
 
 def main() -> int:
     print((__doc__ or "").split("\n\n")[0])
-    print("\nThis is a falsification attempt, not a proof, and not an inhabitant of")
-    print("EigenvalueLawStatement. Passing does not make the frontier true.")
+    print("\nThis is a numerical check, independent of the Lean proof of")
+    print("AISafetyAtlas.SingularLearning.eigenvalueLaw.")
     probe_k1()
     probe_k2()
     print("\nScope limits: k in {1, 2} and d <= 5 only; the k = 2 arm is statistical,")

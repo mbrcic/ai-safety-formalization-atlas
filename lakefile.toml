@@ -1,6 +1,6 @@
 name = "ai-safety-formalization-atlas"
 version = "0.10.1"
-defaultTargets = ["AISafetyAtlas", "TauCeti"]
+defaultTargets = ["AISafetyAtlas", "TauCeti", "FormalPapers"]
 
 [leanOptions]
 warningAsError = true
@@ -53,9 +53,25 @@ root = "Main"
 # docs/provenance/external-formalizations.md together with the upstream commit
 # and the statement-fidelity audit. Nothing here is on the public API pin: the
 # atlas consumes these through its own facades and grades none of them.
+# Support modules for FormalPapers, below, and for the abstention theorem sit in
+# the same tree.
 [[lean_lib]]
 name = "TauCeti"
 srcDir = "vendor/TauCeti"
+leanOptions = { maxSynthPendingDepth = 3 }
+
+# Vendored from google-deepmind/formal-papers (Apache-2.0): general background
+# from its library PaperLib, and five papers built on it. Vendored rather
+# than required because upstream pins Lean v4.36.0 and v4.37.0. Module names are
+# upstream's, so a later `require` replaces this copy without touching imports.
+# Revisions, changed lines and checks: vendor/FormalPapers/PROVENANCE.md.
+# Upstream proofs were developed with the synthesis depth Mathlib uses.
+[[lean_lib]]
+name = "FormalPapers"
+srcDir = "vendor/FormalPapers"
+roots = ["FormalPapers", "PaperLib", "Papers"]
+globs = ["FormalPapers", "FormalPapers.+", "PaperLib.+", "Papers.+"]
+leanOptions = { maxSynthPendingDepth = 3 }
 
 # d-separation on finite DAGs: `Causalean.Graph.DAG.dSep`, the Bayes-Ball
 # reachability it is computed by, and the active-path characterisation. Taken

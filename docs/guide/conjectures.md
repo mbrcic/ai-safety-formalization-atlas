@@ -9,7 +9,7 @@ attack. So a precise open question is a deliverable here, not a placeholder for
 one.
 
 An open conjecture asserts nothing — defining a `Prop` is not claiming it, and
-that is the whole point of the mechanism. **Ten conjecture records are currently
+that is the whole point of the mechanism. **Eleven conjecture records are currently
 present: three open and eight resolved**, and each resolved row
 names the proof that settled it.
 
@@ -128,7 +128,7 @@ constructions as its own.
 | CONJ-010 | MAIS-O31 | Svyatoslav Novikov (kumino) with OpenAI Codex, MAIS [issue #8](https://github.com/lionellevine/MAIS/issues/8) | transcription only; the row is `OPEN` |
 | CONJ-023 | MAIS-O33 | Svyatoslav Novikov (kumino) with OpenAI Codex, MAIS [issue #9](https://github.com/lionellevine/MAIS/issues/9) | transcription, the machine-check, and two changes of instance — action-independent kernels and `δ = 1/2` — each of which removed a dependency the audit had priced as a project |
 | CONJ-025 | MAIS-O38 | David Holmes (26david26) with GPT 5.6 Sol, MAIS [issue #30](https://github.com/lionellevine/MAIS/issues/30) | transcription and the machine-check, together with four domain-neutral facts Mathlib lacked that the proof needs |
-| CONJ-026 | MAIS-O70 | Rob Sneiderman (Robby955), MAIS [issue #3](https://github.com/lionellevine/MAIS/issues/3) | transcription of the candidate table, the unconditional fiber-minimum arithmetic, the two-sided volume order under `EigenvalueLawStatement`, and all three printed clauses under that hypothesis together with `O70ExactLocalPairsExist`; the row is `OPEN`, and the atlas holds no unconditional inhabitant of `IsO70RankTable o70Pair` |
+| CONJ-026 | MAIS-O70 | Rob Sneiderman (Robby955), MAIS [issue #3](https://github.com/lionellevine/MAIS/issues/3) | transcription of the candidate table, the unconditional fiber-minimum arithmetic, the two-sided volume order with nothing assumed, and all three printed clauses under `O70ExactLocalPairsExist`; the row is `OPEN`, and the atlas holds no unconditional inhabitant of `IsO70RankTable o70Pair` |
 
 The MAIS-O24 row is a fifth submitted antecedent — Svyatoslav Novikov (kumino)
 with OpenAI Codex, MAIS [issue #7](https://github.com/lionellevine/MAIS/issues/7)

@@ -258,6 +258,29 @@ private theorem compProd_condLaw_singleton [IsProbabilityMeasure μ] (hX : Measu
     lintegral_singleton, Kernel.prodMkLeft_apply, Measure.map_apply (hX.prodMk hY)
       (measurableSet_singleton _), ← Set.singleton_prod_singleton, Set.mk_preimage_prod]
 
+omit [Countable S] [Countable U] in
+/-- On finite alphabets conditional mutual information is finite. -/
+public theorem condMutualInfoKL_ne_top [Finite S] [Finite T] [Finite U] [IsProbabilityMeasure μ]
+    (hX : Measurable X) (hY : Measurable Y) (hZ : Measurable Z) :
+    condMutualInfoKL X Z Y μ ≠ ∞ := by
+  have := isMarkovKernel_condLaw (Z := Y) (μ := μ) hZ
+  have : IsProbabilityMeasure (μ.map fun ω => ((X ω, Y ω), Z ω)) :=
+    Measure.isProbabilityMeasure_map ((hX.prodMk hY).prodMk hZ).aemeasurable
+  refine klDiv_ne_top (fun s hs => ?_) Integrable.of_finite
+  rw [← Set.biUnion_of_singleton s, measure_biUnion_null_iff s.to_countable] at hs ⊢
+  rintro ⟨⟨x, y⟩, z⟩ hp
+  have h := hs _ hp
+  rw [compProd_condLaw_singleton hX hY hZ, mul_eq_zero] at h
+  rw [Measure.map_apply ((hX.prodMk hY).prodMk hZ) (measurableSet_singleton _)]
+  rcases h with h | h
+  · refine measure_mono_null (fun ω hω => ?_)
+      ((condLaw_singleton_mul hY hZ y z).symm.trans (by rw [h, zero_mul]))
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, Prod.mk.injEq] at hω
+    exact ⟨hω.1.2, hω.2⟩
+  · refine measure_mono_null (fun ω hω => ?_) h
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, Prod.mk.injEq] at hω
+    exact ⟨hω.1.1, hω.1.2⟩
+
 /-- **The Markov hypothesis in `[0, ∞]`**: `X → Y → Z` exactly when
 `I(X; Z | Y) = 0`, for countable alphabets with no finiteness hypothesis. Cover &
 Thomas use this reading in the proof of Theorem 2.8.1 (PDF pp. 60–61); the library's

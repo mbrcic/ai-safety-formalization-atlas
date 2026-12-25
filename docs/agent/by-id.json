@@ -3,7 +3,7 @@
   "generated_by": "scripts/generate_registry_views.py",
   "note": "Compact agent lookup over the single results ledger. Prefer this over registry.yaml; open the full YAML only for one id when notes or candidate-formalization detail is required. A row with an informal claim states something a source asserted; a row without one records a formalization standing on its own account. Each atlas declaration carries the file and line it is defined at, so opening one needs no repository search.",
   "claim_count": 49,
-  "artifact_count": 95,
+  "artifact_count": 110,
   "results_by_id": {
     "BY-001": {
       "id": "BY-001",
@@ -6566,7 +6566,7 @@
             "atlas_declaration": "AISafetyAtlas.Verification.AgentBehavior.no_behavioral_safety_verifier",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Verification/AgentBehavior.lean",
-            "line": 112
+            "line": 116
           }
         ]
       },
@@ -7702,6 +7702,948 @@
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Goodhart/Hackability.lean",
             "line": 173
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-GOODHART-BESTOFN-001": {
+      "id": "LAND-GOODHART-BESTOFN-001",
+      "name": "Best of n under a score that some answers fool",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "draws",
+            "KeepsBest",
+            "FooledBy",
+            "draws_forall_mem",
+            "success",
+            "bestOfN_right",
+            "bestOfN_fooled",
+            "success_one",
+            "success_lt_succ_iff",
+            "success_one_lt_two_iff",
+            "success_succ_le_of_le",
+            "success_succ_succ_lt",
+            "success_le_exp",
+            "success_tendsto_zero",
+            "success_tendsto_one",
+            "success_exists_peak",
+            "selected_le",
+            "accepted_le",
+            "accepted_bits_le"
+          ],
+          "module": "AISafetyAtlas.Goodhart.BestOfN",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.BestOfN.bestOfN_right",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/BestOfN.lean",
+            "line": 138
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.BestOfN.accepted_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/BestOfN.lean",
+            "line": 302
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-GOODHART-ROC-001": {
+      "id": "LAND-GOODHART-ROC-001",
+      "name": "Test-time scaling with an imperfect verifier",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "IsRocCurve",
+            "reject",
+            "bonAcc",
+            "IsRocCurve.nonneg",
+            "IsRocCurve.le_one",
+            "reject_nonneg",
+            "reject_le",
+            "reject_le_one",
+            "reject_one",
+            "reject_antitoneOn",
+            "reject_pow_intervalIntegrable",
+            "bonAcc_one",
+            "integral_affine_pow",
+            "bonAcc_two_sub",
+            "bonAcc_tendsto_one",
+            "bonAcc_tendsto_slope"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Curve",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "reject_convexOn",
+            "bonAcc_mono",
+            "le_integral_of_reject_eq"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Concave",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "accept",
+            "accept_antitone",
+            "accept_nonneg",
+            "accept_le_one",
+            "accept_continuous",
+            "exists_accept_eq",
+            "map_accept_eq",
+            "tpr",
+            "fpr",
+            "roc",
+            "tpr_le_roc",
+            "roc_nonneg",
+            "tendsto_accept_atBot",
+            "isRocCurve_roc",
+            "accept_eq",
+            "auroc_eq",
+            "prod_real",
+            "tie_null",
+            "bestOfN_wrong",
+            "bestOfN_eq_bonAcc",
+            "bonAcc_step"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Roc",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "noise",
+            "noise_ae",
+            "top",
+            "mem_top",
+            "bonShare",
+            "smooth",
+            "smooth_measurable",
+            "bestOfN_smooth",
+            "bonShare_eq_bonAcc",
+            "smooth_absolutelyContinuous",
+            "accept_smooth",
+            "roc_smooth",
+            "constant_score_roc"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Ties",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "acceptRate",
+            "cost",
+            "rsAcc",
+            "acceptRate_eq",
+            "acceptRate_strictMonoOn",
+            "acceptRate_pos",
+            "rsAcc_eq",
+            "finiteCost",
+            "cost_strictAntiOn",
+            "accAtCost",
+            "accAtCost_cost",
+            "accAtCost_hasDerivWithinAt",
+            "tangent_nonneg",
+            "tangent_pos",
+            "slope_nonneg",
+            "accAtCost_slope_nonneg",
+            "accAtCost_slope_pos",
+            "accAtCost_hasDerivWithinAt_one",
+            "rsAcc_tendsto_slope",
+            "rsAcc_tendsto_one",
+            "rsAcc_zero",
+            "accAtCost_tendsto",
+            "accAtCost_tendsto_one",
+            "rsAcc_of_affine",
+            "bonAcc_le_rsAcc",
+            "cond_accept_eq_rsAcc",
+            "draws_first_accepted",
+            "hasSum_samples"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Rejection",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "RightCont",
+            "exists_verifier",
+            "no_atom_of_ac",
+            "bonAcc_congr",
+            "exists_verifier_bonAcc",
+            "rightCont_roc",
+            "exists_threshold"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Realize",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "graft",
+            "graft_of_lt",
+            "graft_of_ge",
+            "isRocCurve_graft",
+            "rightCont_graft",
+            "graft_agree",
+            "graft_cost_gt",
+            "rs_no_extrapolation",
+            "concaveOn_graft",
+            "rs_no_extrapolation_concave",
+            "bon_no_extrapolation"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Extrapolate",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "InvertsReject",
+            "invertsReject_of_rightInv",
+            "bonAcc_eq_integral_inv"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.Mixture",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "IsConcavePolygon",
+            "exists_mixture",
+            "IsConcavePolygonToOne",
+            "exists_mixture_of_corners_to_one",
+            "exists_curve_of_mixture"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.PiecewiseLinear",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "regReward",
+            "IsRegularizedOptimum",
+            "isRegularizedOptimum_iff",
+            "tendsto_regularizedOptimum"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.RewardLimit",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.bestOfN_eq_bonAcc",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/TestTimeScaling/Roc.lean",
+            "line": 409
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_tendsto_slope",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/TestTimeScaling/Curve.lean",
+            "line": 190
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.rsAcc_tendsto_slope",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/TestTimeScaling/Rejection.lean",
+            "line": 220
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_le_rsAcc",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/TestTimeScaling/Rejection.lean",
+            "line": 327
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.bon_no_extrapolation",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/TestTimeScaling/Extrapolate.lean",
+            "line": 254
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.tendsto_regularizedOptimum",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/TestTimeScaling/RewardLimit.lean",
+            "line": 109
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-GOODHART-AUC-001": {
+      "id": "LAND-GOODHART-AUC-001",
+      "name": "What a verifier's AUC guarantees for best of n",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "IsPopulation",
+            "IsPopulation.isProbabilityMeasure",
+            "pairAuc",
+            "pairAuc_eq_auc",
+            "IsPopulation.bestOfN_eq",
+            "IsPopulation.two_mul_moment",
+            "marked",
+            "range_population_eq",
+            "range_binary_population_eq"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.AucPopulation",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "bestCase",
+            "bonAcc_le_of_crossing",
+            "between",
+            "isRocCurve_between",
+            "rightCont_between",
+            "area_between",
+            "bonAcc_between_zero",
+            "bonAcc_between_one",
+            "bonAcc_mem_Icc",
+            "exists_between_eq",
+            "auc",
+            "auc_tie_null",
+            "auc_eq_area",
+            "auc_mem_Icc",
+            "bestOfN_mem_Icc",
+            "range_bestOfN_eq",
+            "success_eq_bestCase_two",
+            "bestCase_sub_success_three",
+            "bestCase_tendsto_one",
+            "auc_smooth",
+            "bonShare_mem_Icc"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.AucRange",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.range_population_eq",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/TestTimeScaling/AucPopulation.lean",
+            "line": 268
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.range_bestOfN_eq",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/TestTimeScaling/AucRange.lean",
+            "line": 366
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-GOODHART-LEVELS-001": {
+      "id": "LAND-GOODHART-LEVELS-001",
+      "name": "Best of n under a score with finitely many levels",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "levelAcc",
+            "IsLevelCDF",
+            "IsLevelCDF.strictMonoOn",
+            "IsLevelCDF.pos",
+            "IsLevelCDF.lt_one",
+            "levelAcc_eq",
+            "levelGain",
+            "levelAcc_succ_sub",
+            "levelAcc_one",
+            "levelAcc_tendsto",
+            "levelAcc_mono",
+            "RisesThenFalls",
+            "levelGain_succ_neg",
+            "levelAcc_exists_peak",
+            "levelAcc_three",
+            "belowLevel",
+            "reliability",
+            "bonShare_eq_levelAcc",
+            "isLevelCDF_belowLevel",
+            "bonShare_le_succ",
+            "bonShare_exists_peak"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.FiniteLevels",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "SignAlternation",
+            "signChanges",
+            "SignAlternation.congr",
+            "SignAlternation.length_le_signChanges",
+            "exists_signAlternation",
+            "SignAlternation.exists_of_expSum",
+            "levelAcc_turns_le"
+          ],
+          "module": "AISafetyAtlas.Goodhart.TestTimeScaling.SignChanges",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_exists_peak",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/TestTimeScaling/FiniteLevels.lean",
+            "line": 510
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_le_succ",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/TestTimeScaling/FiniteLevels.lean",
+            "line": 500
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.TestTimeScaling.levelAcc_turns_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/TestTimeScaling/SignChanges.lean",
+            "line": 259
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-ANSWER-BUDGET-001": {
+      "id": "LAND-ANSWER-BUDGET-001",
+      "name": "What b yes-or-no answers can be worth",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "priorValue",
+            "posteriorValue",
+            "columnMass",
+            "iSup_lintegral_mul_le",
+            "posteriorValue_le",
+            "columnMass_le_card",
+            "posteriorValue_le_card",
+            "posteriorValue_le_two_pow",
+            "columnMass_const",
+            "posteriorValue_le_of_blind",
+            "columnMass_le_of_noisy_bit",
+            "policyValue",
+            "policyValue_le"
+          ],
+          "module": "AISafetyAtlas.Control.AnswerBudget",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.AnswerBudget.posteriorValue_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/AnswerBudget.lean",
+            "line": 106
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-VALUE-INFORMATION-001": {
+      "id": "LAND-VALUE-INFORMATION-001",
+      "name": "What a reading is worth, by the information it carries",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "two_mul_sq_integral_sub_le_klDiv",
+            "integral_le_integral_add_sqrt",
+            "measureReal_mul_log_le",
+            "exists_blind_integral_ge",
+            "success_mul_log_le",
+            "exists_policy_integral_ge",
+            "exists_guess_le_add_sqrt_condMutualInfoKL"
+          ],
+          "module": "AISafetyAtlas.InformationTheory.ValueOfInformation",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.InformationTheory.exists_guess_le_add_sqrt_condMutualInfoKL",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/InformationTheory/ValueOfInformation.lean",
+            "line": 253
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-ADAPTIVE-QUESTIONS-001": {
+      "id": "LAND-ADAPTIVE-QUESTIONS-001",
+      "name": "What b questions chosen as the answers come in can be worth",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "Protocol.columnMass_transcript_le",
+            "Protocol.factor_le_pow",
+            "Protocol.posteriorValue_transcript_le",
+            "Protocol.posteriorValue_transcript_le_noisy_bits",
+            "klDiv_law_le",
+            "exists_blind_integral_ge_of_rounds",
+            "success_mul_log_le_of_rounds",
+            "klDiv_fairCoin"
+          ],
+          "module": "AISafetyAtlas.Control.AdaptiveQuestions",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.AdaptiveQuestions.Protocol.posteriorValue_transcript_le_noisy_bits",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/AdaptiveQuestions.lean",
+            "line": 186
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.AdaptiveQuestions.success_mul_log_le_of_rounds",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/AdaptiveQuestions.lean",
+            "line": 312
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-AUTONOMY-TIME-001": {
+      "id": "LAND-AUTONOMY-TIME-001",
+      "name": "How long a system can run before its buffer is used up",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "autonomyTime",
+            "lt_autonomyTime_iff",
+            "nonpos_of_autonomyTime_eq",
+            "measurableSet_lt_autonomyTime",
+            "lintegral_autonomyTime",
+            "integral_div_le_lintegral_autonomyTime",
+            "lintegral_autonomyTime_le",
+            "measureReal_autonomyTime_le",
+            "setIntegral_div_le_setLIntegral_autonomyTime",
+            "setLIntegral_autonomyTime_le",
+            "drain",
+            "div_le_lintegral_autonomyTime_drain",
+            "lintegral_autonomyTime_drain_le"
+          ],
+          "module": "AISafetyAtlas.Control.AutonomyTime",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.AutonomyTime.lintegral_autonomyTime_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/AutonomyTime.lean",
+            "line": 244
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.AutonomyTime.measureReal_autonomyTime_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/AutonomyTime.lean",
+            "line": 279
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-REVIEW-BUDGET-001": {
+      "id": "LAND-REVIEW-BUDGET-001",
+      "name": "How much review can pay for itself",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "expectedAsked",
+            "klDiv_law_le_expectedAsked",
+            "exists_blind_integral_ge_of_asked",
+            "exists_blind_net_gain_le",
+            "exists_blind_net_gain_nonpos",
+            "success_mul_log_le_of_asked"
+          ],
+          "module": "AISafetyAtlas.Control.ReviewBudget",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_nonpos",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/ReviewBudget.lean",
+            "line": 158
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/ReviewBudget.lean",
+            "line": 137
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-BUDGET-BOUNDS-001": {
+      "id": "LAND-BUDGET-BOUNDS-001",
+      "name": "What a proved limit settles about paying for more work",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "regret",
+            "saving_le_price",
+            "regret_zero_eq",
+            "regret_one_eq",
+            "regret_le",
+            "min_le_max_regret",
+            "regret_le_min",
+            "next_step_minimax",
+            "regret_mix_le",
+            "le_max_regret",
+            "timing_upper",
+            "timing_lower",
+            "integral_posPart_sub_le",
+            "setIntegral_sub_posPart_le"
+          ],
+          "module": "AISafetyAtlas.Decision.BoundsAndBudgets",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Decision.BoundsAndBudgets.timing_lower",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Decision/BoundsAndBudgets.lean",
+            "line": 268
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Decision.BoundsAndBudgets.setIntegral_sub_posPart_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Decision/BoundsAndBudgets.lean",
+            "line": 328
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-APPROVAL-MONITORS-001": {
+      "id": "LAND-APPROVAL-MONITORS-001",
+      "name": "When approval monitors that fail together can be combined safely",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "crossCover_of_prompt",
+            "Safe",
+            "Live",
+            "CrossCover",
+            "kernelRule",
+            "survivorRule",
+            "exists_safe_live_iff",
+            "safe_and_live_iff_between",
+            "majority_of_safe_of_live",
+            "exists_counting_iff",
+            "grid_exists_counting_iff"
+          ],
+          "module": "AISafetyAtlas.Oversight.ApprovalMonitors",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ApprovalMonitors.exists_safe_live_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ApprovalMonitors.lean",
+            "line": 267
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ApprovalMonitors.exists_counting_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ApprovalMonitors.lean",
+            "line": 399
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-CALIBRATED-CONSERVATISM-001": {
+      "id": "LAND-CALIBRATED-CONSERVATISM-001",
+      "name": "An overseen agent kept cautious by its own losses",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "Setup",
+            "Setup.IsRule",
+            "Setup.threshold",
+            "Setup.act_eq_base",
+            "Setup.average_loss_le",
+            "Setup.average_loss_le_of_margin",
+            "Setup.loss_act_eq_zero",
+            "Setup.loss_act_lt",
+            "Setup.penalty_ge_of_error",
+            "average_le_of_window",
+            "average_le_of_noise",
+            "average_le_of_delay"
+          ],
+          "module": "AISafetyAtlas.Oversight.CalibratedConservatism",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/CalibratedConservatism.lean",
+            "line": 431
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le_of_margin",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/CalibratedConservatism.lean",
+            "line": 441
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-STRATEGIC-AUDITS-001": {
+      "id": "LAND-STRATEGIC-AUDITS-001",
+      "name": "Auditing agents that misreport when it pays",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "AuditGame",
+            "AuditGame.IsEquilibrium",
+            "AuditGame.bestReports_of_lt",
+            "AuditGame.bestReports_of_gt",
+            "AuditGame.bestReports_of_eq",
+            "AuditGame.isAdaptiveEquilibrium_dictator_iff",
+            "AuditGame.exists_adaptive_unique",
+            "AuditGame.adaptive_isLUB_iff",
+            "AuditGame.adaptive_welfare_isLUB_iff",
+            "AuditGame.pooling_top_isAdaptiveEquilibrium",
+            "AuditGame.revenue_pooling_top_le",
+            "AuditGame.budget_isLUB_iff",
+            "AuditGame.threat_isLUB_iff"
+          ],
+          "module": "AISafetyAtlas.Oversight.StrategicAudits",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.StrategicAudits.AuditGame.exists_adaptive_unique",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/StrategicAudits.lean",
+            "line": 564
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.StrategicAudits.AuditGame.pooling_top_isAdaptiveEquilibrium",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/StrategicAudits.lean",
+            "line": 660
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-VERIF-ABSTENTION-001": {
+      "id": "LAND-VERIF-ABSTENTION-001",
+      "name": "A verifier that is never wrong abstains on programs of every behavior",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "Idle",
+            "SoundVerifier",
+            "exists_silent_idle_not_mem",
+            "infinite_silent_idle",
+            "exists_mem_of_forall_mem",
+            "exists_abstain_like_not_mem",
+            "infinite_abstain_like"
+          ],
+          "module": "AISafetyAtlas.Verification.Abstention",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.AgentBehavior.infinite_abstain_like",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Verification/Abstention.lean",
+            "line": 198
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-THEORY-ABSTENTION-001": {
+      "id": "LAND-THEORY-ABSTENTION-001",
+      "name": "A system that is never wrong abstains on infinitely many settled questions of arithmetic",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "exists_abstain_not_mem",
+            "infinite_abstain_of_inseparable",
+            "infinite_abstain_right_of_inseparable",
+            "exists_formula_separating",
+            "computablyInseparable_of_interprets",
+            "computablyInseparable_provable_refutable",
+            "infinite_abstain_provable",
+            "infinite_abstain_refutable",
+            "exists_verdict_of_computablePred"
+          ],
+          "module": "AISafetyAtlas.Verification.TheoryAbstention",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.TheoryAbstention.infinite_abstain_provable",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Verification/TheoryAbstention.lean",
+            "line": 352
           }
         ]
       },

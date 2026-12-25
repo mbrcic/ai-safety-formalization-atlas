@@ -30,8 +30,9 @@ Defining a proposition asserts nothing about its truth. `o70Pair` is a
 *candidate*, transcribed from the issue attachment; the propositions
 `IsO70FiberMinimumTable` and `IsO70AWValueStratumTable` say what it would mean
 for that candidate to be right. Nothing here claims `o70Pair` is the local pair
-of the model — that is the analytic layer, and it lives in `O70Proof.lean`, where
-it holds only under two frontier hypotheses the atlas does not discharge.
+of the model — that is the analytic layer, and it lives in `O70Proof.lean`: with
+nothing assumed for the two-sided volume order, and under `O70ExactLocalPairsExist`,
+which the atlas does not prove, for the exact pair.
 
 ## Why P3 needs no Aoyagi–Watanabe hypothesis
 
@@ -1039,9 +1040,8 @@ relation itself (`HasExactLocalPair`).
 whether a proposed table answers P1 and P2, and — for
 `IsO70MinimizerCharacterization` — whether a proposed set of strata answers P3
 against the germs rather than against the table. `O70Proof.lean` inhabits the
-order-level one, `IsO70VolumeOrderTable o70Pair`, under the Wishart frontier
-alone. It inhabits all three source-level ones too — that is Gate BExact — but
-each of those additionally depends on `O70ExactLocalPairsExist`, which the atlas
+order-level one, `IsO70VolumeOrderTable o70Pair`, with nothing assumed. It inhabits all three source-level ones too — that is Gate BExact — but
+each of those depends on `O70ExactLocalPairsExist`, which the atlas
 does not have, so none of them is unconditional. -/
 
 /-- Print's loss, transported to Euclidean coordinates.
@@ -1329,8 +1329,8 @@ public theorem exactLocalPair_nondegenerate_of_frontier (hex : O70ExactLocalPair
 /-- The order table upgrades to the source table under the value-free existence
 hypothesis. This is the whole content of Gate BExact's transport step.
 
-Both halves are now available: this implication, and — in `O70Proof.lean`, under
-the Wishart frontier — an inhabitant of `IsO70VolumeOrderTable o70Pair`. What is
+Both halves are now available: this implication, and — in `O70Proof.lean` — an
+inhabitant of `IsO70VolumeOrderTable o70Pair`. What is
 still missing is `O70ExactLocalPairsExist` itself. -/
 public theorem isO70RankTable_of_volumeOrder (f : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℚ × ℕ)
     (hex : O70ExactLocalPairsExist) (horder : IsO70VolumeOrderTable f) :

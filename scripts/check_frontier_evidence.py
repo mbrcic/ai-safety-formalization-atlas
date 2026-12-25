@@ -37,8 +37,7 @@ looks exactly as strong either way. An artifact that stands outside the frontier
 formula, rule out a cheap branch, check that the asserted family has the needed
 properties, or show that a conclusion is meaningful on a representative model.
 `hasLocalVolumeOrder_residualGerm_one` in `ResidualScalar.lean` says this in its
-own docstring: "a witness proved under `EigenvalueLawStatement` -- a hypothesis
-with no known inhabitant -- could not show that".
+own docstring: it shows that the relation is inhabited at a singular germ.
 
 Conditional consequences are still worth recording, so the registry keeps them
 with `unconditional=False`. They are reported and they do not count. The script
@@ -58,7 +57,7 @@ stating one.
 **What this cannot do.** It checks that named evidence exists, resolves, and is
 independent of the frontier. It does not establish that the proposition is
 satisfiable, likely, or sourced correctly, and it does not check that the
-evidence is *strong*. The eigenvalue-law probe covers `k <= 2`; the exact-local
+evidence is *strong*. The exact-local
 artifact only rules out the neutral branch; and the zeta artifact is outside the
 O70 family. A frontier can pass here and still be false. The check buys a visible
 stress package, not a truth verdict.
@@ -131,7 +130,7 @@ class Artifact:
 class Frontier:
     """A `Prop` the atlas assumes, does not prove, and states theorems over."""
 
-    identifier: str      # the manifest's section name, e.g. O70-EIGEN-LAW
+    identifier: str      # the manifest's section name, e.g. O70-EXACT-LOCAL
     proposition: str     # fully qualified Lean name
     file: str            # repo-relative file it is defined in
     surface: str         # fully qualified `..._iff` specification surface
@@ -159,51 +158,6 @@ class Frontier:
 # The frontier registry. Three entries, hand-chosen; see the module docstring
 # for why this is a literal and not an inference over the declaration index.
 FRONTIERS: tuple[Frontier, ...] = (
-    Frontier(
-        identifier="O70-EIGEN-LAW",
-        proposition="AISafetyAtlas.SingularLearning.EigenvalueLawStatement",
-        file="AISafetyAtlas/SingularLearning/EigenvalueLaw.lean",
-        surface="AISafetyAtlas.SingularLearning.eigenvalueLawStatement_iff",
-        owed_to="candidate",
-        decision="hold",
-        reason=("Muirhead 3.2.1/3.2.17 after James 1954, which the candidate "
-                "cites and does not derive. Discharging it means real Wishart "
-                "theory, absent from all six baseline corpora and from their "
-                "apparatus -- no Haar measure on the orthogonal group, no "
-                "coarea formula -- which is NC-011 in "
-                "docs/provenance/formalization-search.json: a campaign, not a "
-                "task. The source is a copyrighted monograph and is unpinned. "
-                "No maintainer has ruled."),
-        artifacts=(
-            Artifact(
-                kind="script",
-                name="scripts/reproduce_eigenvalue_law_probe.py",
-                file="scripts/reproduce_eigenvalue_law_probe.py",
-                unconditional=True,
-                note="numerical falsification probe of the Z-free ratio; "
-                     "exact at k=1, Monte-Carlo at k=2, did not break it",
-            ),
-            Artifact(
-                kind="lean",
-                name="AISafetyAtlas.SingularLearning."
-                     "hasLocalVolumeOrder_residualGerm_one",
-                file="AISafetyAtlas/SingularLearning/ResidualScalar.lean",
-                unconditional=True,
-                note="frontier-free local pair of x^2 y^2; `volumeOrder_unique` "
-                     "forces the conditional chain to agree, so a wrong "
-                     "eigenvalue law would show up as a contradiction here",
-            ),
-            Artifact(
-                kind="lean",
-                name="AISafetyAtlas.SingularLearning.eigenvalueLaw_ratio",
-                file="AISafetyAtlas/SingularLearning/EigenvalueLaw.lean",
-                unconditional=False,
-                note="the Z-free cross-multiplied identity the probe tests; "
-                     "proved under the frontier, so it is the shape of the "
-                     "evidence and not the evidence",
-            ),
-        ),
-    ),
     Frontier(
         identifier="O70-EXACT-LOCAL",
         proposition="AISafetyAtlas.Conjectures.MAIS.O70ExactLocalPairsExist",
