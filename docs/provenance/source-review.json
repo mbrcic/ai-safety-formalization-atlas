@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-25T19:51:40Z",
-  "source_fingerprint": "70386bd3f9645db04f7c04b81da9a47f49a97e0662067bd5492d8c57dce4a9d2",
+  "generated_at": "2026-12-25T20:40:17Z",
+  "source_fingerprint": "b6a7c852ac55262ac6426e8bdde0f9c6548b94a40a98bfea581db2f8961b4856",
   "records": {
     "abramsky-zvesper-2010-lawvere-bk": {
       "input_fingerprint": "dfa19ffb17522e5ff53096980965c9725b79a002377731944c4a462de5900ec8",
@@ -1462,11 +1462,11 @@
       "notes": ""
     },
     "breuer-1995-self-measurement": {
-      "input_fingerprint": "7c9915c4e193d415fc9d965abbdb0630c5395205524fb0c68d31232af3e76249",
+      "input_fingerprint": "ec9b2d63028c4758116cdc10b639813b9d44b2b31a78386d3dea92949de0a200",
       "provider": "crossref",
       "lookup_status": "OK",
       "checked_url": "https://api.crossref.org/v1/works/10.1086%2F289852",
-      "checked_on": "2026-12-25T19:51:40Z",
+      "checked_on": "2026-12-25T20:40:17Z",
       "metadata": [
         {
           "field": "identifier",
@@ -1512,8 +1512,8 @@
         },
         {
           "field": "locator",
-          "catalogue_value": "https://philpapers.org/rec/BRETIO-3",
-          "source_value": "https://philpapers.org/rec/BRETIO-3",
+          "catalogue_value": "https://doi.org/10.1086/289852",
+          "source_value": "https://doi.org/10.1086/289852",
           "outcome": "MATCH"
         }
       ],
