@@ -102,7 +102,7 @@ def _built_modules(root: Path) -> list[str]:
         name
         for path in sorted(build.rglob("*.olean"))
         for name in [
-            f"{PREFIX}." + str(path.relative_to(build)).removesuffix(".olean").replace("/", ".")
+            f"{PREFIX}." + path.relative_to(build).as_posix().removesuffix(".olean").replace("/", ".")
         ]
         if (root / (name.replace(".", "/") + ".lean")).is_file()
     ]

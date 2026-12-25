@@ -247,7 +247,7 @@ def consumer_sources() -> list[Path]:
 
 
 CONSUMER_MODULES = [
-    str(path.relative_to(ROOT)).removesuffix(".lean").replace("/", ".")
+    path.relative_to(ROOT).as_posix().removesuffix(".lean").replace("/", ".")
     for path in consumer_sources()
 ]
 
