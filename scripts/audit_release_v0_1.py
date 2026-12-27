@@ -111,4 +111,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    from utf8_streams import use_utf8_streams
+
+    use_utf8_streams()
     main()

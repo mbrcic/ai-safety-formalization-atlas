@@ -57,6 +57,8 @@ SCRIPTS = [
     "validate_tasks.py",
     # validate_conjectures imports it for the Lean import-graph helpers.
     "validate_current_state.py",
+    # Every script imports it to set its streams when it is run.
+    "utf8_streams.py",
     "lean_build_targets.txt",
     # ...and NC-011 asserts into this one, so the `asserted_in` resolution
     # check needs it present in the copy.
@@ -1685,4 +1687,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    from utf8_streams import use_utf8_streams
+
+    use_utf8_streams()
     main()

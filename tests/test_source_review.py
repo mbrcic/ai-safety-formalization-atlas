@@ -71,6 +71,7 @@ def _run_validator(tmp_path: Path, review: dict) -> subprocess.CompletedProcess[
         ROOT / "scripts/validate_source_review.py",
         tmp_path / "scripts/validate_source_review.py",
     )
+    shutil.copy2(ROOT / "scripts/utf8_streams.py", tmp_path / "scripts/utf8_streams.py")
     shutil.copytree(
         ROOT / "scripts/source_review",
         tmp_path / "scripts/source_review",

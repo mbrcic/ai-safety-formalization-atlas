@@ -18,8 +18,8 @@ Three rules follow, and this test holds every call site to them:
 3. a subprocess call that asks for text (``text=True``) passes ``encoding=``,
    since the child's output is decoded by the same platform default.
 
-The standard streams are the one thing a call site cannot fix; ``agent_gate.sh``
-pins them with ``PYTHONIOENCODING``.
+The standard streams are the one thing a call site cannot fix; each script sets
+its own when it is run, which tests/test_standard_streams.py enforces.
 
 The check reads the syntax tree and not the text, so a call spread over several
 lines is seen whole, and a mention in a comment or a docstring is not a call.
