@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`137` authored declarations in `AISafetyAtlas.Compositional.*` (78 theorems). Compiler-generated companions and projections are dropped.
+`147` authored declarations in `AISafetyAtlas.Compositional.*` (86 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -160,6 +160,16 @@ None.
 | `Networks.systemOf` | definition | `Hyperproperties.TraceSystem`, `Networks.Algorithm`, `Networks.Config`, `Networks.Network`, `Networks.Run`, `Networks.runOf` |
 | `Networks.view` | definition | `Networks.Config`, `Networks.Network`, `Networks.pathTo` |
 | `RecombinationClosed` | definition | `coordinateProjection` |
+| `SafeGroups.card_harmless_lt` | theorem | `SafeGroups.okGroups` |
+| `SafeGroups.card_okGroups_lt` | theorem | `SafeGroups.okGroups` |
+| `SafeGroups.card_okGroups_subset` | theorem | `SafeGroups.okGroups` |
+| `SafeGroups.card_powerless_lt` | theorem | `SafeGroups.okGroups` |
+| `SafeGroups.card_unflagged_lt` | theorem | `SafeGroups.okGroups` |
+| `SafeGroups.mem_okGroups` | theorem | `SafeGroups.okGroups` |
+| `SafeGroups.okGroups` | definition | — |
+| `SafeGroups.okShare_pow_lt` | theorem | `SafeGroups.okGroups`, `SafeGroups.poolShare` |
+| `SafeGroups.poolShare` | definition | — |
+| `SafeGroups.poolShare_pow_le` | theorem | `SafeGroups.poolShare` |
 | `SpliceClosed` | definition | — |
 | `Symmetry.HasAtLeastTwo` | definition | — |
 | `Symmetry.HasUniqueLeader` | definition | — |

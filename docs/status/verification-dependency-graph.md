@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`79` authored declarations in `AISafetyAtlas.Verification.*` (44 theorems). Compiler-generated companions and projections are dropped.
+`84` authored declarations in `AISafetyAtlas.Verification.*` (49 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -108,6 +108,11 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Robot.alwaysSatisfies_run` | theorem | `Robot.AlwaysSatisfies`, `Robot.Behavior`, `Robot.ofBehavior` |
 | `Robot.detStateAt_ofBehavior_succ` | theorem | `Robot.Behavior`, `Robot.ofBehavior` |
 | `Robot.ofBehavior` | definition | `Robot.Behavior` |
+| `TestLength.alarm_le_add_triggered` | theorem | — |
+| `TestLength.exists_alarm` | theorem | — |
+| `TestLength.test_error_ge_of_overlap` | theorem | — |
+| `TestLength.test_error_ge_of_shared` | theorem | — |
+| `TestLength.triggered_le` | theorem | — |
 | `TheoryAbstention.computablyInseparable_of_interprets` | theorem | — |
 | `TheoryAbstention.computablyInseparable_provable_refutable` | theorem | — |
 | `TheoryAbstention.exists_abstain_not_mem` | theorem | — |

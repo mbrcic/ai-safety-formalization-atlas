@@ -750,7 +750,8 @@ Landscape entry: `LAND-GOAL-001`.  No AI-system bridge is asserted.
   explicitly relative to a class, and a class without a return-disagreeing
   complement pair is not covered by it.
 - **Not** a claim about approximate, probabilistic, or prior-conditional
-  estimation. `Knowable` is exact recovery on the nose.
+  estimation. `Knowable` is exact recovery on the nose. The version with errors and spot
+  checks is `return_behind_corrupted_reward` in `AISafetyAtlas.Examples.Knowledge.SpotChecks`.
 - **Not** a claim that every practical reward channel realizes the complement
   construction.
 - **Not** a statement about the agent's introspection, awareness, or any

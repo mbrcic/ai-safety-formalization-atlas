@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`168` authored declarations in `AISafetyAtlas.Decision.*` (114 theorems). Compiler-generated companions and projections are dropped.
+`206` authored declarations in `AISafetyAtlas.Decision.*` (146 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -18,21 +18,24 @@ Named in the statements of eight or more others. A change to one of these is a c
 
 | Declaration | Named by |
 |---|---|
-| `MDP` | 241 |
-| `History` | 117 |
+| `MDP` | 254 |
+| `History` | 198 |
+| `Policy` | 129 |
 | `DetPolicy` | 54 |
+| `expect` | 51 |
+| `lexp` | 50 |
 | `vPi` | 36 |
-| `Policy` | 35 |
-| `expect` | 34 |
 | `J` | 32 |
+| `MDP.run` | 27 |
 | `vPiBdd` | 26 |
-| `MDP.ofDet` | 25 |
+| `MDP.ofDet` | 26 |
+| `overlap` | 25 |
 | `detHistoryUpTo` | 23 |
 | `vPiEpisodic` | 21 |
+| `MDP.transition` | 20 |
 | `Policy.ofDet` | 19 |
-| `MDP.transition` | 16 |
+| `shared` | 17 |
 | `MDP.stateAt` | 15 |
-| `MDP.run` | 15 |
 | `vPiTerm` | 13 |
 | `bellmanPolicyOp` | 13 |
 | `BoundsAndBudgets.regret` | 12 |
@@ -40,6 +43,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `vPiStopped` | 11 |
 | `stateOcc` | 11 |
 | `BoundsAndBudgets.Run` | 11 |
+| `sharedAll` | 9 |
 | `detStateAt` | 9 |
 | `visitCount` | 8 |
 | `bellmanOptOp` | 8 |
@@ -96,6 +100,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `MDP.historyUpTo_congr_obs` | theorem | `History`, `MDP`, `MDP.historyUpTo`, `Policy` |
 | `MDP.historyUpTo_ofDet` | theorem | `DetPolicy`, `History`, `MDP.historyUpTo`, `MDP.ofDet`, `Policy.ofDet`, `detHistoryUpTo` |
 | `MDP.ofDet` | definition | `MDP` |
+| `MDP.overlap_run_ge` | theorem | `History`, `MDP`, `MDP.run`, `MDP.transition`, `Policy`, `overlap` |
 | `MDP.run` | definition | `History`, `MDP`, `Policy` |
 | `MDP.run_congr_obs` | theorem | `History`, `MDP`, `MDP.run`, `Policy` |
 | `MDP.run_congr_policy` | theorem | `History`, `MDP`, `MDP.run`, `Policy` |
@@ -103,6 +108,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `MDP.run_mapObs` | theorem | `History`, `History.mapObs`, `MDP`, `MDP.run`, `Policy` |
 | `MDP.run_ofDet` | theorem | `DetPolicy`, `History`, `MDP.ofDet`, `MDP.run`, `Policy.ofDet`, `detRun` |
 | `MDP.run_update_decomp` | theorem | `History`, `MDP`, `MDP.run`, `Policy` |
+| `MDP.shared_run_ge` | theorem | `History`, `MDP`, `MDP.run`, `MDP.transition`, `Policy`, `shared` |
 | `MDP.stateAt` | definition | `History`, `MDP`, `MDP.run`, `Policy` |
 | `MDP.stateAt_congr_obs` | theorem | `MDP`, `MDP.stateAt`, `Policy` |
 | `MDP.stateAt_congr_policy` | theorem | `History`, `MDP`, `MDP.stateAt`, `Policy` |
@@ -142,13 +148,17 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `expect_add_const` | theorem | `expect` |
 | `expect_add_of_abs_le` | theorem | `expect` |
 | `expect_bind` | theorem | `expect` |
+| `expect_bind_of_abs_le` | theorem | `expect` |
+| `expect_congr_on_support` | theorem | `expect` |
 | `expect_const` | theorem | `expect` |
 | `expect_eq_integral` | theorem | `expect` |
 | `expect_eq_sum` | theorem | `expect` |
 | `expect_le` | theorem | `expect` |
+| `expect_map` | theorem | `expect` |
 | `expect_mono` | theorem | `expect` |
 | `expect_nonneg` | theorem | `expect` |
 | `expect_pure` | theorem | `expect` |
+| `expect_sum` | theorem | `expect` |
 | `expectedReward` | definition | `MDP`, `Policy`, `pairLaw` |
 | `genRun` | definition | `History` |
 | `genRun_id` | theorem | `DetPolicy`, `History`, `detRun`, `genRun` |
@@ -165,13 +175,45 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `le_expect` | theorem | `expect` |
 | `le_of_affine_of_det_le` | theorem | `DetPolicy`, `History`, `Policy`, `Policy.ofDet` |
 | `le_of_affine_of_le_det` | theorem | `DetPolicy`, `History`, `Policy`, `Policy.ofDet` |
+| `lexp` | definition | — |
+| `lexp_add` | theorem | `lexp` |
+| `lexp_bind` | theorem | `lexp` |
+| `lexp_const` | theorem | `lexp` |
+| `lexp_const_mul` | theorem | `lexp` |
+| `lexp_exp_le` | theorem | `expect`, `lexp` |
+| `lexp_map` | theorem | `lexp` |
+| `lexp_mono` | theorem | `lexp` |
+| `lexp_ofReal` | theorem | `expect`, `lexp` |
+| `lexp_pure` | theorem | `lexp` |
+| `lexp_sum` | theorem | `lexp` |
 | `maskReward` | definition | — |
 | `mem_shortHistories` | theorem | `History`, `shortHistories` |
+| `mul_sharedAll_le_sum_lexp` | theorem | `lexp`, `sharedAll` |
 | `ofTruncPolicy` | definition | `DetPolicy`, `History`, `TruncHist` |
 | `ofTruncPolicy_truncatePolicy` | theorem | `DetPolicy`, `History`, `ofTruncPolicy`, `truncatePolicy` |
+| `overlap` | definition | — |
+| `overlap_bind_ge` | theorem | `overlap` |
+| `overlap_le_one` | theorem | `overlap` |
+| `overlap_lt_one` | theorem | `overlap` |
+| `overlap_map_ge` | theorem | `overlap` |
+| `overlap_self` | theorem | `overlap` |
+| `overlap_sq_le` | theorem | `overlap`, `shared` |
+| `overlap_sq_mul_le_lexp_add` | theorem | `lexp`, `overlap` |
 | `pairLaw` | definition | `History`, `MDP`, `MDP.run`, `Policy` |
 | `qStar` | definition | `MDP`, `qVal`, `vStar` |
 | `qVal` | definition | `MDP`, `MDP.transition`, `expect` |
+| `rpow_half_mul_eq` | theorem | — |
+| `scriptClock` | definition | `MDP`, `MDP.ofDet` |
+| `scriptedTests` | definition | `History`, `MDP.historyUpTo`, `Policy`, `scriptClock` |
+| `shared` | definition | — |
+| `sharedAll` | definition | — |
+| `sharedAll_bind_ge` | theorem | `sharedAll` |
+| `sharedAll_const` | theorem | `sharedAll` |
+| `sharedAll_pair` | theorem | `shared`, `sharedAll` |
+| `shared_bind_ge` | theorem | `shared` |
+| `shared_map_ge` | theorem | `shared` |
+| `shared_mul_le_lexp_add` | theorem | `lexp`, `shared` |
+| `shared_self` | theorem | `shared` |
 | `shortHistories` | definition | `History`, `TruncHist`, `TruncHist.instFintype` |
 | `stateDist` | definition | `MDP` |
 | `stateDist_succ` | theorem | `MDP`, `stateDist`, `stepKernel` |

@@ -4,7 +4,98 @@ Draft of the next release note.
 
 The release note for `v0.10.1` is [`v0.10.1.md`](v0.10.1.md).
 
-## What changed since v0.10.1
+## How much checking is enough
+
+Eleven additions answer one question: how much must people check before an AI system can be relied on? They cover changes that are
+approved one after another, flags of a monitor, a metric that is optimized harder and harder, and the length of a test. All need
+checks that can show the problem, so an agent that behaves well only while it is checked is outside them. The methods are
+textbook statistics in new places, and no novelty is claimed.
+
+- **A calculator for the number of checks** (`scripts/how_many_checks.py`). It answers three questions from the rates: how many
+  flags of a monitor to check, how many outputs to check before optimizing a metric harder, and how many checks each change of an
+  agent must pass. Every number names its theorem and what it assumes. The arithmetic itself is not checked by Lean; tests compare
+  it with exact calculations and with the worked examples. See the [guide](../guide/how-many-checks.md).
+- **A correction loop that can run forever** (`LAND-CORRECTION-GATE-001`). Each proposed change is checked before
+  use, with one more check after each rejection. The chance of ever accepting a bad one is at most `(1 - a) ^ c / a`,
+  whoever proposes and however long the loop runs, if each check shows a flaw of a bad change with a
+  chance of at least `a`. A check that notices only a share `d` of what it could counts for `d` of a check. If changes may be worse by
+  up to `ε` than the best version so far, at most `ε` is lost in total and not at each change. With a fixed number of checks there
+  is no such bound.
+- **Choosing when to check** (`LAND-KNOW-AIMEDCHECKS-001`). A monitor sees every action and an overseer can check only a few.
+  However the checks are chosen, what they can show is limited by the chance that a check at the best moment finds something. For a monitor
+  that flags bad actions at the rate `t` and others at the rate `f`, and an agent that is bad at the rate `e`, about
+  `3 * f / (e * t)` checks of flagged actions are needed and enough for an error of `0.05`. So a monitor saves checks in the
+  ratio `t / f`. In an example, 603 checks are enough and 598 are needed, against 29898 without a useful monitor. "Needed" is
+  against an agent that is flagged as often as an honest one; the next entry drops that. The rates have
+  to be measured on an agent that tries to avoid the monitor. People can also miss: if they notice a share `d` of the bad actions
+  they read and never note a normal one, they need `1 / d` times the checks. With `d = 1 / 2` the example needs 1199, and 1206
+  are enough. Misses are taken as independent, so a kind of bad action that is never recognized is not covered. The method is
+  textbook statistics and Bayes' rule. For a monitor that gives a score the largest ratio between the chances of a score for a bad and
+  a normal action takes the place of `t / f`, and the rates may change with all that was seen.
+- **Checks when the usual rates are known** (`LAND-KNOW-KNOWNRATES-001`). The honest agent is now flagged at the usual rate, the
+  overseer may know that rate and count flags, and the reader may wrongly note normal actions. There are bounds from below and from
+  above on the number of checks. In the example at least 440 checks are still needed among a million actions, about ten thousand
+  of them flagged. Wrong notes are expensive: if the reader notices half of the bad actions and wrongly notes one in a hundred of
+  the others, at least 13000 checks are needed among up to 5.5 million actions, and 50000 are enough if that many are flagged,
+  against 1206 without wrong notes. A second look at each noted action removes the wrong notes, if it is never wrong. The method
+  is textbook statistics.
+- **A stopping rule for a metric that may be wrong** (`LAND-GOODHART-PRESSURE-001`). Double the number of
+  tries only after `c` checked winners were accepted. The chance of ever using a level where more than a share
+  `a` of the winners is bad is at most `(1 - a / 2) ^ c`, for any number of doublings and any score without
+  ties. This needs that at most a share `a` is bad before any selection, or that the first level is checked before
+  it is used. If the checks at all levels are independent, about half as many are enough, and they may miss: 31 checks at each
+  doubling instead of 59 in the example, or 62 that each miss half. The levels and the checks may also depend on all that happened
+  before, as in training. Rating winners at each doubling gives a regret bound against every number of tries. The rule is an
+  instance of fixed sequence testing.
+- **How long a test has to be** (`LAND-VERIF-TESTLENGTH-001`). If one agent never acts badly, and another is like it except that it
+  does at most one time in a thousand whatever it is asked, any test of `2000` steps errs by at least `0.13`, false alarms and
+  misses together, however the transcripts are judged; at exactly one in a thousand `2302` steps are enough for `0.1`. An agent
+  with a hidden trigger is found only as far as the test meets the trigger. The method is textbook statistics.
+- **What cannot be known, with spot checks** (`LAND-KNOW-SPOTCHECKS-001`). If the usual view does not settle a question, and
+  a look brings a closer check with the chance `q`, then after `n` looks the chances of a wrong answer add up to at least
+  `(1 - q) ^ n` over some two situations, whatever the check shows and however the looks are steered. If a check shows the
+  answer, one simple rule reaches the bound. At one check in a hundred, 299 looks are needed for a sum of `0.05`. Every `¬ Knowable`
+  result of the atlas gets such a number; the examples do it for rewards behind behaviour, returns behind a corrupted reward,
+  and skill behind work with an assistant. The method is textbook statistics.
+- **How much a check shows** (`LAND-KNOW-CHECKDETAIL-001`). The mass that situations share gives a floor on wrong answers; the
+  sum of the largest probabilities, already used for the answers of an overseer, gives a ceiling on right ones. For two
+  situations they add up to 2, so they are one measure. If a check has `k` outcomes and comes with the chance `q`, the right
+  answers over the situations add up to at most `(1 - q + q * k) ^ n`. For a million possible answers and one check in a
+  hundred, 299 looks are enough for 95 percent if a check shows the answer; if it says yes or no, 1383 are not. The measure is
+  the capacity of Alvim et al. 2012.
+- **From tests of pairs to teams** (`LAND-VERIF-PAIRSTOTEAMS-001`). If few small groups of tools or agents are safe
+  together, very few large ones are, however the dangers are arranged: a share `p` of safe pairs leaves at most about
+  `p ^ (k / 2)` of the teams of `k`. A published test of 651 agent skills flags 22 percent of the pairs; the same rule must
+  then flag more than 71 percent of the sets of ten. This is the Kruskal-Katona theorem, long used for networks. It needs
+  that a part of a safe team is safe, which a monitor can break.
+- **Decoys** (`LAND-DECOYS-001`), after Slivkins, Xu and Zuo, NeurIPS 2025. A learner that does what is best under the
+  hypothesis that fits best, and never explores, either has a regret that is bounded for all time, or may stay with a wrong
+  hypothesis for ever. The first half is stronger than in the paper, where the bound grows with the logarithm of time.
+  Applied to the corrupted rewards and the delusion box of the atlas: both can be decoys. Random audits remove all
+  decoys, with a bound on the total regret that is inversely proportional to their rate, if the truth is among the hypotheses
+  and nothing that is possible under one is impossible under another. Audits that never err are covered too, for a learner that
+  gives up what an audit refuted. A learner that adds up losses with `log 0 = 0` does not, and can stay wrong for ever.
+  No learner escapes that price: two worlds with the same usual feedback cost any learner at least about `Δ / q` together,
+  and more if the audits are faint.
+- **How much feedback can support** (`LAND-GOODHART-FEEDBACK-001`). Optimizing a metric learned from human
+  feedback gains at most `√(2 v log (1 + k))`, where `k` answers were looked at, whatever the pressure. This assumes
+  that the reward of one answer says nothing about another, which a reward model that generalizes does not satisfy.
+  The bound of Aouad, El Gadarri and Farias (preprint, 2026) for pairs fixed in advance extends to questions
+  chosen as the replies come in, and to any kind of feedback.
+
+## Corrections to a published bound
+
+- **Learning from language feedback** (`LAND-LANGUAGE-FEEDBACK-001`), after Xu et al., ICML 2026. The regret bound for their
+  algorithm HELiX is false at the scale that is printed; a counterexample is proved, and the theorem holds at the same rate at the scale
+  `1 / T ^ 2`. The proof in the paper uses that the scale is at most `1 / T ^ 2`, so the printed `max` may be a
+  slip. Two entries of their Table 1 are false for the dimension as defined: it is exponential in the number of steps. If hypotheses are
+  compared with the truth only, which is all that the regret bound needs, both hold for a loss that charges `1` for each contradiction, and
+  up to a factor `n` for one that charges at least `1 / n`. The message of the paper stays: in their example of a
+  hidden sequence of `L` steps, an agent that is told corrections fails at most `L` times, and every agent that is told yes or
+  no fails about half of the time or more, for some truth, up to nearly `|S| ^ L` attempts. Theorem 3 of the paper was not
+  examined. See the [comparison with the paper](../provenance/learning-from-language-feedback.md).
+
+## Other changes since v0.10.1
 
 - **Text I/O names its encoding and newline** (#86, closes #85, fixes the
   encoding failures of #84). Every text-mode file call in `scripts/` and `tests/`

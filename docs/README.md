@@ -25,6 +25,7 @@ and [`conjectures.yaml`](../conjectures.yaml).
 
 ## Guide (explain / process)
 
+- [How many checks](guide/how-many-checks.md) — from the rates of a monitor or a review to the number of checks, each with its theorem
 - [Methodology](guide/methodology.md) — evidence rules, bridge lifecycle, trust
 - [Open work](guide/open-work.md) — research queue and strategy notes
 - [Contributor tasks](guide/contributor-tasks.md) — bounded CT units

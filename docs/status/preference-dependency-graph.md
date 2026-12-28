@@ -18,10 +18,10 @@ Named in the statements of eight or more others. A change to one of these is a c
 
 | Declaration | Named by |
 |---|---|
-| `RewardFn` | 238 |
-| `Policy` | 226 |
-| `Planner` | 113 |
-| `Pair` | 109 |
+| `RewardFn` | 240 |
+| `Policy` | 228 |
+| `Planner` | 115 |
+| `Pair` | 111 |
 | `rewardOf` | 34 |
 | `op5` | 33 |
 | `op1` | 33 |
@@ -48,6 +48,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Source.ReasonableForFOf` | 14 |
 | `OverrideModel.optValue` | 14 |
 | `Discounted.liftReward` | 13 |
+| `op3` | 12 |
 | `op2Of` | 12 |
 | `greedyOn` | 12 |
 | `Source.TimedLanguage.CodeCompatible` | 12 |
@@ -59,7 +60,6 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `OverrideModel.noop` | 11 |
 | `plainKPolicy` | 10 |
 | `pairProgram` | 10 |
-| `op3` | 10 |
 | `ofMemoryless` | 10 |
 | `Source.ReasonableForFOf.c` | 10 |
 | `Source.CodePlanning.codeKT` | 10 |

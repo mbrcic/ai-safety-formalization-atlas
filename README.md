@@ -35,9 +35,9 @@ mathematics to AI systems.
 <!-- BEGIN GENERATED REGISTRY SCOPE -->
 | Metric | Current |
 |---|---:|
-| Declarations recorded in the registry | **412** |
+| Declarations recorded in the registry | **446** |
 | Results stating a source claim | **49** |
-| Results recording a formalization only | **110** (101 on root import) |
+| Results recording a formalization only | **121** (112 on root import) |
 | AI-system bridges (`BRIDGE` declarations) | **37**: 30 interpretation-reviewed, 7 statement-reviewed only |
 | Source-claim rows with a reviewed AI interpretation | **3** (+1 statement-reviewed only) |
 | Open conjectures | **3** |
@@ -389,6 +389,9 @@ See the [`v0.10 release non-claims`](docs/releases/v0.10.md#critical-non-claims)
   checker behind it is paired with a theorem saying it agrees with the `Prop`.
   See the [guide](docs/guide/atlas-check.md) — including what the output is
   *not*, which is a proof term the kernel has checked for that instance.
+- [`scripts/how_many_checks.py`](scripts/how_many_checks.py) turns the rates of a
+  monitor or a review into the number of checks that is enough, and names the
+  theorem behind each number. See the [guide](docs/guide/how-many-checks.md).
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how to propose and verify changes.
 - [`ROADMAP.md`](ROADMAP.md) presents the public strategy and contributor entry points.
 - [`STATE.md`](STATE.md) reports the current phase, blockers, and next tasks.
