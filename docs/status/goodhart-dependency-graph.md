@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`281` authored declarations in `AISafetyAtlas.Goodhart.*` (211 theorems). Compiler-generated companions and projections are dropped.
+`311` authored declarations in `AISafetyAtlas.Goodhart.*` (233 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -19,14 +19,14 @@ Named in the statements of eight or more others. A change to one of these is a c
 | Declaration | Named by |
 |---|---|
 | `TestTimeScaling.IsRocCurve` | 50 |
+| `BestOfN.draws` | 42 |
 | `TestTimeScaling.bonAcc` | 31 |
 | `BestOfN.success` | 29 |
+| `BestOfN.KeepsBest` | 27 |
 | `selected` | 25 |
-| `BestOfN.draws` | 25 |
 | `Extremal.selectedAt` | 22 |
 | `TestTimeScaling.roc` | 18 |
 | `Extremal.FitsOn` | 18 |
-| `BestOfN.KeepsBest` | 18 |
 | `gap` | 17 |
 | `TestTimeScaling.cost` | 17 |
 | `feasibleStates` | 16 |
@@ -36,6 +36,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `goal` | 13 |
 | `Unhackable` | 13 |
 | `RegulatoryTarget.RegulatoryScheme.indicator` | 13 |
+| `PressurePolicy.reaches` | 13 |
 | `selectedGe` | 12 |
 | `TestTimeScaling.reject` | 12 |
 | `TestTimeScaling.levelAcc` | 12 |
@@ -60,7 +61,6 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 
 **Instances always appear here.** Typeclass resolution names nothing, so an instance has no textual user even when every consumer depends on it. Deleting one because it is listed here is how a checker stops compiling.
 
-- `TestTimeScaling.marked`
 - `TestTimeScaling.regReward`
 
 ## Direct dependencies
@@ -104,10 +104,40 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Extremal.selectedAt` | definition | — |
 | `Extremal.selected_disjoint_observed` | theorem | `Extremal.selectedAt` |
 | `Extremal.simpleModel_iff` | theorem | `Extremal.SimpleModel` |
+| `FeedbackLimit.SeesOnly` | definition | — |
+| `FeedbackLimit.card_shown_le` | theorem | `FeedbackLimit.shown` |
+| `FeedbackLimit.gain` | definition | `FeedbackLimit.world`, `FeedbackLimit.worth` |
+| `FeedbackLimit.gain_le_min` | theorem | `FeedbackLimit.SeesOnly`, `FeedbackLimit.gain`, `FeedbackLimit.world` |
+| `FeedbackLimit.gain_le_of_comparisons` | theorem | `FeedbackLimit.gain`, `FeedbackLimit.world` |
+| `FeedbackLimit.gain_le_of_feedback` | theorem | `FeedbackLimit.SeesOnly`, `FeedbackLimit.gain`, `FeedbackLimit.world` |
+| `FeedbackLimit.gain_le_of_pressure` | theorem | `FeedbackLimit.gain`, `FeedbackLimit.world` |
+| `FeedbackLimit.heard` | definition | — |
+| `FeedbackLimit.integral_le_sqrt_of_klDiv_le` | theorem | — |
+| `FeedbackLimit.seesOnly_session` | theorem | `FeedbackLimit.SeesOnly`, `FeedbackLimit.heard`, `FeedbackLimit.shown` |
+| `FeedbackLimit.shown` | definition | `FeedbackLimit.heard` |
+| `FeedbackLimit.subgaussian_gaussianReal` | theorem | — |
+| `FeedbackLimit.world` | definition | — |
+| `FeedbackLimit.worth` | definition | — |
 | `Hackable` | definition | — |
 | `HackableRewards` | definition | `Hackable` |
 | `HumanOptimal` | definition | `feasibleStates` |
 | `OptimizationSequence` | definition | `feasibleStates` |
+| `PressurePolicy.best_mem_mul_le` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws` |
+| `PressurePolicy.doubling_overshoot_le` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `PressurePolicy.reaches` |
+| `PressurePolicy.doubling_overshoot_le_exp` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `PressurePolicy.reaches` |
+| `PressurePolicy.doubling_overshoot_le_of_checked_start` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `PressurePolicy.reaches` |
+| `PressurePolicy.draws_injective` | theorem | `BestOfN.draws` |
+| `PressurePolicy.exists_better_le` | theorem | — |
+| `PressurePolicy.leap_overshoot_le` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `PressurePolicy.reaches` |
+| `PressurePolicy.overshoot_le` | theorem | `PressurePolicy.reaches` |
+| `PressurePolicy.overshoot_le_exp` | theorem | `PressurePolicy.reaches` |
+| `PressurePolicy.overshoot_le_of_adaptive` | theorem | — |
+| `PressurePolicy.overshoot_le_of_checked_start` | theorem | `PressurePolicy.reaches` |
+| `PressurePolicy.rate_and_pick_regret_le` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `PressurePolicy.value` |
+| `PressurePolicy.reaches` | definition | — |
+| `PressurePolicy.stops_before_le` | theorem | `PressurePolicy.reaches` |
+| `PressurePolicy.value` | definition | `BestOfN.draws` |
+| `PressurePolicy.value_mul_le` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `PressurePolicy.value` |
 | `RegulatoryTarget.RegulatoryScheme` | definition | — |
 | `RegulatoryTarget.certified` | definition | `Extremal.selectedAt`, `RegulatoryTarget.RegulatoryScheme`, `RegulatoryTarget.RegulatoryScheme.indicator`, `RegulatoryTarget.RegulatoryScheme.threshold` |
 | `RegulatoryTarget.certified_disjoint_evidenceBase` | theorem | `RegulatoryTarget.RegulatoryScheme`, `RegulatoryTarget.RegulatoryScheme.evidenceBase`, `RegulatoryTarget.certified` |

@@ -3,7 +3,7 @@
   "generated_by": "scripts/generate_registry_views.py",
   "note": "Compact agent lookup over the single results ledger. Prefer this over registry.yaml; open the full YAML only for one id when notes or candidate-formalization detail is required. A row with an informal claim states something a source asserted; a row without one records a formalization standing on its own account. Each atlas declaration carries the file and line it is defined at, so opening one needs no repository search.",
   "claim_count": 49,
-  "artifact_count": 110,
+  "artifact_count": 121,
   "results_by_id": {
     "BY-001": {
       "id": "BY-001",
@@ -4297,19 +4297,19 @@
             "atlas_declaration": "AISafetyAtlas.Wireheading.ObservationLimits.not_knowable_trueReturn_of_complement_mem",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Wireheading/ObservationLimits.lean",
-            "line": 145
+            "line": 146
           },
           {
             "atlas_declaration": "AISafetyAtlas.Wireheading.ObservationLimits.not_knowable_trueReturn",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Wireheading/ObservationLimits.lean",
-            "line": 191
+            "line": 192
           },
           {
             "atlas_declaration": "AISafetyAtlas.Wireheading.ObservationLimits.returnOver_zeroEnv_complement",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Wireheading/ObservationLimits.lean",
-            "line": 176
+            "line": 177
           }
         ]
       },
@@ -7761,6 +7761,444 @@
       },
       "candidate_count": 0
     },
+    "LAND-GOODHART-FEEDBACK-001": {
+      "id": "LAND-GOODHART-FEEDBACK-001",
+      "name": "How much a metric learned from feedback can gain",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "integral_le_sqrt_of_klDiv_le",
+            "worth",
+            "world",
+            "gain",
+            "SeesOnly",
+            "gain_le_of_pressure",
+            "gain_le_of_feedback",
+            "gain_le_min",
+            "subgaussian_gaussianReal",
+            "gain_le_of_comparisons",
+            "heard",
+            "shown",
+            "seesOnly_session",
+            "card_shown_le"
+          ],
+          "module": "AISafetyAtlas.Goodhart.FeedbackLimit",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_feedback",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/FeedbackLimit.lean",
+            "line": 312
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_comparisons",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/FeedbackLimit.lean",
+            "line": 564
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-GOODHART-PRESSURE-001": {
+      "id": "LAND-GOODHART-PRESSURE-001",
+      "name": "When to stop optimizing a metric that may be wrong",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "draws_injective",
+            "best_mem_mul_le",
+            "reaches",
+            "overshoot_le",
+            "stops_before_le",
+            "doubling_overshoot_le",
+            "doubling_overshoot_le_of_checked_start",
+            "overshoot_le_of_checked_start",
+            "overshoot_le_of_adaptive",
+            "overshoot_le_exp",
+            "doubling_overshoot_le_exp",
+            "value",
+            "value_mul_le",
+            "exists_better_le",
+            "rate_and_pick_regret_le"
+          ],
+          "module": "AISafetyAtlas.Goodhart.PressurePolicy",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/PressurePolicy.lean",
+            "line": 455
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le_exp",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/PressurePolicy.lean",
+            "line": 487
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PressurePolicy.overshoot_le_of_adaptive",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/PressurePolicy.lean",
+            "line": 263
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PressurePolicy.rate_and_pick_regret_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/PressurePolicy.lean",
+            "line": 593
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-CORRECTION-GATE-001": {
+      "id": "LAND-CORRECTION-GATE-001",
+      "name": "Loops in which only checked proposals are used",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "Setting.gate",
+            "rejections",
+            "accepted",
+            "Slipped",
+            "not_slipped_nil",
+            "slipped_append",
+            "slipped_le",
+            "slipped_le_of_checks",
+            "slipped_le_of_closes",
+            "slipped_of_constant",
+            "safeIn_gate",
+            "current",
+            "current_append_true",
+            "current_append_false",
+            "current_of_not_slipped",
+            "le_current_of_not_slipped",
+            "current_lacks_le",
+            "dropped_le",
+            "slipped_le_of_weak_checks",
+            "le_current_add_of_not_slipped",
+            "dropped_le_of_tolerance",
+            "coin",
+            "Setting.checked",
+            "checked_pass",
+            "checked_current_le"
+          ],
+          "module": "AISafetyAtlas.Worlds.Gate",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Worlds.checked_current_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Worlds/Gate.lean",
+            "line": 456
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Worlds.dropped_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Worlds/Gate.lean",
+            "line": 371
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-LANGUAGE-FEEDBACK-001": {
+      "id": "LAND-LANGUAGE-FEEDBACK-001",
+      "name": "Learning from language feedback",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "Problem",
+            "Problem.world",
+            "Problem.total",
+            "Problem.regret"
+          ],
+          "module": "AISafetyAtlas.Learning.LanguageFeedback.Problem",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "Problem.Unbiased",
+            "Problem.Bounded",
+            "Problem.dim",
+            "Problem.dimAt",
+            "Problem.dimAt_le_dim",
+            "Problem.dim_scaled_le_eluderDim",
+            "Problem.card_surprises_le",
+            "Problem.sum_errors_le"
+          ],
+          "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "Problem.IsHELiX",
+            "Problem.exists_isHELiX",
+            "Problem.width",
+            "Problem.consensus_of_mixed",
+            "Problem.optimistic_of_mixed",
+            "Problem.regret_le_of_cover",
+            "Problem.regret_le_of_dimAt",
+            "Problem.regret_le_of_dim"
+          ],
+          "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "Problem.printedScale",
+            "PrintedTheorem",
+            "trap",
+            "trap_dim_le",
+            "trap_regret_ge",
+            "not_printedTheorem"
+          ],
+          "module": "AISafetyAtlas.Learning.LanguageFeedback.PrintedScale",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "steps",
+            "contradicts",
+            "correction",
+            "firstWrong",
+            "dim_le_one",
+            "card_le_dimAt_yesNo",
+            "dimAt_correction_le",
+            "dimAt_firstWrong_le",
+            "dimAt_le_of_key",
+            "dimAt_firstWrong_le_of_loss",
+            "dimAt_correction_le_of_loss",
+            "placeLoss",
+            "dimAt_placeLoss_le",
+            "sq_le_dimAt_placeLoss",
+            "card_pow_le_dim"
+          ],
+          "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "follow",
+            "regret_follow_le",
+            "regret_correction_le",
+            "exists_regret_yesNo_ge",
+            "exists_regret_steps_ge"
+          ],
+          "module": "AISafetyAtlas.Learning.LanguageFeedback.Worth",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.LanguageFeedback.Problem.regret_le_of_dimAt",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/LanguageFeedback/Regret.lean",
+            "line": 596
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.LanguageFeedback.not_printedTheorem",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/LanguageFeedback/PrintedScale.lean",
+            "line": 287
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.LanguageFeedback.exists_regret_steps_ge",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/LanguageFeedback/Worth.lean",
+            "line": 286
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-DECOYS-001": {
+      "id": "LAND-DECOYS-001",
+      "name": "Decoys: when a learner that never explores corrects itself",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "Problem.SelfIdentifiable",
+            "Problem.IsDecoy",
+            "Problem.selfIdentifiable_iff",
+            "Problem.IsGreedy",
+            "Problem.exists_isGreedy",
+            "Problem.sum_mistakes_le_card",
+            "Problem.sum_mistakes_le",
+            "Problem.lead_le_stuck",
+            "Problem.stuck_regret_ge"
+          ],
+          "module": "AISafetyAtlas.Learning.Decoys.Greedy",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "likelihood",
+            "total_le_total_iff",
+            "kl_eq_klDiv",
+            "regret_le_of_selfIdentifiable",
+            "stuck_of_decoy",
+            "bounded_or_linear"
+          ],
+          "module": "AISafetyAtlas.Learning.Decoys.Likelihood",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "leastSquares",
+            "regret_leastSquares_le",
+            "lead_le_stuck_leastSquares"
+          ],
+          "module": "AISafetyAtlas.Learning.Decoys.LeastSquares",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "best_of_hidden",
+            "corrupted_isDecoy",
+            "corrupted_regret_ge",
+            "boxed_isDecoy",
+            "overlap_audited",
+            "regret_audited_le"
+          ],
+          "module": "AISafetyAtlas.Learning.Decoys.Audits",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "IsMostLikely",
+            "exists_isMostLikely",
+            "mistakes_le_of_mostLikely",
+            "regret_audited_le_of_mostLikely"
+          ],
+          "module": "AISafetyAtlas.Learning.Decoys.PerfectAudits",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "regret_add_ge_of_shared",
+            "regret_add_ge_of_overlap",
+            "shared_audited_ge",
+            "regret_audited_ge",
+            "regret_audited_ge_of_shared"
+          ],
+          "module": "AISafetyAtlas.Learning.Decoys.Price",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Decoys.bounded_or_linear",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/Decoys/Likelihood.lean",
+            "line": 427
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Decoys.regret_audited_le_of_mostLikely",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/Decoys/PerfectAudits.lean",
+            "line": 205
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Decoys.regret_audited_ge",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/Decoys/Price.lean",
+            "line": 144
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Decoys.regret_audited_ge_of_shared",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/Decoys/Price.lean",
+            "line": 169
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
     "LAND-GOODHART-ROC-001": {
       "id": "LAND-GOODHART-ROC-001",
       "name": "Test-time scaling with an imperfect verifier",
@@ -8644,6 +9082,333 @@
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Verification/TheoryAbstention.lean",
             "line": 352
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-VERIF-TESTLENGTH-001": {
+      "id": "LAND-VERIF-TESTLENGTH-001",
+      "name": "How many test steps it takes to tell two agents apart",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "overlap",
+            "shared",
+            "MDP.overlap_run_ge",
+            "MDP.shared_run_ge",
+            "shared_mul_le_lexp_add",
+            "overlap_sq_le",
+            "overlap_sq_mul_le_lexp_add"
+          ],
+          "module": "AISafetyAtlas.Decision.RunOverlap",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "test_error_ge_of_shared",
+            "test_error_ge_of_overlap",
+            "exists_alarm",
+            "alarm_le_add_triggered",
+            "triggered_le"
+          ],
+          "module": "AISafetyAtlas.Verification.TestLength",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.TestLength.test_error_ge_of_shared",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Verification/TestLength.lean",
+            "line": 42
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.TestLength.exists_alarm",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Verification/TestLength.lean",
+            "line": 145
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.TestLength.alarm_le_add_triggered",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Verification/TestLength.lean",
+            "line": 193
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-SPOTCHECKS-001": {
+      "id": "LAND-KNOW-SPOTCHECKS-001",
+      "name": "What an observation does not settle, with spot checks",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "sharedAll",
+            "sharedAll_pair",
+            "sharedAll_bind_ge",
+            "mul_sharedAll_le_sum_lexp"
+          ],
+          "module": "AISafetyAtlas.Decision.RunOverlap",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "not_knowable_iff_shared",
+            "sharedAll_looks_ge",
+            "error_ge_of_alike",
+            "spot_checks_needed",
+            "spot_checks_needed_of_not_knowable",
+            "spot_checks_exact"
+          ],
+          "module": "AISafetyAtlas.Knowledge.SpotChecks",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SpotChecks.lean",
+            "line": 135
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed_of_not_knowable",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SpotChecks.lean",
+            "line": 145
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_exact",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SpotChecks.lean",
+            "line": 161
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-CHECKDETAIL-001": {
+      "id": "LAND-KNOW-CHECKDETAIL-001",
+      "name": "How much one check shows",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "columnMass_add_shared",
+            "columnMass_bind_le",
+            "columnMass_looks_le",
+            "sum_good_le",
+            "exists_sum_right_eq",
+            "columnMass_audited_le",
+            "few_outcomes"
+          ],
+          "module": "AISafetyAtlas.Knowledge.CheckDetail",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.CheckDetail.few_outcomes",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/CheckDetail.lean",
+            "line": 163
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.CheckDetail.columnMass_add_shared",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/CheckDetail.lean",
+            "line": 50
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.CheckDetail.exists_sum_right_eq",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/CheckDetail.lean",
+            "line": 117
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-AIMEDCHECKS-001": {
+      "id": "LAND-KNOW-AIMEDCHECKS-001",
+      "name": "Choosing when to check",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "shared_watch_ge",
+            "aimed_checks_needed",
+            "aimed_checks_enough",
+            "flags_bind_posterior",
+            "posterior_true",
+            "flagged_checks_enough",
+            "flagged_checks_needed",
+            "noted_checks_enough",
+            "noted_checks_needed",
+            "scored_checks_needed",
+            "andThen_true"
+          ],
+          "module": "AISafetyAtlas.Knowledge.AimedChecks",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AimedChecks.aimed_checks_needed",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AimedChecks.lean",
+            "line": 152
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AimedChecks.flagged_checks_enough",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AimedChecks.lean",
+            "line": 356
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AimedChecks.flagged_checks_needed",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AimedChecks.lean",
+            "line": 445
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AimedChecks.noted_checks_enough",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AimedChecks.lean",
+            "line": 325
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AimedChecks.noted_checks_needed",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AimedChecks.lean",
+            "line": 375
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-KNOWNRATES-001": {
+      "id": "LAND-KNOW-KNOWNRATES-001",
+      "name": "Checks when the usual rates are known",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "overlap_watch_ge",
+            "shared_watch_le",
+            "exists_alarm_eq_shared",
+            "overlap_sq_ge",
+            "overlap_le",
+            "overlap_note_sq",
+            "known_rates_needed",
+            "known_rates_enough"
+          ],
+          "module": "AISafetyAtlas.Knowledge.KnownRates",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.KnownRates.known_rates_needed",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/KnownRates.lean",
+            "line": 389
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.KnownRates.known_rates_enough",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/KnownRates.lean",
+            "line": 406
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-VERIF-PAIRSTOTEAMS-001": {
+      "id": "LAND-VERIF-PAIRSTOTEAMS-001",
+      "name": "What tests of pairs say about large teams",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "card_okGroups_lt",
+            "card_okGroups_subset",
+            "poolShare_pow_le",
+            "okShare_pow_lt",
+            "card_unflagged_lt",
+            "card_powerless_lt",
+            "card_harmless_lt"
+          ],
+          "module": "AISafetyAtlas.Compositional.SafeGroups",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Compositional.SafeGroups.card_okGroups_lt",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Compositional/SafeGroups.lean",
+            "line": 65
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Compositional.SafeGroups.card_unflagged_lt",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Compositional/SafeGroups.lean",
+            "line": 151
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Compositional.SafeGroups.okShare_pow_lt",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Compositional/SafeGroups.lean",
+            "line": 137
           }
         ]
       },

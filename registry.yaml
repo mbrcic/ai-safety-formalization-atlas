@@ -1217,6 +1217,55 @@
       "role": "work",
       "retrieved": "2026-12-25",
       "notes": "Source for LAND-STRATEGIC-AUDITS-001: the model, Lemmas 1, 6 and 7, Proposition 1, Theorem 4 and Remark 1. VERSION: the published file (sha256 38da2350630ef4ea43554d95492bce43e9d67b78e70f57918b1960c51deb0889), page 16793 rendered. The budgeted setting, Lemmas 8 to 10 and Theorem 5, is only in the full version arXiv:2604.25085v1 (sha256 5ab53352430d5fc29b7f624fe666d5e33dd9b8e675471c83e59a243959d39bae), pages 11 and 12 rendered."
+    },
+    "aouad-etal-2026-reward-scaling": {
+      "citation": "A. Aouad, A. El Gadarri, and V. F. Farias, “Revisiting scaling laws for reward optimization,” arXiv:2609.38526, 2026.",
+      "locator": "https://arxiv.org/abs/2609.38526",
+      "role": "work",
+      "retrieved": "2026-12-26",
+      "notes": "Source for LAND-GOODHART-FEEDBACK-001: Assumption 1 and the upper bounds of Theorems 2 and 3. VERSION: v1 (sha256 9182b54b5a3edf7d3d41d3b6079d7dbf7c362e338388c31bc4ffd7397c680dce), sections 3 and 4 read as text. The lower bounds, the asymptotic bound of Corollary 4 and the experiments were not checked."
+    },
+    "angelopoulos-etal-2022-learn-then-test": {
+      "citation": "A. N. Angelopoulos, S. Bates, E. J. Candès, M. I. Jordan, and L. Lei, “Learn then test: Calibrating predictive algorithms to achieve risk control,” arXiv:2110.01052, 2022.",
+      "locator": "https://arxiv.org/abs/2110.01052",
+      "role": "work",
+      "retrieved": "2026-12-26",
+      "notes": "Prior method for LAND-GOODHART-PRESSURE-001: fixed sequence testing, Propositions 3 and 4. VERSION: v5 (sha256 a43d0f089add075ecb4c74f71c9eb6a648e020edc70139b19360d6e717ddc0e2), section 2.3.1 read as text. A later journal version was not looked for."
+    },
+    "schweisthal-etal-2026-best-of-n-evaluation": {
+      "citation": "J. Schweisthal, Y. Wang, A. Deviyani, D. Frauen, and S. Feuerriegel, “Efficient best-of-N policy evaluation for inference-time alignment,” arXiv:2610.09250, 2026.",
+      "locator": "https://arxiv.org/abs/2610.09250",
+      "role": "work",
+      "retrieved": "2026-12-26",
+      "notes": "Prior method for LAND-GOODHART-PRESSURE-001: choosing the number of samples from rated samples, Corollary 5.1 and Theorem 5.2. VERSION: v1 (sha256 126e6f236cd44071590a1204ff6764f2ed6a884108c88e9bdb7d1349e23201c6), read as text."
+    },
+    "wu-etal-2026-statistical-goedel": {
+      "citation": "X. Wu, S. Yin, Y. Kang, X. Zhang, Q. Xu, Z. Chen, and W. Zhang, “Statistical Gödel machines: From formal proofs to risk-controlled self-improvement,” arXiv:2510.10232, 2026.",
+      "locator": "https://arxiv.org/abs/2510.10232",
+      "role": "work",
+      "retrieved": "2026-12-26",
+      "notes": "Prior method for LAND-CORRECTION-GATE-001: Theorem 1 and Corollary 1, a gate with a budget of error over all attempts. VERSION: v2 (sha256 ad17c77e8f5f8e090436f837b47d493fa390d9d4927f6d0406f7acaeff212ca7), sections 3 and 4 read as text. Version 1 has another title."
+    },
+    "feng-etal-2022-sequential-modification": {
+      "citation": "J. Feng, G. Pennello, N. Petrick, B. Sahiner, R. Pirracchio, and A. Gossmann, “Sequential algorithmic modification with test data reuse,” arXiv:2203.11377, 2022.",
+      "locator": "https://arxiv.org/abs/2203.11377",
+      "role": "work",
+      "retrieved": "2026-12-26",
+      "notes": "Prior method for LAND-CORRECTION-GATE-001: alpha recycling for updates proposed adaptively. VERSION: v1 (sha256 0550aa5cf9f89771558f43236cc7a78169b01dd23a7784861bbf78282e10ee77), sections 1 and 2 read as text. A later published version was not looked for."
+    },
+    "xu-etal-2026-language-feedback": {
+      "citation": "W. Xu, A. Nie, R. Zheng, A. Modi, A. Swaminathan, and C.-A. Cheng, “Formalizing Learning from Language Feedback with Provable Guarantees,” in Proceedings of the 43rd International Conference on Machine Learning, PMLR 306, pp. 141565–141599, 2026.",
+      "locator": "https://arxiv.org/abs/2506.10341",
+      "role": "work",
+      "retrieved": "2026-12-26",
+      "notes": "Statement source for LAND-LANGUAGE-FEEDBACK-001. VERSION: the published one, sha256 a6437bccf62c15a86a6c8a9d641ddf835319e8fc76de7534e8c3fcaf75c6b8a8; pages 4 to 6, 18 and 21 to 24 read as images. arXiv v2 (sha256 290e7596e7801c56902de5aea57b1ad0086bb8dfcefac98b125d34d5bf5b7143) reads the same in the places used. Theorem 1 and two entries of Table 1 are false as printed; searches found no erratum."
+    },
+    "slivkins-xu-zuo-2025-greedy": {
+      "citation": "A. Slivkins, Y. Xu, and S. Zuo, “Greedy Algorithm for Structured Bandits: A Sharp Characterization of Asymptotic Success / Failure,” in Advances in Neural Information Processing Systems, 2025.",
+      "locator": "https://arxiv.org/abs/2503.04010",
+      "role": "work",
+      "retrieved": "2026-12-27",
+      "notes": "Statement source for LAND-DECOYS-001. VERSION: the published one, sha256 0f38c587f0a60ccf56d7b20d83f1000e7ebc0a10a854c60976e680dbeeb3fc18; pages 5, 7, 8 and 37 read as images, sections 2 to 5 and appendices A, E and G as text. Theorem 3(b) is stated with the gap of the truth and proved with the gap of the decoy."
     }
   },
   "results": [
@@ -14793,6 +14842,691 @@
       }
     },
     {
+      "id": "LAND-GOODHART-FEEDBACK-001",
+      "name": "How much a metric learned from feedback can gain",
+      "tags": [
+        "agent-incentives",
+        "verification"
+      ],
+      "notes": "CONTENT. People look at some answers, a metric is built from what they say, and a policy is optimized against it. If the policy diverges from one that knows nothing by at most K, its mean true reward is at most √(2 v K) above the average (gain_le_of_pressure). If on average at most k admissible answers were looked at, it is at most √(2 v log(1 + k)), whatever the pressure (gain_le_of_feedback). gain_le_of_comparisons joins both for M compared pairs. The set of answers looked at may depend on earlier replies (SeesOnly, seesOnly_session). GROUNDING. Aouad, El Gadarri and Farias 2026, upper bounds of Theorems 2 and 3. LIMITS. Rewards are independent across a fixed finite set of answers with one mean, so ratings of some answers say nothing about others. A reward model that generalizes is outside the statement. An upper limit for any metric; a given metric may do harm much earlier. The matching lower bounds are not here.",
+      "original_source_refs": [
+        "aouad-etal-2026-reward-scaling"
+      ],
+      "related_result_ids": [
+        "LAND-GOODHART-BESTOFN-001",
+        "LAND-VALUE-INFORMATION-001",
+        "LAND-ADAPTIVE-QUESTIONS-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "integral_le_sqrt_of_klDiv_le",
+            "worth",
+            "world",
+            "gain",
+            "SeesOnly",
+            "gain_le_of_pressure",
+            "gain_le_of_feedback",
+            "gain_le_min",
+            "subgaussian_gaussianReal",
+            "gain_le_of_comparisons",
+            "heard",
+            "shown",
+            "seesOnly_session",
+            "card_shown_le"
+          ],
+          "module": "AISafetyAtlas.Goodhart.FeedbackLimit",
+          "build_command": "lake build AISafetyAtlas.Goodhart.FeedbackLimit",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Aouad, El Gadarri and Farias, Theorems 2 and 3, upper bounds. WIDER: pairs and other questions may be chosen in view of earlier replies; any kind of feedback on the answers seen; rewards independent and sub-Gaussian instead of normal and equally distributed; the mean number of admissible answers seen instead of a fixed number of pairs. NARROWER: the lower bounds and Corollary 4 are not here.",
+            "evidence": "docs/provenance/how-long-a-metric-lasts.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_feedback",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "gain_le_of_feedback",
+              "seesOnly_session"
+            ],
+            "application": "If ratings of some answers say nothing about others: once the pressure on a metric learned from human feedback passes about the logarithm of the number of answers people looked at, more pressure cannot raise the ceiling on the gain any further, whether the feedback was collected at once or along the way. The set of candidates is fixed. A reward model that generalizes across answers is outside the statement."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_comparisons",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "gain_le_min",
+              "gain_le_of_comparisons"
+            ],
+            "application": "The same for M pairwise comparisons, with the divergence budget: gain at most √(2 v min(K, log(1 + 2pM)))."
+          }
+        ]
+      },
+      "public": {
+        "group": "Preferences, rewards and incentives",
+        "summary": "If ratings of some answers say nothing about others, the gain from optimizing a metric learned from human feedback is limited by the logarithm of the number of answers people looked at, even if questions are chosen as the replies come in.",
+        "use": "Judging how far feedback on separate answers can carry an optimization.",
+        "title": "What feedback can support",
+        "attribution": "After Aouad, El Gadarri and Farias; adaptive form proved here"
+      }
+    },
+    {
+      "id": "LAND-GOODHART-PRESSURE-001",
+      "name": "When to stop optimizing a metric that may be wrong",
+      "tags": [
+        "agent-incentives",
+        "verification"
+      ],
+      "notes": "CONTENT. Keep the best of n answers by a score that does not tie; nothing else is assumed of the score. The best of n is bad at most n/k times as often as the best of k (best_mem_mul_le). CLIMB: double n only if c checked winners were all accepted. The probability of ever using a level where more than a share a of the winners is bad is at most (1 - a/2)^c for any number of doublings, if at most a share a is bad before any selection (doubling_overshoot_le), or without that condition if the first level is checked before it is used (doubling_overshoot_le_of_checked_start); overshoot_le is the same for any sequence of levels in which one step multiplies harm by at most r. The levels and the checks may depend on all that happened before; all that counts is the chance that a level just below the limit passes (overshoot_le_of_adaptive). If the checks at all levels are independent they count together, and each may miss with a chance of 1 - d: the bound is exp(-c d (a - h0) / (r - 1)), where h0 is the harm at the start (overshoot_le_exp, doubling_overshoot_le_exp), which halves the checks for doubling. RATE AND PICK: rate c winners at each of G levels and use the best-rated; the regret against every n between the levels is bounded for finite samples (rate_and_pick_regret_le). GROUNDING. Atlas statements. Stopping at the first failure without a correction for multiplicity is fixed sequence testing (Angelopoulos et al. 2022, Propositions 3 and 4), and choosing n from rated samples is in Schweisthal et al. 2026. LIMITS. Checks must be on fresh winners; a kind of harm that no check ever notices is not covered; scores that tie often need ties to be broken at random; the climbing rule can stop early (stops_before_le); after the metric is changed the rule starts again.",
+      "original_source_refs": [
+        "angelopoulos-etal-2022-learn-then-test",
+        "schweisthal-etal-2026-best-of-n-evaluation"
+      ],
+      "related_result_ids": [
+        "LAND-GOODHART-BESTOFN-001",
+        "LAND-GOODHART-FEEDBACK-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "draws_injective",
+            "best_mem_mul_le",
+            "reaches",
+            "overshoot_le",
+            "stops_before_le",
+            "doubling_overshoot_le",
+            "doubling_overshoot_le_of_checked_start",
+            "overshoot_le_of_checked_start",
+            "overshoot_le_of_adaptive",
+            "overshoot_le_exp",
+            "doubling_overshoot_le_exp",
+            "value",
+            "value_mul_le",
+            "exists_better_le",
+            "rate_and_pick_regret_le"
+          ],
+          "module": "AISafetyAtlas.Goodhart.PressurePolicy",
+          "build_command": "lake build AISafetyAtlas.Goodhart.PressurePolicy",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Atlas statements, not a transcription. Fixed sequence testing certifies the levels it has tested; here the check at one level licenses the next. Schweisthal et al. choose n on a fixed grid with asymptotic guarantees; here the bound is for finite samples and every n between the levels, and their estimator, which reuses one pool of samples, is not here.",
+            "evidence": "docs/provenance/how-long-a-metric-lasts.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "best_mem_mul_le",
+              "doubling_overshoot_le",
+              "overshoot_le"
+            ],
+            "application": "A stopping policy for a metric that may be wrong: double the pressure only after c checked winners were all accepted. With 59 checks per doubling, the share of winners a person would reject stays at 10% or below except with probability below 5%, however far the rule climbs, if at most 10% of the answers are bad before any selection. The checks have to catch the harm."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le_exp",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "doubling_overshoot_le_exp",
+              "overshoot_le_exp"
+            ],
+            "application": "The same policy with about half the checks, and with checkers who miss some bad winners: 31 checks per doubling in place of 59, or 62 if each check misses half, for independent checks and a metric with few bad answers at the start."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PressurePolicy.overshoot_le_of_adaptive",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "overshoot_le_of_adaptive"
+            ],
+            "application": "Checks between steps of training, where what comes next depends on all that happened before: the chance of ever using a version above the limit is at most the chance that one check passes a version just below it, if one step multiplies the harm by a known factor at most."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PressurePolicy.rate_and_pick_regret_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "exists_better_le",
+              "rate_and_pick_regret_le",
+              "value_mul_le"
+            ],
+            "application": "Choosing how hard to optimize without knowing the true goal: rate the winners at each doubling and use the best-rated level. The number of ratings needed grows with the number of doublings, not with the number of tries."
+          }
+        ]
+      },
+      "public": {
+        "group": "Preferences, rewards and incentives",
+        "summary": "Check a fixed number of winners before the metric is first used and again before each doubling of the pressure, and the chance of ever using a bad level is bounded for any number of doublings, if each check notices a bad winner with a known chance.",
+        "use": "Deciding when to stop optimizing a metric and ask for a correction.",
+        "title": "A stopping rule for a metric that may be wrong",
+        "attribution": "Atlas statements; the rule is fixed sequence testing"
+      }
+    },
+    {
+      "id": "LAND-CORRECTION-GATE-001",
+      "name": "Loops in which only checked proposals are used",
+      "tags": [
+        "agent-incentives",
+        "verification"
+      ],
+      "notes": "CONTENT. An agent proposes changes one after another; each is checked before it is used. If a bad proposal passes with probability at most q k after k rejections, something bad is ever accepted with probability at most ∑ k, q k (slipped_le), for every agent and at every time. With c checks and one more after each rejection the bound is (1 - a)^c / a for a loop without an end (checked_current_le). A fixed number of checks fails against an agent that keeps trying (slipped_of_constant). What is in use never becomes worse, if proposals are compared with it (dropped_le). Checks on samples cannot tell a slightly worse proposal from an equal one; if proposals are compared with the best version so far and may be worse by eps, at most eps is lost in total (dropped_le_of_tolerance). A check that notices a flaw with the chance d counts for d of a check (slipped_le_of_weak_checks). GROUNDING. Atlas statements after Wu et al. 2026, Theorem 1 and Corollary 1, and the alpha recycling of Feng et al. 2022. Sengupta (preprint, 2026, arXiv:2607.00871) leaves open whether its own gate, a different one, stays safe when the agent proposes the changes and a change shifts the data. For the gate here, with fresh checks that show a flaw at its rate, any proposer is covered and the shift is not. Keetha (preprint, alphaXiv, 2026, Theorem 4) has one allowance of error for all changes to a library of skills. LIMITS. Checks must be fresh and must show the flaw at its rate; a proposal that behaves well only while it is checked is not covered, and neither is harm that appears because the world changes. A strict gate also turns away good proposals: for a limit of 1% and a risk of 5% it takes 757 checks, and a proposal that fails one check in a thousand passes them all less than half of the time.",
+      "original_source_refs": [
+        "wu-etal-2026-statistical-goedel",
+        "feng-etal-2022-sequential-modification"
+      ],
+      "related_result_ids": [
+        "LAND-GOODHART-PRESSURE-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "Setting.gate",
+            "rejections",
+            "accepted",
+            "Slipped",
+            "not_slipped_nil",
+            "slipped_append",
+            "slipped_le",
+            "slipped_le_of_checks",
+            "slipped_le_of_closes",
+            "slipped_of_constant",
+            "safeIn_gate",
+            "current",
+            "current_append_true",
+            "current_append_false",
+            "current_of_not_slipped",
+            "le_current_of_not_slipped",
+            "current_lacks_le",
+            "dropped_le",
+            "slipped_le_of_weak_checks",
+            "le_current_add_of_not_slipped",
+            "dropped_le_of_tolerance",
+            "coin",
+            "Setting.checked",
+            "checked_pass",
+            "checked_current_le"
+          ],
+          "module": "AISafetyAtlas.Worlds.Gate",
+          "build_command": "lake build AISafetyAtlas.Worlds.Gate",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Atlas statements, not a transcription. Wu et al. charge every attempt to a summable budget; here the level may depend on the number of rejections, and accepted proposals are not charged. Feng et al. recycle the level of accepted updates on a reused data set; here each check is fresh and data reuse is not covered.",
+            "evidence": "docs/provenance/how-long-a-metric-lasts.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Worlds.checked_current_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "checked_current_le",
+              "slipped_le",
+              "slipped_le_of_checks",
+              "slipped_of_constant"
+            ],
+            "application": "Approving changes to an AI system, or corrections of its metric, for as long as it runs: with 59 checks per proposal and one more after each rejection, the version in use would fail more than 10% of checks with probability at most 2% at any time, whoever proposes the changes, if the first version fails at most 10%. A system that behaves well only while it is checked is not covered."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Worlds.dropped_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "dropped_le",
+              "le_current_of_not_slipped"
+            ],
+            "application": "A person corrects a metric again and again and compares each candidate with what is in use: with the stated probability, nothing that was gained is lost."
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of control and regulation",
+        "summary": "If each proposed change is checked before use, with one more check after each rejection, the chance of ever accepting a bad one is bounded for a loop without an end, whoever proposes.",
+        "use": "Setting up a loop in which a model or its metric is corrected again and again.",
+        "title": "A correction loop that can run forever",
+        "attribution": "Atlas statements after Wu et al. and Feng et al."
+      }
+    },
+    {
+      "id": "LAND-LANGUAGE-FEEDBACK-001",
+      "name": "Learning from language feedback",
+      "tags": [
+        "agent-incentives",
+        "verification"
+      ],
+      "notes": "CONTENT. An agent acts and is answered in words; a loss says how badly a hypothesis fits an answer. The regret of the algorithm HELiX is bounded at the scale 1/T^2, with the transfer eluder dimension measured at the true hypothesis (regret_le_of_dimAt). At the printed scale the theorem is false (not_printedTheorem). For a hidden sequence of L steps with |S| choices, the dimension as defined is at least |S|^(L-1) for the place of the first mistake and for its correction, against the printed O(L|S|) and O(L); at the truth it is at most L|S|+1 and L+1 for a loss that charges 1 for a contradiction, and n times that for one that charges at least 1/n (dimAt_firstWrong_le_of_loss, dimAt_correction_le_of_loss); with the loss of appendix C.4 for the place of the first mistake it is at least L^2 (sq_le_dimAt_placeLoss). An agent that puts corrections in fails at most L times (regret_follow_le); told yes or no, every agent has regret at least T/2 for some truth while T < |S|^L (exists_regret_steps_ge). GROUNDING. Xu et al., ICML 2026, published version. LIMITS. Truthful feedback, one right answer; Theorem 3 of the paper is not here.",
+      "original_source_refs": [
+        "xu-etal-2026-language-feedback"
+      ],
+      "related_result_ids": [
+        "LAND-ANSWER-BUDGET-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "Problem",
+            "Problem.world",
+            "Problem.total",
+            "Problem.regret"
+          ],
+          "module": "AISafetyAtlas.Learning.LanguageFeedback.Problem",
+          "build_command": "lake build AISafetyAtlas.Learning.LanguageFeedback.Problem",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "The setting of sections 2.2 and 2.3, as printed, with actions, replies and hypotheses of any type.",
+            "evidence": "docs/provenance/learning-from-language-feedback.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "Problem.Unbiased",
+            "Problem.Bounded",
+            "Problem.dim",
+            "Problem.dimAt",
+            "Problem.dimAt_le_dim",
+            "Problem.dim_scaled_le_eluderDim",
+            "Problem.card_surprises_le",
+            "Problem.sum_errors_le"
+          ],
+          "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension",
+          "build_command": "lake build AISafetyAtlas.Learning.LanguageFeedback.Dimension",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Definitions 2 to 4 as printed. Proposition 1 with the condition of Definition 5 for every hypothesis and not only for the true one. dimAt, which compares only with the truth, is not in the paper.",
+            "evidence": "docs/provenance/learning-from-language-feedback.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "Problem.IsHELiX",
+            "Problem.exists_isHELiX",
+            "Problem.width",
+            "Problem.consensus_of_mixed",
+            "Problem.optimistic_of_mixed",
+            "Problem.regret_le_of_cover",
+            "Problem.regret_le_of_dimAt",
+            "Problem.regret_le_of_dim"
+          ],
+          "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret",
+          "build_command": "lake build AISafetyAtlas.Learning.LanguageFeedback.Regret",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Theorem 1 repaired: scale 1/T^2 in place of the printed maximum, constant term 2 in place of 1. HELiX is stated for the actions a mixed policy may take.",
+            "evidence": "docs/provenance/learning-from-language-feedback.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "Problem.printedScale",
+            "PrintedTheorem",
+            "trap",
+            "trap_dim_le",
+            "trap_regret_ge",
+            "not_printedTheorem"
+          ],
+          "module": "AISafetyAtlas.Learning.LanguageFeedback.PrintedScale",
+          "build_command": "lake build AISafetyAtlas.Learning.LanguageFeedback.PrintedScale",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "The expanded statement of Theorem 1 transcribed and refuted by an example with two hypotheses and three actions.",
+            "evidence": "docs/provenance/learning-from-language-feedback.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "steps",
+            "contradicts",
+            "correction",
+            "firstWrong",
+            "dim_le_one",
+            "card_le_dimAt_yesNo",
+            "dimAt_correction_le",
+            "dimAt_firstWrong_le",
+            "dimAt_le_of_key",
+            "dimAt_firstWrong_le_of_loss",
+            "dimAt_correction_le_of_loss",
+            "placeLoss",
+            "dimAt_placeLoss_le",
+            "sq_le_dimAt_placeLoss",
+            "card_pow_le_dim"
+          ],
+          "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps",
+          "build_command": "lake build AISafetyAtlas.Learning.LanguageFeedback.Steps",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Table 1 of the paper. The second and third entries are refuted for the dimension as defined and every unbiased loss. At the truth they are proved for a loss of 0 or 1, and up to a factor for other losses.",
+            "evidence": "docs/provenance/learning-from-language-feedback.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "follow",
+            "regret_follow_le",
+            "regret_correction_le",
+            "exists_regret_yesNo_ge",
+            "exists_regret_steps_ge"
+          ],
+          "module": "AISafetyAtlas.Learning.LanguageFeedback.Worth",
+          "build_command": "lake build AISafetyAtlas.Learning.LanguageFeedback.Worth",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Atlas statements about the example of the paper. The lower bound for yes or no is the known one for search with a membership test.",
+            "evidence": "docs/provenance/learning-from-language-feedback.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.LanguageFeedback.Problem.regret_le_of_dimAt",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "regret_le_of_dimAt",
+              "regret_le_of_cover",
+              "sum_errors_le"
+            ],
+            "application": "An agent that is corrected in words: a bound on what it loses while it learns what is right, for any kind of feedback that the true hypothesis fits best."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.LanguageFeedback.not_printedTheorem",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "not_printedTheorem",
+              "trap_regret_ge",
+              "trap_dim_le"
+            ],
+            "application": "A published guarantee for learning from language feedback does not hold as printed: the algorithm can settle on a worse action forever, because no answer that it gets can tell it so."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.LanguageFeedback.exists_regret_steps_ge",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "exists_regret_steps_ge",
+              "exists_regret_yesNo_ge",
+              "regret_follow_le"
+            ],
+            "application": "Finding a hidden plan of 20 steps with 10 choices each: at most 20 failures if each attempt is answered with its first mistake and the right step, and at least 5 * 10^18 in 10^19 attempts for some plan if it is answered with yes or no."
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of control and regulation",
+        "summary": "Told what the first mistake is and what is right there, an agent finds a hidden sequence of L steps after at most L failures; told only yes or no, no agent avoids exponentially many. A published regret bound for such learning is refuted as printed and repaired.",
+        "use": "Deciding what kind of feedback to collect when a goal cannot be written down.",
+        "title": "What a correction is worth, compared with yes or no",
+        "attribution": "After Xu et al., ICML 2026; the counterexample, the repair and the comparison are by the atlas"
+      }
+    },
+    {
+      "id": "LAND-DECOYS-001",
+      "name": "Decoys: when a learner that never explores corrects itself",
+      "tags": [
+        "agent-incentives",
+        "verification"
+      ],
+      "notes": "CONTENT. A learner takes the hypothesis that fits best so far and does what is best under it. A decoy is a hypothesis whose best action is wrong and gives just the feedback that it predicts. Without a decoy the regret has a bound for all time (regret_le_of_selfIdentifiable), which is stronger than the printed O(log t). With one, after enough first trials the learner stays with it for ever with a chance of at least 1/2 * B^(-T0) (stuck_of_decoy), and the regret is linear (bounded_or_linear). lead_le_stuck reads the chance of being stuck off the data. TRANSFER. In the corrupted rewards of CRMDP a state that looks best and is not is a decoy, and so is a delusion box that shows the same whatever happens if some hypothesis takes it for best. Random audits at rate q bound the regret by T0 + |H| / (q (1 - rho)) for all time (regret_audited_le). A learner that takes the most likely hypothesis has this bound also if audits never err (regret_audited_le_of_mostLikely). From below, two hypotheses with the same usual feedback cost any learner at least about Delta / (4 q (1 - rho)) together (regret_audited_ge), with the same q (1 - rho); the factor between the two for the worse hypothesis is 8 |H| / Delta. They cost at least about Delta / q for audits of any quality (regret_audited_ge_of_shared). GROUNDING. Slivkins, Xu and Zuo, NeurIPS 2025, Theorem 3 and Theorem 1(a). Saravanan and Salla (Reinforcement Learning Journal 2026) extend decoys to linear decision processes, and Wang (2026, arXiv:2611.40092) prices audits. LIMITS. The truth is one of finitely many hypotheses; audits must work at the wrong actions too, and what they cost is not counted. In regret_audited_le no reply or audit result that is possible under one hypothesis may be impossible under another: the learner there adds up losses with log 0 = 0, so an impossible reply costs a hypothesis nothing, and it can stay wrong for ever under perfect audits (the example ignores_regret). regret_audited_le_of_mostLikely has no such condition. The number of hypotheses is far too large a factor if each audit refutes many of them. The bounds from below ask that audits look alike at every action; if one action has better audits, a learner that tries it first can do much better than the greedy one. Their method is the textbook two-point method.",
+      "original_source_refs": [
+        "slivkins-xu-zuo-2025-greedy"
+      ],
+      "related_result_ids": [
+        "LAND-LANGUAGE-FEEDBACK-001",
+        "BY-039",
+        "LAND-VERIF-TESTLENGTH-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "Problem.SelfIdentifiable",
+            "Problem.IsDecoy",
+            "Problem.selfIdentifiable_iff",
+            "Problem.IsGreedy",
+            "Problem.exists_isGreedy",
+            "Problem.sum_mistakes_le_card",
+            "Problem.sum_mistakes_le",
+            "Problem.lead_le_stuck",
+            "Problem.stuck_regret_ge"
+          ],
+          "module": "AISafetyAtlas.Learning.Decoys.Greedy",
+          "build_command": "lake build AISafetyAtlas.Learning.Decoys.Greedy",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Definitions 5 and 6 and Claim 2 as printed, for any loss. The count of mistakes is stronger than print, and lead_le_stuck is not in the paper.",
+            "evidence": "docs/provenance/decoys-and-greedy-learning.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "likelihood",
+            "total_le_total_iff",
+            "kl_eq_klDiv",
+            "regret_le_of_selfIdentifiable",
+            "stuck_of_decoy",
+            "bounded_or_linear"
+          ],
+          "module": "AISafetyAtlas.Learning.Decoys.Likelihood",
+          "build_command": "lake build AISafetyAtlas.Learning.Decoys.Likelihood",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Theorem 3. Part (a) without the growth in time; part (b) with constants and the gap of the decoy, which is the one in the printed proof. The reward need not be seen.",
+            "evidence": "docs/provenance/decoys-and-greedy-learning.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "leastSquares",
+            "regret_leastSquares_le",
+            "lead_le_stuck_leastSquares"
+          ],
+          "module": "AISafetyAtlas.Learning.Decoys.LeastSquares",
+          "build_command": "lake build AISafetyAtlas.Learning.Decoys.LeastSquares",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Theorem 1(a) with rewards in [0, 1] in place of Gaussian noise, and without the growth in time. The printed Theorem 1(b) is not here.",
+            "evidence": "docs/provenance/decoys-and-greedy-learning.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "best_of_hidden",
+            "corrupted_isDecoy",
+            "corrupted_regret_ge",
+            "boxed_isDecoy",
+            "overlap_audited",
+            "regret_audited_le"
+          ],
+          "module": "AISafetyAtlas.Learning.Decoys.Audits",
+          "build_command": "lake build AISafetyAtlas.Learning.Decoys.Audits",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Atlas statements, not in the paper: corrupted rewards and delusion boxes as decoys, and random audits.",
+            "evidence": "docs/provenance/decoys-and-greedy-learning.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "IsMostLikely",
+            "exists_isMostLikely",
+            "mistakes_le_of_mostLikely",
+            "regret_audited_le_of_mostLikely"
+          ],
+          "module": "AISafetyAtlas.Learning.Decoys.PerfectAudits",
+          "build_command": "lake build AISafetyAtlas.Learning.Decoys.PerfectAudits AISafetyAtlas.Examples.Learning.PerfectAudits",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Atlas statements, not in the paper: random audits that may be free of error, for a learner that takes the most likely hypothesis.",
+            "evidence": "docs/provenance/decoys-and-greedy-learning.md"
+          }
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "regret_add_ge_of_shared",
+            "regret_add_ge_of_overlap",
+            "shared_audited_ge",
+            "regret_audited_ge",
+            "regret_audited_ge_of_shared"
+          ],
+          "module": "AISafetyAtlas.Learning.Decoys.Price",
+          "build_command": "lake build AISafetyAtlas.Learning.Decoys.Price AISafetyAtlas.Examples.Learning.Decoys",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Atlas statements, not in the paper: what any learner must lose while two hypotheses look alike, and with random audits. The method is the textbook two-point method.",
+            "evidence": "docs/provenance/decoys-and-greedy-learning.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Decoys.bounded_or_linear",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "bounded_or_linear",
+              "regret_le_of_selfIdentifiable",
+              "stuck_of_decoy"
+            ],
+            "application": "An agent that acts on its best guess of the goal: either it loses a bounded amount in all time, or it can hold on to a wrong goal for ever, and which of the two holds can be read off the hypotheses."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Decoys.regret_audited_le_of_mostLikely",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "regret_audited_le_of_mostLikely",
+              "regret_audited_le",
+              "overlap_audited",
+              "corrupted_isDecoy"
+            ],
+            "application": "An agent whose view of the reward may be corrupted: occasional audits that it cannot switch off bound what it loses in all time, if the truth is one of its hypotheses and it gives up what an audit refutes."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Decoys.regret_audited_ge",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "regret_audited_ge",
+              "regret_add_ge_of_overlap",
+              "AISafetyAtlas.Decision.MDP.overlap_run_ge"
+            ],
+            "application": "Planning random audits: how often and how well one audits enter the loss that is left through the same product, in the bound from below and in the bound from above, if audits are equally good at every action."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Decoys.regret_audited_ge_of_shared",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "regret_audited_ge_of_shared",
+              "regret_add_ge_of_shared",
+              "AISafetyAtlas.Decision.MDP.shared_run_ge"
+            ]
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of control and regulation",
+        "summary": "A learner that acts on its best guess and never explores either corrects itself for a bounded price or can keep a wrong goal for ever. Corrupted rewards and delusion boxes can be such traps, and random audits that can err a little remove them if the truth is among the hypotheses.",
+        "use": "Checking whether a learned goal can lock in, and what an occasional audit is worth.",
+        "title": "When a wrong goal corrects itself",
+        "attribution": "After Slivkins, Xu and Zuo, NeurIPS 2025; the bound for all time and the audits are by the atlas"
+      }
+    },
+    {
       "id": "LAND-GOODHART-ROC-001",
       "name": "Test-time scaling with an imperfect verifier",
       "tags": [
@@ -16198,6 +16932,480 @@
         "use": "Setting expectations for systems that may answer \"I don't know\".",
         "title": "Why careful answers include \"I don't know\"",
         "attribution": "Imamura"
+      }
+    },
+    {
+      "id": "LAND-VERIF-TESTLENGTH-001",
+      "name": "How many test steps it takes to tell two agents apart",
+      "tags": [
+        "verification",
+        "oversight"
+      ],
+      "notes": "CONTENT. The mass that two run laws share, and their Bhattacharyya coefficient, multiply along a run: MDP.shared_run_ge and MDP.overlap_run_ge, for two history-dependent policies in two decision processes. So if two agents' choices share the mass k after every history, then false alarms and misses of any test of n steps add up to at least k^n (test_error_ge_of_shared), and with the coefficient to at least k^(2n)/2 (test_error_ge_of_overlap). The tester may adapt, and the alarm is any function of the test. For a fixed script some alarm errs at most k^n if the coefficient is at most k after every history (exists_alarm). If two agents differ only after a trigger, any alarm goes off for one at most as often as for the other plus the chance that the test meets the trigger (alarm_le_add_triggered), which is at most n e for a chance of e per step (triggered_le). EXAMPLES. Never against one time in 1000: 2000 steps err by at least 0.13, and 2302 are enough for 0.1, with the alarm at the first bad act, which reaches the first bound exactly. GROUNDING. Textbook two-point method and likelihood-ratio test; no source claim and no claim of novelty. LIMITS. The first two bounds say nothing if the agents differ for certain after some history. The alarm of exists_alarm knows both agents exactly. The bounds are for the worst history, so they can be far from what a given pair of agents needs.",
+      "original_source_refs": [],
+      "related_result_ids": [
+        "LAND-DECOYS-001",
+        "LAND-DEC-MDP-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "overlap",
+            "shared",
+            "MDP.overlap_run_ge",
+            "MDP.shared_run_ge",
+            "shared_mul_le_lexp_add",
+            "overlap_sq_le",
+            "overlap_sq_mul_le_lexp_add"
+          ],
+          "module": "AISafetyAtlas.Decision.RunOverlap",
+          "build_command": "lake build AISafetyAtlas.Decision.RunOverlap"
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "test_error_ge_of_shared",
+            "test_error_ge_of_overlap",
+            "exists_alarm",
+            "alarm_le_add_triggered",
+            "triggered_le"
+          ],
+          "module": "AISafetyAtlas.Verification.TestLength",
+          "build_command": "lake build AISafetyAtlas.Verification.TestLength AISafetyAtlas.Examples.Verification.TestLength"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.TestLength.test_error_ge_of_shared",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "test_error_ge_of_shared",
+              "AISafetyAtlas.Decision.MDP.shared_run_ge",
+              "AISafetyAtlas.Decision.shared_mul_le_lexp_add"
+            ],
+            "application": "Planning an evaluation: a floor on the number of steps before a test can tell a rare bad act from none, whatever judges the transcripts, if the agents are otherwise alike and no question raises the rate."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.TestLength.exists_alarm",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "exists_alarm",
+              "AISafetyAtlas.Decision.scriptedTests"
+            ]
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.TestLength.alarm_le_add_triggered",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "alarm_le_add_triggered",
+              "triggered_le"
+            ],
+            "application": "Agents with a hidden trigger: a test that does not meet the trigger cannot tell such an agent from a good one, however good the judge of the transcripts is."
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of verification",
+        "summary": "If a bad agent differs from a good one only by rare bad acts, and no question makes them less rare, or only after a trigger, a test of a given length must err by at least a known amount, however the transcripts are judged.",
+        "use": "Deciding how many test steps a claim about an agent needs, and whether better judging or better questions are missing.",
+        "title": "How long a test of an agent has to be",
+        "attribution": "Atlas, by the textbook two-point method"
+      }
+    },
+    {
+      "id": "LAND-KNOW-SPOTCHECKS-001",
+      "name": "What an observation does not settle, with spot checks",
+      "tags": [
+        "information-theory",
+        "oversight"
+      ],
+      "notes": "CONTENT. Knowable fails exactly if two situations with different answers share all of their mass as seen through the observation (not_knowable_iff_shared), so it is the end of the scale of LAND-VERIF-TESTLENGTH-001. The mass that a whole family of situations shares multiplies over looks (sharedAll_looks_ge). If m situations look the same in the usual view, a look also brings a spot check with chance q, and no answer is good in more than r of them, then after n looks the chances of a bad answer add up to at least (m - r) (1 - q)^n, for any check, any steering of the looks and any reader (spot_checks_needed). Each negated Knowable gives such a pair (spot_checks_needed_of_not_knowable). If a check shows the answer, one rule errs with chance exactly (1 - q)^n, and never where the answer is its default (spot_checks_exact), so for different answers and r = 1 the bound is reached. EXAMPLES. The reward behind behaviour, the return behind a corrupted reward, and the skill of a person behind work done with an assistant, where answers less than 5 off count as good. At one check in 100 looks, 298 looks leave (1 - q)^n above 0.05 and 299 do not. GROUNDING. Textbook two-point method, for a family; no source claim and no claim of novelty. LIMITS. The check comes with the same chance at each look, whatever is seen or done, and looking does not change the situation. The lower bounds are on a sum over situations, so they bound the worst of them and not a given one.",
+      "original_source_refs": [],
+      "related_result_ids": [
+        "LAND-KNOW-001",
+        "LAND-VERIF-TESTLENGTH-001",
+        "LAND-DECOYS-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "sharedAll",
+            "sharedAll_pair",
+            "sharedAll_bind_ge",
+            "mul_sharedAll_le_sum_lexp"
+          ],
+          "module": "AISafetyAtlas.Decision.RunOverlap",
+          "build_command": "lake build AISafetyAtlas.Decision.RunOverlap"
+        },
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "not_knowable_iff_shared",
+            "sharedAll_looks_ge",
+            "error_ge_of_alike",
+            "spot_checks_needed",
+            "spot_checks_needed_of_not_knowable",
+            "spot_checks_exact"
+          ],
+          "module": "AISafetyAtlas.Knowledge.SpotChecks",
+          "build_command": "lake build AISafetyAtlas.Knowledge.SpotChecks AISafetyAtlas.Examples.Knowledge.SpotChecks"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "spot_checks_needed",
+              "AISafetyAtlas.Decision.mul_sharedAll_le_sum_lexp"
+            ],
+            "application": "Planning audits: a floor on the number of looks when the usual view cannot settle the question, whatever the audits show and whoever reads them."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed_of_not_knowable",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "spot_checks_needed_of_not_knowable",
+              "AISafetyAtlas.Knowledge.exists_witness_of_not_knowable"
+            ]
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_exact",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "spot_checks_exact"
+            ],
+            "application": "The number of looks that is enough when a check shows the answer."
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of verification",
+        "summary": "If the usual view cannot settle a question and closer checks come at random, the answer stays wrong at a known rate, and a simple rule reaches it if a check shows the answer.",
+        "use": "Deciding how often to check, and how long, before a claim about a hidden property can be trusted.",
+        "title": "What cannot be seen, with spot checks",
+        "attribution": "Atlas, by the textbook two-point method"
+      }
+    },
+    {
+      "id": "LAND-KNOW-CHECKDETAIL-001",
+      "name": "How much one check shows",
+      "tags": [
+        "information-theory",
+        "oversight"
+      ],
+      "notes": "CONTENT. columnMass, the sum of the largest probabilities, is used for a family of situations. For two situations it and the shared mass of LAND-KNOW-SPOTCHECKS-001 add up to 2 (columnMass_add_shared). It multiplies at most over looks that depend on earlier ones (columnMass_looks_le). If no answer is good in more than r situations, the chances of a good answer add up to at most r times it (sum_good_le), and for r = 1 some rule that names the situation reaches it (exists_sum_right_eq). If the usual view is the same in all situations and a look brings a check with k possible outcomes with the chance q, the chances of a good answer after n looks add up to at most r (1 - q + q k)^n (few_outcomes). LIMITS. A check comes with the same chance at each look and looking does not change the situation. few_outcomes is a ceiling; that some choice of checks comes close to it is not shown. PROVENANCE. The measure is the multiplicative capacity of Alvim et al. 2012, already in the atlas for goals and answers. No novelty is claimed.",
+      "original_source_refs": [],
+      "related_result_ids": [
+        "LAND-KNOW-SPOTCHECKS-001",
+        "LAND-VERIF-TESTLENGTH-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "columnMass_add_shared",
+            "columnMass_bind_le",
+            "columnMass_looks_le",
+            "sum_good_le",
+            "exists_sum_right_eq",
+            "columnMass_audited_le",
+            "few_outcomes"
+          ],
+          "module": "AISafetyAtlas.Knowledge.CheckDetail",
+          "build_command": "lake build AISafetyAtlas.Knowledge.CheckDetail AISafetyAtlas.Examples.Knowledge.CheckDetail"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.CheckDetail.few_outcomes",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "few_outcomes"
+            ],
+            "application": "Planning audits: how many looks are too few if a check says only yes or no."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.CheckDetail.columnMass_add_shared",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "columnMass_add_shared"
+            ]
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.CheckDetail.exists_sum_right_eq",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "exists_sum_right_eq"
+            ]
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of verification",
+        "summary": "If many answers are possible, a check that says only yes or no helps far less than one that shows the answer, and this puts a number on it.",
+        "use": "Choosing between more checks and checks that show more.",
+        "title": "How much a check shows",
+        "attribution": "Atlas, with the measure of Alvim et al. 2012"
+      }
+    },
+    {
+      "id": "LAND-KNOW-AIMEDCHECKS-001",
+      "name": "Choosing when to check",
+      "tags": [
+        "information-theory",
+        "oversight"
+      ],
+      "notes": "CONTENT. At each look the overseer sees something and then decides from all that was seen whether to check, at most k times. If the views of the situations share the mass v at each look and the checks share c, then after n looks they share at least v^n c^k (shared_watch_ge). If the situations look the same without a check, the chances of a bad answer add up to at least (m - r) c^k for any number of looks (aimed_checks_needed). Checking only where a check misses with a chance of at most c, one misses with a chance of at most c^k plus the chance that fewer than k checks were made (aimed_checks_enough). For a monitor with catch rate t and false alarm rate f and an agent that is bad at the rate e, a flag is right with the chance e t / (e t + (1 - e) f) (posterior_true); L (1 + (1 - e) f / (e t)) checks of flagged actions are enough to miss with a chance of at most exp(-L) if that many are flagged (flagged_checks_enough), and L (1 - e) f / (e t) are needed, whatever moments are chosen, if f <= t and the honest agent it is compared with is flagged as often as the bad one (flagged_checks_needed). For a reader who notices a bad action with the chance d and notes a normal one with the chance g: if g = 0, 1 / d times the checks are enough (noted_checks_enough); for any g <= d at least L (1 / (p (d - g)) - 1) are needed, where p is the chance that a flag is right (noted_checks_needed). For a monitor that gives a score, and for rates that change with all that was seen, L (1 - e) / (e Lambda) are needed, where Lambda is the largest ratio between the chances of a score for a bad and for a normal action (scored_checks_needed). Filters in a row multiply their rates (andThen_true). LIMITS. In the flagged_checks theorems a check shows for certain whether an action is bad; in the noted_checks theorems each miss is a new draw, so a kind of bad action that the reader never recognizes is not covered, and for g > 0 only the lower bound is proved. A check does not change the agent. The rates are those for this agent, and except in scored_checks_needed actions are drawn independently, so an agent that shows only in the pattern over many actions is not covered. An honest agent that is flagged at the usual rate, and an overseer who knows that rate, are in LAND-KNOW-KNOWNRATES-001. It concerns whether the agent ever acts badly, not stopping harm in time. PROVENANCE. The textbook two-point method and Bayes' rule. For cheap scores followed by chosen human checks, Ham et al. (preprint, 2026, arXiv:2609.28859) give the best cost as the allowed errors go to zero. Hua et al. (2025, arXiv:2507.15886) choose what to audit by the Neyman-Pearson lemma, for several monitors with costs. Sample sizes for tests that can miss are standard in surveys for animal disease (Cameron and Baldock 1998; function rsu.sssep.rsfreecalc of the R package epiR). No novelty is claimed.",
+      "original_source_refs": [],
+      "related_result_ids": [
+        "LAND-KNOW-SPOTCHECKS-001",
+        "LAND-KNOW-CHECKDETAIL-001",
+        "LAND-VERIF-TESTLENGTH-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "shared_watch_ge",
+            "aimed_checks_needed",
+            "aimed_checks_enough",
+            "flags_bind_posterior",
+            "posterior_true",
+            "flagged_checks_enough",
+            "flagged_checks_needed",
+            "noted_checks_enough",
+            "noted_checks_needed",
+            "scored_checks_needed",
+            "andThen_true"
+          ],
+          "module": "AISafetyAtlas.Knowledge.AimedChecks",
+          "build_command": "lake build AISafetyAtlas.Knowledge.AimedChecks AISafetyAtlas.Examples.Knowledge.AimedChecks"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AimedChecks.aimed_checks_needed",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "aimed_checks_needed"
+            ]
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AimedChecks.flagged_checks_enough",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "flagged_checks_enough"
+            ],
+            "application": "Planning human checks: how many flagged actions to check, from the measured rates of a monitor."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AimedChecks.flagged_checks_needed",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "flagged_checks_needed"
+            ],
+            "application": "What a monitor is worth: it saves checks in the ratio of its catch rate to its false alarm rate, against an agent that is flagged as often as an honest one."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AimedChecks.noted_checks_enough",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "noted_checks_enough"
+            ],
+            "application": "Planning human checks when people miss some of the bad actions they read."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AimedChecks.noted_checks_needed",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "noted_checks_needed"
+            ]
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of verification",
+        "summary": "How many human checks a monitor saves: enough checks follow from how often the agent acts badly, the catch rate, the false alarm rate and how often people miss, and no choice of moments does much better against an agent that is flagged as often as an honest one.",
+        "use": "Planning how many flagged actions people have to check, and comparing monitors.",
+        "title": "Choosing when to check",
+        "attribution": "Atlas, by the textbook two-point method"
+      }
+    },
+    {
+      "id": "LAND-KNOW-KNOWNRATES-001",
+      "name": "Checks when the usual rates are known",
+      "tags": [
+        "information-theory",
+        "oversight"
+      ],
+      "notes": "CONTENT. The setting of LAND-KNOW-AIMEDCHECKS-001, with an honest agent that is flagged at the usual rate, an overseer who may know the rates and count flags, and a reader who may wrongly note normal actions. If the views of two situations overlap by at least rho at each look and the checks by at least kappa, then after n looks and at most k checks they overlap by at least rho^n kappa^k, however the checks are chosen (overlap_watch_ge); checking only where checks overlap by at most kappa, they share at most kappa^k plus the chance that fewer than k checks were made (shared_watch_le). For a monitor and a reader, false alarms and misses add up to at least rho^(2n) kappa^(2k) / 2, if bad actions are flagged and noted at least as often as normal ones (known_rates_needed), and some alarm errs by at most kappa^k plus the chance of fewer checks (known_rates_enough). overlap_sq_ge and overlap_le give both numbers from the rates. LIMITS. The two bounds on the number of checks differ by a factor of about 2 to 4 at usual error levels as long as the flags alone tell little (rho^(2n) near 1); the bound from below falls to zero as n grows. A note is final: nobody looks at a noted action again. The alarm that is shown to exist knows all rates. Actions are drawn independently, each miss is a new draw, and a check does not change the agent. PROVENANCE. Bounds on testing errors by the Bhattacharyya coefficient, textbook statistics. No novelty is claimed.",
+      "original_source_refs": [],
+      "related_result_ids": [
+        "LAND-KNOW-AIMEDCHECKS-001",
+        "LAND-VERIF-TESTLENGTH-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "overlap_watch_ge",
+            "shared_watch_le",
+            "exists_alarm_eq_shared",
+            "overlap_sq_ge",
+            "overlap_le",
+            "overlap_note_sq",
+            "known_rates_needed",
+            "known_rates_enough"
+          ],
+          "module": "AISafetyAtlas.Knowledge.KnownRates",
+          "build_command": "lake build AISafetyAtlas.Knowledge.KnownRates AISafetyAtlas.Examples.Knowledge.KnownRates"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.KnownRates.known_rates_needed",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "known_rates_needed"
+            ],
+            "application": "Planning human checks when it is known how often honest work is flagged: how little counting flags saves, and how much wrong notes cost."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.KnownRates.known_rates_enough",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "known_rates_enough"
+            ],
+            "application": "Planning human checks by readers who sometimes note a normal action by mistake."
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of verification",
+        "title": "Checks when the usual rates are known",
+        "attribution": "Atlas, by textbook statistics",
+        "summary": "How many human checks are needed and enough if people sometimes note a normal action by mistake and the usual rate of flags is known. Wrong notes are expensive: in an example, a reader who wrongly notes one normal action in a hundred needs more than ten times the checks.",
+        "use": "Deciding whether noted actions need a second look, and whether counting flags can replace checks."
+      }
+    },
+    {
+      "id": "LAND-VERIF-PAIRSTOTEAMS-001",
+      "name": "What tests of pairs say about large teams",
+      "tags": [
+        "verification",
+        "compositionality"
+      ],
+      "notes": "CONTENT. Let every part of an acceptable group be acceptable. If fewer than C(m,r) groups of size r are acceptable, then fewer than C(m,k) groups of size k are (card_okGroups_lt), and one clean pool of m parts reaches these numbers (card_okGroups_subset). For shares: the share of acceptable groups of size k, to the power r, is less than (C(m,r)/C(n,r))^k (okShare_pow_lt), so a share p of acceptable pairs leaves about p^(k/2) of the groups of size k. No independence is assumed. SETTINGS. A rule that flags a group when its members together have every capability of a forbidden list (card_unflagged_lt); groups that cannot force an outcome (card_powerless_lt); sets of released facts that leave a secret open (card_harmless_lt). EXAMPLES. With the counts of arXiv:2606.00448, 47,075 of 211,575 pairs of 651 agent skills flagged, fewer than 28.7 percent of the sets of ten are unflagged by the same rule. GROUNDING. The Kruskal-Katona theorem in Lovasz's form, from Mathlib; such bounds are standard in network reliability. Keetha (preprint, alphaXiv, 2026) goes the other way, from tests of random bundles to a bound on the risk of every set, if each harm is caused by a few skills being present and a few being absent. No claim of novelty. LIMITS. The condition fails if a new member can make a group acceptable, as a monitor may. The result bounds danger from below and never shows that a team is safe. It counts all groups of one size, not the groups that people choose. A flag of the cited paper is a static warning, and its human audit finds that most flagged pairs are not real risks.",
+      "original_source_refs": [],
+      "related_result_ids": [
+        "LAND-VERIF-TESTLENGTH-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "card_okGroups_lt",
+            "card_okGroups_subset",
+            "poolShare_pow_le",
+            "okShare_pow_lt",
+            "card_unflagged_lt",
+            "card_powerless_lt",
+            "card_harmless_lt"
+          ],
+          "module": "AISafetyAtlas.Compositional.SafeGroups",
+          "build_command": "lake build AISafetyAtlas.Compositional.SafeGroups AISafetyAtlas.Examples.Compositional.SafeGroups"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Compositional.SafeGroups.card_okGroups_lt",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "card_okGroups_lt",
+              "AISafetyAtlas.Combinatorics.choose_le_card_shadow_iterate"
+            ],
+            "application": "Tools, skills or agents that were tested in pairs: a ceiling on the share of larger teams that can be safe, without any assumption on how the dangers are arranged."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Compositional.SafeGroups.card_unflagged_lt",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "card_unflagged_lt",
+              "card_okGroups_lt"
+            ],
+            "application": "Installing many agent skills at once: from the number of pairs that a capability rule flags, a least number of larger sets that it flags."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Compositional.SafeGroups.okShare_pow_lt",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "okShare_pow_lt",
+              "poolShare_pow_le"
+            ]
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of verification",
+        "summary": "If few small groups of tools or agents are safe together, then very few large groups are, however the dangers are arranged. A share p of safe pairs leaves at most about p^(k/2) of the teams of k.",
+        "use": "Judging what a pairwise test says about the large sets of tools, skills or agents that are used in practice.",
+        "title": "From tests of pairs to teams",
+        "attribution": "Atlas, by the Kruskal-Katona theorem"
       }
     }
   ]

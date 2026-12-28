@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`168` authored declarations in `AISafetyAtlas.Knowledge.*` (118 theorems). Compiler-generated companions and projections are dropped.
+`214` authored declarations in `AISafetyAtlas.Knowledge.*` (153 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -18,24 +18,30 @@ Named in the statements of eight or more others. A change to one of these is a c
 
 | Declaration | Named by |
 |---|---|
-| `Knowable` | 115 |
+| `Knowable` | 118 |
 | `Embedded.Restriction` | 29 |
 | `Embedded.InferenceMap` | 28 |
 | `UniformlyActionable` | 22 |
+| `AimedChecks.made` | 22 |
+| `AimedChecks.watch` | 21 |
 | `Embedded.MeasuresAllStates` | 20 |
 | `Determines` | 20 |
 | `Embedded.ProperInclusion` | 18 |
 | `Embedded.Meshing` | 18 |
 | `Access.AccessSetting` | 17 |
+| `AimedChecks.flags` | 15 |
 | `Access.scoreAccess` | 15 |
+| `AimedChecks.posterior` | 14 |
 | `Embedded.InferenceMap.infer` | 13 |
 | `Embedded.Composition.ProductState` | 13 |
 | `Access.blackBox` | 13 |
 | `ambiguity` | 12 |
+| `SpotChecks.looks` | 12 |
 | `Embedded.ReadingSet.singleton` | 10 |
 | `Devices.BlockwiseCollision` | 10 |
 | `Access.whiteBox` | 10 |
 | `Embedded.ReadingSet` | 9 |
+| `AimedChecks.note` | 9 |
 | `Temporal.KnowableFrom` | 8 |
 | `IncidentCount.Reporting.report` | 8 |
 | `IncidentCount.Reporting.count` | 8 |
@@ -75,6 +81,29 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Access.whiteBox_knowable` | theorem | `Access.AccessSetting`, `Access.whiteBox`, `Knowable` |
 | `Access.whiteBox_knowable_of_scoreAccess` | theorem | `Access.AccessSetting`, `Access.scoreAccess`, `Access.whiteBox`, `Knowable` |
 | `ActionConflict` | definition | — |
+| `AimedChecks.aimed_checks_enough` | theorem | `AimedChecks.clean`, `AimedChecks.made`, `AimedChecks.watch` |
+| `AimedChecks.aimed_checks_needed` | theorem | `AimedChecks.made`, `AimedChecks.watch` |
+| `AimedChecks.andThen` | definition | — |
+| `AimedChecks.andThen_true` | theorem | `AimedChecks.andThen` |
+| `AimedChecks.clean` | definition | — |
+| `AimedChecks.flagged_checks_enough` | theorem | `AimedChecks.clean`, `AimedChecks.flags`, `AimedChecks.made`, `AimedChecks.posterior`, `AimedChecks.watch` |
+| `AimedChecks.flagged_checks_needed` | theorem | `AimedChecks.flags`, `AimedChecks.made`, `AimedChecks.shown`, `AimedChecks.watch` |
+| `AimedChecks.flags` | definition | — |
+| `AimedChecks.flags_bind_posterior` | theorem | `AimedChecks.flags`, `AimedChecks.posterior` |
+| `AimedChecks.made` | definition | — |
+| `AimedChecks.note` | definition | `AimedChecks.posterior` |
+| `AimedChecks.note_pure` | theorem | `AimedChecks.note`, `AimedChecks.posterior` |
+| `AimedChecks.note_true` | theorem | `AimedChecks.note`, `AimedChecks.posterior` |
+| `AimedChecks.noted` | definition | `AimedChecks.note` |
+| `AimedChecks.noted_checks_enough` | theorem | `AimedChecks.clean`, `AimedChecks.flags`, `AimedChecks.made`, `AimedChecks.note`, `AimedChecks.watch` |
+| `AimedChecks.noted_checks_needed` | theorem | `AimedChecks.flags`, `AimedChecks.made`, `AimedChecks.noted`, `AimedChecks.watch` |
+| `AimedChecks.posterior` | definition | — |
+| `AimedChecks.posterior_true` | theorem | `AimedChecks.posterior` |
+| `AimedChecks.posterior_unflagged_le` | theorem | `AimedChecks.posterior` |
+| `AimedChecks.scored_checks_needed` | theorem | `AimedChecks.flags`, `AimedChecks.made`, `AimedChecks.posterior`, `AimedChecks.watch` |
+| `AimedChecks.shared_watch_ge` | theorem | `AimedChecks.made`, `AimedChecks.watch` |
+| `AimedChecks.shown` | definition | `AimedChecks.posterior` |
+| `AimedChecks.watch` | definition | — |
 | `Audit.AuditSetup` | definition | — |
 | `Audit.audit_certifies_audited_not_deployed` | theorem | `Audit.AuditSetup`, `Audit.AuditSetup.report`, `Audit.AuditSetup.version`, `Temporal.KnowableFrom` |
 | `Audit.later_audit_does_not_close_the_gap` | theorem | `Audit.AuditSetup`, `Audit.AuditSetup.report`, `Audit.AuditSetup.version`, `Temporal.CollisionAt`, `Temporal.EvidenceMonotone`, `Temporal.KnowableAt`, `Temporal.KnowableFrom` |
@@ -91,6 +120,13 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Check.knowable_congr_property` | theorem | `Knowable` |
 | `Check.knowable_of_findCollision_eq_none` | theorem | `Check.findCollision`, `Knowable` |
 | `Check.not_knowable_of_findCollision_eq_some` | theorem | `Check.findCollision`, `Knowable` |
+| `CheckDetail.columnMass_add_shared` | theorem | — |
+| `CheckDetail.columnMass_audited_le` | theorem | — |
+| `CheckDetail.columnMass_bind_le` | theorem | — |
+| `CheckDetail.columnMass_looks_le` | theorem | `SpotChecks.looks` |
+| `CheckDetail.exists_sum_right_eq` | theorem | — |
+| `CheckDetail.few_outcomes` | theorem | `SpotChecks.looks` |
+| `CheckDetail.sum_good_le` | theorem | — |
 | `Determines` | definition | — |
 | `Determines.refl` | theorem | `Determines` |
 | `Determines.trans` | theorem | `Determines` |
@@ -166,6 +202,15 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `IndistinguishabilityWitness` | definition | — |
 | `Knowable` | definition | — |
 | `Knowable.mono` | theorem | `Determines`, `Knowable` |
+| `KnownRates.exists_alarm_eq_shared` | theorem | — |
+| `KnownRates.known_rates_enough` | theorem | `AimedChecks.made`, `AimedChecks.note`, `AimedChecks.noted`, `AimedChecks.watch`, `KnownRates.seen` |
+| `KnownRates.known_rates_needed` | theorem | `AimedChecks.flags`, `AimedChecks.made`, `AimedChecks.note`, `AimedChecks.noted`, `AimedChecks.watch`, `KnownRates.seen` |
+| `KnownRates.overlap_le` | theorem | — |
+| `KnownRates.overlap_note_sq` | theorem | `AimedChecks.note` |
+| `KnownRates.overlap_sq_ge` | theorem | — |
+| `KnownRates.overlap_watch_ge` | theorem | `AimedChecks.made`, `AimedChecks.watch` |
+| `KnownRates.seen` | definition | `AimedChecks.flags` |
+| `KnownRates.shared_watch_le` | theorem | `AimedChecks.made`, `AimedChecks.watch` |
 | `PairwiseAgreeable` | definition | — |
 | `PairwiseAgreeable.of_uniformlyActionable` | theorem | `PairwiseAgreeable`, `UniformlyActionable` |
 | `SelfReference.SelfComplete` | definition | `Knowable`, `SelfReference.SelfState`, `SelfReference.selfRead` |
@@ -174,6 +219,13 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `SelfReference.not_selfComplete_of_two_rest` | theorem | `SelfReference.SelfComplete` |
 | `SelfReference.selfComplete_iff_subsingleton_rest` | theorem | `SelfReference.SelfComplete` |
 | `SelfReference.selfRead` | definition | `SelfReference.SelfState` |
+| `SpotChecks.error_ge_of_alike` | theorem | `SpotChecks.looks` |
+| `SpotChecks.looks` | definition | — |
+| `SpotChecks.not_knowable_iff_shared` | theorem | `Knowable` |
+| `SpotChecks.sharedAll_looks_ge` | theorem | `SpotChecks.looks` |
+| `SpotChecks.spot_checks_exact` | theorem | `SpotChecks.looks` |
+| `SpotChecks.spot_checks_needed` | theorem | `SpotChecks.looks` |
+| `SpotChecks.spot_checks_needed_of_not_knowable` | theorem | `Knowable`, `SpotChecks.looks` |
 | `Temporal.CollisionAt` | definition | — |
 | `Temporal.DelayedKnowable` | definition | `Temporal.KnowableAt`, `Temporal.KnowableFrom` |
 | `Temporal.EvidenceMonotone` | definition | `Determines` |

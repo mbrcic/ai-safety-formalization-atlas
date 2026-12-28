@@ -185,7 +185,7 @@ That move is what makes this blind spot stop mattering rather than merely being
 recorded: **no row now names an atlas module it does not host**, so the check
 reading only the module fields can no longer miss one this way.
 
-**No printed source to grade** — 35 modules that state atlas definitions,
+**No printed source to grade** — 40 modules that state atlas definitions,
 shared laws or cluster facades rather than a printed statement. A row would
 have nothing to point at. These are exempt, not owed:
 
@@ -196,34 +196,38 @@ have nothing to point at. These are exempt, not owed:
 * `AISafetyAtlas.Causal.ControlledProcess`
 * `AISafetyAtlas.Causal.Corruption`
 * `AISafetyAtlas.Causal.EffectiveGenericity`
-* `AISafetyAtlas.Causal.Goal`
 * `AISafetyAtlas.Causal.GoalDynamics`
+* `AISafetyAtlas.Causal.Goal`
 * `AISafetyAtlas.Causal.MarginClass`
 * `AISafetyAtlas.Causal.ModelSpace`
 * `AISafetyAtlas.Causal.ParameterChart`
 * `AISafetyAtlas.Causal.Query`
-* `AISafetyAtlas.Combinatorics.Cascade`
 * `AISafetyAtlas.Combinatorics.CascadeFamily`
+* `AISafetyAtlas.Combinatorics.Cascade`
 * `AISafetyAtlas.Combinatorics.KruskalKatona`
 * `AISafetyAtlas.Combinatorics.PermInvariance`
 * `AISafetyAtlas.Composition`
 * `AISafetyAtlas.Compositional`
 * `AISafetyAtlas.Computability`
 * `AISafetyAtlas.Control`
+* `AISafetyAtlas.Decision.ExpectENNReal`
 * `AISafetyAtlas.Decision.Expect`
+* `AISafetyAtlas.Decision.ScriptedTests`
 * `AISafetyAtlas.Explainability`
 * `AISafetyAtlas.InformationTheory.ChannelCapacity`
 * `AISafetyAtlas.InformationTheory.Determinism`
 * `AISafetyAtlas.InformationTheory.PrefixCode`
+* `AISafetyAtlas.Learning.Decoys.Audited`
 * `AISafetyAtlas.Logic`
 * `AISafetyAtlas.Order.FinsetRefinement`
 * `AISafetyAtlas.Oversight.VarietyCheck`
-* `AISafetyAtlas.SocialChoice`
 * `AISafetyAtlas.SocialChoice.Utility`
+* `AISafetyAtlas.SocialChoice`
 * `AISafetyAtlas.Sovereignty.Arena`
 * `AISafetyAtlas.Sovereignty.Boundary`
 * `AISafetyAtlas.Verification`
 * `AISafetyAtlas.Wireheading`
+* `AISafetyAtlas.Worlds.Setting`
 
 
 **Coverage** is semantic rather than name-based: can a competent reader derive

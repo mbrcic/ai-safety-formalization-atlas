@@ -27,6 +27,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `admittedOutcomes` | 19 |
 | `AutonomyTime.autonomyTime` | 19 |
 | `AdaptiveQuestions.law` | 19 |
+| `AnswerBudget.columnMass` | 18 |
 | `IsPerfectRegulator` | 17 |
 | `minControlLoss` | 15 |
 | `OversightBudget.Oversight.hazard` | 15 |
@@ -39,7 +40,6 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `kernelOpenLoopReductionAt` | 11 |
 | `OversightBudget.Oversight.reading` | 11 |
 | `OversightBudget.Oversight.outcome` | 11 |
-| `AnswerBudget.columnMass` | 11 |
 | `purifySeed` | 10 |
 | `purifiedState` | 10 |
 | `ofWeights` | 10 |

@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`89` authored declarations in `AISafetyAtlas.Learning.*` (57 theorems). Compiler-generated companions and projections are dropped.
+`242` authored declarations in `AISafetyAtlas.Learning.*` (153 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -18,19 +18,42 @@ Named in the statements of eight or more others. A change to one of these is a c
 
 | Declaration | Named by |
 |---|---|
+| `LanguageFeedback.Problem` | 82 |
+| `LanguageFeedback.Problem.regret` | 41 |
 | `AdaptiveRule` | 40 |
 | `ruleVisit` | 31 |
+| `LanguageFeedback.steps` | 29 |
+| `Decoys.audited` | 24 |
 | `observed` | 23 |
+| `LanguageFeedback.Problem.reward` | 22 |
+| `LanguageFeedback.Problem.Best` | 21 |
+| `LanguageFeedback.Problem.IsGreedy` | 19 |
+| `Decoys.likelihood` | 19 |
+| `LanguageFeedback.Problem.feedback` | 18 |
 | `ObjectiveWeight` | 17 |
+| `LanguageFeedback.Problem.Unbiased` | 17 |
+| `LanguageFeedback.Problem.world` | 16 |
 | `SupervisedLearner` | 15 |
+| `LanguageFeedback.contradicts` | 15 |
 | `PermInvariant` | 14 |
 | `CostPerformance` | 14 |
+| `LanguageFeedback.firstWrong` | 13 |
+| `LanguageFeedback.Problem.dimAt` | 13 |
+| `LanguageFeedback.correction` | 12 |
+| `LanguageFeedback.Problem.dim` | 12 |
 | `induced` | 11 |
 | `weightedTrace` | 10 |
 | `weightedPerformance` | 10 |
 | `scheduleRule` | 10 |
+| `LanguageFeedback.Problem.gap` | 10 |
+| `LanguageFeedback.Problem.Bounded` | 10 |
 | `traceRun` | 9 |
+| `LanguageFeedback.trap` | 9 |
+| `LanguageFeedback.Problem.blur` | 9 |
 | `permRule` | 8 |
+| `LanguageFeedback.Problem.edge` | 8 |
+| `LanguageFeedback.Problem.dimFor` | 8 |
+| `LanguageFeedback.Problem.IsHELiX` | 8 |
 | `HomogeneousLoss` | 8 |
 
 ## Definitions no statement and no example mentions
@@ -39,7 +62,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 
 **Instances always appear here.** Typeclass resolution names nothing, so an instance has no textual user even when every consumer depends on it. Deleting one because it is listed here is how a checker stops compiling.
 
-None.
+- `LanguageFeedback.Problem.Dependent`
 
 ## Direct dependencies
 
@@ -47,7 +70,160 @@ None.
 |---|---|---|
 | `AdaptiveRule` | definition | — |
 | `CostPerformance` | definition | — |
+| `Decoys.GapGE` | definition | `Decoys.kl` |
+| `Decoys.IsMostLikely` | definition | `Decoys.likelihood`, `Decoys.likelihoodOf`, `LanguageFeedback.Problem.Best` |
+| `Decoys.RatioLE` | definition | — |
+| `Decoys.Scheduled` | definition | — |
+| `Decoys.UnitRewards` | definition | — |
+| `Decoys.audited` | definition | — |
+| `Decoys.audited_none` | theorem | `Decoys.audited` |
+| `Decoys.audited_some` | theorem | `Decoys.audited` |
+| `Decoys.best_of_hidden` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.SelfIdentifiable`, `LanguageFeedback.Problem.feedback` |
+| `Decoys.blur_half` | theorem | `Decoys.likelihood`, `LanguageFeedback.Problem.blur` |
+| `Decoys.blur_leastSquares_le` | theorem | `Decoys.UnitRewards`, `Decoys.leastSquares`, `LanguageFeedback.Problem.blur` |
+| `Decoys.bounded_or_linear` | theorem | `Decoys.RatioLE`, `Decoys.Scheduled`, `Decoys.likelihood`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.IsGreedy`, `LanguageFeedback.Problem.SelfIdentifiable`, `LanguageFeedback.Problem.regret` |
+| `Decoys.boxed` | definition | `Decoys.likelihood`, `LanguageFeedback.Problem` |
+| `Decoys.boxed_isDecoy` | theorem | `Decoys.boxed`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.IsDecoy` |
+| `Decoys.corrupted` | definition | `Decoys.likelihood`, `LanguageFeedback.Problem` |
+| `Decoys.corrupted_isDecoy` | theorem | `Decoys.corrupted`, `LanguageFeedback.Problem.IsDecoy` |
+| `Decoys.corrupted_regret_ge` | theorem | `Decoys.corrupted`, `LanguageFeedback.Problem.regret` |
+| `Decoys.exists_gapGE` | theorem | `Decoys.GapGE`, `Decoys.RatioLE` |
+| `Decoys.exists_isMostLikely` | theorem | `Decoys.IsMostLikely` |
+| `Decoys.kl` | definition | — |
+| `Decoys.kl_eq_klDiv` | theorem | `Decoys.kl` |
+| `Decoys.kl_pos` | theorem | `Decoys.kl` |
+| `Decoys.lead_le_stuck_leastSquares` | theorem | `Decoys.UnitRewards`, `Decoys.leastSquares`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.IsGreedy`, `LanguageFeedback.Problem.Stuck`, `LanguageFeedback.Problem.edge`, `LanguageFeedback.Problem.world` |
+| `Decoys.leastSquares` | definition | `LanguageFeedback.Problem` |
+| `Decoys.leastSquares_reward_mem` | theorem | `Decoys.UnitRewards`, `Decoys.leastSquares`, `LanguageFeedback.Problem.reward` |
+| `Decoys.lexp_run_le` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.feedback`, `LanguageFeedback.Problem.world` |
+| `Decoys.likelihood` | definition | `LanguageFeedback.Problem` |
+| `Decoys.likelihoodOf` | definition | — |
+| `Decoys.mistakes_le_of_mostLikely` | theorem | `Decoys.IsMostLikely`, `Decoys.likelihood`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.mistakes` |
+| `Decoys.overlap_audited` | theorem | `Decoys.audited` |
+| `Decoys.regret_add_ge_of_alike` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.feedback`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.Problem.reward` |
+| `Decoys.regret_add_ge_of_overlap` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.feedback`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.Problem.reward` |
+| `Decoys.regret_add_ge_of_shared` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.feedback`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.Problem.reward` |
+| `Decoys.regret_audited_ge` | theorem | `Decoys.audited`, `Decoys.likelihood`, `LanguageFeedback.Problem.regret` |
+| `Decoys.regret_audited_ge_of_shared` | theorem | `Decoys.audited`, `Decoys.likelihood`, `LanguageFeedback.Problem.regret` |
+| `Decoys.regret_audited_le` | theorem | `Decoys.audited`, `Decoys.likelihood`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.IsGreedy`, `LanguageFeedback.Problem.regret` |
+| `Decoys.regret_audited_le_of_mostLikely` | theorem | `Decoys.IsMostLikely`, `Decoys.audited`, `Decoys.likelihood`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.regret` |
+| `Decoys.regret_le_of_selfIdentifiable` | theorem | `Decoys.GapGE`, `Decoys.RatioLE`, `Decoys.likelihood`, `LanguageFeedback.Problem.IsGreedy`, `LanguageFeedback.Problem.SelfIdentifiable`, `LanguageFeedback.Problem.regret` |
+| `Decoys.regret_leastSquares_le` | theorem | `Decoys.UnitRewards`, `Decoys.leastSquares`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.IsGreedy`, `LanguageFeedback.Problem.regret` |
+| `Decoys.shared_audited_ge` | theorem | `Decoys.audited` |
+| `Decoys.stuck_of_decoy` | theorem | `Decoys.GapGE`, `Decoys.RatioLE`, `Decoys.Scheduled`, `Decoys.likelihood`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.IsGreedy`, `LanguageFeedback.Problem.Stuck`, `LanguageFeedback.Problem.world` |
+| `Decoys.total_eq_neg_log` | theorem | `Decoys.likelihood`, `Decoys.likelihoodOf`, `LanguageFeedback.Problem.total` |
+| `Decoys.total_le_total_iff` | theorem | `Decoys.likelihood`, `Decoys.likelihoodOf`, `LanguageFeedback.Problem.total` |
 | `HomogeneousLoss` | definition | — |
+| `LanguageFeedback.PrintedTheorem` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Bounded`, `LanguageFeedback.Problem.IsCover`, `LanguageFeedback.Problem.IsHELiX`, `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.dim`, `LanguageFeedback.Problem.printedScale`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.Problem.width` |
+| `LanguageFeedback.Problem` | definition | — |
+| `LanguageFeedback.Problem.Best` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.reward` |
+| `LanguageFeedback.Problem.Bounded` | definition | `LanguageFeedback.Problem` |
+| `LanguageFeedback.Problem.Consensus` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Plausible`, `LanguageFeedback.Problem.reward` |
+| `LanguageFeedback.Problem.Dependent` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.gap`, `LanguageFeedback.Problem.reward` |
+| `LanguageFeedback.Problem.Discriminative` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.gap`, `LanguageFeedback.Problem.reward` |
+| `LanguageFeedback.Problem.EluderIndependent` | definition | `LanguageFeedback.Problem` |
+| `LanguageFeedback.Problem.Independent` | definition | `LanguageFeedback.Problem` |
+| `LanguageFeedback.Problem.IsCover` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.loss` |
+| `LanguageFeedback.Problem.IsDecoy` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.feedback` |
+| `LanguageFeedback.Problem.IsGreedy` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.total` |
+| `LanguageFeedback.Problem.IsHELiX` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Consensus`, `LanguageFeedback.Problem.Optimistic` |
+| `LanguageFeedback.Problem.Optimistic` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Plausible`, `LanguageFeedback.Problem.reward` |
+| `LanguageFeedback.Problem.Plausible` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.total` |
+| `LanguageFeedback.Problem.SelfIdentifiable` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.feedback` |
+| `LanguageFeedback.Problem.Stuck` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Best` |
+| `LanguageFeedback.Problem.Unbiased` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.risk` |
+| `LanguageFeedback.Problem.blur` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.loss` |
+| `LanguageFeedback.Problem.card_surprises_le` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.dimFor`, `LanguageFeedback.Problem.gap`, `LanguageFeedback.Problem.reward` |
+| `LanguageFeedback.Problem.consensus_of_mixed` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Bounded`, `LanguageFeedback.Problem.Consensus`, `LanguageFeedback.Problem.Plausible`, `LanguageFeedback.Problem.reward` |
+| `LanguageFeedback.Problem.dim` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.dimFor` |
+| `LanguageFeedback.Problem.dimAt` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.dimFor` |
+| `LanguageFeedback.Problem.dimAt_le_dim` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.dim`, `LanguageFeedback.Problem.dimAt` |
+| `LanguageFeedback.Problem.dimFor` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Independent` |
+| `LanguageFeedback.Problem.dimFor_anti` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.dimFor` |
+| `LanguageFeedback.Problem.dimFor_le_iff` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Independent`, `LanguageFeedback.Problem.dimFor` |
+| `LanguageFeedback.Problem.dimFor_mono` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.dimFor` |
+| `LanguageFeedback.Problem.dim_scaled_le_eluderDim` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Discriminative`, `LanguageFeedback.Problem.dim`, `LanguageFeedback.Problem.eluderDim`, `LanguageFeedback.Problem.scaled` |
+| `LanguageFeedback.Problem.edge` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.total` |
+| `LanguageFeedback.Problem.edge_append` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.edge`, `LanguageFeedback.Problem.loss` |
+| `LanguageFeedback.Problem.edge_budget` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.blur`, `LanguageFeedback.Problem.edge`, `LanguageFeedback.Problem.feedback`, `LanguageFeedback.Problem.hits`, `LanguageFeedback.Problem.world` |
+| `LanguageFeedback.Problem.edge_nil` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.edge` |
+| `LanguageFeedback.Problem.eluderDim` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.EluderIndependent` |
+| `LanguageFeedback.Problem.exists_isGreedy` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.IsGreedy` |
+| `LanguageFeedback.Problem.exists_isHELiX` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.IsHELiX` |
+| `LanguageFeedback.Problem.expect_run_succ` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.feedback`, `LanguageFeedback.Problem.world` |
+| `LanguageFeedback.Problem.gap` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.risk` |
+| `LanguageFeedback.Problem.gap_eq` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.gap`, `LanguageFeedback.Problem.risk` |
+| `LanguageFeedback.Problem.gap_mem` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.reward` |
+| `LanguageFeedback.Problem.gap_nonneg` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.gap` |
+| `LanguageFeedback.Problem.gap_scaled` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.gap`, `LanguageFeedback.Problem.scaled` |
+| `LanguageFeedback.Problem.hits` | definition | — |
+| `LanguageFeedback.Problem.hits_append` | theorem | `LanguageFeedback.Problem.hits` |
+| `LanguageFeedback.Problem.lead_le_stuck` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.IsGreedy`, `LanguageFeedback.Problem.Stuck`, `LanguageFeedback.Problem.blur`, `LanguageFeedback.Problem.edge`, `LanguageFeedback.Problem.feedback`, `LanguageFeedback.Problem.world` |
+| `LanguageFeedback.Problem.length_le_dimFor` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Independent`, `LanguageFeedback.Problem.dimFor` |
+| `LanguageFeedback.Problem.lexp_edge_append` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.blur`, `LanguageFeedback.Problem.edge` |
+| `LanguageFeedback.Problem.lexp_run_succ` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.feedback`, `LanguageFeedback.Problem.world` |
+| `LanguageFeedback.Problem.mistakes` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.world` |
+| `LanguageFeedback.Problem.mistakes_le_log` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.IsGreedy`, `LanguageFeedback.Problem.blur`, `LanguageFeedback.Problem.feedback`, `LanguageFeedback.Problem.mistakes` |
+| `LanguageFeedback.Problem.ofReal_regret_eq` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.Problem.reward`, `LanguageFeedback.Problem.world` |
+| `LanguageFeedback.Problem.one_le_edge` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.edge`, `LanguageFeedback.Problem.total` |
+| `LanguageFeedback.Problem.optimistic_of_mixed` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Bounded`, `LanguageFeedback.Problem.Optimistic`, `LanguageFeedback.Problem.Plausible`, `LanguageFeedback.Problem.reward` |
+| `LanguageFeedback.Problem.printedScale` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.reward` |
+| `LanguageFeedback.Problem.regret` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.reward`, `LanguageFeedback.Problem.world` |
+| `LanguageFeedback.Problem.regret_le_log` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.IsGreedy`, `LanguageFeedback.Problem.blur`, `LanguageFeedback.Problem.feedback`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.Problem.reward` |
+| `LanguageFeedback.Problem.regret_le_mistakes` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.mistakes`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.Problem.reward` |
+| `LanguageFeedback.Problem.regret_le_of_cover` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Bounded`, `LanguageFeedback.Problem.IsCover`, `LanguageFeedback.Problem.IsHELiX`, `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.dimAt`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.Problem.width` |
+| `LanguageFeedback.Problem.regret_le_of_dim` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Bounded`, `LanguageFeedback.Problem.IsCover`, `LanguageFeedback.Problem.IsHELiX`, `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.dim`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.Problem.width` |
+| `LanguageFeedback.Problem.regret_le_of_dimAt` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Bounded`, `LanguageFeedback.Problem.IsCover`, `LanguageFeedback.Problem.IsHELiX`, `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.dimAt`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.Problem.width` |
+| `LanguageFeedback.Problem.risk` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.feedback`, `LanguageFeedback.Problem.loss` |
+| `LanguageFeedback.Problem.scaled` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.feedback`, `LanguageFeedback.Problem.loss`, `LanguageFeedback.Problem.reward` |
+| `LanguageFeedback.Problem.selfIdentifiable_iff` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.IsDecoy`, `LanguageFeedback.Problem.SelfIdentifiable` |
+| `LanguageFeedback.Problem.stuck_regret_ge` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.Stuck`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.Problem.reward`, `LanguageFeedback.Problem.world` |
+| `LanguageFeedback.Problem.sum_early_hits_le` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.hits`, `LanguageFeedback.Problem.world` |
+| `LanguageFeedback.Problem.sum_errors_le` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Bounded`, `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.dimFor`, `LanguageFeedback.Problem.gap`, `LanguageFeedback.Problem.reward` |
+| `LanguageFeedback.Problem.sum_mistakes_le` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.IsGreedy`, `LanguageFeedback.Problem.blur`, `LanguageFeedback.Problem.feedback`, `LanguageFeedback.Problem.mistakes` |
+| `LanguageFeedback.Problem.sum_mistakes_le_card` | theorem | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.IsGreedy`, `LanguageFeedback.Problem.blur`, `LanguageFeedback.Problem.feedback`, `LanguageFeedback.Problem.mistakes` |
+| `LanguageFeedback.Problem.total` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.loss` |
+| `LanguageFeedback.Problem.width` | definition | — |
+| `LanguageFeedback.Problem.world` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.feedback` |
+| `LanguageFeedback.card_le_dimAt_yesNo` | theorem | `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.dimAt`, `LanguageFeedback.steps`, `LanguageFeedback.yesNo` |
+| `LanguageFeedback.card_pow_le_dim` | theorem | `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.dim`, `LanguageFeedback.correction`, `LanguageFeedback.steps` |
+| `LanguageFeedback.contradicts` | definition | — |
+| `LanguageFeedback.contradicts_bounded` | theorem | `LanguageFeedback.Problem.Bounded`, `LanguageFeedback.contradicts`, `LanguageFeedback.steps` |
+| `LanguageFeedback.contradicts_unbiased` | theorem | `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.contradicts`, `LanguageFeedback.steps` |
+| `LanguageFeedback.correction` | definition | `LanguageFeedback.firstWrong` |
+| `LanguageFeedback.dimAt_correction_le` | theorem | `LanguageFeedback.Problem.dimAt`, `LanguageFeedback.contradicts`, `LanguageFeedback.correction`, `LanguageFeedback.steps` |
+| `LanguageFeedback.dimAt_correction_le_of_loss` | theorem | `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.dimAt`, `LanguageFeedback.Problem.gap`, `LanguageFeedback.correction`, `LanguageFeedback.steps` |
+| `LanguageFeedback.dimAt_firstWrong_le` | theorem | `LanguageFeedback.Problem.dimAt`, `LanguageFeedback.contradicts`, `LanguageFeedback.firstWrong`, `LanguageFeedback.steps` |
+| `LanguageFeedback.dimAt_firstWrong_le_of_loss` | theorem | `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.dimAt`, `LanguageFeedback.Problem.gap`, `LanguageFeedback.firstWrong`, `LanguageFeedback.steps` |
+| `LanguageFeedback.dimAt_le_of_key` | theorem | `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.dimAt`, `LanguageFeedback.Problem.gap`, `LanguageFeedback.steps` |
+| `LanguageFeedback.dimAt_placeLoss_le` | theorem | `LanguageFeedback.Problem.dimAt`, `LanguageFeedback.firstWrong`, `LanguageFeedback.placeLoss`, `LanguageFeedback.steps` |
+| `LanguageFeedback.dim_le_one` | theorem | `LanguageFeedback.Problem.dim`, `LanguageFeedback.contradicts`, `LanguageFeedback.steps` |
+| `LanguageFeedback.exists_regret_steps_ge` | theorem | `LanguageFeedback.Problem.regret`, `LanguageFeedback.steps`, `LanguageFeedback.yesNo` |
+| `LanguageFeedback.exists_regret_yesNo_ge` | theorem | `LanguageFeedback.Problem.regret`, `LanguageFeedback.steps`, `LanguageFeedback.yesNo` |
+| `LanguageFeedback.firstWrong` | definition | — |
+| `LanguageFeedback.firstWrong_eq_iff` | theorem | `LanguageFeedback.firstWrong` |
+| `LanguageFeedback.firstWrong_le` | theorem | `LanguageFeedback.firstWrong` |
+| `LanguageFeedback.follow` | definition | `LanguageFeedback.nextAttempt` |
+| `LanguageFeedback.le_firstWrong_mend` | theorem | `LanguageFeedback.correction`, `LanguageFeedback.firstWrong`, `LanguageFeedback.mend` |
+| `LanguageFeedback.le_firstWrong_nextAttempt` | theorem | `LanguageFeedback.Problem.world`, `LanguageFeedback.correction`, `LanguageFeedback.firstWrong`, `LanguageFeedback.follow`, `LanguageFeedback.nextAttempt`, `LanguageFeedback.steps` |
+| `LanguageFeedback.mend` | definition | — |
+| `LanguageFeedback.nextAttempt` | definition | `LanguageFeedback.mend` |
+| `LanguageFeedback.not_printedTheorem` | theorem | `LanguageFeedback.PrintedTheorem` |
+| `LanguageFeedback.placeLoss` | definition | `LanguageFeedback.firstWrong` |
+| `LanguageFeedback.placeLoss_unbiased` | theorem | `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.firstWrong`, `LanguageFeedback.placeLoss`, `LanguageFeedback.steps` |
+| `LanguageFeedback.regret_correction_le` | theorem | `LanguageFeedback.Problem.IsHELiX`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.Problem.width`, `LanguageFeedback.contradicts`, `LanguageFeedback.correction`, `LanguageFeedback.steps` |
+| `LanguageFeedback.regret_follow_le` | theorem | `LanguageFeedback.Problem.regret`, `LanguageFeedback.correction`, `LanguageFeedback.follow`, `LanguageFeedback.steps` |
+| `LanguageFeedback.sq_le_dimAt_placeLoss` | theorem | `LanguageFeedback.Problem.dimAt`, `LanguageFeedback.firstWrong`, `LanguageFeedback.placeLoss`, `LanguageFeedback.steps` |
+| `LanguageFeedback.steps` | definition | `LanguageFeedback.Problem` |
+| `LanguageFeedback.steps_risk` | theorem | `LanguageFeedback.Problem.risk`, `LanguageFeedback.steps` |
+| `LanguageFeedback.trap` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.trapSay` |
+| `LanguageFeedback.trapSay` | definition | — |
+| `LanguageFeedback.trap_bounded` | theorem | `LanguageFeedback.Problem.Bounded`, `LanguageFeedback.trap` |
+| `LanguageFeedback.trap_cover` | theorem | `LanguageFeedback.Problem.IsCover`, `LanguageFeedback.trap` |
+| `LanguageFeedback.trap_dim_le` | theorem | `LanguageFeedback.Problem.dim`, `LanguageFeedback.Problem.printedScale`, `LanguageFeedback.trap` |
+| `LanguageFeedback.trap_regret_ge` | theorem | `LanguageFeedback.Problem.IsHELiX`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.trap` |
+| `LanguageFeedback.trap_unbiased` | theorem | `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.trap` |
+| `LanguageFeedback.yesNo` | definition | — |
 | `NonadaptiveSchedule` | definition | — |
 | `NonadaptiveSchedule.embedding` | definition | `NonadaptiveSchedule`, `NonadaptiveSchedule.injective`, `NonadaptiveSchedule.sample` |
 | `ObjectiveWeight` | definition | — |

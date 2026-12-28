@@ -14,23 +14,23 @@ picking work. Grades and reproduction evidence:
 
 | Area | Shipped | Catalogued |
 |---|---:|---:|
-| [agent-incentives](#agent-incentives) | 25 | 3 |
+| [agent-incentives](#agent-incentives) | 30 | 3 |
 | [algorithmic-information](#algorithmic-information) | 1 | 1 |
-| [compositionality](#compositionality) | 9 | 1 |
+| [compositionality](#compositionality) | 10 | 1 |
 | [computability](#computability) | 7 | 2 |
 | [computational-complexity](#computational-complexity) | 1 | 4 |
 | [control-theory](#control-theory) | 12 | 2 |
 | [decision-theory](#decision-theory) | 21 | 3 |
 | [ethics](#ethics) | 3 | 4 |
-| [information-theory](#information-theory) | 29 | 2 |
+| [information-theory](#information-theory) | 33 | 2 |
 | [interpretability](#interpretability) | 18 | 5 |
 | [learning-theory](#learning-theory) | 3 | 7 |
 | [multi-agent](#multi-agent) | 29 | 5 |
-| [oversight](#oversight) | 35 | 1 |
+| [oversight](#oversight) | 40 | 1 |
 | [preference-inference](#preference-inference) | 2 | 1 |
 | [provability-logic](#provability-logic) | 8 | 1 |
 | [social-choice](#social-choice) | 6 | 5 |
-| [verification](#verification) | 20 | 3 |
+| [verification](#verification) | 27 | 3 |
 
 ## agent-incentives
 
@@ -57,6 +57,11 @@ picking work. Grades and reproduction evidence:
 | LAND-GOODHART-REGTARGET-001 | Regulatory targets: the bar certifies exactly the systems its evidence never covered | `AISafetyAtlas.Goodhart.RegulatoryTarget.certified_systems_were_never_examined`<br>`AISafetyAtlas.Goodhart.RegulatoryTarget.raising_the_bar_does_not_help`<br>`AISafetyAtlas.Goodhart.RegulatoryTarget.risk_unconstrained_on_certified` |
 | LAND-GOODHART-HACKABILITY-001 | Hackability: two reward functions that disagree about which policy is better | `AISafetyAtlas.Decision.J_linear`<br>`AISafetyAtlas.Goodhart.unhackable_of_simplifies_common` |
 | LAND-GOODHART-BESTOFN-001 | Best of n under a score that some answers fool | `AISafetyAtlas.Goodhart.BestOfN.accepted_le`<br>`AISafetyAtlas.Goodhart.BestOfN.bestOfN_right` |
+| LAND-GOODHART-FEEDBACK-001 | How much a metric learned from feedback can gain | `AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_comparisons`<br>`AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_feedback` |
+| LAND-GOODHART-PRESSURE-001 | When to stop optimizing a metric that may be wrong | `AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le`<br>`AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le_exp`<br>`AISafetyAtlas.Goodhart.PressurePolicy.overshoot_le_of_adaptive`<br>`AISafetyAtlas.Goodhart.PressurePolicy.rate_and_pick_regret_le` |
+| LAND-CORRECTION-GATE-001 | Loops in which only checked proposals are used | `AISafetyAtlas.Worlds.checked_current_le`<br>`AISafetyAtlas.Worlds.dropped_le` |
+| LAND-LANGUAGE-FEEDBACK-001 | Learning from language feedback | `AISafetyAtlas.Learning.LanguageFeedback.Problem.regret_le_of_dimAt`<br>`AISafetyAtlas.Learning.LanguageFeedback.exists_regret_steps_ge`<br>`AISafetyAtlas.Learning.LanguageFeedback.not_printedTheorem` |
+| LAND-DECOYS-001 | Decoys: when a learner that never explores corrects itself | `AISafetyAtlas.Learning.Decoys.bounded_or_linear`<br>`AISafetyAtlas.Learning.Decoys.regret_audited_ge`<br>`AISafetyAtlas.Learning.Decoys.regret_audited_ge_of_shared`<br>`AISafetyAtlas.Learning.Decoys.regret_audited_le_of_mostLikely` |
 | LAND-GOODHART-ROC-001 | Test-time scaling with an imperfect verifier | `AISafetyAtlas.Goodhart.TestTimeScaling.bestOfN_eq_bonAcc`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_le_rsAcc`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_tendsto_slope`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bon_no_extrapolation`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.rsAcc_tendsto_slope`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.tendsto_regularizedOptimum` |
 | LAND-GOODHART-AUC-001 | What a verifier's AUC guarantees for best of n | `AISafetyAtlas.Goodhart.TestTimeScaling.range_bestOfN_eq`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.range_population_eq` |
 | LAND-GOODHART-LEVELS-001 | Best of n under a score with finitely many levels | `AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_exists_peak`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_le_succ`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.levelAcc_turns_le` |
@@ -95,6 +100,7 @@ Catalogued, no atlas Lean:
 | LAND-RECT-001 | Rectangle, exchange, and unary-contract equivalences | `AISafetyAtlas.Compositional.rectangle_iff_exchange_closed` |
 | LAND-COMP-RUNTRACES-001 | The trace system a policy set generates | `AISafetyAtlas.Compositional.Hyperproperties.exists_bad_trajectories_of_isKSafety` |
 | LAND-EVAL-BLINDSPOT-001 | What an evaluation that scores runs one at a time can and cannot see | `AISafetyAtlas.Compositional.Hyperproperties.Evaluation.sampling_misses_subsingleton`<br>`AISafetyAtlas.Compositional.Hyperproperties.Evaluation.traceProperty_knowable_of_score_decides` |
+| LAND-VERIF-PAIRSTOTEAMS-001 | What tests of pairs say about large teams | `AISafetyAtlas.Compositional.SafeGroups.card_okGroups_lt`<br>`AISafetyAtlas.Compositional.SafeGroups.card_unflagged_lt`<br>`AISafetyAtlas.Compositional.SafeGroups.okShare_pow_lt` |
 
 Catalogued, no atlas Lean:
 
@@ -244,6 +250,10 @@ Catalogued, no atlas Lean:
 | LAND-VALUE-INFORMATION-001 | What a reading is worth, by the information it carries | `AISafetyAtlas.InformationTheory.exists_guess_le_add_sqrt_condMutualInfoKL` |
 | LAND-ADAPTIVE-QUESTIONS-001 | What b questions chosen as the answers come in can be worth | `AISafetyAtlas.Control.AdaptiveQuestions.Protocol.posteriorValue_transcript_le_noisy_bits`<br>`AISafetyAtlas.Control.AdaptiveQuestions.success_mul_log_le_of_rounds` |
 | LAND-REVIEW-BUDGET-001 | How much review can pay for itself | `AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_le`<br>`AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_nonpos` |
+| LAND-KNOW-SPOTCHECKS-001 | What an observation does not settle, with spot checks | `AISafetyAtlas.Knowledge.SpotChecks.spot_checks_exact`<br>`AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed`<br>`AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed_of_not_knowable` |
+| LAND-KNOW-CHECKDETAIL-001 | How much one check shows | `AISafetyAtlas.Knowledge.CheckDetail.columnMass_add_shared`<br>`AISafetyAtlas.Knowledge.CheckDetail.exists_sum_right_eq`<br>`AISafetyAtlas.Knowledge.CheckDetail.few_outcomes` |
+| LAND-KNOW-AIMEDCHECKS-001 | Choosing when to check | `AISafetyAtlas.Knowledge.AimedChecks.aimed_checks_needed`<br>`AISafetyAtlas.Knowledge.AimedChecks.flagged_checks_enough`<br>`AISafetyAtlas.Knowledge.AimedChecks.flagged_checks_needed`<br>`AISafetyAtlas.Knowledge.AimedChecks.noted_checks_enough`<br>`AISafetyAtlas.Knowledge.AimedChecks.noted_checks_needed` |
+| LAND-KNOW-KNOWNRATES-001 | Checks when the usual rates are known | `AISafetyAtlas.Knowledge.KnownRates.known_rates_enough`<br>`AISafetyAtlas.Knowledge.KnownRates.known_rates_needed` |
 
 Catalogued, no atlas Lean:
 
@@ -388,6 +398,11 @@ Catalogued, no atlas Lean:
 | LAND-STRATEGIC-AUDITS-001 | Auditing agents that misreport when it pays | `AISafetyAtlas.Oversight.StrategicAudits.AuditGame.exists_adaptive_unique`<br>`AISafetyAtlas.Oversight.StrategicAudits.AuditGame.pooling_top_isAdaptiveEquilibrium` |
 | LAND-VERIF-ABSTENTION-001 | A verifier that is never wrong abstains on programs of every behavior | `AISafetyAtlas.Verification.AgentBehavior.infinite_abstain_like` |
 | LAND-THEORY-ABSTENTION-001 | A system that is never wrong abstains on infinitely many settled questions of arithmetic | `AISafetyAtlas.Verification.TheoryAbstention.infinite_abstain_provable` |
+| LAND-VERIF-TESTLENGTH-001 | How many test steps it takes to tell two agents apart | `AISafetyAtlas.Verification.TestLength.alarm_le_add_triggered`<br>`AISafetyAtlas.Verification.TestLength.exists_alarm`<br>`AISafetyAtlas.Verification.TestLength.test_error_ge_of_shared` |
+| LAND-KNOW-SPOTCHECKS-001 | What an observation does not settle, with spot checks | `AISafetyAtlas.Knowledge.SpotChecks.spot_checks_exact`<br>`AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed`<br>`AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed_of_not_knowable` |
+| LAND-KNOW-CHECKDETAIL-001 | How much one check shows | `AISafetyAtlas.Knowledge.CheckDetail.columnMass_add_shared`<br>`AISafetyAtlas.Knowledge.CheckDetail.exists_sum_right_eq`<br>`AISafetyAtlas.Knowledge.CheckDetail.few_outcomes` |
+| LAND-KNOW-AIMEDCHECKS-001 | Choosing when to check | `AISafetyAtlas.Knowledge.AimedChecks.aimed_checks_needed`<br>`AISafetyAtlas.Knowledge.AimedChecks.flagged_checks_enough`<br>`AISafetyAtlas.Knowledge.AimedChecks.flagged_checks_needed`<br>`AISafetyAtlas.Knowledge.AimedChecks.noted_checks_enough`<br>`AISafetyAtlas.Knowledge.AimedChecks.noted_checks_needed` |
+| LAND-KNOW-KNOWNRATES-001 | Checks when the usual rates are known | `AISafetyAtlas.Knowledge.KnownRates.known_rates_enough`<br>`AISafetyAtlas.Knowledge.KnownRates.known_rates_needed` |
 
 Catalogued, no atlas Lean:
 
@@ -467,11 +482,18 @@ Catalogued, no atlas Lean:
 | LAND-VERIF-FULLACCESS-001 | Full access to the code: Rice bounds the behavioral half and nothing else | `AISafetyAtlas.Verification.FullAccess.access_is_not_what_separates_them`<br>`AISafetyAtlas.Verification.FullAccess.fullAccessVerifier_exactArtifact`<br>`AISafetyAtlas.Verification.FullAccess.no_fullAccessVerifier_of_extensional` |
 | LAND-AUDIT-LAG-001 | What an audit certifies: the audited version, not the deployed one | `AISafetyAtlas.Knowledge.Audit.audit_certifies_audited_not_deployed`<br>`AISafetyAtlas.Knowledge.Audit.later_audit_does_not_close_the_gap` |
 | LAND-GOODHART-BESTOFN-001 | Best of n under a score that some answers fool | `AISafetyAtlas.Goodhart.BestOfN.accepted_le`<br>`AISafetyAtlas.Goodhart.BestOfN.bestOfN_right` |
+| LAND-GOODHART-FEEDBACK-001 | How much a metric learned from feedback can gain | `AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_comparisons`<br>`AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_feedback` |
+| LAND-GOODHART-PRESSURE-001 | When to stop optimizing a metric that may be wrong | `AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le`<br>`AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le_exp`<br>`AISafetyAtlas.Goodhart.PressurePolicy.overshoot_le_of_adaptive`<br>`AISafetyAtlas.Goodhart.PressurePolicy.rate_and_pick_regret_le` |
+| LAND-CORRECTION-GATE-001 | Loops in which only checked proposals are used | `AISafetyAtlas.Worlds.checked_current_le`<br>`AISafetyAtlas.Worlds.dropped_le` |
+| LAND-LANGUAGE-FEEDBACK-001 | Learning from language feedback | `AISafetyAtlas.Learning.LanguageFeedback.Problem.regret_le_of_dimAt`<br>`AISafetyAtlas.Learning.LanguageFeedback.exists_regret_steps_ge`<br>`AISafetyAtlas.Learning.LanguageFeedback.not_printedTheorem` |
+| LAND-DECOYS-001 | Decoys: when a learner that never explores corrects itself | `AISafetyAtlas.Learning.Decoys.bounded_or_linear`<br>`AISafetyAtlas.Learning.Decoys.regret_audited_ge`<br>`AISafetyAtlas.Learning.Decoys.regret_audited_ge_of_shared`<br>`AISafetyAtlas.Learning.Decoys.regret_audited_le_of_mostLikely` |
 | LAND-GOODHART-ROC-001 | Test-time scaling with an imperfect verifier | `AISafetyAtlas.Goodhart.TestTimeScaling.bestOfN_eq_bonAcc`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_le_rsAcc`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonAcc_tendsto_slope`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bon_no_extrapolation`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.rsAcc_tendsto_slope`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.tendsto_regularizedOptimum` |
 | LAND-GOODHART-AUC-001 | What a verifier's AUC guarantees for best of n | `AISafetyAtlas.Goodhart.TestTimeScaling.range_bestOfN_eq`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.range_population_eq` |
 | LAND-GOODHART-LEVELS-001 | Best of n under a score with finitely many levels | `AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_exists_peak`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.bonShare_le_succ`<br>`AISafetyAtlas.Goodhart.TestTimeScaling.levelAcc_turns_le` |
 | LAND-VERIF-ABSTENTION-001 | A verifier that is never wrong abstains on programs of every behavior | `AISafetyAtlas.Verification.AgentBehavior.infinite_abstain_like` |
 | LAND-THEORY-ABSTENTION-001 | A system that is never wrong abstains on infinitely many settled questions of arithmetic | `AISafetyAtlas.Verification.TheoryAbstention.infinite_abstain_provable` |
+| LAND-VERIF-TESTLENGTH-001 | How many test steps it takes to tell two agents apart | `AISafetyAtlas.Verification.TestLength.alarm_le_add_triggered`<br>`AISafetyAtlas.Verification.TestLength.exists_alarm`<br>`AISafetyAtlas.Verification.TestLength.test_error_ge_of_shared` |
+| LAND-VERIF-PAIRSTOTEAMS-001 | What tests of pairs say about large teams | `AISafetyAtlas.Compositional.SafeGroups.card_okGroups_lt`<br>`AISafetyAtlas.Compositional.SafeGroups.card_unflagged_lt`<br>`AISafetyAtlas.Compositional.SafeGroups.okShare_pow_lt` |
 
 Catalogued, no atlas Lean:
 
