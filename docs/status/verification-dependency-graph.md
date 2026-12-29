@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`84` authored declarations in `AISafetyAtlas.Verification.*` (49 theorems). Compiler-generated companions and projections are dropped.
+`108` authored declarations in `AISafetyAtlas.Verification.*` (64 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -19,6 +19,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | Declaration | Named by |
 |---|---|
 | `AgentBehavior.Agent` | 28 |
+| `BoundedMemory.HasMemory` | 19 |
 | `AgentBehavior.SafetySpec` | 19 |
 | `AgentBehavior.Satisfies` | 16 |
 | `Robot.Behavior` | 12 |
@@ -26,6 +27,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `AgentBehavior.SpecNontrivial` | 10 |
 | `AgentBehavior.Judge` | 10 |
 | `Containment.Assumption2Harm` | 9 |
+| `BoundedMemory.Avoids` | 9 |
 
 ## Definitions no statement and no example mentions
 
@@ -68,6 +70,30 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `AgentBehavior.not_exists_halting_reduction_of_compl_re` | theorem | `AgentBehavior.Agent`, `AgentBehavior.SafetySpec`, `AgentBehavior.Satisfies` |
 | `AgentBehavior.satisfies_iff` | theorem | `AgentBehavior.Agent`, `AgentBehavior.SafetySpec`, `AgentBehavior.Satisfies` |
 | `BehavioralProperty` | definition | — |
+| `BoundedMemory.Avoids` | definition | `BoundedMemory.CanProduce` |
+| `BoundedMemory.AvoidsFor` | definition | `BoundedMemory.CanProduce` |
+| `BoundedMemory.CanProduce` | definition | — |
+| `BoundedMemory.HasMemory` | definition | `BoundedMemory.ofMemory` |
+| `BoundedMemory.HasMemory.mono` | theorem | `BoundedMemory.HasMemory` |
+| `BoundedMemory.Interchangeable` | definition | `BoundedMemory.CanProduce` |
+| `BoundedMemory.Interchangeable.run_eq` | theorem | `BoundedMemory.Interchangeable` |
+| `BoundedMemory.alike_of_steps` | theorem | `BoundedMemory.HasMemory`, `BoundedMemory.Interchangeable` |
+| `BoundedMemory.behaviour_settled` | theorem | `BoundedMemory.HasMemory`, `BoundedMemory.Interchangeable` |
+| `BoundedMemory.hasMemory_one_iff` | theorem | `BoundedMemory.HasMemory` |
+| `BoundedMemory.hasMemory_shown` | theorem | `BoundedMemory.HasMemory`, `BoundedMemory.shown` |
+| `BoundedMemory.hasMemory_turnAt` | theorem | `BoundedMemory.HasMemory`, `BoundedMemory.turnAt` |
+| `BoundedMemory.interchangeable_iff_scriptedTests` | theorem | `BoundedMemory.Interchangeable` |
+| `BoundedMemory.knowable_avoidsFor` | theorem | `BoundedMemory.AvoidsFor` |
+| `BoundedMemory.knowable_lab_iff` | theorem | `BoundedMemory.Avoids`, `BoundedMemory.HasMemory`, `BoundedMemory.shown` |
+| `BoundedMemory.knowable_scriptedTests_iff` | theorem | `BoundedMemory.Interchangeable` |
+| `BoundedMemory.memoryAfter` | definition | — |
+| `BoundedMemory.never_iff_steps` | theorem | `BoundedMemory.Avoids`, `BoundedMemory.AvoidsFor`, `BoundedMemory.HasMemory` |
+| `BoundedMemory.never_settled` | theorem | `BoundedMemory.Avoids`, `BoundedMemory.HasMemory` |
+| `BoundedMemory.not_knowable_hasMemory` | theorem | `BoundedMemory.HasMemory` |
+| `BoundedMemory.ofMemory` | definition | `BoundedMemory.memoryAfter` |
+| `BoundedMemory.shown` | definition | — |
+| `BoundedMemory.turnAt` | definition | — |
+| `BoundedMemory.waiting_takes_memory` | theorem | `BoundedMemory.Avoids`, `BoundedMemory.AvoidsFor`, `BoundedMemory.HasMemory` |
 | `Containment.Assumption2` | definition | — |
 | `Containment.Assumption2.harmReductionPair` | definition | `Containment.Assumption2`, `Containment.Assumption2.computable_encode`, `Containment.HaltsOn`, `Containment.HarmReductionPair` |
 | `Containment.Assumption2Harm` | definition | — |

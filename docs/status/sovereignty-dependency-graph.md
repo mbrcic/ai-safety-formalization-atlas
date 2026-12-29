@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`925` authored declarations in `AISafetyAtlas.Sovereignty.*` (583 theorems). Compiler-generated companions and projections are dropped.
+`929` authored declarations in `AISafetyAtlas.Sovereignty.*` (587 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -47,6 +47,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `InstitutionalSetting.possible` | 18 |
 | `GameAction` | 18 |
 | `gameFrame` | 17 |
+| `fallbackCapability` | 17 |
 | `WarehouseGate.Robot` | 17 |
 | `SimpleGame` | 17 |
 | `OutcomeLaw.lowerValue` | 17 |
@@ -55,7 +56,6 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `InstitutionalSetting` | 17 |
 | `AuthorizedFrom` | 16 |
 | `AATS.Profile` | 16 |
-| `fallbackCapability` | 15 |
 | `Strat` | 15 |
 | `SafetyGame.recovery` | 15 |
 | `OutcomeLaw.law` | 15 |
@@ -96,6 +96,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `AATS.Perm` | 11 |
 | `principalDecides` | 10 |
 | `delegateDecides` | 10 |
+| `assistedOutput` | 10 |
 | `actualEff` | 10 |
 | `ShutdownChannel.RelayedCommand.effect` | 10 |
 | `Setting.IndependenceFree` | 10 |
@@ -133,7 +134,6 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Arena.Sovereign` | 9 |
 | `Acyclic` | 9 |
 | `ActualPower` | 9 |
-| `assistedOutput` | 8 |
 | `WarehouseGate.Robot.a` | 8 |
 | `SimpleGame.Monotone'` | 8 |
 | `ShutdownChannel.RelayedCommand.idle` | 8 |
@@ -695,6 +695,10 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `SimplyRetargetable.mostOrbit` | theorem | `MostOrbit`, `SimplyRetargetable` |
 | `Simulates` | definition | `GameForm`, `GameForm.outcome`, `GameForm.strategy`, `outcomesOf` |
 | `Simulates.comp` | theorem | `GameForm`, `Simulates` |
+| `SkillWatch.exists_certified_skill_gone` | theorem | — |
+| `SkillWatch.measure_false_skill_alarm_le` | theorem | — |
+| `SkillWatch.measure_false_skill_certificate_le` | theorem | — |
+| `SkillWatch.measure_lost_skill_unnoticed_le` | theorem | — |
 | `Sovereign` | definition | `GameForm`, `GameForm.outcome`, `GameForm.strategy` |
 | `Sovereign.comp` | theorem | `GameForm`, `Sovereign` |
 | `Sovereign.dictates` | theorem | `Dictates`, `GameForm`, `GameForm.strategy`, `Sovereign` |

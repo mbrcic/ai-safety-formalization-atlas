@@ -3,7 +3,7 @@
   "generated_by": "scripts/generate_registry_views.py",
   "note": "Claims and what realizes them, both directions. `claims` is keyed by ledger id and carries the informal sentence, the atlas declarations realizing it with their file and line, and -- when nothing realizes it -- the statability verdict saying what was checked. `declaration_to_claim` is the reverse index: given a Lean name, the claim it was written for. A declaration absent from that index is not unclaimed mathematics; most atlas declarations are supporting lemmas and only the ones a ledger row names appear here.",
   "claim_count": 49,
-  "realized_count": 25,
+  "realized_count": 26,
   "claims": {
     "BY-001": {
       "id": "BY-001",
@@ -116,10 +116,48 @@
       "tags": [
         "control-theory"
       ],
-      "declarations": [],
-      "modules": [],
-      "realized": false,
-      "statability": "TRIAGED_DISTINCT",
+      "declarations": [
+        {
+          "name": "AISafetyAtlas.Control.GoodRegulator.conant_ashby",
+          "location": [
+            "AISafetyAtlas/Control/GoodRegulator.lean",
+            299
+          ]
+        },
+        {
+          "name": "AISafetyAtlas.Control.GoodRegulator.conant_ashby_lemma",
+          "location": [
+            "AISafetyAtlas/Control/GoodRegulator.lean",
+            289
+          ]
+        },
+        {
+          "name": "AISafetyAtlas.Control.GoodRegulator.exists_mapping",
+          "location": [
+            "AISafetyAtlas/Control/GoodRegulator.lean",
+            206
+          ]
+        },
+        {
+          "name": "AISafetyAtlas.Control.GoodRegulator.conant_ashby_common_input",
+          "location": [
+            "AISafetyAtlas/Control/GoodRegulator.lean",
+            386
+          ]
+        },
+        {
+          "name": "AISafetyAtlas.Examples.Control.GoodRegulator.constant_is_best",
+          "location": [
+            "AISafetyAtlas/Examples/Control/GoodRegulator.lean",
+            44
+          ]
+        }
+      ],
+      "modules": [
+        "AISafetyAtlas.Control.GoodRegulator"
+      ],
+      "realized": true,
+      "statability": null,
       "missing": [],
       "escape_routes": []
     },
@@ -1870,6 +1908,10 @@
     "AISafetyAtlas.Computability.nonhalting_not_re": "BY-014",
     "AISafetyAtlas.Computability.rice": "BY-012",
     "AISafetyAtlas.Computability.rice_code_iff": "BY-012",
+    "AISafetyAtlas.Control.GoodRegulator.conant_ashby": "BY-003",
+    "AISafetyAtlas.Control.GoodRegulator.conant_ashby_common_input": "BY-003",
+    "AISafetyAtlas.Control.GoodRegulator.conant_ashby_lemma": "BY-003",
+    "AISafetyAtlas.Control.GoodRegulator.exists_mapping": "BY-003",
     "AISafetyAtlas.Control.OversightBudget.oversight_reduction_le_budget": "BY-005",
     "AISafetyAtlas.Control.ashby_logVariety_ge": "BY-004",
     "AISafetyAtlas.Control.ashby_logVariety_ge_mul": "BY-004",
@@ -1912,6 +1954,7 @@
     "AISafetyAtlas.Control.mutualInfo_prod_eq_of_sensorLoss_eq_zero": "BY-005",
     "AISafetyAtlas.Control.perfectlyObservable_iff_sensorLoss_eq_zero": "BY-005",
     "AISafetyAtlas.Control.two_le_card_admittedOutcomes": "BY-004",
+    "AISafetyAtlas.Examples.Control.GoodRegulator.constant_is_best": "BY-003",
     "AISafetyAtlas.Examples.LinearSystems.blind_not_determinesStateOn": "BY-001",
     "AISafetyAtlas.Examples.LinearSystems.deaf_not_isCompletelyReachable": "BY-002",
     "AISafetyAtlas.Examples.LinearSystems.pair_not_determinesStateSolOn": "BY-001",

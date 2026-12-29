@@ -6,63 +6,85 @@ The release note for `v0.10.1` is [`v0.10.1.md`](v0.10.1.md).
 
 ## How much checking is enough
 
-Eleven additions answer one question: how much must people check before an AI system can be relied on? They cover changes that are
-approved one after another, flags of a monitor, a metric that is optimized harder and harder, and the length of a test. All need
-checks that can show the problem, so an agent that behaves well only while it is checked is outside them. The methods are
-textbook statistics in new places, and no novelty is claimed.
+These additions answer one question: how much must people check before an AI system can be relied on? All need checks that can show the
+problem, so an agent that behaves well only while it is checked is outside them. The methods are known ones in new places, and no
+novelty is claimed. What each result assumes is in its module and in the registry.
 
-- **A calculator for the number of checks** (`scripts/how_many_checks.py`). It answers three questions from the rates: how many
-  flags of a monitor to check, how many outputs to check before optimizing a metric harder, and how many checks each change of an
-  agent must pass. Every number names its theorem and what it assumes. The arithmetic itself is not checked by Lean; tests compare
-  it with exact calculations and with the worked examples. See the [guide](../guide/how-many-checks.md).
-- **A correction loop that can run forever** (`LAND-CORRECTION-GATE-001`). Each proposed change is checked before
-  use, with one more check after each rejection. The chance of ever accepting a bad one is at most `(1 - a) ^ c / a`,
-  whoever proposes and however long the loop runs, if each check shows a flaw of a bad change with a
-  chance of at least `a`. A check that notices only a share `d` of what it could counts for `d` of a check. If changes may be worse by
-  up to `ε` than the best version so far, at most `ε` is lost in total and not at each change. With a fixed number of checks there
-  is no such bound.
-- **Choosing when to check** (`LAND-KNOW-AIMEDCHECKS-001`). A monitor sees every action and an overseer can check only a few.
-  However the checks are chosen, what they can show is limited by the chance that a check at the best moment finds something. For a monitor
-  that flags bad actions at the rate `t` and others at the rate `f`, and an agent that is bad at the rate `e`, about
-  `3 * f / (e * t)` checks of flagged actions are needed and enough for an error of `0.05`. So a monitor saves checks in the
-  ratio `t / f`. In an example, 603 checks are enough and 598 are needed, against 29898 without a useful monitor. "Needed" is
-  against an agent that is flagged as often as an honest one; the next entry drops that. The rates have
-  to be measured on an agent that tries to avoid the monitor. People can also miss: if they notice a share `d` of the bad actions
-  they read and never note a normal one, they need `1 / d` times the checks. With `d = 1 / 2` the example needs 1199, and 1206
-  are enough. Misses are taken as independent, so a kind of bad action that is never recognized is not covered. The method is
-  textbook statistics and Bayes' rule. For a monitor that gives a score the largest ratio between the chances of a score for a bad and
-  a normal action takes the place of `t / f`, and the rates may change with all that was seen.
-- **Checks when the usual rates are known** (`LAND-KNOW-KNOWNRATES-001`). The honest agent is now flagged at the usual rate, the
-  overseer may know that rate and count flags, and the reader may wrongly note normal actions. There are bounds from below and from
-  above on the number of checks. In the example at least 440 checks are still needed among a million actions, about ten thousand
-  of them flagged. Wrong notes are expensive: if the reader notices half of the bad actions and wrongly notes one in a hundred of
-  the others, at least 13000 checks are needed among up to 5.5 million actions, and 50000 are enough if that many are flagged,
-  against 1206 without wrong notes. A second look at each noted action removes the wrong notes, if it is never wrong. The method
-  is textbook statistics.
-- **A stopping rule for a metric that may be wrong** (`LAND-GOODHART-PRESSURE-001`). Double the number of
-  tries only after `c` checked winners were accepted. The chance of ever using a level where more than a share
-  `a` of the winners is bad is at most `(1 - a / 2) ^ c`, for any number of doublings and any score without
-  ties. This needs that at most a share `a` is bad before any selection, or that the first level is checked before
-  it is used. If the checks at all levels are independent, about half as many are enough, and they may miss: 31 checks at each
-  doubling instead of 59 in the example, or 62 that each miss half. The levels and the checks may also depend on all that happened
-  before, as in training. Rating winners at each doubling gives a regret bound against every number of tries. The rule is an
-  instance of fixed sequence testing.
-- **How long a test has to be** (`LAND-VERIF-TESTLENGTH-001`). If one agent never acts badly, and another is like it except that it
-  does at most one time in a thousand whatever it is asked, any test of `2000` steps errs by at least `0.13`, false alarms and
-  misses together, however the transcripts are judged; at exactly one in a thousand `2302` steps are enough for `0.1`. An agent
-  with a hidden trigger is found only as far as the test meets the trigger. The method is textbook statistics.
-- **What cannot be known, with spot checks** (`LAND-KNOW-SPOTCHECKS-001`). If the usual view does not settle a question, and
-  a look brings a closer check with the chance `q`, then after `n` looks the chances of a wrong answer add up to at least
-  `(1 - q) ^ n` over some two situations, whatever the check shows and however the looks are steered. If a check shows the
-  answer, one simple rule reaches the bound. At one check in a hundred, 299 looks are needed for a sum of `0.05`. Every `¬ Knowable`
-  result of the atlas gets such a number; the examples do it for rewards behind behaviour, returns behind a corrupted reward,
-  and skill behind work with an assistant. The method is textbook statistics.
-- **How much a check shows** (`LAND-KNOW-CHECKDETAIL-001`). The mass that situations share gives a floor on wrong answers; the
-  sum of the largest probabilities, already used for the answers of an overseer, gives a ceiling on right ones. For two
-  situations they add up to 2, so they are one measure. If a check has `k` outcomes and comes with the chance `q`, the right
-  answers over the situations add up to at most `(1 - q + q * k) ^ n`. For a million possible answers and one check in a
-  hundred, 299 looks are enough for 95 percent if a check shows the answer; if it says yes or no, 1383 are not. The measure is
-  the capacity of Alvim et al. 2012.
+**A calculator** (`scripts/how_many_checks.py`) turns measured rates into numbers, with the theorem behind each and what it assumes. It
+answers eleven questions, from the number of flags to check to what a set of measured rates can show. Lean does not check the
+arithmetic; tests compare it with exact calculations. See the [guide](../guide/how-many-checks.md).
+
+**How many checks**
+
+- `LAND-CORRECTION-GATE-001`: a correction loop that checks each change, with one more check after each rejection, can run forever at a
+  bounded risk. With a fixed number of checks it cannot.
+- `LAND-KNOW-AIMEDCHECKS-001`, `LAND-KNOW-KNOWNRATES-001`: how many flags of a monitor to check, from its catch rate and its false
+  alarms. A monitor saves checks in the ratio of the two. A reader who wrongly notes normal actions is expensive.
+- `LAND-GOODHART-PRESSURE-001`: how many winners to check before a metric is optimized harder.
+- `LAND-VERIF-TESTLENGTH-001`: how long a test must be to find rare bad behaviour.
+- `LAND-KNOW-LIVECHECKS-001`: alarms and certificates that stay right when results are read one at a time, and the least number of
+  checks for any stopping rule. `LAND-SOV-SKILLWATCH-001` applies them to people who may lose a skill: past tests alone never show
+  that it is still there.
+- `LAND-VERIF-BOUNDEDMEMORY-001`: an agent with `K` memory states that has no chance to misbehave in `K` steps, over all sequences of what it
+  may meet, never misbehaves. This asks for exact chances and not for one clean run. No test shows that the memory is bounded.
+- `LAND-KNOW-JUDGEFLOOR-001`: an AI judge does not lower the number of clean checks that a claim about rare failures needs, about 3000 for
+  one in 1000. `LAND-GOODHART-RANDOMCHECKS-001`: fewer than about `N` random checks can say almost nothing about the best of `N`
+  answers; check the chosen ones.
+- `LAND-KNOW-SLOWDRIFT-001`, `LAND-KNOW-SKIPPEDTESTS-001`: how many tests it takes to notice a slow loss of skill in time, if they are
+  tests that the person passes about half of the time, and which part of
+  such a loss stays hidden if people may skip the test.
+- `LAND-KNOW-SPOTCHECKS-001`, `LAND-KNOW-CHECKDETAIL-001`, `LAND-KNOW-AUDITFACTOR-001`: what random audits are worth. If a check shows the
+  answer and comes with the chance `q`, then `n` looks multiply the best possible loss by exactly `(1 - q) ^ n`.
+- `LAND-KNOW-AUDITMISTAKES-001`, `LAND-KNOW-HARDCASES-001`: the same if checks can be wrong. Mistakes that repeat leave an error that no
+  number of checks removes.
+
+**Several judges, monitors or layers**
+
+- `LAND-KNOW-MEASUREDRATES-001`: what measured rates show about a rate that nobody measured. Each bound above the exact worst case has a
+  proof by a list of prices, and the calculator finds one. `LAND-OVERSIGHT-LAYERFAILURES-001` applies this to all layers of a defence failing together, and
+  shows when independence is impossible.
+- `LAND-OVERSIGHT-WORSTRISK-001`, `LAND-OVERSIGHT-NESTEDFAILURES-001`: the worst chance of harm and the worst average harm, if only the
+  failure rate of each part is known.
+- `LAND-KNOW-UNEQUALJUDGES-001`: when no rule does better than the best judge alone. `LAND-KNOW-SECONDCRITIC-001`: a second critic of whom only the
+  accuracy is known guarantees nothing more.
+- `LAND-KNOW-SECONDMONITOR-001`: how much cheating a model hides from the monitor that it was trained against, from a monitor that was kept
+  out of training, and an alarm that is never wrong if the present false alarm rate of the second monitor is known. In one set of
+  published runs of a small model, with this rate measured from known answers and a margin of 2 points, it went off in time in all 24 bad runs, and in
+  one of four others.
+- `LAND-OVERSIGHT-PROBEGAIN-001`: when a probe adds anything to a black-box monitor. `LAND-KNOW-ROTATION-001`: when rotating monitors helps.
+- `LAND-KNOW-HUMANVOTE-001`: how often one human vote among AI delegates decides.
+- `LAND-OVERSIGHT-REVIEWSHOPPING-001`: how many released models fail if a team asks for reviews until one gives a low risk score.
+
+**Monitors and agents that work against the overseer**
+
+- `LAND-KNOW-HONEYPOTS-001`, `LAND-KNOW-MISTAKEBUDGET-001`: fake attacks for a monitor that may be on the side of the AI. Under any rule for
+  taking it out of service, the average number of fake attacks that it can miss limits how many real ones can pass.
+- `LAND-KNOW-HONESTMISSES-001`: how many misses to allow, since an honest monitor misses some too. `LAND-KNOW-SHUFFLEDHONEYPOTS-001`: a secret
+  random order repairs the case in which the AI and the monitor agreed on a place.
+- `LAND-OVERSIGHT-MEMORYWIPE-001`: wiping an AI's memory between audits divides its chance to win by at most `e`.
+- `LAND-KNOW-MANYMESSAGES-001`: a limit on how far each message may move a person's belief does not stop honest steering in the long run; a
+  floor under the belief lowers for good how often it can succeed.
+- `LAND-KNOW-FEWTASKS-001`: a study with few tasks for each worker cannot pin down how much an AI tool harms those whom it harms, however
+  many take part.
+
+**Rules, contracts and stop orders**
+
+- `LAND-OVERSIGHT-ALLSHORTCUTS-001`, `LAND-OVERSIGHT-FINECAP-001`: when audits and capped penalties can stop an AI provider from cutting
+  corners. What counts is whether a mixture of shortcuts looks like honest work, and how much honest providers can spare.
+- `LAND-OVERSIGHT-EXTRASIGNAL-001`: one more safety signal can raise violations: if the reviewer stays undecided at the same number of
+  positive signals, they correct less often there. Violations fall exactly if that number goes up by one.
+- `LAND-OVERSIGHT-STOPORDER-001`: logs of neighbouring links give no assurance that grows with the depth of a chain of subcontractors: all
+  links can be slow together as often as two are.
+
+**What an agent has to know**
+
+- `BY-003`: the good regulator theorem of Conant and Ashby (1970), at print's scope and beyond it. It shows no model inside a regulator.
+  `LAND-CONTROL-MEMORYMODEL-001`: a memory that is good in every task holds the chances of the states; `LAND-CONTROL-NEARLYMODEL-001` has it with numbers.
+- `LAND-CONTROL-FORGETTING-001`: the price of keeping only a summary, for each task. It is zero for a full model, can be zero for much less, and adds
+  up along a chain. `LAND-CONTROL-JITMODEL-001` and `LAND-CONTROL-DELEGATED-001`: the least memory for a few tasks, and a model that a helper holds.
+
+**Teams, decoys and stopping rules**
+
 - **From tests of pairs to teams** (`LAND-VERIF-PAIRSTOTEAMS-001`). If few small groups of tools or agents are safe
   together, very few large ones are, however the dangers are arranged: a share `p` of safe pairs leaves at most about
   `p ^ (k / 2)` of the teams of `k`. A published test of 651 agent skills flags 22 percent of the pairs; the same rule must
@@ -77,6 +99,12 @@ textbook statistics in new places, and no novelty is claimed.
   gives up what an audit refuted. A learner that adds up losses with `log 0 = 0` does not, and can stay wrong for ever.
   No learner escapes that price: two worlds with the same usual feedback cost any learner at least about `Δ / q` together,
   and more if the audits are faint.
+- **Best of `n` with a panel of correlated, unequal judges** (`LAND-GOODHART-JUDGEPANEL-001`). If the best of very many answers is chosen, the
+  ratio of true to false approvals ranks the judges, and not their accuracy. A second judge that has to agree then helps exactly if it is less
+  likely to repeat a false approval than a true one, so a judge with the same blind spots can hurt. With few answers it can hurt in any case,
+  as often none is accepted. With shared blind spots there can be
+  an exact best number of judges. The calculator compares the rules (`panel --best-of`). On nine language models and 914 answers, most votes
+  beat the best judge by about 2 points among answers to one text, and a yes from all judges was worse there.
 - **How much feedback can support** (`LAND-GOODHART-FEEDBACK-001`). Optimizing a metric learned from human
   feedback gains at most `√(2 v log (1 + k))`, where `k` answers were looked at, whatever the pressure. This assumes
   that the reward of one answer says nothing about another, which a reward model that generalizes does not satisfy.
@@ -86,10 +114,12 @@ textbook statistics in new places, and no novelty is claimed.
 ## Corrections to a published bound
 
 - **Learning from language feedback** (`LAND-LANGUAGE-FEEDBACK-001`), after Xu et al., ICML 2026. The regret bound for their
-  algorithm HELiX is false at the scale that is printed; a counterexample is proved, and the theorem holds at the same rate at the scale
+  algorithm HELiX is false at the scale that is printed; a counterexample is proved,
+  and the theorem holds at the same rate at the scale
   `1 / T ^ 2`. The proof in the paper uses that the scale is at most `1 / T ^ 2`, so the printed `max` may be a
   slip. Two entries of their Table 1 are false for the dimension as defined: it is exponential in the number of steps. If hypotheses are
-  compared with the truth only, which is all that the regret bound needs, both hold for a loss that charges `1` for each contradiction, and
+  compared with the truth only, which is all that the regret bound needs,
+  both hold for a loss that charges `1` for each contradiction, and
   up to a factor `n` for one that charges at least `1 / n`. The message of the paper stays: in their example of a
   hidden sequence of `L` steps, an agent that is told corrections fails at most `L` times, and every agent that is told yes or
   no fails about half of the time or more, for some truth, up to nearly `|S| ^ L` attempts. Theorem 3 of the paper was not
@@ -188,6 +218,21 @@ textbook statistics in new places, and no novelty is claimed.
   agenda defines first, is proved only under one assumption, `A7-ZETA-BRIDGE`. For MAIS-O70
   (`CONJ-026`, still `OPEN`) the two-sided table is proved outright, and the exact table needs one
   assumption where it needed two. The solutions are those submitted to MAIS as issues #3 and #12.
+- **When a hidden backdoor can be detected** (`LAND-BACKDOOR-DETECTION-001`), after Christiano, Hilton, Lecomte and Xu, ITCS 2025. A detector must tell
+  the trigger of a backdoor from a normal input. For a class of classifiers of VC dimension `d`, and backdoors on at most a share `ε` of the inputs,
+  the best chance to be right is between `1 - 15 d ε` and `1 - (d - 1) ε / 2`, and never below one half. The attack works against every detector, whatever it
+  computes, and the detector comes with its number of samples. If `(d - 1) ε ≥ 1`, no detector beats a coin. It rests on a part of CSLib, copied to
+  `vendor/Cslib/`. The remark after the printed theorem needs a VC dimension of at least 2, which it does not say; a counterexample is in Lean.
+- **Errors that no test predicts** (`LAND-UNPREDICTABLE-ERRORS-001`). An estimator that is shown the truth after each answer can keep its errors free of
+  any pattern that a given family of tests can find, up to `1 / √N` on average, also against an opponent that reacts. This is defensive forecasting of Vovk,
+  Takemura and Shafer. The rule sees a question only through the given tests, so errors without a pattern do not show that an estimator understands what it estimates.
+- **Simplify a long computation step by step** (`LAND-STEPWISE-SIMPLIFICATION-001`), after two notes of the Alignment Research Center. The state of a random
+  computation is projected on `m` directions after each step. With symmetry the mean squared error of the end result is at most `1 / (m + 1)` of the scale,
+  for any number of steps, which is about what `m` random inputs give. For any independent steps it is at most `k / (m + 1)`. The theorems say that such
+  projections exist, not how much work it takes to find them.
+- **An estimator that is never worse than sampling, at any budget** (`LAND-ERROR-OVER-BUDGETS-001`), after Theorem 5.1 of Basu and others (Alignment
+  Research Center, 2026). For random formulas, and for more general products of random functions, the errors of an estimate without samples,
+  added up over all budgets, stay below the error of one sample. A budget counts what is kept, not the time.
 - **Five papers and their tools as building material** (`vendor/FormalPapers/`), most of it from
   Google DeepMind's `formal-papers`, ported to this toolchain and read against print: the reward
   hypothesis, a misaligned adviser, weak-to-strong generalization, monitoring of a model's

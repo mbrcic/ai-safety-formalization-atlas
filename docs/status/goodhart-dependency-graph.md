@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`311` authored declarations in `AISafetyAtlas.Goodhart.*` (233 theorems). Compiler-generated companions and projections are dropped.
+`361` authored declarations in `AISafetyAtlas.Goodhart.*` (271 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -32,17 +32,21 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `feasibleStates` | 16 |
 | `restrictAttrs` | 15 |
 | `TestTimeScaling.rsAcc` | 15 |
+| `TestTimeScaling.levelAcc` | 15 |
 | `RegulatoryTarget.RegulatoryScheme.evidenceBase` | 15 |
+| `JudgePanel.precision` | 15 |
+| `TestTimeScaling.IsLevelCDF` | 14 |
+| `JudgePanel.betaUnanimityTPR` | 14 |
 | `goal` | 13 |
 | `Unhackable` | 13 |
 | `RegulatoryTarget.RegulatoryScheme.indicator` | 13 |
 | `PressurePolicy.reaches` | 13 |
 | `selectedGe` | 12 |
 | `TestTimeScaling.reject` | 12 |
-| `TestTimeScaling.levelAcc` | 12 |
 | `TestTimeScaling.bestCase` | 12 |
 | `TestTimeScaling.accept` | 12 |
-| `TestTimeScaling.IsLevelCDF` | 12 |
+| `JudgePanel.acceptRate` | 11 |
+| `JudgePanel.acceptAcc` | 11 |
 | `TestTimeScaling.bonShare` | 10 |
 | `TestTimeScaling.RightCont` | 10 |
 | `StrictMonoCoord` | 10 |
@@ -54,6 +58,8 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `TestTimeScaling.noise` | 8 |
 | `TestTimeScaling.auc` | 8 |
 | `Simplifies` | 8 |
+| `RandomChecks.winner` | 8 |
+| `JudgePanel.asymOdds` | 8 |
 
 ## Definitions no statement and no example mentions
 
@@ -121,6 +127,48 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Hackable` | definition | — |
 | `HackableRewards` | definition | `Hackable` |
 | `HumanOptimal` | definition | `feasibleStates` |
+| `JudgePanel.acceptAcc` | definition | `JudgePanel.acceptRate`, `JudgePanel.precision` |
+| `JudgePanel.acceptAcc_eq_levelAcc` | theorem | `JudgePanel.acceptAcc`, `JudgePanel.acceptCDF`, `JudgePanel.acceptRate`, `JudgePanel.acceptReliability`, `TestTimeScaling.levelAcc` |
+| `JudgePanel.acceptAcc_mono` | theorem | `JudgePanel.acceptAcc`, `JudgePanel.acceptRate` |
+| `JudgePanel.acceptAcc_one` | theorem | `JudgePanel.acceptAcc`, `JudgePanel.acceptRate` |
+| `JudgePanel.acceptAcc_tendsto` | theorem | `JudgePanel.acceptAcc`, `JudgePanel.acceptRate`, `JudgePanel.precision` |
+| `JudgePanel.acceptAcc_unanimous_base` | theorem | `JudgePanel.acceptAcc`, `JudgePanel.betaUnanimityTPR` |
+| `JudgePanel.acceptCDF` | definition | `JudgePanel.acceptRate` |
+| `JudgePanel.acceptCDF_isLevelCDF` | theorem | `JudgePanel.acceptCDF`, `JudgePanel.acceptRate`, `TestTimeScaling.IsLevelCDF` |
+| `JudgePanel.acceptRate` | definition | — |
+| `JudgePanel.acceptReliability` | definition | `JudgePanel.acceptRate`, `JudgePanel.precision` |
+| `JudgePanel.asymOdds` | definition | `JudgePanel.betaUnanimityTPR` |
+| `JudgePanel.asymOdds_atTop` | theorem | `JudgePanel.asymOdds` |
+| `JudgePanel.asymOdds_lt_succ_iff` | theorem | `JudgePanel.asymOdds` |
+| `JudgePanel.asymOdds_pos` | theorem | `JudgePanel.asymOdds` |
+| `JudgePanel.asymOdds_succ_lt_iff` | theorem | `JudgePanel.asymOdds` |
+| `JudgePanel.asymOdds_tendsto` | theorem | `JudgePanel.asymOdds` |
+| `JudgePanel.asymOdds_zero` | theorem | `JudgePanel.asymOdds` |
+| `JudgePanel.betaUnanimityFPR` | definition | — |
+| `JudgePanel.betaUnanimityFPR_eq_lintegral` | theorem | `JudgePanel.betaUnanimityFPR` |
+| `JudgePanel.betaUnanimityOdds` | definition | `JudgePanel.betaUnanimityFPR`, `JudgePanel.betaUnanimityTPR` |
+| `JudgePanel.betaUnanimityOdds_eq_prod` | theorem | `JudgePanel.betaUnanimityOdds` |
+| `JudgePanel.betaUnanimityOdds_ge_inv_linear` | theorem | `JudgePanel.betaUnanimityOdds` |
+| `JudgePanel.betaUnanimityOdds_ge_poly` | theorem | `JudgePanel.betaUnanimityOdds` |
+| `JudgePanel.betaUnanimityTPR` | definition | — |
+| `JudgePanel.betaUnanimityTPR_eq_lintegral` | theorem | `JudgePanel.betaUnanimityTPR` |
+| `JudgePanel.betaUnanimityTPR_eq_prod` | theorem | `JudgePanel.betaUnanimityTPR` |
+| `JudgePanel.betaUnanimityTPR_pos` | theorem | `JudgePanel.betaUnanimityTPR` |
+| `JudgePanel.betaUnanimityTPR_tendsto` | theorem | `JudgePanel.betaUnanimityTPR` |
+| `JudgePanel.betaUnanimityTPR_zero` | theorem | `JudgePanel.betaUnanimityTPR` |
+| `JudgePanel.eventually_acceptAcc_lt` | theorem | `JudgePanel.acceptAcc`, `JudgePanel.acceptRate` |
+| `JudgePanel.indep_odds_lt_betaUnanimityOdds` | theorem | `JudgePanel.betaUnanimityOdds` |
+| `JudgePanel.precision` | definition | — |
+| `JudgePanel.precision_eq_odds` | theorem | `JudgePanel.precision` |
+| `JudgePanel.precision_lt_iff` | theorem | `JudgePanel.acceptRate`, `JudgePanel.precision` |
+| `JudgePanel.precision_unanimous_le` | theorem | `JudgePanel.betaUnanimityTPR`, `JudgePanel.precision` |
+| `JudgePanel.precision_unanimous_one` | theorem | `JudgePanel.betaUnanimityTPR`, `JudgePanel.precision` |
+| `JudgePanel.precision_unanimous_zero` | theorem | `JudgePanel.betaUnanimityTPR`, `JudgePanel.precision` |
+| `JudgePanel.shared_blindspot_precision_le` | theorem | `JudgePanel.precision` |
+| `JudgePanel.veto_correlated_hurts` | theorem | `JudgePanel.acceptAcc`, `JudgePanel.acceptRate` |
+| `JudgePanel.veto_improves_iff` | theorem | `JudgePanel.precision` |
+| `JudgePanel.veto_independent_improves` | theorem | `JudgePanel.precision` |
+| `JudgePanel.voteCount_exists_peak` | theorem | `TestTimeScaling.IsLevelCDF`, `TestTimeScaling.RisesThenFalls`, `TestTimeScaling.levelAcc` |
 | `OptimizationSequence` | definition | `feasibleStates` |
 | `PressurePolicy.best_mem_mul_le` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws` |
 | `PressurePolicy.doubling_overshoot_le` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `PressurePolicy.reaches` |
@@ -138,6 +186,14 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `PressurePolicy.stops_before_le` | theorem | `PressurePolicy.reaches` |
 | `PressurePolicy.value` | definition | `BestOfN.draws` |
 | `PressurePolicy.value_mul_le` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `PressurePolicy.value` |
+| `RandomChecks.average_differs` | theorem | `RandomChecks.draw` |
+| `RandomChecks.draw` | definition | — |
+| `RandomChecks.off` | definition | `RandomChecks.draw` |
+| `RandomChecks.random_checks` | theorem | `RandomChecks.off`, `RandomChecks.winner` |
+| `RandomChecks.random_checks_log` | theorem | `RandomChecks.off`, `RandomChecks.winner` |
+| `RandomChecks.two_worlds` | theorem | `RandomChecks.off`, `RandomChecks.winner` |
+| `RandomChecks.winner` | definition | — |
+| `RandomChecks.winner_eq` | theorem | `RandomChecks.winner` |
 | `RegulatoryTarget.RegulatoryScheme` | definition | — |
 | `RegulatoryTarget.certified` | definition | `Extremal.selectedAt`, `RegulatoryTarget.RegulatoryScheme`, `RegulatoryTarget.RegulatoryScheme.indicator`, `RegulatoryTarget.RegulatoryScheme.threshold` |
 | `RegulatoryTarget.certified_disjoint_evidenceBase` | theorem | `RegulatoryTarget.RegulatoryScheme`, `RegulatoryTarget.RegulatoryScheme.evidenceBase`, `RegulatoryTarget.certified` |

@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`242` authored declarations in `AISafetyAtlas.Learning.*` (153 theorems). Compiler-generated companions and projections are dropped.
+`274` authored declarations in `AISafetyAtlas.Learning.*` (169 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -19,11 +19,11 @@ Named in the statements of eight or more others. A change to one of these is a c
 | Declaration | Named by |
 |---|---|
 | `LanguageFeedback.Problem` | 82 |
+| `Decoys.audited` | 50 |
 | `LanguageFeedback.Problem.regret` | 41 |
 | `AdaptiveRule` | 40 |
 | `ruleVisit` | 31 |
 | `LanguageFeedback.steps` | 29 |
-| `Decoys.audited` | 24 |
 | `observed` | 23 |
 | `LanguageFeedback.Problem.reward` | 22 |
 | `LanguageFeedback.Problem.Best` | 21 |
@@ -113,6 +113,14 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Decoys.stuck_of_decoy` | theorem | `Decoys.GapGE`, `Decoys.RatioLE`, `Decoys.Scheduled`, `Decoys.likelihood`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.IsGreedy`, `LanguageFeedback.Problem.Stuck`, `LanguageFeedback.Problem.world` |
 | `Decoys.total_eq_neg_log` | theorem | `Decoys.likelihood`, `Decoys.likelihoodOf`, `LanguageFeedback.Problem.total` |
 | `Decoys.total_le_total_iff` | theorem | `Decoys.likelihood`, `Decoys.likelihoodOf`, `LanguageFeedback.Problem.total` |
+| `ErrorOverAllBudgets.RandomCoefficients` | definition | — |
+| `ErrorOverAllBudgets.coefficientError` | definition | `ErrorOverAllBudgets.coefficients` |
+| `ErrorOverAllBudgets.coefficients` | definition | — |
+| `ErrorOverAllBudgets.exists_estimates` | theorem | `ErrorOverAllBudgets.productError`, `ErrorOverAllBudgets.sampleError`, `StepwiseSimplification.RandomFactors` |
+| `ErrorOverAllBudgets.exists_labels` | theorem | `ErrorOverAllBudgets.RandomCoefficients`, `ErrorOverAllBudgets.coefficientError`, `ErrorOverAllBudgets.coefficients` |
+| `ErrorOverAllBudgets.productError` | definition | `StepwiseSimplification.mean`, `StepwiseSimplification.productEstimate` |
+| `ErrorOverAllBudgets.sampleError` | definition | `StepwiseSimplification.mean` |
+| `ErrorOverAllBudgets.sampleError_le` | theorem | `ErrorOverAllBudgets.sampleError`, `StepwiseSimplification.RandomFactors` |
 | `HomogeneousLoss` | definition | — |
 | `LanguageFeedback.PrintedTheorem` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Bounded`, `LanguageFeedback.Problem.IsCover`, `LanguageFeedback.Problem.IsHELiX`, `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.dim`, `LanguageFeedback.Problem.printedScale`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.Problem.width` |
 | `LanguageFeedback.Problem` | definition | — |
@@ -228,8 +236,32 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `NonadaptiveSchedule.embedding` | definition | `NonadaptiveSchedule`, `NonadaptiveSchedule.injective`, `NonadaptiveSchedule.sample` |
 | `ObjectiveWeight` | definition | — |
 | `PermInvariant` | definition | `ObjectiveWeight` |
+| `StepwiseSimplification.RandomFactors` | definition | — |
+| `StepwiseSimplification.RandomSteps` | definition | — |
+| `StepwiseSimplification.exists_keep` | theorem | — |
+| `StepwiseSimplification.exists_product_estimate` | theorem | `StepwiseSimplification.RandomFactors`, `StepwiseSimplification.mean`, `StepwiseSimplification.productEstimate` |
+| `StepwiseSimplification.exists_product_estimate_of_shift` | theorem | `StepwiseSimplification.RandomFactors`, `StepwiseSimplification.mean`, `StepwiseSimplification.productEstimate` |
+| `StepwiseSimplification.exists_simplification` | theorem | `StepwiseSimplification.RandomSteps`, `StepwiseSimplification.meanError` |
+| `StepwiseSimplification.exists_simplification_of_symmetry` | theorem | `StepwiseSimplification.RandomSteps`, `StepwiseSimplification.meanError`, `StepwiseSimplification.pull` |
+| `StepwiseSimplification.loss` | definition | `StepwiseSimplification.simplified` |
+| `StepwiseSimplification.mean` | definition | — |
+| `StepwiseSimplification.meanError` | definition | `StepwiseSimplification.run`, `StepwiseSimplification.simplified` |
+| `StepwiseSimplification.meanError_eq` | theorem | `StepwiseSimplification.RandomSteps`, `StepwiseSimplification.loss`, `StepwiseSimplification.meanError`, `StepwiseSimplification.pull`, `StepwiseSimplification.weight` |
+| `StepwiseSimplification.meanError_le_mul` | theorem | `StepwiseSimplification.RandomSteps`, `StepwiseSimplification.loss`, `StepwiseSimplification.meanError`, `StepwiseSimplification.weight` |
+| `StepwiseSimplification.productEstimate` | definition | — |
+| `StepwiseSimplification.pull` | definition | — |
+| `StepwiseSimplification.run` | definition | — |
+| `StepwiseSimplification.simplified` | definition | — |
+| `StepwiseSimplification.sum_loss_le` | theorem | `StepwiseSimplification.RandomSteps`, `StepwiseSimplification.loss`, `StepwiseSimplification.weight` |
+| `StepwiseSimplification.weight` | definition | `StepwiseSimplification.pull` |
 | `StochasticRule` | definition | — |
 | `SupervisedLearner` | definition | — |
+| `UnpredictableErrors.exists_large_error_of_blind` | theorem | — |
+| `UnpredictableErrors.exists_rule` | theorem | `UnpredictableErrors.total` |
+| `UnpredictableErrors.exists_rule_features` | theorem | — |
+| `UnpredictableErrors.exists_run` | theorem | `UnpredictableErrors.total` |
+| `UnpredictableErrors.sq_loss_le_corrected` | theorem | — |
+| `UnpredictableErrors.total` | definition | — |
 | `adaptive_constraint_card` | theorem | `AdaptiveRule`, `ruleVisit` |
 | `aggregateOffTrainingLoss` | definition | `SupervisedLearner`, `offTrainingLoss`, `predict` |
 | `aggregateOffTrainingLoss_eq` | theorem | `SupervisedLearner`, `aggregateOffTrainingLoss` |

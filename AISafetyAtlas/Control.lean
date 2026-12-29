@@ -2,6 +2,10 @@ module
 
 public import AISafetyAtlas.Control.ChannelRate
 public import AISafetyAtlas.Control.CompleteControl
+public import AISafetyAtlas.Control.GoodRegulator
+public import AISafetyAtlas.Control.NearlyGoodRegulator
+public import AISafetyAtlas.Control.DelegatedModel
+public import AISafetyAtlas.Control.JustInTimeModel
 public import AISafetyAtlas.Control.InformationLimits
 public import AISafetyAtlas.Control.Observability
 public import AISafetyAtlas.Control.OpenLoop
@@ -15,19 +19,20 @@ public import AISafetyAtlas.Control.VarietyCounting
 /-!
 # Limits on control and regulation — public facade
 
-Two classical developments, carried at their printed quantifiers: **Ashby's**
-counting and entropy bounds on what a regulator can do, and
+Three classical developments, carried at their printed quantifiers: **Ashby's**
+counting and entropy bounds on what a regulator can do,
 **Touchette–Lloyd's** information-theoretic accounting of what feedback buys
-over open loop. Import this module (or `AISafetyAtlas`) for the surface below;
-the ten nested modules hold the proofs and remain importable one at a time when
+over open loop, and **Conant–Ashby's** theorem that a best regulator can be a
+function of the state. Import this module (or `AISafetyAtlas`) for the surface below;
+the nested modules hold the proofs and remain importable one at a time when
 only one result is wanted.
 
 **Every name in the table is in `namespace AISafetyAtlas.Control`**, whichever
-module declares it, so it is spelled `AISafetyAtlas.Control.ashby_variety_ge` in
+module declares it (those of `GoodRegulator`, `DelegatedModel` and `JustInTimeModel` in a namespace of that name inside it), so it is spelled `AISafetyAtlas.Control.ashby_variety_ge` in
 full, or bare after `open AISafetyAtlas.Control`. The module a declaration lives
 in is never part of its name.
 
-The two developments answer different questions and are not merged here. Ashby
+The first two answer different questions and are not merged here. Ashby
 counts states and compares varieties; Touchette–Lloyd measures entropy
 reductions against a plant. What they share is the shape of the conclusion — a
 controller cannot produce order it has no capacity to supply.
@@ -56,6 +61,14 @@ controller cannot produce order it has no capacity to supply.
 | **Helper** | `minControlLoss_inputPolicies_eq_kernelMin` | eq. (28) as a minimum over kernels |
 | **Helper** | `kernelControlLoss_deterministic` | deterministic state feedback attains it |
 | **Helper** | `isPurification_purifyMap` | every actuation kernel is a deterministic map of an exogenous seed |
+| **Law** | `GoodRegulator.conant_ashby_lemma` | all actions that a best regulator uses in one state lead to the same outcome |
+| **Law** | `GoodRegulator.conant_ashby` | the simplest best regulator is a function of the state |
+| **Law** | `GoodRegulator.memory_as_good_iff` | a memory serves every task as well as the whole signal exactly if it holds the chances of the states |
+| **Law** | `GoodRegulator.modelError_le_of_loss` | a memory that costs at most `ε` in each yes-or-no task has a squared model error of at most `3 / 2 * ε` |
+| **Law** | `GoodRegulator.good_at_all` | a memory that is nearly as good in those tasks is nearly as good in every task |
+| **Law** | `DelegatedModel.conversation_as_good_iff` | with a helper to ask, you are good at every task exactly if what you know and what the helper would reply hold a model together |
+| **Law** | `DelegatedModel.helper_as_good_iff` | you can remember nothing and get one yes-or-no reply for each task, exactly if the helper's memory holds a model |
+| **Law** | `JustInTimeModel.serves_iff` | a memory is good at the given tasks exactly if it tells apart the signals that need different actions in one of them |
 
 `Purification` is what keeps the open-loop theorems at printed scope: the source
 states them for arbitrary actuation channels, and purification is the reduction
@@ -68,7 +81,8 @@ into an oversight model. That is one consumer, and the rest of this development
 is an island. The reason is structural and worth writing down rather than leaving
 as an absence a reader has to interpret.
 
-Everything here is **measure-theoretic**. The statements quantify over a measure
+Everything here on Ashby's law and on Touchette and Lloyd is **measure-theoretic**. (The modules on regulators with a
+memory are finite sums, and `JustInTimeModel` meets `Knowledge` in an equivalence.) The statements quantify over a measure
 on a sample space, entropies of finite-range variables, and Markov kernels. Most
 of the rest of the atlas is not: `Knowledge`, `Knowledge.Ambiguity`,
 `Compositional`, `Verification` and `Wireheading.ObservationLimits` are counting
@@ -98,8 +112,8 @@ renaming a regulator does not make a bridge, and it does not make a joint either
   is an application line, not a theorem in this module; see
   `docs/status/applications.md` for how those are graded and
   `docs/interpretation-reviews/` for what review a bridge has to survive.
-- **Not a claim that a controller with enough variety succeeds.** All of these
-  are necessary conditions. `ashby_variety_ge_isSharp` says the
+- **Not a claim that a controller with enough variety succeeds.** The theorems on
+  variety and control loss are necessary conditions. `ashby_variety_ge_isSharp` says the
   counting bound is tight, not that meeting it suffices for any particular task.
 - **Capacity here is the noiseless kind.** `ChannelRate` and the capacity
   arguments use `AISafetyAtlas.InformationTheory.channelCapacity`, which is
@@ -109,12 +123,11 @@ renaming a regulator does not make a bridge, and it does not make a joint either
   variety bound into a control-loss bound or back. They sit side by side because
   they are the same question in two idioms, which is a claim about reading, not
   a proved correspondence.
-- **The Good Regulator theorem carries no Lean on any branch**, checked
-  2026-09-13. Conant and Ashby's theorem is an entropy statement about an
-  optimal regulator's conditional distribution; Ashby's law of requisite
-  variety, which is what this module has, is a different theorem by one of the
-  same authors. `BY-003`'s row note records what a formalization would have to
-  state.
+- **A good regulator need not contain a model in the everyday sense.** Conant and
+  Ashby's theorem says that a best regulator can be a function of the state,
+  and a constant is one. `GoodRegulator.memory_as_good_iff` says when a memory
+  must hold the chances of the states: when it has to serve every task of a
+  rich class. Nothing says that a system which is good at one task has a model.
 - **Dynamical uncontrollability is still unproved**, but no longer empty:
   `AISafetyAtlas.LinearSystems` carries the Kalman and Hautus criteria and, since
   2026-09-13, Klamka's counting test. All of it is algebraic — nothing there

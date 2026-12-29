@@ -22,12 +22,12 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `AgentEquations.Belief` | 225 |
 | `AgentEquations.Agent` | 217 |
 | `DelusionBox.Act` | 205 |
+| `CRMDP.Policy` | 132 |
 | `AgentEquations.Agent.utility` | 132 |
-| `CRMDP.Policy` | 124 |
 | `AgentEquations.Belief.IsSubprobability` | 118 |
 | `AgentEquations.actionValue` | 114 |
 | `AgentEquations.Belief.cond` | 100 |
-| `CRMDP.Env` | 88 |
+| `CRMDP.Env` | 96 |
 | `AgentEquations.infiniteActionValue` | 88 |
 | `AgentEquations.Agent.horizon` | 83 |
 | `RewardGrid.GridEnv` | 76 |
@@ -47,6 +47,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Mixture.policyActionValue` | 41 |
 | `RewardGrid.toEnv` | 40 |
 | `CRMDP.Obs` | 37 |
+| `CRMDP.History` | 37 |
 | `CRMDP.Env.complement` | 37 |
 | `ProgramPrior.trajectory` | 34 |
 | `ProgramPrior.Model.mass` | 34 |
@@ -57,7 +58,6 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `AgentEquations.InfAttains` | 31 |
 | `SelfMod.Exec` | 29 |
 | `DelusionBox.program` | 29 |
-| `CRMDP.History` | 29 |
 | `ValueLearning.Beliefs` | 26 |
 | `Mixture.policyValue` | 26 |
 | `DelusionBox.shortHorizon` | 26 |
@@ -91,6 +91,8 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `GoalPreservationSource.Model` | 13 |
 | `DelusionBox.windowHorizon` | 13 |
 | `RewardGrid.gridVal` | 12 |
+| `ObservationLimits.trueReturn` | 12 |
+| `ObservationLimits.observedHistory` | 12 |
 | `Objective` | 12 |
 | `Mixture.infinitePolicyActionValue` | 12 |
 | `DelusionBox.GlobalEnv.next` | 12 |

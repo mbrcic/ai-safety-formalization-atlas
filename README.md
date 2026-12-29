@@ -35,13 +35,13 @@ mathematics to AI systems.
 <!-- BEGIN GENERATED REGISTRY SCOPE -->
 | Metric | Current |
 |---|---:|
-| Declarations recorded in the registry | **446** |
+| Declarations recorded in the registry | **659** |
 | Results stating a source claim | **49** |
-| Results recording a formalization only | **121** (112 on root import) |
+| Results recording a formalization only | **163** (154 on root import) |
 | AI-system bridges (`BRIDGE` declarations) | **37**: 30 interpretation-reviewed, 7 statement-reviewed only |
 | Source-claim rows with a reviewed AI interpretation | **3** (+1 statement-reviewed only) |
 | Open conjectures | **3** |
-| Claim results with statement-match | **16** |
+| Claim results with statement-match | **17** |
 | Claim results with `RELATED`-only formalization | **9** |
 
 `EXACT`/`EQUIVALENT` = conservative citation grade (completely
@@ -183,6 +183,8 @@ what a monitor gains from a model's reasoning, and oversight on a review budget.
 counterexample is in Lean. Most of it is from Google DeepMind's formal-papers. It is ungraded.
 Three Atlas modules rest on it: the Wishart eigenvalue law in `AISafetyAtlas.SingularLearning.EigenvalueLawProof`,
 `AISafetyAtlas.InformationTheory.ValueOfInformation` and `AISafetyAtlas.Control.AdaptiveQuestions`.
+[`vendor/Cslib/`](vendor/Cslib/PROVENANCE.md) carries the VC dimension and one predictor from CSLib and cslib-frontier;
+`AISafetyAtlas.Oversight.BackdoorDetection` rests on it.
 
 **Some results in that layer are conditional, and the atlas says which.**
 The clauses of MAIS-O70 ask for exact asymptotics, and are proved over a
@@ -239,8 +241,8 @@ table above counts registry rows, not the tree: the working tree pins far more
 public names than it records results. Three ratios a reader is entitled to
 before reading further:
 
-- **Statement coverage of the graded sources: 338 `Yes` / 4 `Partial` / 220
-  `No` / 44 `Beyond`,** across 29 sources. A `No` is a printed statement the
+- **Statement coverage of the graded sources: 345 `Yes` / 4 `Partial` / 221
+  `No` / 46 `Beyond`,** across 30 sources. A `No` is a printed statement the
   atlas does not have. The per-statement grading is
   [`source-coverage-audit.md`](docs/provenance/source-coverage-audit.md).
 - **Scope debt: 5 cells**, four `Mixed` and one `None`, are owed a closure, a

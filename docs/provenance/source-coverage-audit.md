@@ -3799,6 +3799,41 @@ into limits in cost.
 count are steps of print's proofs that the proofs here do not take.
 
 
+## 30. Conant & Ashby 1970, Int. J. Systems Sci. 1(2): 89-97 → `AISafetyAtlas.Control.GoodRegulator`
+
+**Graded for the first time on 2026-12-29.** Held as
+`conant-ashby-ijss-1970-every-good-regulator-of-a-system-must-be-a-model-of-that-system.pdf`,
+sha256 `fba0430f…`. The file is a re-typed copy with 10 pages of its own, and the page numbers here are
+its numbers; those of the journal were not checked. Pages 8 and 9, which hold the theorem, its proof and the comments on it,
+were read from rendered images. The pages before discuss regulation and kinds of isomorphism, state no theorem,
+and are not graded here.
+
+**"Simplest" is not defined in print.** The proof ends with a regulator whose chances are all zero or one, and
+says: *"In an obvious sense this is the simplest optimal p(R|S) since it is in fact a mapping h from S into R."*
+Read this way, the theorem says that some best regulator is a mapping: `exists_mapping`. `conant_ashby` proves the
+other reading too: a best regulator with the least entropy of its actions is a mapping, in every state that occurs.
+The lemma uses only that the regulator is best.
+
+**The word "model" is weak here.** A constant regulator can be best, and a constant is a mapping:
+`constant_is_best`. The last two rows are about a regulator that must remember.
+
+| # | printed statement | atlas | Cov. | Scope | note |
+|---|---|---|---|---|---|
+| p.8, the setting | sets R, S and Z with a mapping *Ψ : R × S → Z*, a distribution *p(S)*, a regulator given by *p(R\|S)*, and the class *π* of those for which *H(Z)* is minimal | `Policies`, `law`, `seen`, `table`, `entropy`, `IsBest`, `exists_isBest`, `entropy_eq` | Yes | Same | finite sets, as the sums in print need. `entropy_eq` identifies the entropy with the library's |
+| **Theorem**, p.8 | the simplest optimal regulator R of a reguland S produces events R which are related to the events S by a mapping *h : S → R* | `conant_ashby`, `exists_mapping`, `eq_act_of_simplest` | Yes | **Wider** | both readings of "simplest". Print supposes that all of *π* gives the same *p(Z)*, which is not needed. In `exists_mapping` and `eq_act_of_simplest` the regulator may see only a signal, the outcome may depend on chance, and the cost is any strictly concave one |
+| eq. (8), p.8 | *∃h : ∀i : ρ(i) = h[σ(i)]*, where *ρ* and *σ* are the mappings that R and S impose on their common input | `conant_ashby_common_input` | Yes | Same | print gives this as a less rigorous form of the theorem; some best regulator has the form *h ∘ σ* |
+| **Lemma**, p.8 | for every *s_j* the set *{ψ(r_i, s_j) : p(r_i, s_j) > 0}* has only one element | `conant_ashby_lemma`, `effect_eq_of_isBest` | Yes | **Wider** | without the assumption that *p(Z)* is unique; for signals, chance outcomes and other costs as above |
+| p.9, the proof | selecting one of the used actions for each *s_j* does not affect *H(Z)* | `law_act_eq` | Yes | Same | the whole distribution of the outcomes stays |
+| p.9, first comment | there can be optimal regulators that are not mappings, and those are all unnecessarily complex | `mixes_same_outcome`, `conant_ashby` | Yes | Same | an instance for the first half |
+| p.9, second comment | the search for the best regulator is essentially a search among the mappings from S into R | `exists_mapping` | Yes | Same | — |
+| p.9, third comment | the theorem applies to the arrangements of both figures; in figure 1, where R has the same input as S, *R must be a homo- or isomorphism of S* | — | No | — | said in one sentence without a proof. The abstract says *isomorphic* too. `conant_ashby_common_input` has the common input, and gives a mapping *h ∘ σ* only |
+| p.9, last comment | if *p(S)* changes slowly the theorem holds over any period in which it is essentially constant | — | No | — | no time here |
+| — | a regulator that keeps only `m x` of the signal does as well as one that keeps all of it, in every task with two actions and two outcomes, if and only if the chances of the states given `x` are a function of `m x` | `memory_as_good_iff`, `exists_law_eq_of_model` | — | Beyond | the question is from Wentworth's *Fixing the good regulator theorem* (2021), which treats expected utility |
+| — | if they are, a function of the memory is a best regulator | `exists_mapping_of_model` | — | Beyond | with these chances as the memory, shown by Harwood in *A generalization of the good regulator theorem* (2025) |
+
+**7 Yes, 0 Partial, 2 No, 2 Beyond**, over 11 rows.
+
+
 ## Totals
 
 | source | Yes | Partial | No | Beyond |
@@ -3832,7 +3867,8 @@ count are steps of print's proofs that the proofs here do not take.
 | Wooldridge & van der Hoek 2005 | 15 | 0 | 12 | 1 |
 | Alfonseca, Cebrian, Fernández Anta, Coviello, Abeliuk & Rahwan 2021 | 6 | 0 | 13 | 0 |
 | Dorner, Chen, Cruz & Yang 2026 | 27 | 0 | 11 | 2 |
-| **total** | **338** | **4** | **220** | **44** |
+| Conant & Ashby 1970 | 7 | 0 | 2 | 2 |
+| **total** | **345** | **4** | **222** | **46** |
 
 **Orseau & Ring 2011 is new on 2026-09-10** and is the thirteenth source. Its
 non-`No` rows were all §2, which it shares verbatim with Ring & Orseau 2011 — so
