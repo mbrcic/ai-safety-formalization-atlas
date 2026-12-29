@@ -71,8 +71,10 @@ fi
 # The validators print mathematics (an arrow, a subscript) and read each other's
 # output through pipes. Python encodes its standard streams with the platform's
 # default, which on Windows is a legacy code page that has no arrow, so a
-# validator there died in print() with UnicodeEncodeError (issue #84). This pins
-# the streams, and only the streams: every file is opened with an explicit
+# validator there died in print() with UnicodeEncodeError (issue #84). Each script
+# now sets its own streams (tests/test_standard_streams.py); this does the same
+# for the other Python programs run here, pytest among them. It pins the streams,
+# and only the streams: every file is opened with an explicit
 # encoding at its call site, which tests/test_text_io_explicit.py enforces. On a
 # UTF-8 locale it changes nothing.
 export PYTHONIOENCODING=utf-8

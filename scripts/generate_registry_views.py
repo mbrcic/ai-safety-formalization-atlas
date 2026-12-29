@@ -2516,6 +2516,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    from utf8_streams import use_utf8_streams
+
+    use_utf8_streams()
     # The documented workflow is edit-ledger, regenerate, gate — so this script
     # is the first thing a malformed ledger meets, before any validator has had
     # a chance to say what is wrong with it. A traceback here reports that the

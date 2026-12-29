@@ -18,6 +18,10 @@ from fractions import Fraction as F
 from itertools import product
 import sys
 
+from utf8_streams import use_utf8_streams
+
+use_utf8_streams()
+
 failures = []
 
 

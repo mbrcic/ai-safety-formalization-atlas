@@ -108,6 +108,11 @@ textbook statistics in new places, and no novelty is claimed.
   By MaxwellCalkin. trencinodin-stack independently fixed the same two issues in
   #88 and #89, which were closed only because #86 had covered the same call sites
   first.
+- **Scripts print UTF-8 by themselves** (closes #84). Every script in `scripts/`
+  makes its output streams UTF-8 first when it is run (`scripts/utf8_streams.py`), so
+  redirected output on Windows no longer depends on `PYTHONIOENCODING` or
+  `PYTHONUTF8`. `tests/test_standard_streams.py` holds every script to it.
+  By MaxwellCalkin.
 - **Best of `n` under a score that some answers fool** (`LAND-GOODHART-BESTOFN-001`).
   The probability that the best-scored of `n` independent answers is right, on any
   probability space and for any tie-breaking rule; it rises to a single peak and
