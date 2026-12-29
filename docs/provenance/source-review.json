@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-25T20:40:17Z",
-  "source_fingerprint": "b6a7c852ac55262ac6426e8bdde0f9c6548b94a40a98bfea581db2f8961b4856",
+  "generated_at": "2026-12-27T22:24:29Z",
+  "source_fingerprint": "6076bb1ed984c78d7bf243d88ddef9a4c143fbdec4d060f1fb96cfe387144a24",
   "records": {
     "abramsky-zvesper-2010-lawvere-bk": {
       "input_fingerprint": "dfa19ffb17522e5ff53096980965c9725b79a002377731944c4a462de5900ec8",
@@ -198,6 +198,71 @@
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
+    "angelopoulos-etal-2022-learn-then-test": {
+      "input_fingerprint": "a818233e4a45dad7ec7aa1b96086830be1c506c23d61b607746fe4203e85f8ec",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2110.01052",
+      "checked_on": "2026-12-26T20:11:32Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2110.01052",
+          "source_value": "arxiv:2110.01052",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Learn then test: Calibrating predictive algorithms to achieve risk control,",
+          "source_value": "Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "A. N. Angelopoulos, S. Bates, E. J. Candès, M. I. Jordan, and L. Lei",
+          "source_value": "Anastasios N. Angelopoulos; Stephen Bates; Emmanuel J. Candès; Michael I. Jordan; Lihua Lei",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2022",
+          "source_value": "2021-10-03T17:42:03Z",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2110.01052",
+          "source_value": "https://arxiv.org/abs/2110.01052",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
     "anwar-etal-2026-cot-monitorability": {
       "input_fingerprint": "492ba27606a82be9ebabca5de579c7440b39e59923c582508122f8f709ad64e8",
       "provider": "arxiv",
@@ -251,6 +316,71 @@
           "field": "locator",
           "catalogue_value": "https://arxiv.org/abs/2602.18297",
           "source_value": "https://arxiv.org/abs/2602.18297",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "related_dois": [],
+      "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
+    },
+    "aouad-etal-2026-reward-scaling": {
+      "input_fingerprint": "c46383678e678a0d17a78bd6a41664a617e2816b33f4e9bc69dca790f250ab62",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2609.38526",
+      "checked_on": "2026-12-26T20:11:35Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2609.38526",
+          "source_value": "arxiv:2609.38526",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Revisiting scaling laws for reward optimization,",
+          "source_value": "Revisiting scaling laws for reward optimization",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "A. Aouad, A. El Gadarri, and V. F. Farias",
+          "source_value": "Ali Aouad; Aymane El Gadarri; Vivek F. Farias",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2026-09-29T20:43:25Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2609.38526",
+          "source_value": "https://arxiv.org/abs/2609.38526",
           "outcome": "MATCH"
         }
       ],
@@ -2214,6 +2344,71 @@
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
+    "feng-etal-2022-sequential-modification": {
+      "input_fingerprint": "c2fbb938330e93ab04461bc576895019aeb405233d4ab1a0547ced02950c348a",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2203.11377",
+      "checked_on": "2026-12-26T21:20:09Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2203.11377",
+          "source_value": "arxiv:2203.11377",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Sequential algorithmic modification with test data reuse,",
+          "source_value": "Sequential algorithmic modification with test data reuse",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "J. Feng, G. Pennello, N. Petrick, B. Sahiner, R. Pirracchio, and A. Gossmann",
+          "source_value": "Jean Feng; Gene Pennello; Nicholas Petrick; Berkman Sahiner; Romain Pirracchio; Alexej Gossmann",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2022",
+          "source_value": "2022-03-21T22:43:40Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2203.11377",
+          "source_value": "https://arxiv.org/abs/2203.11377",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "related_dois": [],
+      "status": "NO_AUTOMATED_FOLLOWUP",
       "notes": ""
     },
     "gokhale-leanforcontrol-2026": {
@@ -5101,6 +5296,71 @@
       "status": "LOOKUP_FAILED",
       "notes": "HTTP 403"
     },
+    "schweisthal-etal-2026-best-of-n-evaluation": {
+      "input_fingerprint": "9c0b893f07ccb61264a15e29355e85ecc77c5dfcf59b5a535a26e613b644fea2",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2610.09250",
+      "checked_on": "2026-12-26T20:11:41Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2610.09250",
+          "source_value": "arxiv:2610.09250",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Efficient best-of-N policy evaluation for inference-time alignment,",
+          "source_value": "Efficient Best-of-N policy evaluation for inference-time alignment",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "J. Schweisthal, Y. Wang, A. Deviyani, D. Frauen, and S. Feuerriegel",
+          "source_value": "Jonas Schweisthal; Yuxin Wang; Athiya Deviyani; Stefan Feuerriegel; Dennis Frauen",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2026-10-07T00:26:39Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2610.09250",
+          "source_value": "https://arxiv.org/abs/2610.09250",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
     "skalse-2022-defining-characterizing-reward-hacking": {
       "input_fingerprint": "ae172aca6101556ac2719df7f2a3ee2295505e0ddf22c361e25bf129a326083a",
       "provider": "html",
@@ -5161,6 +5421,71 @@
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
         "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/3d719fee332caa23d5038b8a90e81796-Abstract-Conference.html"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
+    "slivkins-xu-zuo-2025-greedy": {
+      "input_fingerprint": "2a42d1adb2cea37e175b903fad22cd68dcd4993bca007c5b68b2e07bf4b1ae9f",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2503.04010",
+      "checked_on": "2026-12-27T08:50:59Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2503.04010",
+          "source_value": "arxiv:2503.04010",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Greedy Algorithm for Structured Bandits: A Sharp Characterization of Asymptotic Success / Failure,",
+          "source_value": "Greedy Algorithm for Structured Bandits: A Sharp Characterization of Asymptotic Success / Failure",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "A. Slivkins, Y. Xu, and S. Zuo",
+          "source_value": "Aleksandrs Slivkins; Yunzong Xu; Shiliang Zuo",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2025",
+          "source_value": "2025-03-06T01:51:11Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "in Advances in Neural Information Processing Systems, 2025",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2503.04010",
+          "source_value": "https://arxiv.org/abs/2503.04010",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
@@ -9792,6 +10117,136 @@
       },
       "related_dois": [],
       "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
+    },
+    "wu-etal-2026-statistical-goedel": {
+      "input_fingerprint": "9f70d46e2084d9241b7752cf081a705d5c09eddd3a137c761c8546c2594b9670",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2510.10232",
+      "checked_on": "2026-12-26T21:20:12Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2510.10232",
+          "source_value": "arxiv:2510.10232",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Statistical Gödel machines: From formal proofs to risk-controlled self-improvement,",
+          "source_value": "SGM: A Statistical Godel Machine for Risk-Controlled Recursive Self-Modification",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "X. Wu, S. Yin, Y. Kang, X. Zhang, Q. Xu, Z. Chen, and W. Zhang",
+          "source_value": "Xuening Wu; Shenqin Yin; Yanlan Kang; Xinhang Zhang; Qianya Xu; Zeping Chen; Wenqiang Zhang",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2025-10-11T14:09:37Z",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2510.10232",
+          "source_value": "https://arxiv.org/abs/2510.10232",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
+    "xu-etal-2026-language-feedback": {
+      "input_fingerprint": "4fe808b5631be8c13abfd3ee3ab3fa3248400f52270a9b1952b5057915a52fb1",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2506.10341",
+      "checked_on": "2026-12-26T23:19:35Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2506.10341",
+          "source_value": "arxiv:2506.10341",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Formalizing Learning from Language Feedback with Provable Guarantees,",
+          "source_value": "Formalizing Learning from Language Feedback with Provable Guarantees",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "W. Xu, A. Nie, R. Zheng, A. Modi, A. Swaminathan, and C.-A. Cheng",
+          "source_value": "Wanqiao Xu; Allen Nie; Ruijie Zheng; Aditya Modi; Adith Swaminathan; Ching-An Cheng",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2025-06-12T04:35:02Z",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "in Proceedings of the 43rd International Conference on Machine Learning, PMLR 306, pp. 141565–141599, 2026",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "141565–141599",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2506.10341",
+          "source_value": "https://arxiv.org/abs/2506.10341",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "xu-raginsky-2017-generalization": {

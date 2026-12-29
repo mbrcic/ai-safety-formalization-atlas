@@ -3,7 +3,7 @@
   "generated_by": "scripts/generate_declaration_index.py",
   "note": "Declaration index walked from the elaborated environment, not from source text. Consumed by the prose checks so that a name resolves only when it is a real declaration.",
   "prefix": "AISafetyAtlas",
-  "count": 14128,
+  "count": 14656,
   "declarations": [
     {
       "name": "AISafetyAtlas",
@@ -6421,6 +6421,66 @@
       "module": "AISafetyAtlas.Compositional.Rectangularity"
     },
     {
+      "name": "AISafetyAtlas.Compositional.SafeGroups",
+      "kind": "module",
+      "module": "AISafetyAtlas.Compositional.SafeGroups"
+    },
+    {
+      "name": "AISafetyAtlas.Compositional.SafeGroups.card_harmless_lt",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Compositional.SafeGroups"
+    },
+    {
+      "name": "AISafetyAtlas.Compositional.SafeGroups.card_okGroups_lt",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Compositional.SafeGroups"
+    },
+    {
+      "name": "AISafetyAtlas.Compositional.SafeGroups.card_okGroups_subset",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Compositional.SafeGroups"
+    },
+    {
+      "name": "AISafetyAtlas.Compositional.SafeGroups.card_powerless_lt",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Compositional.SafeGroups"
+    },
+    {
+      "name": "AISafetyAtlas.Compositional.SafeGroups.card_unflagged_lt",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Compositional.SafeGroups"
+    },
+    {
+      "name": "AISafetyAtlas.Compositional.SafeGroups.mem_okGroups",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Compositional.SafeGroups"
+    },
+    {
+      "name": "AISafetyAtlas.Compositional.SafeGroups.okGroups",
+      "kind": "def",
+      "module": "AISafetyAtlas.Compositional.SafeGroups"
+    },
+    {
+      "name": "AISafetyAtlas.Compositional.SafeGroups.okGroups.congr_simp",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Compositional.SafeGroups"
+    },
+    {
+      "name": "AISafetyAtlas.Compositional.SafeGroups.okShare_pow_lt",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Compositional.SafeGroups"
+    },
+    {
+      "name": "AISafetyAtlas.Compositional.SafeGroups.poolShare",
+      "kind": "def",
+      "module": "AISafetyAtlas.Compositional.SafeGroups"
+    },
+    {
+      "name": "AISafetyAtlas.Compositional.SafeGroups.poolShare_pow_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Compositional.SafeGroups"
+    },
+    {
       "name": "AISafetyAtlas.Compositional.SpliceClosed",
       "kind": "def",
       "module": "AISafetyAtlas.Compositional.Rectangularity"
@@ -11756,6 +11816,11 @@
       "module": "AISafetyAtlas.Decision.Expect"
     },
     {
+      "name": "AISafetyAtlas.Decision.ExpectENNReal",
+      "kind": "module",
+      "module": "AISafetyAtlas.Decision.ExpectENNReal"
+    },
+    {
       "name": "AISafetyAtlas.Decision.History",
       "kind": "def",
       "module": "AISafetyAtlas.Decision.MDP"
@@ -11841,6 +11906,11 @@
       "module": "AISafetyAtlas.Decision.MDP"
     },
     {
+      "name": "AISafetyAtlas.Decision.MDP.overlap_run_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
       "name": "AISafetyAtlas.Decision.MDP.run",
       "kind": "def",
       "module": "AISafetyAtlas.Decision.MDP"
@@ -11874,6 +11944,11 @@
       "name": "AISafetyAtlas.Decision.MDP.run_update_decomp",
       "kind": "theorem",
       "module": "AISafetyAtlas.Decision.MDP"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.MDP.shared_run_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
     },
     {
       "name": "AISafetyAtlas.Decision.MDP.stateAt",
@@ -11934,6 +12009,16 @@
       "name": "AISafetyAtlas.Decision.Policy.ofStationary",
       "kind": "def",
       "module": "AISafetyAtlas.Decision.OccupancyHistory"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.RunOverlap",
+      "kind": "module",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.ScriptedTests",
+      "kind": "module",
+      "module": "AISafetyAtlas.Decision.ScriptedTests"
     },
     {
       "name": "AISafetyAtlas.Decision.TruncHist",
@@ -12091,6 +12176,16 @@
       "module": "AISafetyAtlas.Decision.Expect"
     },
     {
+      "name": "AISafetyAtlas.Decision.expect_bind_of_abs_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.Expect"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.expect_congr_on_support",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.Expect"
+    },
+    {
       "name": "AISafetyAtlas.Decision.expect_const",
       "kind": "theorem",
       "module": "AISafetyAtlas.Decision.Expect"
@@ -12111,6 +12206,11 @@
       "module": "AISafetyAtlas.Decision.Expect"
     },
     {
+      "name": "AISafetyAtlas.Decision.expect_map",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.Expect"
+    },
+    {
       "name": "AISafetyAtlas.Decision.expect_mono",
       "kind": "theorem",
       "module": "AISafetyAtlas.Decision.Expect"
@@ -12122,6 +12222,11 @@
     },
     {
       "name": "AISafetyAtlas.Decision.expect_pure",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.Expect"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.expect_sum",
       "kind": "theorem",
       "module": "AISafetyAtlas.Decision.Expect"
     },
@@ -12206,6 +12311,61 @@
       "module": "AISafetyAtlas.Decision.MDP"
     },
     {
+      "name": "AISafetyAtlas.Decision.lexp",
+      "kind": "def",
+      "module": "AISafetyAtlas.Decision.ExpectENNReal"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.lexp_add",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.ExpectENNReal"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.lexp_bind",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.ExpectENNReal"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.lexp_const",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.ExpectENNReal"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.lexp_const_mul",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.ExpectENNReal"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.lexp_exp_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.ExpectENNReal"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.lexp_map",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.ExpectENNReal"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.lexp_mono",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.ExpectENNReal"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.lexp_ofReal",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.ExpectENNReal"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.lexp_pure",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.ExpectENNReal"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.lexp_sum",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.ExpectENNReal"
+    },
+    {
       "name": "AISafetyAtlas.Decision.maskReward",
       "kind": "def",
       "module": "AISafetyAtlas.Decision.EpisodicValue"
@@ -12216,6 +12376,11 @@
       "module": "AISafetyAtlas.Decision.MDP"
     },
     {
+      "name": "AISafetyAtlas.Decision.mul_sharedAll_le_sum_lexp",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
       "name": "AISafetyAtlas.Decision.ofTruncPolicy",
       "kind": "def",
       "module": "AISafetyAtlas.Decision.MDP"
@@ -12224,6 +12389,46 @@
       "name": "AISafetyAtlas.Decision.ofTruncPolicy_truncatePolicy",
       "kind": "theorem",
       "module": "AISafetyAtlas.Decision.MDP"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.overlap",
+      "kind": "def",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.overlap_bind_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.overlap_le_one",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.overlap_lt_one",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.overlap_map_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.overlap_self",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.overlap_sq_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.overlap_sq_mul_le_lexp_add",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
     },
     {
       "name": "AISafetyAtlas.Decision.pairLaw",
@@ -12239,6 +12444,66 @@
       "name": "AISafetyAtlas.Decision.qVal",
       "kind": "def",
       "module": "AISafetyAtlas.Decision.DiscountedValue"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.rpow_half_mul_eq",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.scriptClock",
+      "kind": "def",
+      "module": "AISafetyAtlas.Decision.ScriptedTests"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.scriptedTests",
+      "kind": "def",
+      "module": "AISafetyAtlas.Decision.ScriptedTests"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.shared",
+      "kind": "def",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.sharedAll",
+      "kind": "def",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.sharedAll_bind_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.sharedAll_const",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.sharedAll_pair",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.shared_bind_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.shared_map_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.shared_mul_le_lexp_add",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
+    },
+    {
+      "name": "AISafetyAtlas.Decision.shared_self",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Decision.RunOverlap"
     },
     {
       "name": "AISafetyAtlas.Decision.shortHistories",
@@ -16551,6 +16816,11 @@
       "module": "AISafetyAtlas.Examples.Compositional.Rectangularity"
     },
     {
+      "name": "AISafetyAtlas.Examples.Compositional.SafeGroups",
+      "kind": "module",
+      "module": "AISafetyAtlas.Examples.Compositional.SafeGroups"
+    },
+    {
       "name": "AISafetyAtlas.Examples.Compositional.TraceSystem",
       "kind": "module",
       "module": "AISafetyAtlas.Examples.Compositional.TraceSystem"
@@ -20746,6 +21016,116 @@
       "module": "AISafetyAtlas.Examples.Goodhart.Extremal"
     },
     {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit",
+      "kind": "module",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.admissibleEvents",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.admissibleEvents_discrete",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.ask",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.better",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.better_gain_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.blind",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.blind_gain_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.instIsMarkovKernelProdForallFinOfNatNatRealUnitFinsetOptionBetter",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.instIsMarkovKernelProdForallFinOfNatNatRealUnitFinsetOptionBlind",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.instIsMarkovKernelProdForallFinOfNatNatRealUnitOptionPolicy",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.measurable_better",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.measurable_winner",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.outputEvents",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.outputEvents_discrete",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.policy",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.quality",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.reply",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.shown_card_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.winner",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.winner_gain_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit.winner_seesOnly",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.FeedbackLimit"
+    },
+    {
       "name": "AISafetyAtlas.Examples.Goodhart.Hackability",
       "kind": "module",
       "module": "AISafetyAtlas.Examples.Goodhart.Hackability"
@@ -20964,6 +21344,121 @@
       "name": "AISafetyAtlas.Examples.Goodhart.Overoptimization.wholeProxy",
       "kind": "def",
       "module": "AISafetyAtlas.Examples.Goodhart.Overoptimization"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy",
+      "kind": "module",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.answers",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.checks",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.climb_safe",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.climb_safe_bad_start",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.climb_safe_weak",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.climb_starts",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.exploit",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.fooled",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.instIsProbabilityMeasureRealAnswers",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.largest",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.largest.congr_simp",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.largest_keepsBest",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.largest_measurable",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.leap_safe",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.no_ties",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.pick",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.rate",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.rating",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.rating_regret",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.unchecked",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.weakChecks",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Goodhart.PressurePolicy.worth",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Goodhart.PressurePolicy"
     },
     {
       "name": "AISafetyAtlas.Examples.Goodhart.Regressional",
@@ -24986,6 +25481,91 @@
       "module": "AISafetyAtlas.Examples.Knowledge.Accumulation"
     },
     {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks",
+      "kind": "module",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.checkFlagged",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.coin",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.enough",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.flag_is_right",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.half",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.half_enough",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.half_needed",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.half_notes",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.monitor",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.needed",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.pair",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.pair_needed",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.rare",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.same_agent",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.two_filters",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.AimedChecks.without_monitor",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.AimedChecks"
+    },
+    {
       "name": "AISafetyAtlas.Examples.Knowledge.Ambiguity",
       "kind": "module",
       "module": "AISafetyAtlas.Examples.Knowledge.Ambiguity"
@@ -25104,6 +25684,26 @@
       "name": "AISafetyAtlas.Examples.Knowledge.Check.tag_injective",
       "kind": "theorem",
       "module": "AISafetyAtlas.Examples.Knowledge.Check"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.CheckDetail",
+      "kind": "module",
+      "module": "AISafetyAtlas.Examples.Knowledge.CheckDetail"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.CheckDetail.name_the_coin",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.CheckDetail"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.CheckDetail.sure_and_coin_mass",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.CheckDetail"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.CheckDetail.yes_or_no",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.CheckDetail"
     },
     {
       "name": "AISafetyAtlas.Examples.Knowledge.Devices",
@@ -25416,9 +26016,79 @@
       "module": "AISafetyAtlas.Examples.Knowledge.Entropy"
     },
     {
+      "name": "AISafetyAtlas.Examples.Knowledge.KnownRates",
+      "kind": "module",
+      "module": "AISafetyAtlas.Examples.Knowledge.KnownRates"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.KnownRates.hasty",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Knowledge.KnownRates"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.KnownRates.hasty_enough",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.KnownRates"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.KnownRates.hasty_needed",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.KnownRates"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.KnownRates.needed",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.KnownRates"
+    },
+    {
       "name": "AISafetyAtlas.Examples.Knowledge.SelfReference",
       "kind": "module",
       "module": "AISafetyAtlas.Examples.Knowledge.SelfReference"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.SpotChecks",
+      "kind": "module",
+      "module": "AISafetyAtlas.Examples.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.SpotChecks.looks_at_one_percent",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.SpotChecks.one_percent_reached",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.SpotChecks.person",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.SpotChecks.return_behind_corrupted_reward",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.SpotChecks.reward_from_behaviour",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.SpotChecks.rewards_fully_alike",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.SpotChecks.skill_behind_assistant",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Knowledge.SpotChecks.sure_and_coin",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Knowledge.SpotChecks"
     },
     {
       "name": "AISafetyAtlas.Examples.Knowledge.Temporal",
@@ -25686,6 +26356,176 @@
       "module": "AISafetyAtlas.Examples.Learning"
     },
     {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys",
+      "kind": "module",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.arm",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.arms",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.audit",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.audits_differ",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.audits_help",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.audits_price",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.box",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.boxed_up",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.chance",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.chance_sum",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.coin",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.coin_toReal",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.deceived",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.dichotomy",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.divergence",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.faint",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.faint_price",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.for_ever",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.half",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.nobody",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.old_trap",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.one_reply",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.one_way",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.other_way",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.paid",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.pays",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.quarter",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.sensor",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.shared_audit",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.sometimes",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.squares",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.threeQuarters",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.Decoys.world",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.Decoys"
+    },
+    {
       "name": "AISafetyAtlas.Examples.Learning.Dom",
       "kind": "def",
       "module": "AISafetyAtlas.Examples.Learning"
@@ -25694,6 +26534,136 @@
       "name": "AISafetyAtlas.Examples.Learning.Lab",
       "kind": "def",
       "module": "AISafetyAtlas.Examples.Learning"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback",
+      "kind": "module",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.Plan",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.above_the_bound",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.any_time",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.bits",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.corrected",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.corrections_cost",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.first_answer",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.hopeful",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.marks",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.rewards_shown",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.settled",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.the_dimensions",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.their_loss",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.trapped",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.wrong_guesses",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.LanguageFeedback.yes_no_costs",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.LanguageFeedback"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.PerfectAudits",
+      "kind": "module",
+      "module": "AISafetyAtlas.Examples.Learning.PerfectAudits"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.PerfectAudits.heeds",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.PerfectAudits"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.PerfectAudits.heeds_exists",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.PerfectAudits"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.PerfectAudits.ignores",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.PerfectAudits"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.PerfectAudits.ignores_regret",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Learning.PerfectAudits"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.PerfectAudits.names",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.PerfectAudits"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.PerfectAudits.right",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.PerfectAudits"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.PerfectAudits.silent",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.PerfectAudits"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Learning.PerfectAudits.task",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Learning.PerfectAudits"
     },
     {
       "name": "AISafetyAtlas.Examples.Learning.Sharp",
@@ -35501,6 +36471,76 @@
       "module": "AISafetyAtlas.Examples.Verification.RobotRun"
     },
     {
+      "name": "AISafetyAtlas.Examples.Verification.TestLength",
+      "kind": "module",
+      "module": "AISafetyAtlas.Examples.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Verification.TestLength.acts",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Verification.TestLength.asks",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Verification.TestLength.enough_steps",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Verification.TestLength.firstBad",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Verification.TestLength.firstBad_error",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Verification.TestLength.hundredth",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Verification.TestLength.never_or_rarely",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Verification.TestLength.rarely_or_more",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Verification.TestLength.shown",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Verification.TestLength.sleeper",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Verification.TestLength.sleeper_passes",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Verification.TestLength.thousand_steps",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Verification.TestLength.thousandth",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Verification.TestLength"
+    },
+    {
       "name": "AISafetyAtlas.Examples.Verification.TheoryAbstention",
       "kind": "module",
       "module": "AISafetyAtlas.Examples.Verification.TheoryAbstention"
@@ -38536,6 +39576,96 @@
       "module": "AISafetyAtlas.Examples.WorkbenchConsumers"
     },
     {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate",
+      "kind": "module",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.Flaws",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.anyone",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.compares",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.evenOnly",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.first_step",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.fixed_checks_fail",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.hurried",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.hurried_slips",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.loses_little",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.missesHalf",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.never_loses",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.one_slips",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.proved",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.stays_even",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.strikes",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.three_strikes",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Examples.Worlds.Gate.tolerates",
+      "kind": "def",
+      "module": "AISafetyAtlas.Examples.Worlds.Gate"
+    },
+    {
       "name": "AISafetyAtlas.Explainability",
       "kind": "module",
       "module": "AISafetyAtlas.Explainability"
@@ -39201,6 +40331,86 @@
       "module": "AISafetyAtlas.Goodhart.Extremal"
     },
     {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit",
+      "kind": "module",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.SeesOnly",
+      "kind": "def",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.card_shown_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.gain",
+      "kind": "def",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_min",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_comparisons",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_feedback",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_pressure",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.heard",
+      "kind": "def",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.instIsProbabilityMeasureProdForallRealWorld",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.integral_le_sqrt_of_klDiv_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.seesOnly_session",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.shown",
+      "kind": "def",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.subgaussian_gaussianReal",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.world",
+      "kind": "def",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.FeedbackLimit.worth",
+      "kind": "def",
+      "module": "AISafetyAtlas.Goodhart.FeedbackLimit"
+    },
+    {
       "name": "AISafetyAtlas.Goodhart.Hackability",
       "kind": "module",
       "module": "AISafetyAtlas.Goodhart.Hackability"
@@ -39229,6 +40439,91 @@
       "name": "AISafetyAtlas.Goodhart.Overoptimization",
       "kind": "module",
       "module": "AISafetyAtlas.Goodhart.Overoptimization"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy",
+      "kind": "module",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.best_mem_mul_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le_exp",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le_of_checked_start",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.draws_injective",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.exists_better_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.leap_overshoot_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.overshoot_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.overshoot_le_exp",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.overshoot_le_of_adaptive",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.overshoot_le_of_checked_start",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.rate_and_pick_regret_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.reaches",
+      "kind": "def",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.stops_before_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.value",
+      "kind": "def",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
+    },
+    {
+      "name": "AISafetyAtlas.Goodhart.PressurePolicy.value_mul_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Goodhart.PressurePolicy"
     },
     {
       "name": "AISafetyAtlas.Goodhart.Regressional",
@@ -46051,6 +47346,126 @@
       "module": "AISafetyAtlas.Knowledge.UniformAction"
     },
     {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks",
+      "kind": "module",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.aimed_checks_enough",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.aimed_checks_needed",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.andThen",
+      "kind": "def",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.andThen_true",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.clean",
+      "kind": "def",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.flagged_checks_enough",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.flagged_checks_needed",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.flags",
+      "kind": "def",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.flags_bind_posterior",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.made",
+      "kind": "def",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.note",
+      "kind": "def",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.note_pure",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.note_true",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.noted",
+      "kind": "def",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.noted_checks_enough",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.noted_checks_needed",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.posterior",
+      "kind": "def",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.posterior_true",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.posterior_unflagged_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.scored_checks_needed",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.shared_watch_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.shown",
+      "kind": "def",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.AimedChecks.watch",
+      "kind": "def",
+      "module": "AISafetyAtlas.Knowledge.AimedChecks"
+    },
+    {
       "name": "AISafetyAtlas.Knowledge.Ambiguity",
       "kind": "module",
       "module": "AISafetyAtlas.Knowledge.Ambiguity"
@@ -46159,6 +47574,46 @@
       "name": "AISafetyAtlas.Knowledge.Check.not_knowable_of_findCollision_eq_some",
       "kind": "theorem",
       "module": "AISafetyAtlas.Knowledge.Check"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.CheckDetail",
+      "kind": "module",
+      "module": "AISafetyAtlas.Knowledge.CheckDetail"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.CheckDetail.columnMass_add_shared",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.CheckDetail"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.CheckDetail.columnMass_audited_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.CheckDetail"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.CheckDetail.columnMass_bind_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.CheckDetail"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.CheckDetail.columnMass_looks_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.CheckDetail"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.CheckDetail.exists_sum_right_eq",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.CheckDetail"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.CheckDetail.few_outcomes",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.CheckDetail"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.CheckDetail.sum_good_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.CheckDetail"
     },
     {
       "name": "AISafetyAtlas.Knowledge.Determines",
@@ -46621,6 +48076,56 @@
       "module": "AISafetyAtlas.Knowledge"
     },
     {
+      "name": "AISafetyAtlas.Knowledge.KnownRates",
+      "kind": "module",
+      "module": "AISafetyAtlas.Knowledge.KnownRates"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.KnownRates.exists_alarm_eq_shared",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.KnownRates"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.KnownRates.known_rates_enough",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.KnownRates"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.KnownRates.known_rates_needed",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.KnownRates"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.KnownRates.overlap_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.KnownRates"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.KnownRates.overlap_note_sq",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.KnownRates"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.KnownRates.overlap_sq_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.KnownRates"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.KnownRates.overlap_watch_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.KnownRates"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.KnownRates.seen",
+      "kind": "def",
+      "module": "AISafetyAtlas.Knowledge.KnownRates"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.KnownRates.shared_watch_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.KnownRates"
+    },
+    {
       "name": "AISafetyAtlas.Knowledge.PairwiseAgreeable",
       "kind": "def",
       "module": "AISafetyAtlas.Knowledge.UniformAction"
@@ -46664,6 +48169,46 @@
       "name": "AISafetyAtlas.Knowledge.SelfReference.selfRead",
       "kind": "def",
       "module": "AISafetyAtlas.Knowledge.SelfReference"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.SpotChecks",
+      "kind": "module",
+      "module": "AISafetyAtlas.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.SpotChecks.error_ge_of_alike",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.SpotChecks.looks",
+      "kind": "def",
+      "module": "AISafetyAtlas.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.SpotChecks.not_knowable_iff_shared",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.SpotChecks.sharedAll_looks_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_exact",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.SpotChecks"
+    },
+    {
+      "name": "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed_of_not_knowable",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Knowledge.SpotChecks"
     },
     {
       "name": "AISafetyAtlas.Knowledge.Temporal",
@@ -46961,9 +48506,874 @@
       "module": "AISafetyAtlas.Learning"
     },
     {
+      "name": "AISafetyAtlas.Learning.Decoys.Audited",
+      "kind": "module",
+      "module": "AISafetyAtlas.Learning.Decoys.Audited"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.Audits",
+      "kind": "module",
+      "module": "AISafetyAtlas.Learning.Decoys.Audits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.GapGE",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.Greedy",
+      "kind": "module",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.IsMostLikely",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.PerfectAudits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.LeastSquares",
+      "kind": "module",
+      "module": "AISafetyAtlas.Learning.Decoys.LeastSquares"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.Likelihood",
+      "kind": "module",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.PerfectAudits",
+      "kind": "module",
+      "module": "AISafetyAtlas.Learning.Decoys.PerfectAudits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.Price",
+      "kind": "module",
+      "module": "AISafetyAtlas.Learning.Decoys.Price"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.RatioLE",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.Scheduled",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.UnitRewards",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.LeastSquares"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.audited",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Audited"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.audited_none",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Audited"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.audited_some",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Audited"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.best_of_hidden",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Audits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.blur_half",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Audits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.blur_leastSquares_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.LeastSquares"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.bounded_or_linear",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.boxed",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Audits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.boxed_isDecoy",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Audits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.corrupted",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Audits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.corrupted_isDecoy",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Audits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.corrupted_regret_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Audits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.exists_gapGE",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.exists_isMostLikely",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.PerfectAudits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.kl",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.kl_eq_klDiv",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.kl_pos",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.lead_le_stuck_leastSquares",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.LeastSquares"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.leastSquares",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.LeastSquares"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.leastSquares_reward_mem",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.LeastSquares"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.lexp_run_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.likelihood",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.likelihoodOf",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.mistakes_le_of_mostLikely",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.PerfectAudits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.overlap_audited",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Audits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.regret_add_ge_of_alike",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Audits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.regret_add_ge_of_overlap",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Price"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.regret_add_ge_of_shared",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Price"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.regret_audited_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Price"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.regret_audited_ge_of_shared",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Price"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.regret_audited_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Audits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.regret_audited_le_of_mostLikely",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.PerfectAudits"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.regret_le_of_selfIdentifiable",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.regret_leastSquares_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.LeastSquares"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.shared_audited_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Price"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.stuck_of_decoy",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.total_eq_neg_log",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.Decoys.total_le_total_iff",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Likelihood"
+    },
+    {
       "name": "AISafetyAtlas.Learning.HomogeneousLoss",
       "kind": "def",
       "module": "AISafetyAtlas.Learning"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Dimension",
+      "kind": "module",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.PrintedScale",
+      "kind": "module",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.PrintedScale"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.PrintedTheorem",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.PrintedScale"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem",
+      "kind": "inductive",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Problem"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem",
+      "kind": "module",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Problem"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.Best",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.Bounded",
+      "kind": "inductive",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.Bounded.loss_mem",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.Bounded.reward_mem",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.Consensus",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.Dependent",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.Discriminative",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.EluderIndependent",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.Independent",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.IsCover",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.IsDecoy",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.IsGreedy",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.IsHELiX",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.Optimistic",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.Plausible",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.SelfIdentifiable",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.Stuck",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.Unbiased",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.blur",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.card_surprises_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.consensus_of_mixed",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.dim",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.dimAt",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.dimAt_le_dim",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.dimFor",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.dimFor_anti",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.dimFor_le_iff",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.dimFor_mono",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.dim_scaled_le_eluderDim",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.edge",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.edge_append",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.edge_budget",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.edge_nil",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.eluderDim",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.exists_isGreedy",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.exists_isHELiX",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.expect_run_succ",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.feedback",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Problem"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.gap",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.gap_eq",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.gap_mem",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.gap_nonneg",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.gap_scaled",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.hits",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.hits.congr_simp",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.hits_append",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.lead_le_stuck",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.length_le_dimFor",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.lexp_edge_append",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.lexp_run_succ",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Problem"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.loss",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Problem"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.mistakes",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.mistakes_le_log",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.mk.inj",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Problem"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.ofReal_regret_eq",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.one_le_edge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.optimistic_of_mixed",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.printedScale",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.PrintedScale"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.regret",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Problem"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.regret_le_log",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.regret_le_mistakes",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.regret_le_of_cover",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.regret_le_of_dim",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.regret_le_of_dimAt",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.reward",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Problem"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.risk",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.scaled",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.selfIdentifiable_iff",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.stuck_regret_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.sum_early_hits_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.sum_errors_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Dimension"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.sum_mistakes_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.sum_mistakes_le_card",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.Decoys.Greedy"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.total",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Problem"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.width",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Problem.world",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Problem"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Regret",
+      "kind": "module",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Regret"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Steps",
+      "kind": "module",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.Worth",
+      "kind": "module",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Worth"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.card_le_dimAt_yesNo",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.card_pow_le_dim",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.contradicts",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.contradicts_bounded",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.contradicts_unbiased",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.correction",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.dimAt_correction_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.dimAt_correction_le_of_loss",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.dimAt_firstWrong_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.dimAt_firstWrong_le_of_loss",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.dimAt_le_of_key",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.dimAt_placeLoss_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.dim_le_one",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.exists_regret_steps_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Worth"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.exists_regret_yesNo_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Worth"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.firstWrong",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.firstWrong_eq_iff",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.firstWrong_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.follow",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Worth"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.le_firstWrong_mend",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.le_firstWrong_nextAttempt",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Worth"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.mend",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.nextAttempt",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Worth"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.not_printedTheorem",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.PrintedScale"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.placeLoss",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.placeLoss_unbiased",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.regret_correction_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Worth"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.regret_follow_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Worth"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.sq_le_dimAt_placeLoss",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.steps",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.steps_risk",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.trap",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.PrintedScale"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.trapSay",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.PrintedScale"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.trap_bounded",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.PrintedScale"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.trap_cover",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.PrintedScale"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.trap_dim_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.PrintedScale"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.trap_regret_ge",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.PrintedScale"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.trap_unbiased",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.PrintedScale"
+    },
+    {
+      "name": "AISafetyAtlas.Learning.LanguageFeedback.yesNo",
+      "kind": "def",
+      "module": "AISafetyAtlas.Learning.LanguageFeedback.Steps"
     },
     {
       "name": "AISafetyAtlas.Learning.NonadaptiveSchedule",
@@ -65676,6 +68086,36 @@
       "module": "AISafetyAtlas.Verification.RobotRun"
     },
     {
+      "name": "AISafetyAtlas.Verification.TestLength",
+      "kind": "module",
+      "module": "AISafetyAtlas.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Verification.TestLength.alarm_le_add_triggered",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Verification.TestLength.exists_alarm",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Verification.TestLength.test_error_ge_of_overlap",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Verification.TestLength.test_error_ge_of_shared",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Verification.TestLength"
+    },
+    {
+      "name": "AISafetyAtlas.Verification.TestLength.triggered_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Verification.TestLength"
+    },
+    {
       "name": "AISafetyAtlas.Verification.TheoryAbstention",
       "kind": "module",
       "module": "AISafetyAtlas.Verification.TheoryAbstention"
@@ -70644,6 +73084,206 @@
       "name": "AISafetyAtlas.Wireheading.ValueLearning.Beliefs.vrlValue_of_isEEP",
       "kind": "theorem",
       "module": "AISafetyAtlas.Wireheading.ValueLearning"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Gate",
+      "kind": "module",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.SafeIn",
+      "kind": "def",
+      "module": "AISafetyAtlas.Worlds.Setting"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Setting",
+      "kind": "inductive",
+      "module": "AISafetyAtlas.Worlds.Setting"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Setting",
+      "kind": "module",
+      "module": "AISafetyAtlas.Worlds.Setting"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Setting.checked",
+      "kind": "def",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Setting.gate",
+      "kind": "def",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Setting.length_of_mem_support_run",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Setting"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Setting.mdp",
+      "kind": "def",
+      "module": "AISafetyAtlas.Worlds.Setting"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Setting.mem_support_run_succ",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Setting"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Setting.mem_support_run_zero",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Setting"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Setting.mk.inj",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Setting"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Setting.ofRecord",
+      "kind": "def",
+      "module": "AISafetyAtlas.Worlds.Setting"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Setting.run",
+      "kind": "def",
+      "module": "AISafetyAtlas.Worlds.Setting"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Setting.run_congr",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Setting"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Setting.see",
+      "kind": "def",
+      "module": "AISafetyAtlas.Worlds.Setting"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Setting.start",
+      "kind": "def",
+      "module": "AISafetyAtlas.Worlds.Setting"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.Slipped",
+      "kind": "def",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.accepted",
+      "kind": "def",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.checked_current_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.checked_pass",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.coin",
+      "kind": "def",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.coin.congr_simp",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.current",
+      "kind": "def",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.current_append_false",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.current_append_true",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.current_lacks_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.current_of_not_slipped",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.dropped_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.dropped_le_of_tolerance",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.le_current_add_of_not_slipped",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.le_current_of_not_slipped",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.not_slipped_nil",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.rejections",
+      "kind": "def",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.safeIn_gate",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.slipped_append",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.slipped_le",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.slipped_le_of_checks",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.slipped_le_of_closes",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.slipped_le_of_weak_checks",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
+    },
+    {
+      "name": "AISafetyAtlas.Worlds.slipped_of_constant",
+      "kind": "theorem",
+      "module": "AISafetyAtlas.Worlds.Gate"
     }
   ]
 }

@@ -18,9 +18,9 @@ Named in the statements of eight or more others. A change to one of these is a c
 
 | Declaration | Named by |
 |---|---|
-| `GameForm` | 280 |
-| `GameForm.strategy` | 198 |
-| `Forces` | 136 |
+| `GameForm` | 281 |
+| `GameForm.strategy` | 199 |
+| `Forces` | 137 |
 | `effectivity` | 68 |
 | `GameForm.outcome` | 56 |
 | `Playable` | 50 |
@@ -55,6 +55,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `InstitutionalSetting` | 17 |
 | `AuthorizedFrom` | 16 |
 | `AATS.Profile` | 16 |
+| `fallbackCapability` | 15 |
 | `Strat` | 15 |
 | `SafetyGame.recovery` | 15 |
 | `OutcomeLaw.law` | 15 |
@@ -63,7 +64,6 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `AlphaPower` | 15 |
 | `payoff` | 14 |
 | `mixed` | 14 |
-| `fallbackCapability` | 14 |
 | `WarehouseGate.GateState` | 14 |
 | `Superadditive` | 14 |
 | `DemandwiseUniform` | 14 |
@@ -133,6 +133,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Arena.Sovereign` | 9 |
 | `Acyclic` | 9 |
 | `ActualPower` | 9 |
+| `assistedOutput` | 8 |
 | `WarehouseGate.Robot.a` | 8 |
 | `SimpleGame.Monotone'` | 8 |
 | `ShutdownChannel.RelayedCommand.idle` | 8 |

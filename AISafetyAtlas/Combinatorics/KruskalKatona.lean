@@ -21,8 +21,7 @@ a subset rather than an equality, which is all a lower bound on the shadow needs
 Read contrapositively the bound is a ceiling: a family whose low-order shadow is
 small cannot itself be large at a higher order. That is the direction a counting
 argument over a downward-closed family wants, and it needs no randomisation null
-to justify it. No module in this repository consumes it yet; it is here as the
-domain-neutral form of a statement the library would otherwise restate locally.
+to justify it. `Compositional.SafeGroups` uses it for groups of tools and agents.
 
 Source and scope: the mathematical content is Mathlib's
 `Finset.kruskal_katona_lovasz_form`. This module contributes only the change of

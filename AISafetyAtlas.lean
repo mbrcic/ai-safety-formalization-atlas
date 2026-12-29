@@ -16,10 +16,12 @@ public import AISafetyAtlas.Combinatorics.PermInvariance
 public import AISafetyAtlas.Examples.Combinatorics.Cascade
 public import AISafetyAtlas.Examples.Combinatorics.CascadeFamily
 public import AISafetyAtlas.Examples.Combinatorics.KruskalKatona
+public import AISafetyAtlas.Examples.Compositional.SafeGroups
 public import AISafetyAtlas.Order.FinsetRefinement
 public import AISafetyAtlas.Examples.Order.FinsetRefinement
 public import AISafetyAtlas.Compositional
 public import AISafetyAtlas.Compositional.AgentNetwork
+public import AISafetyAtlas.Compositional.SafeGroups
 public import AISafetyAtlas.Control
 public import AISafetyAtlas.Control.AnswerBudget
 public import AISafetyAtlas.Examples.Control.AnswerBudget
@@ -34,6 +36,8 @@ public import AISafetyAtlas.Examples.Control.OversightBudget
 public import AISafetyAtlas.Examples.Control.RegulationCheck
 public import AISafetyAtlas.Decision.MDP
 public import AISafetyAtlas.Decision.Expect
+public import AISafetyAtlas.Decision.ExpectENNReal
+public import AISafetyAtlas.Decision.RunOverlap
 public import AISafetyAtlas.Decision.BoundedValue
 public import AISafetyAtlas.Decision.EpisodicValue
 public import AISafetyAtlas.Decision.DiscountedValue
@@ -70,6 +74,13 @@ public import AISafetyAtlas.Goodhart.Overoptimization
 public import AISafetyAtlas.Examples.Goodhart.Overoptimization
 public import AISafetyAtlas.Goodhart.BestOfN
 public import AISafetyAtlas.Examples.Goodhart.BestOfN
+public import AISafetyAtlas.Goodhart.FeedbackLimit
+public import AISafetyAtlas.Examples.Goodhart.FeedbackLimit
+public import AISafetyAtlas.Goodhart.PressurePolicy
+public import AISafetyAtlas.Examples.Goodhart.PressurePolicy
+public import AISafetyAtlas.Worlds.Setting
+public import AISafetyAtlas.Worlds.Gate
+public import AISafetyAtlas.Examples.Worlds.Gate
 public import AISafetyAtlas.Goodhart.TestTimeScaling.Curve
 public import AISafetyAtlas.Goodhart.TestTimeScaling.Concave
 public import AISafetyAtlas.Goodhart.TestTimeScaling.Roc
@@ -96,6 +107,20 @@ public import AISafetyAtlas.Fairness.ApproximateRiskAssignment
 public import AISafetyAtlas.Examples.Fairness.ApproximateRiskAssignment
 public import AISafetyAtlas.Learning
 public import AISafetyAtlas.Learning.Sharp
+public import AISafetyAtlas.Learning.LanguageFeedback.Dimension
+public import AISafetyAtlas.Learning.LanguageFeedback.Regret
+public import AISafetyAtlas.Learning.LanguageFeedback.PrintedScale
+public import AISafetyAtlas.Learning.LanguageFeedback.Steps
+public import AISafetyAtlas.Learning.LanguageFeedback.Worth
+public import AISafetyAtlas.Examples.Learning.LanguageFeedback
+public import AISafetyAtlas.Learning.Decoys.Greedy
+public import AISafetyAtlas.Learning.Decoys.Likelihood
+public import AISafetyAtlas.Learning.Decoys.LeastSquares
+public import AISafetyAtlas.Learning.Decoys.Audits
+public import AISafetyAtlas.Learning.Decoys.PerfectAudits
+public import AISafetyAtlas.Learning.Decoys.Price
+public import AISafetyAtlas.Examples.Learning.Decoys
+public import AISafetyAtlas.Examples.Learning.PerfectAudits
 public import AISafetyAtlas.LinearSystems
 public import AISafetyAtlas.Examples.LinearSystems.Criteria
 public import AISafetyAtlas.Examples.LinearSystems.Dynamics
@@ -164,6 +189,14 @@ public import AISafetyAtlas.Knowledge.Check
 public import AISafetyAtlas.Knowledge.Audit
 public import AISafetyAtlas.Knowledge.IncidentCount
 public import AISafetyAtlas.Knowledge.Access
+public import AISafetyAtlas.Knowledge.SpotChecks
+public import AISafetyAtlas.Examples.Knowledge.SpotChecks
+public import AISafetyAtlas.Knowledge.CheckDetail
+public import AISafetyAtlas.Examples.Knowledge.CheckDetail
+public import AISafetyAtlas.Knowledge.AimedChecks
+public import AISafetyAtlas.Examples.Knowledge.AimedChecks
+public import AISafetyAtlas.Knowledge.KnownRates
+public import AISafetyAtlas.Examples.Knowledge.KnownRates
 public import AISafetyAtlas.Logic
 public import AISafetyAtlas.Oversight.JointObservation
 public import AISafetyAtlas.Oversight.VarietyBound
@@ -313,6 +346,8 @@ public import AISafetyAtlas.Examples.Verification.TheoryAbstention
 public import AISafetyAtlas.Verification.Containment
 public import AISafetyAtlas.Verification.Robot
 public import AISafetyAtlas.Verification.RobotRun
+public import AISafetyAtlas.Verification.TestLength
+public import AISafetyAtlas.Examples.Verification.TestLength
 public import AISafetyAtlas.Verification.FullAccess
 public import AISafetyAtlas.Wireheading
 public import AISafetyAtlas.Examples.Wireheading.CRMDPModel
@@ -353,6 +388,7 @@ than through this closure; its module docstring gives the reason.
 | Import | Domain |
 |---|---|
 | `AISafetyAtlas.Compositional` | Hyperproperties, rectangles, networks |
+| `AISafetyAtlas.Compositional.SafeGroups` | From tests of pairs to teams: if few small groups are safe together, very few large ones are, however the dangers are arranged. For capability rules, coalitions and released facts |
 | `AISafetyAtlas.Control` | Ashby's variety bounds and Touchette–Lloyd's information limits, in ten modules |
 | `AISafetyAtlas.Oversight.JointObservation` | Coalition evidence, coverage, collision, repair boundary |
 | `AISafetyAtlas.Wireheading` | Reward channels, self-modification |
@@ -398,13 +434,16 @@ the result is not proved here.
 | Import | Domain |
 |---|---|
 | `AISafetyAtlas.Decision.MDP` | A **rewardless** Markov decision process `⟨S, A, T⟩` with `T : S → A → PMF S`, Turner and Tadepalli's Definition D.6, and the run it induces: an MDP, an observation map, and a policy over what is observed. Domain-neutral, and deliberately without a reward or a policy field — the reward is what a consumer adds, and the policy type is not part of the dynamics because a bare Markov decision process has no observation channel. `Wireheading.CRMDP` is its consumer |
+| `AISafetyAtlas.Decision.RunOverlap` | How alike the runs of two agents in two worlds stay: the shared mass and the Bhattacharyya coefficient multiply step by step |
+| `AISafetyAtlas.Worlds.Setting` | What is known of the world an agent acts in and what is not: one state type, and a decision process and a sensor for each value of the unknown. A theorem about a `Setting` holds for every agent |
 | `AISafetyAtlas.Decision.Expect` | The expectation of a real function under a probability mass function, written once. The corrupt-reward cluster and the discounted value layer arrived at it independently -- a `tsum` there because a corrupt-reward MDP has no finiteness to spend, a `Finset.sum` here because the contraction argument fixes a finite state space -- and `expect_eq_sum` is the bridge that makes them the same function. Carries summability for a bounded integrand, the point-mass value, additivity and the constant |
+| `AISafetyAtlas.Decision.ExpectENNReal` | The average of a function with values in `[0, ∞]`, for exponential weights and likelihood ratios, with Hoeffding's lemma for one draw |
 | `AISafetyAtlas.Decision.DiscountedValue` | The **discounted** value layer above that carrier, with the reward `r : State → Action → ℝ` and the discount `γ : ℝ≥0` as parameters rather than fields: the two Bellman operators, each a `ContractingWith γ` map on `State → ℝ`, `vPi` and `vStar` as `ContractingWith.fixedPoint`, the Bellman equations and their uniqueness as theorems, and value iteration. The two *fixed points* are `Fintype` on `State` where the carrier is not; the three operator definitions are not, since none of them ever used it. **A foundation and not a join**: Turner and Tadepalli's D.10 is AVERAGE-optimal, D.8 to D.10 are stated nowhere in this repository, and the identification of `vPi` with a discounted return along `MDP.run` is owed
 | `AISafetyAtlas.Decision.BoundedValue` | The same policy Bellman operator under a second completeness argument: `vPiBdd` values a stationary deterministic policy on an arbitrary **`Nonempty`** state type, in exchange for a uniform bound on the reward, with the Bellman equation and uniqueness **among bounded solutions**. `vPiBdd_eq_vPi` is the join — on a finite nonempty state type the two value functions are one function, which is what makes this a widening rather than a second development. No bounded counterpart of `vStar`: the optimality operator maximises over actions with `Finset.sup'`. Registry row `LAND-BELLMAN-BDD-001`
 | `AISafetyAtlas.Decision.EpisodicValue` | Finite-horizon undiscounted value `vPiEpisodic` of a stationary deterministic policy on any state type, by backward recursion, with its bound and constant-reward lemmas |
 | `AISafetyAtlas.Combinatorics.Cascade` | The cascade representation of a natural number -- the positional system whose digits are binomial coefficients -- with its greedy digit, that digit's uniqueness, and the two Kruskal-Katona shifts, which move only the lower index and are therefore smaller than the multicomplex shift the same representation carries for Macaulay's theorem. Domain-neutral. The greedy-step arithmetic is adapted from `anthropics/fermats-last-theorem` under Apache-2.0; see the file header |
 | `AISafetyAtlas.Combinatorics.CascadeFamily` | The colex rank of a finite set -- the combinatorial number system -- as a counting principle: it bounds by the ground set, respects colex, and so ranks each layer bijectively onto an interval, which cuts a colexicographic initial segment of any requested size. With that, `cascadeShadow_le_card_shadow'` is **Kruskal-Katona in cascade form over an arbitrary ground type**, the numeric statement Mathlib's own file records as an open task. Domain-neutral |
-| `AISafetyAtlas.Combinatorics.KruskalKatona` | The Lovasz form of Kruskal-Katona with the ground type left arbitrary, which Mathlib's own file records as an open task: a sized downward-closed family large at one order is forced large at every lower one. Domain-neutral, and with no consumer in this repository: it is here as the general form of a bound the library would otherwise restate locally |
+| `AISafetyAtlas.Combinatorics.KruskalKatona` | The Lovasz form of Kruskal-Katona with the ground type left arbitrary, which Mathlib's own file records as an open task: a sized downward-closed family large at one order is forced large at every lower one. Domain-neutral; `Compositional.SafeGroups` is its consumer |
 | `AISafetyAtlas.Combinatorics.PermInvariance` | What invariance under relabelling forces, for functions and for relations: orbits, the multiset-of-values invariant, the counts, and the fact that an invariant relation is constant off the diagonal. Domain-neutral; `Learning.Sharp` is its consumer |
 | `AISafetyAtlas.Analysis.Blackwell` | Blackwell's sufficient condition — monotone plus discounting gives the sup-norm contraction estimate — and the bounded-continuous-function bridge that turns it into a Banach certificate on a state type carrying **no topology and no finiteness**, by manufacturing a discrete one on a type synonym. `existsUnique_bdd_fixedPoint` is stated for an arbitrary boundedness-preserving operator, not for a Bellman shape. Adapted from danlyng/Econlib at `003655cc`, Apache-2.0; it names no MDP, reward or policy, and its consumer is `AISafetyAtlas.Decision.BoundedValue` |
 | `AISafetyAtlas.Analysis.MaximalMinor` | A linearly independent family of vectors in a real coordinate space has a nonzero maximal minor: some square submatrix on that many rows is invertible. Domain-neutral and written to be lifted upstream; Mathlib carries only the square case, where there is nothing to choose |
@@ -421,6 +460,12 @@ the result is not proved here.
 | `AISafetyAtlas.Examples.Goodhart.Overoptimization` | Two attributes on a unit budget, the first of them the proxy, optimized along `![1 - Real.exp (-t), Real.exp (-t)]`: the unmentioned attribute lands on its floor, the principal's utility falls from `2` to `1` and the proxy-goal gap rises from `-2` to `0`, exactly. Also the empty proxy attribute set, where every hypothesis but nonemptiness holds and the conclusion fails |
 | `AISafetyAtlas.Goodhart.BestOfN` | Best of `n` by a score that a share `δ` of the answers fools: the kept answer is right with probability `(1 - δ) ^ n - (1 - δ - P) ^ n`, which rises to a single peak and then falls to `0`. For any score, `n` draws multiply success by at most `n`, and a verdict by at most one over its false positive rate. Arbitrary probability space, arbitrary tie-breaking |
 | `AISafetyAtlas.Examples.Goodhart.BestOfN` | One answer in 100 is right and one in 1,000 fools the score: success is 1% at one draw, above 71% at its peak of 239 draws and below 37% at 1,000 |
+| `AISafetyAtlas.Goodhart.FeedbackLimit` | What a metric learned from feedback can gain: at most `√(2 v K)` at divergence `K` from a policy that knows nothing, and at most `√(2 v log (1 + k))` when `k` admissible answers were looked at, even if they were chosen in view of earlier replies. After Aouad, El Gadarri and Farias, 2026 |
+| `AISafetyAtlas.Examples.Goodhart.FeedbackLimit` | Three answers of normal quality: two comparisons, the second chosen by the first reply, and one pair fixed in advance |
+| `AISafetyAtlas.Goodhart.PressurePolicy` | When to stop optimizing a metric that may be wrong: double the pressure only after `c` checked winners were accepted, and the chance of ever using a bad level is at most `(1 - a / 2) ^ c`, for any number of doublings. Rating winners at each doubling gives a regret bound against every number of tries |
+| `AISafetyAtlas.Examples.Goodhart.PressurePolicy` | One answer in 1,000 fools the score: 59 checks per doubling keep the share of fooled winners at 10% or below with probability above 95%, where 4,096 unchecked tries are fooled 98% of the time |
+| `AISafetyAtlas.Worlds.Gate` | Loops in which only checked proposals are used, for every proposer: `c` checks and one more after each rejection keep the chance of ever accepting a bad one at `(1 - a) ^ c / a`, without an end |
+| `AISafetyAtlas.Examples.Worlds.Gate` | 59 checks and one more after each rejection: at most 2%, forever. With a fixed number of checks an agent that keeps trying gets through |
 | `AISafetyAtlas.Goodhart.TestTimeScaling.Curve` | Best of `N` with an imperfect verifier, read off its ROC curve: accuracy as an integral, its limit in `N` -- `1`, or a ceiling set by the slope of the curve at `0` -- and the gain from the second sample. This and the next nine modules follow Dorner, Chen, Cruz and Yang, ICLR 2026 |
 | `AISafetyAtlas.Goodhart.TestTimeScaling.Concave` | Under a concave ROC curve another sample never lowers best-of-`N` accuracy |
 | `AISafetyAtlas.Goodhart.TestTimeScaling.Roc` | The ROC curve of a score, and the proof that best of `N` under that score has the accuracy `Curve` studies, for every score without atoms among the wrong answers |
@@ -441,6 +486,20 @@ the result is not proved here.
 | `AISafetyAtlas.Learning` | Finite NFL cores |
 | `AISafetyAtlas.LinearSystems` | The Kalman rank criteria and the Hautus eigenvalue tests for observability and controllability of a linear time-invariant system, with the duality between the two sides. `Dynamics` carries print's two equations themselves -- `IsTrajectory` is `ẋ = Ax + Bu` and `outputSignal` is `y = Cx` -- and `Flow` carries the matrix exponential and variation of constants. **Both criteria are proved equivalent to the properties they are criteria for**: the output determines the state exactly when the observability matrix has full rank, and the system is completely state controllable exactly when the controllability matrix does. The Lean is adapted from `AnandGokhale/LeanForControl` (Apache-2.0); per-file headers carry the provenance |
 | `AISafetyAtlas.Learning.Sharp` | The closed-under-permutation NFL characterization, both directions (`CT-10`) |
+| `AISafetyAtlas.Learning.LanguageFeedback.Dimension` | Learning from replies in words: hypotheses, a loss that says how badly one fits a reply, and the transfer eluder dimension of Xu et al., ICML 2026, with a smaller version that compares only with the truth |
+| `AISafetyAtlas.Learning.LanguageFeedback.Regret` | The regret bound of their algorithm HELiX, repaired: at the scale `1 / T ^ 2`, with the dimension at the truth |
+| `AISafetyAtlas.Learning.LanguageFeedback.PrintedScale` | Their Theorem 1 is false at the scale that is printed: two hypotheses and three actions where the regret grows with `T` |
+| `AISafetyAtlas.Learning.LanguageFeedback.Steps` | A hidden sequence of steps: yes or no, the place of the first mistake, its correction. Two entries of the paper's Table 1 are false for its dimension; at the truth they hold up to what the loss charges for a contradiction |
+| `AISafetyAtlas.Learning.LanguageFeedback.Worth` | Told corrections, an agent loses at most `L`. Told yes or no, every agent loses `T / 2` for some truth, up to `T` near `|S| ^ L` |
+| `AISafetyAtlas.Examples.Learning.LanguageFeedback` | Twenty steps with ten choices: at most `20` failures with corrections, at least `5 * 10 ^ 18` with yes or no |
+| `AISafetyAtlas.Learning.Decoys.Greedy` | A learner that trusts what fits best and never explores, after Slivkins, Xu and Zuo (NeurIPS 2025). Without a decoy its mistakes are bounded for ever; with one, the chance that it is stuck for ever is read off the data |
+| `AISafetyAtlas.Learning.Decoys.Likelihood` | Their Theorem 3, fitting by likelihood, with a bound that does not grow with time and constants for the chance of being stuck. The regret is bounded or linear, with nothing in between |
+| `AISafetyAtlas.Learning.Decoys.LeastSquares` | The same with least squares and rewards in `[0, 1]` |
+| `AISafetyAtlas.Learning.Decoys.Audits` | Corrupted rewards and delusion boxes as decoys, and random audits, which remove all of them |
+| `AISafetyAtlas.Learning.Decoys.PerfectAudits` | Random audits that never err: a learner that gives up what an audit refuted has the same bound; one that adds up losses with `log 0 = 0` can stay wrong for ever |
+| `AISafetyAtlas.Learning.Decoys.Price` | What any learner must lose with random audits, from below: at least about `Δ / q` in two worlds together, and more if the audits are faint |
+| `AISafetyAtlas.Examples.Learning.PerfectAudits` | Two worlds in which each step is audited: one learner is always wrong, the other loses at most `2` after its first steps |
+| `AISafetyAtlas.Examples.Learning.Decoys` | Two arms and two hypotheses: a loss of at most `15` one way and no end to it the other way; a corrupted reward that costs at most `50` with an audit at one step in ten |
 | `AISafetyAtlas.Logic` | Incompleteness / undefinability |
 | `AISafetyAtlas.SelfAwareness` | Bounded process-compositional limits on complete self-awareness |
 | `AISafetyAtlas.SocialChoice` | Arrow / Gibbard–Satterthwaite |
@@ -459,6 +518,7 @@ below arrives with it.
 | `AISafetyAtlas.Verification.TheoryAbstention` | A system that always stops and is never wrong says "don't know" on infinitely many theorems of a consistent theory that extends the weak arithmetic `R₀`, and on infinitely many sentences that the theory refutes; the general form is for any two sets that no program separates |
 | `AISafetyAtlas.Verification.Containment` | Alfonseca et al. Theorem 1: no total decider for an arbitrary effect predicate |
 | `AISafetyAtlas.Verification.Robot` | Verification limits for reactive robot programs |
+| `AISafetyAtlas.Verification.TestLength` | How many steps a test needs to tell two agents apart, for any tester and any alarm; a hidden trigger is found only as far as the test meets it |
 | `AISafetyAtlas.Verification.FullAccess` | Bridge: two questions about one source at maximal access -- an extensional one no total verifier answers, and a syntactic one a verifier does. What Rice bounds is the behavioral half, and what fails is extensionality, not access |
 | `AISafetyAtlas.Oversight.ApprovalMonitors` | When monitors that can be fooled together can be combined: a safe and live rule exists exactly when no approve-fooled and reject-fooled set together contain every monitor; the safe and live rules are an explicit interval; and an exact criterion for when a weighted vote is one of them |
 | `AISafetyAtlas.Examples.Oversight.ApprovalMonitors` | Pools of three and four monitors, and the grid of four models on three sources, where a safe and live rule exists and no weighted vote is one |
@@ -549,6 +609,10 @@ Import the specialization needed; the parent does not supply it.
 | `AISafetyAtlas.Knowledge.Check` | Executable checkers for the kernel and the transports, with agreement theorems |
 | `AISafetyAtlas.Knowledge.Audit` | Bridge: a measurement taken at audit time and the version deployed later -- the *when* axis |
 | `AISafetyAtlas.Knowledge.Access` | Bridge: black-box, score and white-box access as three points of the informativeness order -- the *how much* axis |
+| `AISafetyAtlas.Knowledge.SpotChecks` | What cannot be known, with spot checks: how often an answer is still wrong after `n` looks, with a rule that reaches the bound -- the *how often* axis |
+| `AISafetyAtlas.Knowledge.CheckDetail` | How much one check shows: a ceiling on right answers from the number of outcomes of a check, the mirror image of the mass that is shared |
+| `AISafetyAtlas.Knowledge.AimedChecks` | Choosing when to check: how many checks are needed and enough from the catch rate and the false alarm rate of a monitor and how often a reader misses -- the *when to look closer* axis |
+| `AISafetyAtlas.Knowledge.KnownRates` | The same when the usual rates of flags and of wrong notes are known: bounds from both sides by the overlap of what is seen |
 | `AISafetyAtlas.Preference` | Planner/reward unidentifiability, BY-011 (kernel) |
 | `AISafetyAtlas.Preference.Complexity` | Simplicity does not break the planner/reward tie |
 | `AISafetyAtlas.Preference.DescribedComplexity` | Planners, rewards and policies coded by programs on countable state and action types; description complexity of a policy is at most that of any compatible pair |

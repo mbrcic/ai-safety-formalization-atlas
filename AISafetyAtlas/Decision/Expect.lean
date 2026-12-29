@@ -223,4 +223,65 @@ public theorem expect_le (p : PMF State) {f : State → ℝ} {C : ℝ}
   have hf' : ∀ s, |f s| ≤ max C |c| := fun s => (hf s).trans (le_max_left _ _)
   simpa using expect_mono p hf' hc h
 
+/-! ## Drawing in two stages -/
+
+private theorem summable_weights {α β : Type*} {u : α → ℝ} {v : α → β → ℝ} {g : β → ℝ} {C : ℝ}
+    (hu : ∀ a, 0 ≤ u a) (hv : ∀ a b, 0 ≤ v a b) (hus : Summable u) (hvs : ∀ a, HasSum (v a) 1)
+    (hg : ∀ b, |g b| ≤ C) : Summable (Function.uncurry fun a b => u a * (v a b * g b)) := by
+  obtain ⟨K, hK, hgK⟩ : ∃ K : ℝ, 0 ≤ K ∧ ∀ b, |g b| ≤ K :=
+    ⟨|C|, abs_nonneg C, fun b => (hg b).trans (le_abs_self C)⟩
+  have h0 : ∀ x : α × β, 0 ≤ Function.uncurry (fun a b => u a * (v a b * K)) x := by
+    rintro ⟨a, b⟩
+    exact mul_nonneg (hu a) (mul_nonneg (hv a b) hK)
+  have hC : Summable (Function.uncurry fun a b => u a * (v a b * K)) := by
+    refine (summable_prod_of_nonneg h0).2 ⟨fun a => ?_, ?_⟩
+    · exact ((hvs a).summable.mul_right K).mul_left (u a)
+    · have e : (fun a => ∑' b, Function.uncurry (fun a b => u a * (v a b * K)) (a, b))
+          = fun a => u a * K := by
+        funext a
+        change ∑' b, u a * (v a b * K) = _
+        rw [tsum_mul_left, tsum_mul_right, (hvs a).tsum_eq, one_mul]
+      rw [e]
+      exact hus.mul_right K
+  refine Summable.of_norm_bounded hC ?_
+  rintro ⟨a, b⟩
+  change |u a * (v a b * g b)| ≤ u a * (v a b * K)
+  rw [abs_mul, abs_mul, abs_of_nonneg (hu a), abs_of_nonneg (hv a b)]
+  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hgK b) (hv a b)) (hu a)
+
+/-- **The expectation can be taken in two stages**, for a bounded function on any types.
+`expect_bind` is the finite case, where no bound is needed. -/
+public theorem expect_bind_of_abs_le {α β : Type*} (p : PMF α) (q : α → PMF β) {g : β → ℝ} {C : ℝ}
+    (hg : ∀ b, |g b| ≤ C) : expect (p.bind q) g = expect p fun a => expect (q a) g := by
+  have hS := summable_weights (u := fun a => (p a).toReal) (v := fun a b => (q a b).toReal)
+    (fun _ => ENNReal.toReal_nonneg) (fun _ _ => ENNReal.toReal_nonneg) (summable_prob p)
+    (fun a => hasSum_prob (q a)) hg
+  simp only [expect, ← tsum_mul_left]
+  rw [← Summable.tsum_comm hS]
+  refine tsum_congr fun b => ?_
+  rw [PMF.bind_apply, ENNReal.tsum_toReal_eq fun a =>
+    ENNReal.mul_ne_top (PMF.apply_ne_top _ _) (PMF.apply_ne_top _ _), ← tsum_mul_right]
+  exact tsum_congr fun a => by rw [ENNReal.toReal_mul, mul_assoc]
+
+/-- **The expectation reads a function only where the distribution can land.** -/
+public theorem expect_congr_on_support (p : PMF State) {f g : State → ℝ}
+    (h : ∀ s ∈ p.support, f s = g s) : expect p f = expect p g :=
+  tsum_congr fun s => by
+    by_cases hs : s ∈ p.support
+    · rw [h s hs]
+    · simp [(PMF.apply_eq_zero_iff p s).2 hs]
+
+/-- A finite sum of bounded functions can be taken outside. -/
+public theorem expect_sum {ι : Type*} (p : PMF State) (t : Finset ι) {f : ι → State → ℝ} {C : ℝ}
+    (hf : ∀ i s, |f i s| ≤ C) :
+    expect p (fun s => ∑ i ∈ t, f i s) = ∑ i ∈ t, expect p (f i) := by
+  simp only [expect, Finset.mul_sum]
+  exact Summable.tsum_finsetSum fun i _ => summable_of_abs_le p (hf i)
+
+/-- **The expectation after a relabelling** is that of the function read through it. -/
+public theorem expect_map {α β : Type*} (p : PMF α) (f : α → β) {g : β → ℝ} {C : ℝ}
+    (hg : ∀ b, |g b| ≤ C) : expect (p.map f) g = expect p fun a => g (f a) := by
+  rw [PMF.map, expect_bind_of_abs_le _ _ hg]
+  simp
+
 end AISafetyAtlas.Decision

@@ -115,6 +115,10 @@ AISafetyAtlas.Examples.Knowledge.Entropy
 AISafetyAtlas.Examples.Knowledge.SelfReference
 AISafetyAtlas.Examples.Knowledge.Temporal
 AISafetyAtlas.Examples.Knowledge.UniformAction
+AISafetyAtlas.Examples.Knowledge.SpotChecks
+AISafetyAtlas.Examples.Knowledge.CheckDetail
+AISafetyAtlas.Examples.Knowledge.AimedChecks
+AISafetyAtlas.Examples.Knowledge.KnownRates
 AISafetyAtlas.Examples.Logic
 AISafetyAtlas.Examples.Learning.Sharp
 AISafetyAtlas.Examples.Learning
@@ -335,6 +339,12 @@ AISafetyAtlas.Goodhart.Overoptimization
 AISafetyAtlas.Examples.Goodhart.Overoptimization
 AISafetyAtlas.Goodhart.BestOfN
 AISafetyAtlas.Examples.Goodhart.BestOfN
+AISafetyAtlas.Goodhart.FeedbackLimit
+AISafetyAtlas.Examples.Goodhart.FeedbackLimit
+AISafetyAtlas.Goodhart.PressurePolicy
+AISafetyAtlas.Examples.Goodhart.PressurePolicy
+AISafetyAtlas.Worlds.Gate
+AISafetyAtlas.Examples.Worlds.Gate
 AISafetyAtlas.Goodhart.TestTimeScaling.Curve
 AISafetyAtlas.Goodhart.TestTimeScaling.Concave
 AISafetyAtlas.Goodhart.TestTimeScaling.Roc
@@ -394,6 +404,7 @@ AISafetyAtlas.Sovereignty.Rights
 AISafetyAtlas.Examples.Sovereignty.Rights
 AISafetyAtlas.Decision.Occupancy
 AISafetyAtlas.Examples.Decision.Occupancy
+AISafetyAtlas.Worlds.Setting
 AISafetyAtlas.Decision.BoundsAndBudgets
 AISafetyAtlas.Examples.Decision.BoundsAndBudgets
 AISafetyAtlas.Goodhart.Hackability
@@ -411,3 +422,4 @@ AISafetyAtlas.Preference.AnyGreedyTimed
 AISafetyAtlas.Preference.AnyGreedyRational
 AISafetyAtlas.Examples.Preference.AnyGreedy
 AISafetyAtlas.Conjectures.Intake.MaisO47
+AISafetyAtlas.Examples.Learning.PerfectAudits
