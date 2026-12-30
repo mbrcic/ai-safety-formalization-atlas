@@ -19,6 +19,7 @@ check after each result. From the results they compute an upper limit for the sh
   choose the checks. `still_possible` is the reason, for any results.
 * `people_alone` -- the limit `1 - α ^ (1/n)` for `n` clean checks is right for people who check random outputs without a judge. So it is the exact answer.
 * `checks_needed`, `one_in_a_thousand` -- to show that less than one output in 1000 is bad, with 95 percent, takes at least 2995 clean checks, with a judge or without.
+* `stopping_early_saves_nothing` -- the same if the plan may stop at any time, and stops after `k` clean checks.
 * `right_flags`, `flags_reached` -- **a judge with right flags does save checks, up to a floor.** If each checked flag is bad and each checked cleared output is clean, the limit cannot
   be below the flagged share `f` plus `(1 - f) (1 - α ^ (1/k))`, with `k` checks among cleared outputs. A simple plan reaches this: count every flagged output as bad, and check only
   cleared ones. It is right also if the judge is worthless, so nobody has to trust the judge.
@@ -31,7 +32,7 @@ flags them takes them out of the way. This works only as long as the flagged sha
 * This is about an upper limit after clean checks. A judge can still help to find bad outputs, and to estimate a share that is not small.
 * The limit has to be right in each possible world, also where the judge is worthless. With earlier proof that the judge misses little one can do better, and the result then rests on
   this proof.
-* The number of checks is fixed in advance. The outputs of a group are drawn at random and independently, and people make no mistakes.
+* There is a largest number of checks, and a plan may stop before it (`stopping_early_saves_nothing`). The outputs of a group are drawn at random and independently, and people make no mistakes.
 * The shares of the groups are known exactly, as the judge reads everything.
 
 ## Provenance
@@ -79,6 +80,40 @@ public theorem judge_saves_nothing {π : Plan G n} {s : G → ℝ} (whole : ∑ 
     (x0 : 0 ≤ x) (x1 : x ≤ 1) (likely : α < (1 - x) ^ n) : x ≤ U fun _ => false := by
   have h := still_possible hU (ρ := fun _ => x) (fun _ => ⟨x0, x1⟩) (fun _ => false) (by simpa [chance] using likely)
   rwa [← sum_mul, whole, one_mul] at h
+
+/-- **To stop early saves nothing either.** A plan may stop at any time. If it stops after `k` clean checks and then gives the limit `u`, each share `x`
+of bad outputs that gives `k` clean random outputs with a chance above `α` is still possible. That the plan stops is said by `stop`: the limit is the
+same for all results that begin with `k` clean checks. -/
+public theorem stopping_early_saves_nothing {π : Plan G n} {s : G → ℝ} (whole : ∑ g, s g = 1) {α : ℝ} {U : (Fin n → Bool) → ℝ} (hU : Valid π s α U) {k : ℕ} (hk : k ≤ n) {u : ℝ}
+    (stop : ∀ r : Fin n → Bool, (∀ i, i.val < k → r i = false) → U r = u) {x : ℝ} (x0 : 0 ≤ x) (x1 : x ≤ 1) (likely : α < (1 - x) ^ k) : x ≤ u := by
+  by_contra hn
+  push Not at hn
+  have h := hU (fun _ => x) fun _ => ⟨x0, x1⟩
+  rw [← sum_mul, whole, one_mul] at h
+  have total : ∑ r : Fin n → Bool, (∏ i, if i.val < k then (if r i then 0 else 1 - x) else if r i then x else 1 - x) = (1 - x) ^ k := by
+    have p := Finset.prod_univ_sum (fun _ : Fin n => (univ : Finset Bool)) fun i b => if i.val < k then (if b then 0 else 1 - x) else if b then x else 1 - x
+    rw [Fintype.piFinset_univ] at p
+    rw [← p]
+    calc _ = ∏ i : Fin n, if i.val < k then 1 - x else 1 := prod_congr rfl fun i _ => by split_ifs <;> simp
+      _ = ∏ i ∈ range n, if i < k then 1 - x else 1 := (prod_range fun i => if i < k then 1 - x else 1).symm
+      _ = _ := by
+        rw [prod_ite, prod_const, prod_const_one, mul_one]
+        congr 1
+        rw [show (range n).filter (· < k) = range k by ext i; simp; omega, card_range]
+  have le : (1 - x) ^ k ≤ ∑ r, (if U r < x then chance π (fun _ => x) r else 0) := by
+    rw [← total]
+    refine sum_le_sum fun r _ => ?_
+    by_cases c : ∀ i : Fin n, i.val < k → r i = false
+    · rw [if_pos (by rw [stop r c]; exact hn), chance]
+      refine (prod_congr rfl fun i _ => ?_).le
+      split_ifs with h1 h2 <;> simp_all
+    · push Not at c
+      obtain ⟨i, h1, h2⟩ := c
+      rw [prod_eq_zero (mem_univ i) (by simp [h1, h2])]
+      split_ifs
+      · exact prod_nonneg fun i _ => by split_ifs <;> linarith
+      · exact le_rfl
+  linarith
 
 /-- People without a judge: the limit `1 - α ^ (1/n)` after `n` clean checks, and no statement otherwise, is right. -/
 public theorem people_alone (hn : 0 < n) {α : ℝ} (a0 : 0 < α) :

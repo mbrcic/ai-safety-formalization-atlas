@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`929` authored declarations in `AISafetyAtlas.Sovereignty.*` (587 theorems). Compiler-generated companions and projections are dropped.
+`955` authored declarations in `AISafetyAtlas.Sovereignty.*` (597 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -81,6 +81,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `WarehouseGate.GateAction` | 12 |
 | `TrulyPlayable` | 12 |
 | `IsFrame` | 12 |
+| `CharterDrift.back` | 12 |
 | `spliceProfile` | 11 |
 | `paulyGame` | 11 |
 | `diracLaw` | 11 |
@@ -92,6 +93,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Enforcement.Enforces` | 11 |
 | `EffectivityEq` | 11 |
 | `Cycle.len` | 11 |
+| `CharterDrift.Fits` | 11 |
 | `BlockChoice.blockOf` | 11 |
 | `AATS.Perm` | 11 |
 | `principalDecides` | 10 |
@@ -137,6 +139,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `WarehouseGate.Robot.a` | 8 |
 | `SimpleGame.Monotone'` | 8 |
 | `ShutdownChannel.RelayedCommand.idle` | 8 |
+| `SharedAdviser.chance` | 8 |
 | `SafetyGame.Maintains` | 8 |
 | `RetainsAgainst` | 8 |
 | `IsEffectivityFunction` | 8 |
@@ -276,6 +279,20 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `CapabilityAssessment.withdrawalProtocol` | definition | `fallbackCapability` |
 | `CapabilityAssessment.withdrawal_recovers_fallback` | theorem | `CapabilityAssessment.withdrawalProtocol`, `fallbackCapability` |
 | `CapabilityAssessment.withdrawal_settles_and_no_output_procedure_does` | theorem | `CapabilityAssessment.outputProtocol`, `CapabilityAssessment.withdrawalProtocol`, `fallbackCapability` |
+| `CharterDrift.Chain` | definition | — |
+| `CharterDrift.Chain.below.start` | definition | `CharterDrift.Chain`, `CharterDrift.Chain.start` |
+| `CharterDrift.Chain.below.step` | definition | `CharterDrift.Chain`, `CharterDrift.Chain.step` |
+| `CharterDrift.Chain.start` | definition | `CharterDrift.Chain` |
+| `CharterDrift.Chain.step` | definition | `CharterDrift.Chain` |
+| `CharterDrift.Fits` | definition | `CharterDrift.back` |
+| `CharterDrift.back` | definition | — |
+| `CharterDrift.cheapest` | definition | `CharterDrift.Chain` |
+| `CharterDrift.drift_le` | theorem | `CharterDrift.Chain`, `CharterDrift.Fits`, `CharterDrift.back` |
+| `CharterDrift.drift_reached` | theorem | `CharterDrift.Fits`, `CharterDrift.back`, `CharterDrift.cheapest` |
+| `CharterDrift.one_by_one` | theorem | `CharterDrift.Fits`, `CharterDrift.back`, `CharterDrift.steps` |
+| `CharterDrift.one_by_one_max` | theorem | `CharterDrift.Fits`, `CharterDrift.back`, `CharterDrift.steps` |
+| `CharterDrift.safe_iff` | theorem | `CharterDrift.Chain`, `CharterDrift.Fits`, `CharterDrift.back` |
+| `CharterDrift.steps` | definition | — |
 | `ChoiceFn` | definition | — |
 | `CoalitionMonotone` | definition | — |
 | `CogSov` | definition | — |
@@ -655,6 +672,18 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Setting.republicanFree_of_independenceFree` | theorem | `Setting`, `Setting.IndependenceFree`, `Setting.RepublicanFree` |
 | `Setting.withCriteria` | definition | `RelevanceSpec`, `Setting`, `Setting.actual`, `Setting.actual_mem`, `Setting.relevant` |
 | `Setting.worlds` | definition | `Setting`, `Setting.actual`, `Setting.relevant` |
+| `SharedAdviser.Right` | definition | `SharedAdviser.votes` |
+| `SharedAdviser.all_models_wrong` | theorem | `SharedAdviser.Right`, `SharedAdviser.chance`, `SharedAdviser.rates`, `SharedAdviser.slip`, `SharedAdviser.weights` |
+| `SharedAdviser.chance` | definition | `SharedAdviser.law` |
+| `SharedAdviser.few_followers` | theorem | `SharedAdviser.chance`, `SharedAdviser.slip`, `SharedAdviser.votes` |
+| `SharedAdviser.law` | definition | — |
+| `SharedAdviser.majority` | theorem | `SharedAdviser.Right`, `SharedAdviser.chance`, `SharedAdviser.rates`, `SharedAdviser.weights` |
+| `SharedAdviser.one_model` | theorem | `SharedAdviser.Right`, `SharedAdviser.chance`, `SharedAdviser.rates`, `SharedAdviser.slip`, `SharedAdviser.weights` |
+| `SharedAdviser.rates` | definition | — |
+| `SharedAdviser.share` | theorem | — |
+| `SharedAdviser.slip` | definition | — |
+| `SharedAdviser.votes` | definition | — |
+| `SharedAdviser.weights` | definition | — |
 | `ShutdownChannel.RelayedCommand` | definition | — |
 | `ShutdownChannel.obedience_does_not_give_authority` | theorem | `ShutdownChannel.RelayedCommand`, `ShutdownChannel.RelayedCommand.effect`, `ShutdownChannel.RelayedCommand.idle`, `ShutdownChannel.run` |
 | `ShutdownChannel.principal_cannot_force` | theorem | `ShutdownChannel.RelayedCommand`, `ShutdownChannel.RelayedCommand.effect`, `ShutdownChannel.RelayedCommand.idle`, `ShutdownChannel.run` |

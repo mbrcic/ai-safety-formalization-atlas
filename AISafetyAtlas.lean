@@ -90,6 +90,10 @@ public import AISafetyAtlas.Goodhart.BestOfN
 public import AISafetyAtlas.Examples.Goodhart.BestOfN
 public import AISafetyAtlas.Goodhart.FeedbackLimit
 public import AISafetyAtlas.Examples.Goodhart.FeedbackLimit
+public import AISafetyAtlas.Goodhart.InformedPolicy
+public import AISafetyAtlas.Goodhart.FeedbackReached
+public import AISafetyAtlas.Goodhart.FeedbackReachedNoisy
+public import AISafetyAtlas.Examples.Goodhart.FeedbackReached
 public import AISafetyAtlas.Goodhart.PressurePolicy
 public import AISafetyAtlas.Examples.Goodhart.PressurePolicy
 public import AISafetyAtlas.Goodhart.AuditBlindness
@@ -263,6 +267,28 @@ public import AISafetyAtlas.Oversight.FineCap
 public import AISafetyAtlas.Examples.Oversight.FineCap
 public import AISafetyAtlas.Oversight.StopOrder
 public import AISafetyAtlas.Examples.Oversight.StopOrder
+public import AISafetyAtlas.Oversight.InheritedPowers
+public import AISafetyAtlas.Examples.Oversight.InheritedPowers
+public import AISafetyAtlas.Oversight.WhoChecksWhom
+public import AISafetyAtlas.Examples.Oversight.WhoChecksWhom
+public import AISafetyAtlas.Oversight.ChecksInTurn
+public import AISafetyAtlas.Examples.Oversight.ChecksInTurn
+public import AISafetyAtlas.Oversight.PoisonedSources
+public import AISafetyAtlas.Examples.Oversight.PoisonedSources
+public import AISafetyAtlas.Oversight.VendorCloud
+public import AISafetyAtlas.Examples.Oversight.VendorCloud
+public import AISafetyAtlas.Oversight.NextLook
+public import AISafetyAtlas.Examples.Oversight.NextLook
+public import AISafetyAtlas.Oversight.MissingLogs
+public import AISafetyAtlas.Examples.Oversight.MissingLogs
+public import AISafetyAtlas.Oversight.ReleaseSteps
+public import AISafetyAtlas.Examples.Oversight.ReleaseSteps
+public import AISafetyAtlas.Goodhart.PairChoice
+public import AISafetyAtlas.Examples.Goodhart.PairChoice
+public import AISafetyAtlas.Sovereignty.CharterDrift
+public import AISafetyAtlas.Examples.Sovereignty.CharterDrift
+public import AISafetyAtlas.Sovereignty.SharedAdviser
+public import AISafetyAtlas.Examples.Sovereignty.SharedAdviser
 public import AISafetyAtlas.Oversight.ProbeGain
 public import AISafetyAtlas.Examples.Oversight.ProbeGain
 public import AISafetyAtlas.Oversight.ReviewShopping
@@ -566,6 +592,10 @@ the result is not proved here.
 | `AISafetyAtlas.Examples.Goodhart.BestOfN` | One answer in 100 is right and one in 1,000 fools the score: success is 1% at one draw, above 71% at its peak of 239 draws and below 37% at 1,000 |
 | `AISafetyAtlas.Goodhart.FeedbackLimit` | What a metric learned from feedback can gain: at most `√(2 v K)` at divergence `K` from a policy that knows nothing, and at most `√(2 v log (1 + k))` when `k` admissible answers were looked at, even if they were chosen in view of earlier replies. After Aouad, El Gadarri and Farias, 2026 |
 | `AISafetyAtlas.Examples.Goodhart.FeedbackLimit` | Three answers of normal quality: two comparisons, the second chosen by the first reply, and one pair fixed in advance |
+| `AISafetyAtlas.Goodhart.InformedPolicy` | Policies that are optimized against a metric within a divergence budget: a best one exists, and what best of `s`, mixed in with a small chance, gains and costs |
+| `AISafetyAtlas.Goodhart.FeedbackReached` | The limit for `M` comparisons is reached up to a constant: a metric for which every best policy gains at least `√(v min(K, log(p √(2M)))) / 140`, if `p √(2M) ≥ 4` and the start draws from the compared answers. After Aouad, El Gadarri and Farias, 2026 |
+| `AISafetyAtlas.Goodhart.FeedbackReachedNoisy` | The same with labels after Bradley and Terry; the constant depends on the width of the noise only |
+| `AISafetyAtlas.Examples.Goodhart.FeedbackReached` | Eight answers and at most 32 comparisons, with true and with noisy labels: both limits for the same best policy |
 | `AISafetyAtlas.Goodhart.PressurePolicy` | When to stop optimizing a metric that may be wrong: double the pressure only after `c` checked winners were accepted, and the chance of ever using a bad level is at most `(1 - a / 2) ^ c`, for any number of doublings. Rating winners at each doubling gives a regret bound against every number of tries |
 | `AISafetyAtlas.Examples.Goodhart.PressurePolicy` | One answer in 1,000 fools the score: 59 checks per doubling keep the share of fooled winners at 10% or below with probability above 95%, where 4,096 unchecked tries are fooled 98% of the time |
 | `AISafetyAtlas.Goodhart.AuditBlindness` | One audit, five outcomes: in an example with eight answers, no measurement under the audit law tells, for every untrained model, whether removing a bias from a proxy reward helps the model trained on it. After Lamparth et al., 2026, Theorem 3.9 |
@@ -760,6 +790,17 @@ Import the specialization needed; the parent does not supply it.
 | `AISafetyAtlas.Oversight.AllShortcuts` | When one schedule of charges can stop every shortcut of a provider: no mixture of shortcuts may look like compliance |
 | `AISafetyAtlas.Oversight.FineCap` | The least cap on liability that deters a reckless release, and what a refund changes |
 | `AISafetyAtlas.Oversight.StopOrder` | Whether a stop order reaches a tree of subcontractors in time, from logs of neighbours |
+| `AISafetyAtlas.Oversight.InheritedPowers` | The Rule of Two for AI agents that write to each other: powers are inherited along links, and the cheapest repair is a least cut |
+| `AISafetyAtlas.Oversight.WhoChecksWhom` | Who should check whom if some agents lie: the least number of checks for a fixed plan, for single agents and for vendors |
+| `AISafetyAtlas.Oversight.ChecksInTurn` | The same if each check may depend on the reports so far: exactly `n + s - 1` checks, and a plan with two rounds |
+| `AISafetyAtlas.Oversight.PoisonedSources` | When to accept an answer of an AI whose sources may be poisoned, and how many random runs are enough |
+| `AISafetyAtlas.Oversight.VendorCloud` | How many agents a committee needs if a whole model vendor and a whole cloud can fail together |
+| `AISafetyAtlas.Oversight.NextLook` | Which agent a person should look at next: two habits that can fail with many agents, and two rules that are safe up to a half and a quarter of the time |
+| `AISafetyAtlas.Oversight.MissingLogs` | From how many missing logs on the logs of an audit are worthless alone, and a rule that works below that limit |
+| `AISafetyAtlas.Oversight.ReleaseSteps` | In what steps an AI release should grow if the failure rate is unknown |
+| `AISafetyAtlas.Goodhart.PairChoice` | Which answers can be put first by choosing which pairs people compare |
+| `AISafetyAtlas.Sovereignty.CharterDrift` | How far a series of lawful votes can lead away from what the voters want, and which votes protect an earlier version |
+| `AISafetyAtlas.Sovereignty.SharedAdviser` | How many voters may follow the same AI model before a large vote is only as good as the model |
 | `AISafetyAtlas.Knowledge.HumanVote` | How often one human vote among AI delegates decides, from how often the delegates disagree, and why this cannot show that the human has influence |
 | `AISafetyAtlas.Knowledge.LiveChecks` | Checks that may be read after every result: alarms and certificates that stay right however often they are read and however the expected score drifts |
 | `AISafetyAtlas.Knowledge.StoppingCost` | How many checks any stopping rule needs, on average, to tell two worlds apart |

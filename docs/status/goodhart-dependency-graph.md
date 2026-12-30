@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`422` authored declarations in `AISafetyAtlas.Goodhart.*` (294 theorems). Compiler-generated companions and projections are dropped.
+`487` authored declarations in `AISafetyAtlas.Goodhart.*` (330 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -37,6 +37,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `RegulatoryTarget.RegulatoryScheme.evidenceBase` | 15 |
 | `PressurePolicy.reaches` | 15 |
 | `JudgePanel.precision` | 15 |
+| `FeedbackLimit.gain` | 15 |
 | `TestTimeScaling.IsLevelCDF` | 14 |
 | `JudgePanel.betaUnanimityTPR` | 14 |
 | `AuditBlindness.Cube` | 14 |
@@ -58,6 +59,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `TestTimeScaling.finiteCost` | 9 |
 | `TestTimeScaling.IsRegularizedOptimum` | 9 |
 | `RegulatoryTarget.certified` | 9 |
+| `InformedPolicy.informed` | 9 |
 | `FilteredPromotion.FilterSystem.share` | 9 |
 | `FilteredPromotion.FilterSystem.Checks` | 9 |
 | `AuditBlindness.audit` | 9 |
@@ -169,6 +171,34 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `FeedbackLimit.subgaussian_gaussianReal` | theorem | — |
 | `FeedbackLimit.world` | definition | — |
 | `FeedbackLimit.worth` | definition | — |
+| `FeedbackReached.beats` | definition | — |
+| `FeedbackReached.best_ge_of_pick` | theorem | `FeedbackLimit.gain`, `InformedPolicy.IsBest`, `InformedPolicy.blind`, `InformedPolicy.informed`, `InformedPolicy.learned` |
+| `FeedbackReached.best_of_ge` | theorem | — |
+| `FeedbackReached.card_pairsOf_le` | theorem | `FeedbackReached.pairsOf` |
+| `FeedbackReached.champion` | definition | `FeedbackReached.wins` |
+| `FeedbackReached.champion_mem` | theorem | `FeedbackReached.champion` |
+| `FeedbackReached.champion_truthful` | theorem | `FeedbackReached.champion`, `FeedbackReached.pairsOf`, `FeedbackReached.truthful` |
+| `FeedbackReached.exists_answers` | theorem | — |
+| `FeedbackReached.gain_informed_le` | theorem | `FeedbackLimit.gain`, `FeedbackLimit.world`, `InformedPolicy.Admissible`, `InformedPolicy.informed` |
+| `FeedbackReached.gaussian_tail_ge` | theorem | — |
+| `FeedbackReached.half_le` | theorem | — |
+| `FeedbackReached.integrable_normal` | theorem | — |
+| `FeedbackReached.mean_normal` | theorem | — |
+| `FeedbackReached.measurable_truthful` | theorem | `FeedbackReached.truthful` |
+| `FeedbackReached.pairsOf` | definition | — |
+| `FeedbackReached.reached_by_comparisons` | theorem | `FeedbackLimit.gain`, `FeedbackReached.measurable_truthful`, `FeedbackReached.truthful`, `InformedPolicy.Admissible`, `InformedPolicy.IsBest`, `InformedPolicy.informed` |
+| `FeedbackReached.truthful` | definition | — |
+| `FeedbackReached.truthful_congr` | theorem | `FeedbackReached.truthful` |
+| `FeedbackReached.wins` | definition | `FeedbackReached.beats` |
+| `FeedbackReached.wins_le_champion` | theorem | `FeedbackReached.champion`, `FeedbackReached.wins` |
+| `FeedbackReachedNoisy.BradleyTerry` | definition | — |
+| `FeedbackReachedNoisy.champion_labelled_ge` | theorem | `FeedbackReached.champion`, `FeedbackReached.pairsOf`, `FeedbackReachedNoisy.BradleyTerry`, `FeedbackReachedNoisy.labelled`, `FeedbackReachedNoisy.noiseCost` |
+| `FeedbackReachedNoisy.champion_loss_le` | theorem | `FeedbackReached.champion`, `FeedbackReached.pairsOf`, `FeedbackReachedNoisy.BradleyTerry`, `FeedbackReachedNoisy.labelled`, `FeedbackReachedNoisy.noiseCost` |
+| `FeedbackReachedNoisy.labelled` | definition | — |
+| `FeedbackReachedNoisy.measurable_labelled` | theorem | `FeedbackReachedNoisy.labelled` |
+| `FeedbackReachedNoisy.noiseCost` | definition | — |
+| `FeedbackReachedNoisy.reached_by_noisy_comparisons` | theorem | `FeedbackLimit.gain`, `FeedbackReachedNoisy.BradleyTerry`, `FeedbackReachedNoisy.BradleyTerry.measurable`, `FeedbackReachedNoisy.labelled`, `FeedbackReachedNoisy.measurable_labelled`, `InformedPolicy.Admissible`, `InformedPolicy.IsBest`, `InformedPolicy.informed` |
+| `FeedbackReachedNoisy.tendsto_noiseCost` | theorem | `FeedbackReachedNoisy.noiseCost` |
 | `FilteredPromotion.FilterSystem` | definition | — |
 | `FilteredPromotion.FilterSystem.BadOut` | definition | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Bad`, `FilteredPromotion.FilterSystem.output` |
 | `FilteredPromotion.FilterSystem.Checks` | definition | — |
@@ -196,6 +226,21 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Hackable` | definition | — |
 | `HackableRewards` | definition | `Hackable` |
 | `HumanOptimal` | definition | `feasibleStates` |
+| `InformedPolicy.Admissible` | definition | — |
+| `InformedPolicy.IsBest` | definition | — |
+| `InformedPolicy.admissible_blind` | theorem | `InformedPolicy.Admissible`, `InformedPolicy.blind` |
+| `InformedPolicy.admissible_ge` | theorem | — |
+| `InformedPolicy.blind` | definition | — |
+| `InformedPolicy.exists_best_policy` | theorem | `InformedPolicy.IsBest` |
+| `InformedPolicy.exists_informed` | theorem | `FeedbackLimit.gain`, `InformedPolicy.blind`, `InformedPolicy.informed` |
+| `InformedPolicy.informed` | definition | — |
+| `InformedPolicy.integrable_reward` | theorem | — |
+| `InformedPolicy.integral_reward` | theorem | — |
+| `InformedPolicy.klDiv_le_log` | theorem | — |
+| `InformedPolicy.klDiv_le_sq` | theorem | — |
+| `InformedPolicy.learned` | definition | — |
+| `InformedPolicy.promised` | definition | `FeedbackLimit.world`, `FeedbackLimit.worth`, `InformedPolicy.informed` |
+| `InformedPolicy.promised_learned` | theorem | `FeedbackLimit.gain`, `InformedPolicy.informed`, `InformedPolicy.learned`, `InformedPolicy.promised` |
 | `JudgePanel.acceptAcc` | definition | `JudgePanel.acceptRate`, `JudgePanel.precision` |
 | `JudgePanel.acceptAcc_eq_levelAcc` | theorem | `JudgePanel.acceptAcc`, `JudgePanel.acceptCDF`, `JudgePanel.acceptRate`, `JudgePanel.acceptReliability`, `TestTimeScaling.levelAcc` |
 | `JudgePanel.acceptAcc_mono` | theorem | `JudgePanel.acceptAcc`, `JudgePanel.acceptRate` |
@@ -239,6 +284,28 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `JudgePanel.veto_independent_improves` | theorem | `JudgePanel.precision` |
 | `JudgePanel.voteCount_exists_peak` | theorem | `TestTimeScaling.IsLevelCDF`, `TestTimeScaling.RisesThenFalls`, `TestTimeScaling.levelAcc` |
 | `OptimizationSequence` | definition | `feasibleStates` |
+| `PairChoice.CanTop` | definition | `PairChoice.Design`, `PairChoice.Fit` |
+| `PairChoice.Design` | definition | — |
+| `PairChoice.Fit` | definition | — |
+| `PairChoice.Link` | definition | — |
+| `PairChoice.Margins` | definition | — |
+| `PairChoice.Overrated` | definition | — |
+| `PairChoice.Tree` | definition | — |
+| `PairChoice.Walk` | definition | — |
+| `PairChoice.Walk.below.start` | definition | `PairChoice.Walk`, `PairChoice.Walk.start` |
+| `PairChoice.Walk.below.step` | definition | `PairChoice.Walk`, `PairChoice.Walk.step` |
+| `PairChoice.Walk.start` | definition | `PairChoice.Walk` |
+| `PairChoice.Walk.step` | definition | `PairChoice.Walk` |
+| `PairChoice.canTop_iff` | theorem | `PairChoice.CanTop`, `PairChoice.Link`, `PairChoice.Margins`, `PairChoice.Tree` |
+| `PairChoice.canTop_walk` | theorem | `PairChoice.CanTop`, `PairChoice.Link`, `PairChoice.Margins`, `PairChoice.Walk` |
+| `PairChoice.exact_shares` | theorem | `PairChoice.CanTop`, `PairChoice.Link` |
+| `PairChoice.fit_iff` | theorem | `PairChoice.Design`, `PairChoice.Fit`, `PairChoice.Link`, `PairChoice.Margins`, `PairChoice.Overrated` |
+| `PairChoice.fit_unique` | theorem | `PairChoice.Design`, `PairChoice.Fit`, `PairChoice.Link` |
+| `PairChoice.logistic` | definition | — |
+| `PairChoice.loser_never_top` | theorem | `PairChoice.CanTop`, `PairChoice.Link` |
+| `PairChoice.place` | definition | — |
+| `PairChoice.votes` | definition | `PairChoice.place` |
+| `PairChoice.winner_displaced` | theorem | `PairChoice.CanTop`, `PairChoice.logistic`, `PairChoice.votes` |
 | `PressurePolicy.best_mem_mul_le` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws` |
 | `PressurePolicy.doubling_overshoot_le` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `PressurePolicy.reaches` |
 | `PressurePolicy.doubling_overshoot_le_exp` | theorem | `BestOfN.KeepsBest`, `BestOfN.draws`, `PressurePolicy.reaches` |

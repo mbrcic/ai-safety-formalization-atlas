@@ -43,7 +43,7 @@ P. Christiano, J. Hilton, A. Lincoln, E. Neyman and M. Xu, *Towards a Law of Ite
 | Printed | Here | Relation |
 |---|---|---|
 | Perdomo and Recht, Section 4, the bound `M / √T` for features | `exists_rule`, `exists_rule_features` | the same, for truths in `[0, 1]` and tests with values in any real inner product space |
-| their Proposition 7.1, kernels | `exists_rule` | a weaker constant: `C √N`, where print adds up the squared errors |
+| their Proposition 7.1, first bound, kernels | `exists_rule_squares`, `exists_rule` | the same bound, with the squared errors added up, for tests in any real inner product space; `exists_rule` is the form with `C √N` |
 | Christiano et al., Definition 3.1 | the sums in `exists_rule_features` | the average over the questions asked, and approximate; print has a distribution of questions and equality |
 | their Proposition 3.4, (1) to (3) | `sq_loss_le_corrected` | an approximate version, one direction |
 

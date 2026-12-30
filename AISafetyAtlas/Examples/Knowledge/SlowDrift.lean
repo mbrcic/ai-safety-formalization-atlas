@@ -33,6 +33,15 @@ public theorem tests_for_twenty_points {day : A → ℕ} {φ : ℕ → (A → Bo
   norm_num [Finset.sum_range_succ] at this ⊢
   linarith
 
+/-- **The same with tests that are passed nine times in ten.** The floor is `0.36` times the one for tests that are passed half of the time. -/
+public theorem tests_of_a_skilled_person {day : A → ℕ} {φ : ℕ → (A → Bool) → ℝ} (h0 : ∀ s x, 0 ≤ φ s x) (h1 : ∀ s x, φ s x ≤ 1)
+    (false_alarms : ∀ s < 1000, alarmRateFrom (fun _ => 9 / 10) (fun _ => 0) (φ s) ≤ 1 / 20)
+    (in_time : ∀ s < 1000, 1 - 1 / 5 ≤ alarmRateFrom (fun _ => 9 / 10) (loss day (1 / 100) 20 s) (φ s)) :
+    0.36 * (1000 * Real.log (13 / 4)) ≤ 4 / 100 ^ 2 * 2870 * Fintype.card A := by
+  have := every_plan_from (v := 9 / 100) (by norm_num) (fun _ => by norm_num) (fun _ => by norm_num) h0 h1 (by norm_num) false_alarms in_time
+  norm_num [Finset.sum_range_succ] at this ⊢
+  linarith
+
 /-- The same by the cubic law. -/
 public theorem tests_by_the_cubic_law {day : A → ℕ} {φ : ℕ → (A → Bool) → ℝ} (h0 : ∀ s x, 0 ≤ φ s x) (h1 : ∀ s x, φ s x ≤ 1)
     (false_alarms : ∀ s < 1000, alarmRate (fun _ => 0) (φ s) ≤ 1 / 20) (in_time : ∀ s < 1000, 1 - 1 / 5 ≤ alarmRate (loss day (1 / 100) 20 s) (φ s)) :

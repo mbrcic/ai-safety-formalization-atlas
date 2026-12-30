@@ -6,7 +6,8 @@ an AI-safety reading over an AI-system model. **Layer 3 needs human review**, so
 every one of these declarations needs a signature before its reading may be
 cited.
 
-**37 bridges. All signed: 30 `REVIEWED`, 7 `STATEMENT_REVIEWED`, none open** (2026-10-04).
+**40 bridges: 33 `REVIEWED`, 7 `STATEMENT_REVIEWED`** (2026-12-30). An open one would stand at `HUMAN_REVIEW`,
+and its reading could not be cited yet.
 
 ## One bridge, one label
 
@@ -69,7 +70,7 @@ grade moved to the certificate above; and `SocialChoice.Utility.arrow` →
 `WRAPPER`, since it moves between two mathematical presentations rather than
 stating a reading over an AI-system model. `BY-007` now carries no bridge.
 
-## All 37
+## All 40
 
 | Bridge | Row | Status | |
 |---|---|---|---|
@@ -107,6 +108,9 @@ stating a reading over an AI-system model. `BY-007` now carries no bridge.
 | `Verification.FullAccess.no_fullAccessVerifier_of_extensional` | `LAND-VERIF-FULLACCESS-001` | `REVIEWED` | [review](review-no-fullaccessverifier-of-extensional.md) |
 | `Verification.FullAccess.fullAccessVerifier_exactArtifact` | `LAND-VERIF-FULLACCESS-001` | `REVIEWED` | [review](review-fullaccessverifier-exactartifact.md) |
 | `Verification.FullAccess.access_is_not_what_separates_them` | `LAND-VERIF-FULLACCESS-001` | `REVIEWED` | [review](review-access-is-not-what-separates-them.md) |
+| `Oversight.InheritedPowers.inherited_rule` | `LAND-OVERSIGHT-INHERITEDPOWERS-001` | `REVIEWED` | [review](review-inherited-rule.md) |
+| `Oversight.WhoChecksWhom.some_needs` | `LAND-OVERSIGHT-WHOCHECKS-001` | `REVIEWED` | [review](review-some-needs.md) |
+| `Oversight.MissingLogs.invisible_iff` | `LAND-OVERSIGHT-MISSINGLOGS-001` | `REVIEWED` | [review](review-invisible-iff.md) |
 | `Oversight.not_forces_of_card_lt` | `BY-004` | **`REVIEWED` 2026-08-17** | [package](review-oversight-varietybound.md) |
 | `Verification.rice` | `BY-012` | **`REVIEWED` 2026-07-19** | [package](review-by-012-agentbehavior.md) |
 | `Verification.Robot.action_safety_unverifiable` | `BY-033` | **`REVIEWED` 2026-07-19** | [package](ct3-robot-review-package.md) |

@@ -19,6 +19,8 @@ Counting votes is then not always the best rule: one good judge can be better th
 * `isLeast_error_one_judge_iff` -- **when one judge is enough**, for independent judges: exactly if the odds that this judge is
   right are at least the product of the odds of all others.
 * `independent_opposite_le_iff` -- independent judges are weighed by the logarithm of their odds.
+* `isLeast_cost_two_laws`, `independent_le_iff` -- **judges who miss more often than they raise false alarms**, or the other way round, and errors that
+  cost different amounts: the least cost, and the weights of the yes and of the no of each judge.
 * `votes_do_not_tell` -- **votes without labels do not show whom to trust.** Two worlds have the same votes, and different
   judges are always right in them.
 
@@ -26,7 +28,8 @@ Counting votes is then not always the best rule: one good judge can be better th
 
 ## Scope
 
-* Yes-or-no questions, and judges who are wrong equally often for both answers.
+* Yes-or-no questions. In the results on the worst-case error, judges are wrong equally often for both answers. `isLeast_cost_two_laws` and
+  `independent_le_iff` do not ask this; they are on the sum of the costs of the two errors.
 * The best rule needs the chances of the patterns. In practice they come from cases with known answers.
 * `J` does not depend on the case. If the mistakes of the judges go together, this is part of `J`, but a rule cannot see which
   cases are hard.
@@ -39,7 +42,9 @@ That independent judges are best weighed by the logarithm of their odds is due t
 rules in uncertain dichotomous choice situations*, International Economic Review 23 (1982), and to L. Shapley and B. Grofman,
 *Optimizing group judgmental accuracy in the presence of interdependencies*, Public Choice 43 (1984), who also treat judges
 whose mistakes go together; their Theorem III is the case of `isLeast_error_follow_iff` for the majority of judges who are
-alike. The least error is the usual one for two hypotheses. That votes alone do not show whether to trust the majority is shown
+alike. The least error is the usual one for two hypotheses. The weights for judges with their own rates of misses and false alarms are those of
+Z. Chair and P. Varshney, *Optimal data fusion in multiple sensor detection systems*, IEEE Transactions on Aerospace and Electronic Systems 22
+(1986). That votes alone do not show whether to trust the majority is shown
 for language models by Z. Wang et al., *When majority vote hurts* (preprint, 2026). Here the rules are compared for the worst
 case behind a view that does not settle the question. No novelty is claimed.
 -/
@@ -195,6 +200,31 @@ public theorem isLeast_error_follow_iff {turn : R → R} (ht : Function.Involuti
       · simp [min_eq_right (hr r hh)]
     rwa [← this]
 
+/-- **Judges who are wrong more often on one side.** `P` is the law of the verdicts if the answer is yes, and `N` if it is no: any two laws. A
+missed yes costs `a` and a false yes costs `b`; these can also hold how often each answer comes. The least cost of a rule is the sum of the
+smaller ones of `a * P r` and `b * N r`. To say yes where `a * P r` is not the smaller one reaches it. -/
+public theorem isLeast_cost_two_laws (P N : PMF R) (a b : ℝ≥0∞) :
+    IsLeast {c | ∃ guess : R → PMF Bool, a * lexp P (fun r => guess r false) + b * lexp N (fun r => guess r true) = c}
+      (∑' r, min (a * P r) (b * N r)) := by
+  classical
+  have e : ∀ guess : R → PMF Bool, a * lexp P (fun r => guess r false) + b * lexp N (fun r => guess r true) =
+      ∑' r, (a * P r * guess r false + b * N r * guess r true) := fun guess => by
+    rw [ENNReal.tsum_add, lexp, lexp, ← ENNReal.tsum_mul_left, ← ENNReal.tsum_mul_left]; simp only [mul_assoc]
+  constructor
+  · refine ⟨fun r => PMF.pure (decide (b * N r ≤ a * P r)), ?_⟩
+    rw [e]
+    refine tsum_congr fun r => ?_
+    by_cases h : b * N r ≤ a * P r
+    · simp [h]
+    · simp [h, (not_le.1 h).le]
+  · rintro c ⟨guess, rfl⟩
+    rw [e]
+    refine ENNReal.tsum_le_tsum fun r => ?_
+    have one : guess r false + guess r true = 1 := by
+      have := (guess r).tsum_coe; rw [tsum_bool] at this; exact this
+    calc min (a * P r) (b * N r) = min (a * P r) (b * N r) * guess r false + min (a * P r) (b * N r) * guess r true := by rw [← mul_add, one, mul_one]
+      _ ≤ _ := by gcongr; exacts [min_le_left _ _, min_le_right _ _]
+
 /-! ## Independent judges -/
 
 /-- The opposite pattern: whoever was right is wrong. -/
@@ -258,6 +288,22 @@ public theorem isLeast_error_one_judge_iff {right : ι → PMF Bool} (hr : ∀ i
     rw [split, split, hk, show opposite r k = false by simp [opposite, hk]]
     exact ((mul_le_mul_right (Finset.prod_le_prod' fun i _ => hi i _) _).trans H).trans
       (mul_le_mul_right (Finset.prod_le_prod' fun i _ => lo i _) _)
+
+/-- **How to weigh independent judges who are wrong more often on one side.** `hit i b` is the chance of the verdict `b` of the judge `i` if the
+answer is yes, and `fa i b` if it is no. Each verdict counts with the logarithm of the ratio of these two chances, so the yes and the no of one
+judge can have different weights. The costs set the bar that the sum has to reach for a yes. All four chances of each judge must be above 0. A judge who gave no false alarm in a small
+sample needs a corrected estimate first. -/
+public theorem independent_le_iff {hit fa : ι → PMF Bool} (h0 : ∀ i b, hit i b ≠ 0) (f0 : ∀ i b, fa i b ≠ 0) {a b : ℝ≥0∞} (a0 : a ≠ 0) (a1 : a ≠ ⊤) (b0 : b ≠ 0) (b1 : b ≠ ⊤) (r : ι → Bool) :
+    b * independent fa r ≤ a * independent hit r ↔ Real.log (b.toReal / a.toReal) ≤ ∑ i, Real.log ((hit i (r i)).toReal / (fa i (r i)).toReal) := by
+  have ph : ∀ i, 0 < (hit i (r i)).toReal := fun i => ENNReal.toReal_pos (h0 i _) ((hit i).apply_ne_top _)
+  have pf : ∀ i, 0 < (fa i (r i)).toReal := fun i => ENNReal.toReal_pos (f0 i _) ((fa i).apply_ne_top _)
+  have pa := ENNReal.toReal_pos a0 a1
+  have pb := ENNReal.toReal_pos b0 b1
+  rw [← ENNReal.toReal_le_toReal (ENNReal.mul_ne_top b1 ((independent fa).apply_ne_top _)) (ENNReal.mul_ne_top a1 ((independent hit).apply_ne_top _)),
+    ENNReal.toReal_mul, ENNReal.toReal_mul, independent_apply, independent_apply, ENNReal.toReal_prod, ENNReal.toReal_prod,
+    ← Real.log_prod fun i _ => (div_pos (ph i) (pf i)).ne', Finset.prod_div_distrib,
+    Real.log_le_log_iff (div_pos pb pa) (div_pos (Finset.prod_pos fun i _ => ph i) (Finset.prod_pos fun i _ => pf i)),
+    div_le_div_iff₀ pa (Finset.prod_pos fun i _ => pf i), mul_comm a.toReal]
 
 /-- **How to weigh independent judges**: by the logarithm of the odds that a judge is right. A pattern is at least as likely as
 its opposite exactly if the judges who are right have at least the weight of the others, so the best rule goes with the heavier

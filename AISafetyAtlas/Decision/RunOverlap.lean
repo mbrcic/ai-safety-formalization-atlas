@@ -230,17 +230,28 @@ public theorem sharedAll_pair (p q : PMF X) : sharedAll (fun b : Bool => cond b 
 @[simp]
 public theorem sharedAll_const [Nonempty ι] (p : PMF X) : sharedAll (fun _ : ι => p) = 1 := by simp [sharedAll, p.tsum_coe]
 
-/-- **Mixtures of families that share mass share mass.** -/
-public theorem sharedAll_bind_ge (p : ι → PMF X) (f : ι → X → PMF Y) {κ : ℝ≥0∞}
-    (h : ∀ x, κ ≤ sharedAll fun i => f i x) : sharedAll p * κ ≤ sharedAll fun i => (p i).bind (f i) := by
+/-- **Mixtures of families that share mass share mass.** Only what all laws of the family can show matters. -/
+public theorem sharedAll_bind_ge_of_support (p : ι → PMF X) (f : ι → X → PMF Y) {κ : ℝ≥0∞}
+    (h : ∀ x, (∀ i, p i x ≠ 0) → κ ≤ sharedAll fun i => f i x) : sharedAll p * κ ≤ sharedAll fun i => (p i).bind (f i) := by
   calc sharedAll p * κ = ∑' x, (⨅ i, p i x) * κ := by rw [sharedAll, ENNReal.tsum_mul_right]
-    _ ≤ ∑' x, (⨅ i, p i x) * sharedAll fun i => f i x := by gcongr with x; exact h x
+    _ ≤ ∑' x, (⨅ i, p i x) * sharedAll fun i => f i x := ENNReal.tsum_le_tsum fun x => by
+        by_cases hx : ∀ i, p i x ≠ 0
+        · gcongr; exact h x hx
+        · push Not at hx
+          obtain ⟨i, hi⟩ := hx
+          have : (⨅ i, p i x) = 0 := le_antisymm ((iInf_le _ i).trans hi.le) zero_le
+          simp [this]
     _ = ∑' y, ∑' x, (⨅ i, p i x) * ⨅ i, f i x y := by
         rw [ENNReal.tsum_comm]; exact tsum_congr fun x => ENNReal.tsum_mul_left.symm
     _ ≤ _ := ENNReal.tsum_le_tsum fun y => le_iInf fun i => by
         rw [PMF.bind_apply]
         refine ENNReal.tsum_le_tsum fun x => ?_
         gcongr <;> exact iInf_le _ i
+
+/-- The same with one bound for everything that can be seen. -/
+public theorem sharedAll_bind_ge (p : ι → PMF X) (f : ι → X → PMF Y) {κ : ℝ≥0∞}
+    (h : ∀ x, κ ≤ sharedAll fun i => f i x) : sharedAll p * κ ≤ sharedAll fun i => (p i).bind (f i) :=
+  sharedAll_bind_ge_of_support p f fun x _ => h x
 
 /-- **Who cannot tell must pay**, for a whole family: if every outcome costs `Δ` or more over all laws together, the average
 costs add up to at least `Δ` times the mass that all share. -/

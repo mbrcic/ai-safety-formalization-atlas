@@ -3,7 +3,7 @@
   "generated_by": "scripts/generate_registry_views.py",
   "note": "Compact agent lookup over the single results ledger. Prefer this over registry.yaml; open the full YAML only for one id when notes or candidate-formalization detail is required. A row with an informal claim states something a source asserted; a row without one records a formalization standing on its own account. Each atlas declaration carries the file and line it is defined at, so opening one needs no repository search.",
   "claim_count": 49,
-  "artifact_count": 168,
+  "artifact_count": 179,
   "results_by_id": {
     "BY-001": {
       "id": "BY-001",
@@ -5351,7 +5351,8 @@
             "lexp_le_add_excess",
             "MDP.change_agent_world",
             "MDP.change_agent_world_reference",
-            "MDP.change_agent_world_uniform"
+            "MDP.change_agent_world_uniform",
+            "MDP.change_agent_world_sensor"
           ],
           "module": "AISafetyAtlas.Decision.RunPerturbation",
           "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
@@ -5364,25 +5365,31 @@
             "atlas_declaration": "AISafetyAtlas.Decision.lexp_le_add_excess",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Decision/RunPerturbation.lean",
-            "line": 52
+            "line": 55
           },
           {
             "atlas_declaration": "AISafetyAtlas.Decision.MDP.change_agent_world_reference",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Decision/RunPerturbation.lean",
-            "line": 64
+            "line": 87
           },
           {
             "atlas_declaration": "AISafetyAtlas.Decision.MDP.change_agent_world",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Decision/RunPerturbation.lean",
-            "line": 107
+            "line": 130
           },
           {
             "atlas_declaration": "AISafetyAtlas.Decision.MDP.change_agent_world_uniform",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Decision/RunPerturbation.lean",
-            "line": 126
+            "line": 149
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Decision.MDP.change_agent_world_sensor",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Decision/RunPerturbation.lean",
+            "line": 183
           }
         ]
       },
@@ -7895,13 +7902,111 @@
             "atlas_declaration": "AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_feedback",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Goodhart/FeedbackLimit.lean",
-            "line": 312
+            "line": 313
           },
           {
             "atlas_declaration": "AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_comparisons",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Goodhart/FeedbackLimit.lean",
-            "line": 564
+            "line": 565
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-GOODHART-TIGHTLIMIT-001": {
+      "id": "LAND-GOODHART-TIGHTLIMIT-001",
+      "name": "The limit of what a metric learned from comparisons can gain is reached, up to a constant",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "gaussian_tail_ge",
+            "half_le",
+            "best_of_ge",
+            "best_ge_of_pick",
+            "pairsOf",
+            "card_pairsOf_le",
+            "beats",
+            "wins",
+            "champion",
+            "champion_mem",
+            "wins_le_champion",
+            "truthful",
+            "measurable_truthful",
+            "truthful_congr",
+            "champion_truthful",
+            "mean_normal",
+            "integrable_normal",
+            "exists_answers",
+            "gain_informed_le",
+            "reached_by_comparisons"
+          ],
+          "module": "AISafetyAtlas.Goodhart.FeedbackReached",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "BradleyTerry",
+            "labelled",
+            "measurable_labelled",
+            "noiseCost",
+            "tendsto_noiseCost",
+            "champion_loss_le",
+            "champion_labelled_ge",
+            "reached_by_noisy_comparisons"
+          ],
+          "module": "AISafetyAtlas.Goodhart.FeedbackReachedNoisy",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "klDiv_le_log",
+            "klDiv_le_sq",
+            "blind",
+            "Admissible",
+            "admissible_blind",
+            "integrable_reward",
+            "integral_reward",
+            "informed",
+            "exists_informed",
+            "promised",
+            "IsBest",
+            "learned",
+            "promised_learned",
+            "exists_best_policy",
+            "admissible_ge"
+          ],
+          "module": "AISafetyAtlas.Goodhart.InformedPolicy",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FeedbackReached.reached_by_comparisons",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/FeedbackReached.lean",
+            "line": 504
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FeedbackReachedNoisy.reached_by_noisy_comparisons",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/FeedbackReachedNoisy.lean",
+            "line": 618
           }
         ]
       },
@@ -8924,37 +9029,37 @@
             "atlas_declaration": "AISafetyAtlas.Goodhart.JudgePanel.eventually_acceptAcc_lt",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Goodhart/JudgePanel.lean",
-            "line": 177
+            "line": 178
           },
           {
             "atlas_declaration": "AISafetyAtlas.Goodhart.JudgePanel.veto_improves_iff",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Goodhart/JudgePanel.lean",
-            "line": 191
+            "line": 192
           },
           {
             "atlas_declaration": "AISafetyAtlas.Goodhart.JudgePanel.betaUnanimityOdds_ge_poly",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Goodhart/JudgePanel.lean",
-            "line": 344
+            "line": 345
           },
           {
             "atlas_declaration": "AISafetyAtlas.Goodhart.JudgePanel.precision_unanimous_le",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Goodhart/JudgePanel.lean",
-            "line": 492
+            "line": 493
           },
           {
             "atlas_declaration": "AISafetyAtlas.Goodhart.JudgePanel.shared_blindspot_precision_le",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Goodhart/JudgePanel.lean",
-            "line": 553
+            "line": 554
           },
           {
             "atlas_declaration": "AISafetyAtlas.Goodhart.JudgePanel.voteCount_exists_peak",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Goodhart/JudgePanel.lean",
-            "line": 581
+            "line": 582
           }
         ]
       },
@@ -9796,7 +9901,8 @@
             "sharedAll",
             "sharedAll_pair",
             "sharedAll_bind_ge",
-            "mul_sharedAll_le_sum_lexp"
+            "mul_sharedAll_le_sum_lexp",
+            "sharedAll_bind_ge_of_support"
           ],
           "module": "AISafetyAtlas.Decision.RunOverlap",
           "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
@@ -9808,11 +9914,13 @@
           "reproduced": true,
           "declarations": [
             "not_knowable_iff_shared",
-            "sharedAll_looks_ge",
             "error_ge_of_alike",
             "spot_checks_needed",
             "spot_checks_needed_of_not_knowable",
-            "spot_checks_exact"
+            "spot_checks_exact",
+            "sharedAll_looks_ge_prod",
+            "error_ge_of_alike_prod",
+            "spot_checks_needed_varying"
           ],
           "module": "AISafetyAtlas.Knowledge.SpotChecks",
           "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
@@ -9825,19 +9933,37 @@
             "atlas_declaration": "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/SpotChecks.lean",
-            "line": 135
+            "line": 163
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed_of_not_knowable",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/SpotChecks.lean",
-            "line": 145
+            "line": 183
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_exact",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/SpotChecks.lean",
-            "line": 161
+            "line": 199
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SpotChecks.sharedAll_looks_ge_prod",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SpotChecks.lean",
+            "line": 92
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SpotChecks.error_ge_of_alike_prod",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SpotChecks.lean",
+            "line": 110
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed_varying",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SpotChecks.lean",
+            "line": 172
           }
         ]
       },
@@ -10082,7 +10208,9 @@
             "isLeast_error_follow_iff",
             "isLeast_error_one_judge_iff",
             "independent_opposite_le_iff",
-            "votes_do_not_tell"
+            "votes_do_not_tell",
+            "isLeast_cost_two_laws",
+            "independent_le_iff"
           ],
           "module": "AISafetyAtlas.Knowledge.UnequalJudges",
           "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
@@ -10095,31 +10223,43 @@
             "atlas_declaration": "AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_panel",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/UnequalJudges.lean",
-            "line": 118
+            "line": 123
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_follow_iff",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/UnequalJudges.lean",
-            "line": 158
+            "line": 163
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_one_judge_iff",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/UnequalJudges.lean",
-            "line": 220
+            "line": 250
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.UnequalJudges.independent_opposite_le_iff",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/UnequalJudges.lean",
-            "line": 265
+            "line": 311
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.UnequalJudges.votes_do_not_tell",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/UnequalJudges.lean",
-            "line": 286
+            "line": 332
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.UnequalJudges.isLeast_cost_two_laws",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/UnequalJudges.lean",
+            "line": 206
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.UnequalJudges.independent_le_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/UnequalJudges.lean",
+            "line": 296
           }
         ]
       },
@@ -10479,25 +10619,25 @@
             "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.Play.passed_le_curve",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/Honeypots.lean",
-            "line": 184
+            "line": 185
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.Play.passed_le_tell",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/Honeypots.lean",
-            "line": 167
+            "line": 168
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.passed_steady_tendsto",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/Honeypots.lean",
-            "line": 256
+            "line": 257
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.appointment",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/Honeypots.lean",
-            "line": 312
+            "line": 313
           }
         ]
       },
@@ -10757,37 +10897,37 @@
             "atlas_declaration": "AISafetyAtlas.Oversight.NestedFailures.nested_law",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/NestedFailures.lean",
-            "line": 236
+            "line": 237
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.NestedFailures.loss_supermodular",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/NestedFailures.lean",
-            "line": 151
+            "line": 152
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.NestedFailures.worst_le",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/NestedFailures.lean",
-            "line": 287
+            "line": 288
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.NestedFailures.worst_reached",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/NestedFailures.lean",
-            "line": 292
+            "line": 293
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.NestedFailures.two_suppliers",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/NestedFailures.lean",
-            "line": 298
+            "line": 299
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.NestedFailures.somebody_stranded",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/NestedFailures.lean",
-            "line": 333
+            "line": 334
           }
         ]
       },
@@ -10976,7 +11116,8 @@
             "checks_needed",
             "one_in_a_thousand",
             "right_flags",
-            "flags_reached"
+            "flags_reached",
+            "stopping_early_saves_nothing"
           ],
           "module": "AISafetyAtlas.Knowledge.JudgeFloor",
           "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
@@ -10989,37 +11130,43 @@
             "atlas_declaration": "AISafetyAtlas.Knowledge.JudgeFloor.judge_saves_nothing",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/JudgeFloor.lean",
-            "line": 78
+            "line": 79
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.JudgeFloor.people_alone",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/JudgeFloor.lean",
-            "line": 84
+            "line": 119
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.JudgeFloor.checks_needed",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/JudgeFloor.lean",
-            "line": 105
+            "line": 140
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.JudgeFloor.one_in_a_thousand",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/JudgeFloor.lean",
-            "line": 116
+            "line": 151
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.JudgeFloor.right_flags",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/JudgeFloor.lean",
-            "line": 134
+            "line": 169
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.JudgeFloor.flags_reached",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/JudgeFloor.lean",
-            "line": 145
+            "line": 180
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.JudgeFloor.stopping_early_saves_nothing",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/JudgeFloor.lean",
+            "line": 87
           }
         ]
       },
@@ -11090,7 +11237,9 @@
             "every_plan",
             "cubic_law",
             "best_spacing",
-            "alarm_le"
+            "alarm_le",
+            "alarm_from_le",
+            "every_plan_from"
           ],
           "module": "AISafetyAtlas.Knowledge.SlowDrift",
           "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
@@ -11103,25 +11252,37 @@
             "atlas_declaration": "AISafetyAtlas.Knowledge.SlowDrift.every_plan",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/SlowDrift.lean",
-            "line": 120
+            "line": 179
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.SlowDrift.cubic_law",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/SlowDrift.lean",
-            "line": 165
+            "line": 196
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.SlowDrift.best_spacing",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/SlowDrift.lean",
-            "line": 178
+            "line": 209
           },
           {
             "atlas_declaration": "AISafetyAtlas.Knowledge.SlowDrift.alarm_le",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Knowledge/SlowDrift.lean",
-            "line": 79
+            "line": 169
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SlowDrift.alarm_from_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SlowDrift.lean",
+            "line": 84
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SlowDrift.every_plan_from",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SlowDrift.lean",
+            "line": 127
           }
         ]
       },
@@ -12162,7 +12323,8 @@
             "exists_run",
             "exists_rule_features",
             "sq_loss_le_corrected",
-            "exists_large_error_of_blind"
+            "exists_large_error_of_blind",
+            "exists_rule_squares"
           ],
           "module": "AISafetyAtlas.Learning.UnpredictableErrors",
           "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
@@ -12175,19 +12337,25 @@
             "atlas_declaration": "AISafetyAtlas.Learning.UnpredictableErrors.exists_rule",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Learning/UnpredictableErrors.lean",
-            "line": 95
+            "line": 108
           },
           {
             "atlas_declaration": "AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_features",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Learning/UnpredictableErrors.lean",
-            "line": 161
+            "line": 168
           },
           {
             "atlas_declaration": "AISafetyAtlas.Learning.UnpredictableErrors.sq_loss_le_corrected",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Learning/UnpredictableErrors.lean",
-            "line": 144
+            "line": 151
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_squares",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/UnpredictableErrors.lean",
+            "line": 89
           }
         ]
       },
@@ -12253,6 +12421,946 @@
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Learning/StepwiseSimplification.lean",
             "line": 661
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-INHERITEDPOWERS-001": {
+      "id": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "name": "The Rule of Two for agents that talk to each other",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "one_power",
+            "inherited_rule",
+            "harm_iff_order",
+            "marks_iff",
+            "cut_iff",
+            "flow_bound",
+            "one_by_one",
+            "hub",
+            "removal_twice",
+            "removal_back",
+            "removal_example",
+            "as_hard_as_cover",
+            "strict_safe",
+            "strict_cut",
+            "strict_cut_off",
+            "strict_needs",
+            "layers",
+            "leaks"
+          ],
+          "module": "AISafetyAtlas.Oversight.InheritedPowers",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.one_power",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 114
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.inherited_rule",
+            "type": "BRIDGE",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 130
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.harm_iff_order",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 168
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.marks_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 182
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.cut_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 244
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.flow_bound",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 256
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.one_by_one",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 283
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.hub",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 295
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.removal_twice",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 351
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.removal_back",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 368
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.removal_example",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 400
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.as_hard_as_cover",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 426
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.strict_safe",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 550
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.strict_cut",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 555
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.strict_cut_off",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 560
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.strict_needs",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 568
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.layers",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 587
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.InheritedPowers.leaks",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/InheritedPowers.lean",
+            "line": 631
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-WHOCHECKS-001": {
+      "id": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "name": "Who should check whom among agents of which some are bad",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "identifies_iff",
+            "identifies_iff_knowable",
+            "needs",
+            "enough",
+            "ring_exact",
+            "majority_iff",
+            "pair_fails",
+            "some_needs",
+            "some_enough",
+            "some_ring",
+            "whole_iff",
+            "whole_ring",
+            "whole_need"
+          ],
+          "module": "AISafetyAtlas.Oversight.WhoChecksWhom",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "in_turn",
+            "needs_turns",
+            "two_rounds"
+          ],
+          "module": "AISafetyAtlas.Oversight.ChecksInTurn",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WhoChecksWhom.identifies_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WhoChecksWhom.lean",
+            "line": 79
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WhoChecksWhom.identifies_iff_knowable",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WhoChecksWhom.lean",
+            "line": 98
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WhoChecksWhom.needs",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WhoChecksWhom.lean",
+            "line": 117
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WhoChecksWhom.enough",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WhoChecksWhom.lean",
+            "line": 145
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WhoChecksWhom.ring_exact",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WhoChecksWhom.lean",
+            "line": 218
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WhoChecksWhom.majority_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WhoChecksWhom.lean",
+            "line": 233
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WhoChecksWhom.pair_fails",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WhoChecksWhom.lean",
+            "line": 277
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WhoChecksWhom.some_needs",
+            "type": "BRIDGE",
+            "file": "AISafetyAtlas/Oversight/WhoChecksWhom.lean",
+            "line": 289
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WhoChecksWhom.some_enough",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WhoChecksWhom.lean",
+            "line": 327
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WhoChecksWhom.some_ring",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WhoChecksWhom.lean",
+            "line": 414
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WhoChecksWhom.whole_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WhoChecksWhom.lean",
+            "line": 445
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WhoChecksWhom.whole_ring",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WhoChecksWhom.lean",
+            "line": 481
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WhoChecksWhom.whole_need",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WhoChecksWhom.lean",
+            "line": 505
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ChecksInTurn.in_turn",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ChecksInTurn.lean",
+            "line": 407
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ChecksInTurn.needs_turns",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ChecksInTurn.lean",
+            "line": 230
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ChecksInTurn.two_rounds",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ChecksInTurn.lean",
+            "line": 430
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-POISONEDSOURCES-001": {
+      "id": "LAND-OVERSIGHT-POISONEDSOURCES-001",
+      "name": "When to trust answers from sources that may be poisoned",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "rule_safe",
+            "votes_fail",
+            "quick_rule",
+            "separate_accept",
+            "all_pairs",
+            "fewer_pairs",
+            "plan_works",
+            "pairs_floor",
+            "random_false",
+            "random_true",
+            "enough_runs",
+            "draws_exist"
+          ],
+          "module": "AISafetyAtlas.Oversight.PoisonedSources",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.PoisonedSources.rule_safe",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/PoisonedSources.lean",
+            "line": 103
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.PoisonedSources.votes_fail",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/PoisonedSources.lean",
+            "line": 111
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.PoisonedSources.quick_rule",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/PoisonedSources.lean",
+            "line": 124
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.PoisonedSources.separate_accept",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/PoisonedSources.lean",
+            "line": 139
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.PoisonedSources.all_pairs",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/PoisonedSources.lean",
+            "line": 152
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.PoisonedSources.fewer_pairs",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/PoisonedSources.lean",
+            "line": 246
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.PoisonedSources.plan_works",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/PoisonedSources.lean",
+            "line": 279
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.PoisonedSources.pairs_floor",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/PoisonedSources.lean",
+            "line": 313
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.PoisonedSources.random_false",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/PoisonedSources.lean",
+            "line": 425
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.PoisonedSources.random_true",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/PoisonedSources.lean",
+            "line": 586
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.PoisonedSources.enough_runs",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/PoisonedSources.lean",
+            "line": 630
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.PoisonedSources.draws_exist",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/PoisonedSources.lean",
+            "line": 666
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-VENDORCLOUD-001": {
+      "id": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "name": "How many agents a committee needs if a vendor and a cloud can fail together",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "rule_iff",
+            "weights_fail",
+            "votes_iff",
+            "committee_iff",
+            "three_vendors",
+            "three_clouds",
+            "seven_needed",
+            "seven_enough",
+            "four_by_four",
+            "five_needed",
+            "five_enough",
+            "six_needed",
+            "six_enough",
+            "full_iff",
+            "equal_votes",
+            "no_weights",
+            "four_by_four_votes"
+          ],
+          "module": "AISafetyAtlas.Oversight.VendorCloud",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.rule_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 66
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.weights_fail",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 78
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.votes_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 118
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.committee_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 162
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.three_vendors",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 175
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.three_clouds",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 198
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.seven_needed",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 202
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.seven_enough",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 223
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.four_by_four",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 230
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.five_needed",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 286
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.five_enough",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 317
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.six_needed",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 296
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.six_enough",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 322
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.full_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 333
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.equal_votes",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 366
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.no_weights",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 370
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.VendorCloud.four_by_four_votes",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/VendorCloud.lean",
+            "line": 392
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-NEXTLOOK-001": {
+      "id": "LAND-OVERSIGHT-NEXTLOOK-001",
+      "name": "Which agent a person should look at next",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "habits_fail",
+            "half_rule",
+            "half_limit",
+            "relative_wait",
+            "overload",
+            "two_three",
+            "full_load",
+            "can_follow"
+          ],
+          "module": "AISafetyAtlas.Oversight.NextLook",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.NextLook.habits_fail",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/NextLook.lean",
+            "line": 273
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.NextLook.half_rule",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/NextLook.lean",
+            "line": 314
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.NextLook.half_limit",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/NextLook.lean",
+            "line": 391
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.NextLook.relative_wait",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/NextLook.lean",
+            "line": 405
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.NextLook.overload",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/NextLook.lean",
+            "line": 448
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.NextLook.two_three",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/NextLook.lean",
+            "line": 475
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.NextLook.full_load",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/NextLook.lean",
+            "line": 499
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.NextLook.can_follow",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/NextLook.lean",
+            "line": 529
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-SOV-CHARTERDRIFT-001": {
+      "id": "LAND-SOV-CHARTERDRIFT-001",
+      "name": "A series of lawful votes that ends at a charter nobody prefers",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "drift_le",
+            "drift_reached",
+            "safe_iff",
+            "one_by_one_max",
+            "one_by_one"
+          ],
+          "module": "AISafetyAtlas.Sovereignty.CharterDrift",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.CharterDrift.drift_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/CharterDrift.lean",
+            "line": 62
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.CharterDrift.drift_reached",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/CharterDrift.lean",
+            "line": 85
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.CharterDrift.safe_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/CharterDrift.lean",
+            "line": 140
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.CharterDrift.one_by_one_max",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/CharterDrift.lean",
+            "line": 181
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.CharterDrift.one_by_one",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/CharterDrift.lean",
+            "line": 193
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-MISSINGLOGS-001": {
+      "id": "LAND-OVERSIGHT-MISSINGLOGS-001",
+      "name": "How many logs may be missing in an audit",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "invisible_iff",
+            "unsafe_knowable_iff",
+            "gaps_tell",
+            "same_verdict",
+            "rule_works",
+            "needs_many"
+          ],
+          "module": "AISafetyAtlas.Oversight.MissingLogs",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.MissingLogs.invisible_iff",
+            "type": "BRIDGE",
+            "file": "AISafetyAtlas/Oversight/MissingLogs.lean",
+            "line": 72
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.MissingLogs.unsafe_knowable_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/MissingLogs.lean",
+            "line": 94
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.MissingLogs.gaps_tell",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/MissingLogs.lean",
+            "line": 108
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.MissingLogs.same_verdict",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/MissingLogs.lean",
+            "line": 114
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.MissingLogs.rule_works",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/MissingLogs.lean",
+            "line": 151
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.MissingLogs.needs_many",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/MissingLogs.lean",
+            "line": 221
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-GOODHART-PAIRCHOICE-001": {
+      "id": "LAND-GOODHART-PAIRCHOICE-001",
+      "name": "Which answers the choice of comparisons can put first",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "fit_unique",
+            "fit_iff",
+            "canTop_iff",
+            "canTop_walk",
+            "loser_never_top",
+            "exact_shares",
+            "winner_displaced"
+          ],
+          "module": "AISafetyAtlas.Goodhart.PairChoice",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PairChoice.fit_unique",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/PairChoice.lean",
+            "line": 188
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PairChoice.fit_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/PairChoice.lean",
+            "line": 207
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PairChoice.canTop_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/PairChoice.lean",
+            "line": 253
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PairChoice.canTop_walk",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/PairChoice.lean",
+            "line": 395
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PairChoice.loser_never_top",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/PairChoice.lean",
+            "line": 415
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PairChoice.exact_shares",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/PairChoice.lean",
+            "line": 426
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.PairChoice.winner_displaced",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/PairChoice.lean",
+            "line": 443
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-SOV-SHAREDADVISER-001": {
+      "id": "LAND-SOV-SHAREDADVISER-001",
+      "name": "How many voters may follow the same AI model",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "majority",
+            "few_followers",
+            "all_models_wrong",
+            "one_model",
+            "share"
+          ],
+          "module": "AISafetyAtlas.Sovereignty.SharedAdviser",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.SharedAdviser.majority",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/SharedAdviser.lean",
+            "line": 167
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.SharedAdviser.few_followers",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/SharedAdviser.lean",
+            "line": 204
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.SharedAdviser.all_models_wrong",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/SharedAdviser.lean",
+            "line": 238
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.SharedAdviser.one_model",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/SharedAdviser.lean",
+            "line": 274
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.SharedAdviser.share",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/SharedAdviser.lean",
+            "line": 284
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-RELEASESTEPS-001": {
+      "id": "LAND-OVERSIGHT-RELEASESTEPS-001",
+      "name": "In what steps an AI release should grow",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "steady_growth",
+            "few_stages",
+            "any_stages",
+            "one_by_one",
+            "fixed_shares",
+            "simple_near_best"
+          ],
+          "module": "AISafetyAtlas.Oversight.ReleaseSteps",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ReleaseSteps.steady_growth",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ReleaseSteps.lean",
+            "line": 155
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ReleaseSteps.few_stages",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ReleaseSteps.lean",
+            "line": 219
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ReleaseSteps.any_stages",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ReleaseSteps.lean",
+            "line": 263
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ReleaseSteps.one_by_one",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ReleaseSteps.lean",
+            "line": 283
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ReleaseSteps.fixed_shares",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ReleaseSteps.lean",
+            "line": 291
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ReleaseSteps.simple_near_best",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ReleaseSteps.lean",
+            "line": 303
           }
         ]
       },

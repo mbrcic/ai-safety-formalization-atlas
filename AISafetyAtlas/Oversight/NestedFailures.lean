@@ -39,7 +39,8 @@ So to know how many tasks are stranded on average, let the least reliable suppli
 
 ## Provenance
 
-The nested law as the worst case for a supermodular loss is a known fact: L. Lovász, *Submodular functions and convexity* (1983), for the extension, and comonotone
+The nested law as the worst case for a supermodular loss is a known fact: L. Lovász, *Submodular functions and convexity* (1983), for the extension, S. Dughmi
+(arXiv:0912.0322, section 3.1) for the laws, and comonotone
 risks in insurance. The number of unserved tasks is Hall's theorem with a deficit. No novelty is claimed.
 -/
 

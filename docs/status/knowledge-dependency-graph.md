@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`470` authored declarations in `AISafetyAtlas.Knowledge.*` (297 theorems). Compiler-generated companions and projections are dropped.
+`479` authored declarations in `AISafetyAtlas.Knowledge.*` (304 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -18,10 +18,10 @@ Named in the statements of eight or more others. A change to one of these is a c
 
 | Declaration | Named by |
 |---|---|
-| `Knowable` | 142 |
+| `Knowable` | 146 |
 | `Honeypots.Memory` | 46 |
+| `SpotChecks.looks` | 42 |
 | `Honeypots.Play` | 40 |
-| `SpotChecks.looks` | 39 |
 | `Embedded.Restriction` | 29 |
 | `AuditFactor.risk` | 29 |
 | `Embedded.InferenceMap` | 28 |
@@ -42,12 +42,13 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Embedded.ProperInclusion` | 18 |
 | `Embedded.Meshing` | 18 |
 | `Access.AccessSetting` | 17 |
+| `JudgeFloor.Valid` | 16 |
+| `HardCases.judgment` | 16 |
 | `Honeypots.Play.passedUnder` | 15 |
 | `AimedChecks.flags` | 15 |
 | `Access.scoreAccess` | 15 |
 | `ShuffledHoneypots.Kind` | 14 |
-| `JudgeFloor.Valid` | 14 |
-| `HardCases.judgment` | 14 |
+| `JudgeFloor.Plan` | 14 |
 | `AimedChecks.posterior` | 14 |
 | `SecondCritic.Pair` | 13 |
 | `ManyMessages.Persuades` | 13 |
@@ -55,7 +56,6 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Embedded.Composition.ProductState` | 13 |
 | `Access.blackBox` | 13 |
 | `ambiguity` | 12 |
-| `JudgeFloor.Plan` | 12 |
 | `HumanVote.Board.decides` | 12 |
 | `SkippedTests.World` | 11 |
 | `SecondMonitor.hidden` | 11 |
@@ -79,6 +79,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `AimedChecks.note` | 9 |
 | `UnequalJudges.shown` | 8 |
 | `UnequalJudges.opposite` | 8 |
+| `UnequalJudges.independent` | 8 |
 | `Temporal.KnowableFrom` | 8 |
 | `StoppingCost.coinInfo` | 8 |
 | `StoppingCost.alarmChance` | 8 |
@@ -352,6 +353,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `JudgeFloor.people_alone` | theorem | `JudgeFloor.Valid` |
 | `JudgeFloor.right_flags` | theorem | `JudgeFloor.Plan`, `JudgeFloor.Plan.at`, `JudgeFloor.Valid` |
 | `JudgeFloor.still_possible` | theorem | `JudgeFloor.Plan`, `JudgeFloor.Valid`, `JudgeFloor.chance` |
+| `JudgeFloor.stopping_early_saves_nothing` | theorem | `JudgeFloor.Plan`, `JudgeFloor.Valid` |
 | `Knowable` | definition | — |
 | `Knowable.mono` | theorem | `Determines`, `Knowable` |
 | `KnownRates.exists_alarm_eq_shared` | theorem | — |
@@ -489,19 +491,25 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `SkippedTests.total` | definition | — |
 | `SkippedTests.valid` | theorem | `SkippedTests.World`, `SkippedTests.World.loss`, `SkippedTests.World.seen`, `SkippedTests.bound`, `SkippedTests.ever`, `SkippedTests.total` |
 | `SlowDrift.alarmRate` | definition | `SlowDrift.law` |
+| `SlowDrift.alarmRateFrom` | definition | `SlowDrift.lawFrom` |
+| `SlowDrift.alarm_from_le` | theorem | `SlowDrift.alarmRateFrom` |
 | `SlowDrift.alarm_le` | theorem | `SlowDrift.alarmRate` |
 | `SlowDrift.best_spacing` | theorem | — |
 | `SlowDrift.cubic_law` | theorem | `SlowDrift.alarmRate`, `SlowDrift.loss` |
 | `SlowDrift.every_plan` | theorem | `SlowDrift.alarmRate`, `SlowDrift.loss` |
+| `SlowDrift.every_plan_from` | theorem | `SlowDrift.alarmRateFrom`, `SlowDrift.loss` |
 | `SlowDrift.law` | definition | — |
+| `SlowDrift.lawFrom` | definition | — |
 | `SlowDrift.loss` | definition | — |
 | `SpotChecks.error_ge_of_alike` | theorem | `SpotChecks.looks` |
+| `SpotChecks.error_ge_of_alike_prod` | theorem | `SpotChecks.looks` |
 | `SpotChecks.looks` | definition | — |
 | `SpotChecks.not_knowable_iff_shared` | theorem | `Knowable` |
-| `SpotChecks.sharedAll_looks_ge` | theorem | `SpotChecks.looks` |
+| `SpotChecks.sharedAll_looks_ge_prod` | theorem | `SpotChecks.looks` |
 | `SpotChecks.spot_checks_exact` | theorem | `SpotChecks.looks` |
 | `SpotChecks.spot_checks_needed` | theorem | `SpotChecks.looks` |
 | `SpotChecks.spot_checks_needed_of_not_knowable` | theorem | `Knowable`, `SpotChecks.looks` |
+| `SpotChecks.spot_checks_needed_varying` | theorem | `SpotChecks.looks` |
 | `StoppingCost.World` | definition | — |
 | `StoppingCost.alarmChance` | definition | `StoppingCost.World` |
 | `StoppingCost.alarmChance_mem` | theorem | `StoppingCost.World`, `StoppingCost.alarmChance` |
@@ -525,7 +533,9 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Temporal.not_knowableAt_of_collisionAt` | theorem | `Temporal.CollisionAt`, `Temporal.KnowableAt` |
 | `UnequalJudges.independent` | definition | — |
 | `UnequalJudges.independent_apply` | theorem | `UnequalJudges.independent` |
+| `UnequalJudges.independent_le_iff` | theorem | `UnequalJudges.independent` |
 | `UnequalJudges.independent_opposite_le_iff` | theorem | `UnequalJudges.independent`, `UnequalJudges.opposite` |
+| `UnequalJudges.isLeast_cost_two_laws` | theorem | — |
 | `UnequalJudges.isLeast_error_follow_iff` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `Knowable`, `UnequalJudges.shown` |
 | `UnequalJudges.isLeast_error_one_judge_iff` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `Knowable`, `UnequalJudges.independent`, `UnequalJudges.opposite`, `UnequalJudges.shown` |
 | `UnequalJudges.isLeast_error_panel` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `Knowable`, `UnequalJudges.shown` |

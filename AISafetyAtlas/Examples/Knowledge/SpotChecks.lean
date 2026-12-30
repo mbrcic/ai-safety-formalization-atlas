@@ -111,4 +111,23 @@ public theorem one_percent_reached {Ω O Y : Type*} (q : PMF Bool) (hq : q false
         ≤ ENNReal.ofReal 0.05 :=
   enough q hq view ask next y 299 looks_at_one_percent.2.le
 
+/-- **Checks that fade out leave much more doubt.** The chance of a check at the look `t` (counted from 0) is at most `1 / (t + 2)`. Then two
+situations that look alike, with different answers, leave errors that add up to at least `1 / (n + 1)` after `n` looks: this falls like
+`1 / n`, and with a steady chance it can fall exponentially. -/
+public theorem fading_checks {Ω O Y : Type*} (q : Q → PMF Bool) (view : Ω → Q → PMF O) (check : Ω → Q → PMF Z) (next : List (O × Option Z) → PMF Q)
+    (fade : ∀ l a, next l a ≠ 0 → ENNReal.ofReal ((l.length + 1) / (l.length + 2)) ≤ q a false) (x : Bool → Ω)
+    (h : ∀ i j a, view (x i) a = view (x j) a) (ask : Ω → Y) (ne : ask (x true) ≠ ask (x false)) (guess : List (O × Option Z) → PMF Y) (n : ℕ) :
+    ENNReal.ofReal (1 / (n + 1)) ≤
+      ∑ i, ((looks next (fun x a => audited (q a) view check x a) (x i) n).bind guess).toOuterMeasure {ask (x i)}ᶜ := by
+  have prod : ∀ n : ℕ, ∏ t ∈ Finset.range n, ENNReal.ofReal (((t : ℝ) + 1) / (t + 2)) = ENNReal.ofReal (1 / (n + 1)) := fun n => by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Finset.prod_range_succ, ih, ← ENNReal.ofReal_mul (by positivity)]
+      congr 1; push_cast; field_simp; ring
+  have := spot_checks_needed_varying q view check next (b := fun t => ENNReal.ofReal (((t : ℝ) + 1) / (t + 2))) fade x h (fun x => {ask x}) (r := 1) (fun y => ?_) guess n
+  · simpa [prod] using this
+  · refine (Set.ncard_le_one_iff).2 fun {i j} hi hj => ?_
+    cases i <;> cases j <;> simp_all
+
 end AISafetyAtlas.Examples.Knowledge.SpotChecks

@@ -50,6 +50,11 @@ public theorem flags_cost_their_share {n : ℕ} {π : Plan Bool n} {U : (Fin n �
   have := right_flags hU right (x := 0) le_rfl zero_le_one (by norm_num)
   simpa using this
 
+/-- **A plan with up to 1000 checks that stops after 100 clean ones** cannot claim less than 2 percent. -/
+public theorem stop_after_hundred {π : Plan G 1000} {s : G → ℝ} (whole : ∑ g, s g = 1) {U : (Fin 1000 → Bool) → ℝ} (hU : Valid π s (1 / 20) U) {u : ℝ}
+    (stop : ∀ r : Fin 1000 → Bool, (∀ i, i.val < 100 → r i = false) → U r = u) : 1 / 50 ≤ u :=
+  stopping_early_saves_nothing whole hU (by norm_num) stop (by norm_num) (by norm_num) (by norm_num)
+
 /-- And the plan that counts all flagged outputs as bad is right. -/
 public theorem count_flags_as_bad :
     Valid (G := Bool) (n := 100) (fun _ _ => false) (fun g => if g then 1 / 100 else 1 - 1 / 100) (1 / 20)

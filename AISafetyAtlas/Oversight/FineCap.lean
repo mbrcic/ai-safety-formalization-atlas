@@ -40,7 +40,7 @@ of the tool, and a refund removes this limit.
 ## Provenance
 
 The order of charges is the lemma of Neyman and Pearson. Contracts with bounds on payments are studied by I. Jewitt, O. Kadan and J. Swinkels,
-*Moral hazard with bounded payments*, Journal of Economic Theory 143, 2008 (abstract read). A short search found no statement of `charges_iff`; no novelty is claimed.
+*Moral hazard with bounded payments*, Journal of Economic Theory 143, 2008 (read in the version of 2006). A short search found no statement of `charges_iff`; no novelty is claimed.
 -/
 
 namespace AISafetyAtlas.Oversight.FineCap

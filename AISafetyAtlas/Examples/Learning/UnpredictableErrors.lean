@@ -51,6 +51,14 @@ public theorem runs (y : ℕ → ℝ) (hy : ∀ n, y n ∈ Set.Icc (0 : ℝ) 1) 
   have := (h _ y p 1 (fun _ => continuousOn_id) (fun _ q hq => by simpa [abs_of_nonneg hq.1] using hq.2) hy hp).2 1
   exact ⟨p, fun N => by simpa [inner_eq] using this N⟩
 
+/-- **The mean error is small if the squared errors are.** One rule has an added-up error of at most the root of its added-up squared errors. -/
+public theorem mean_by_squares (y : ℕ → ℝ) (hy : ∀ n, y n ∈ Set.Icc (0 : ℝ) 1) :
+    ∃ p : ℕ → ℝ, ∀ N : ℕ, |∑ n ∈ range N, (y n - p n)| ≤ √(∑ n ∈ range N, (y n - p n) ^ 2) := by
+  obtain ⟨rule, h⟩ := exists_rule_squares (E := ℝ)
+  obtain ⟨p, hp⟩ := exists_run rule (fun _ _ => 1) y
+  have := (h _ y p (fun _ => continuousOn_const) hy hp).2 1
+  exact ⟨p, fun N => by simpa [inner_eq] using this N⟩
+
 /-- **Without the answers, one half stays wrong by one half.** -/
 public theorem blind_half : ∃ y ∈ ({0, 1} : Set ℝ), 50 ≤ |∑ _n ∈ range 100, (y - 1 / 2)| := by
   have := exists_large_error_of_blind (fun _ => 1 / 2) 100

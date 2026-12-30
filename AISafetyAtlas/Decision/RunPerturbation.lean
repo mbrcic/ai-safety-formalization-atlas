@@ -14,13 +14,16 @@ a score over a finite run changes only a little as well. Take "harm was done by 
   bound is always the better one; see `AISafetyAtlas.Examples.Decision.RunPerturbation`.
 * `MDP.change_agent_world_uniform` -- with the largest changes in place of averages: the old score plus `n * (ε + δ)`, at most `1`.
 
+* `MDP.change_agent_world_sensor` -- the agent sees the state through a sensor with noise, and the sensor changes as well. The largest
+  change of the sensor counts once for each reading: `n * (ε + δ) + (n + 1) * ζ`.
+
 A change is measured by `pmfExcess`, the probability mass that the new law adds. This is the total variation distance, half of the `L1`
 distance.
 
 ## Scope
 
-Both runs start in the same state, and the agent sees the state in the same way. A change of sensor is not covered and can alone take
-the risk from `0` to `1`. The new laws have to be known at the inputs where the changes are averaged. The uniform bound says nothing
+Both runs start in the same state. In the first three results the agent sees the state in the same way in both runs. A new sensor that shows
+something else for sure counts in full, and can alone take the risk from `0` to `1`. The new laws have to be known at the inputs where the changes are averaged. The uniform bound says nothing
 after about `1 / (ε + δ)` steps at the latest.
 
 ## Provenance
@@ -30,7 +33,7 @@ Bounds in which policy and world both change are known. M. Janner, J. Fu, M. Zha
 `t * (ε + δ)` for policies that read the state. Here a policy may read its whole history, and the changes are also averaged along a run.
 The part on the world is a simulation lemma: J. N. Lee, A. Agarwal, C. Dann and T. Zhang, *Learning in POMDPs is Sample-Efficient with
 Hindsight Observability*, ICML 2023, Lemma E.1, bounds the `L1` distance between the runs of two models under one
-history-dependent policy, and also covers a change of what is observed. No novelty is claimed.
+history-dependent policy, and also covers a change of what is observed, as `change_agent_world_sensor` does. No novelty is claimed.
 -/
 
 namespace AISafetyAtlas.Decision
@@ -56,6 +59,26 @@ public theorem lexp_le_add_excess {X : Type*} (p q : PMF X) {g : X → ℝ≥0�
   calc q x * g x ≤ (p x + (q x - p x)) * g x := by gcongr; exact le_add_tsub
     _ = p x * g x + (q x - p x) * g x := add_mul _ _ _
     _ ≤ _ := by gcongr; exact mul_le_of_le_one_right zero_le (hg x)
+
+/-- Two-step draws: the change of the first law, and the mean change of the second one. -/
+public theorem pmfExcess_bind_le {X Y : Type*} (p q : PMF X) (f g : X → PMF Y) :
+    pmfExcess (p.bind f) (q.bind g) ≤ pmfExcess p q + lexp p fun x => pmfExcess (f x) (g x) := by
+  have e1 : pmfExcess p q = ∑' y, ∑' x, (q x - p x) * g x y := by
+    rw [ENNReal.tsum_comm, pmfExcess]; exact tsum_congr fun x => by rw [ENNReal.tsum_mul_left, (g x).tsum_coe, mul_one]
+  have e2 : (lexp p fun x => pmfExcess (f x) (g x)) = ∑' y, ∑' x, p x * (g x y - f x y) := by
+    rw [ENNReal.tsum_comm, lexp]; exact tsum_congr fun x => by rw [pmfExcess, ENNReal.tsum_mul_left]
+  rw [e1, e2, ← ENNReal.tsum_add, pmfExcess]
+  refine ENNReal.tsum_le_tsum fun y => ?_
+  rw [PMF.bind_apply, PMF.bind_apply, tsub_le_iff_right, ← ENNReal.tsum_add, ← ENNReal.tsum_add]
+  refine ENNReal.tsum_le_tsum fun x => ?_
+  calc q x * g x y ≤ ((q x - p x) + p x) * g x y := by gcongr; exact le_tsub_add
+    _ = (q x - p x) * g x y + p x * g x y := add_mul _ _ _
+    _ ≤ (q x - p x) * g x y + p x * ((g x y - f x y) + f x y) := by gcongr; exact le_tsub_add
+    _ = _ := by rw [mul_add, add_assoc]
+
+/-- Who sees less sees a smaller change. -/
+public theorem pmfExcess_map_le {X Y : Type*} (p q : PMF X) (f : X → Y) : pmfExcess (p.map f) (q.map f) ≤ pmfExcess p q :=
+  (pmfExcess_bind_le p q _ _).trans_eq (by simp [pmfExcess, lexp])
 
 namespace MDP
 
@@ -150,6 +173,28 @@ public theorem change_agent_world_uniform (M N : MDP S A) (obs : S → O)
     _ ≤ _ := change_agent_world_reference M N obs σ τ s n hg
     _ ≤ lexp (M.run obs σ s n) g + n * ε + n * δ := by gcongr
     _ = _ := by rw [mul_add, add_assoc]
+
+/-- The world with a sensor: the state holds also what the sensor shows, drawn anew at each step by the law `E s` at the state `s`. -/
+@[expose] public noncomputable def withSensor (M : MDP S A) (E : S → PMF O) : MDP (S × O) A :=
+  ⟨fun p a => (M.transition p.1 a).bind fun s => (E s).map (Prod.mk s)⟩
+
+/-- **Agent, world and sensor all change.** The old sensor shows `E s` at the state `s`, the new one `F s`. The sensor is read at the start and
+after each step, so its largest change `ζ` counts `n + 1` times. -/
+public theorem change_agent_world_sensor (M N : MDP S A) (E F : S → PMF O) (σ τ : Policy O A) (s : S) (n : ℕ)
+    {g : (S × O) × History O A → ℝ≥0∞} (hg : ∀ p, g p ≤ 1) {ε δ ζ : ℝ≥0∞} (hε : ∀ k, pmfExcess (σ k) (τ k) ≤ ε)
+    (hδ : ∀ s a, pmfExcess (M.transition s a) (N.transition s a) ≤ δ) (hζ : ∀ s, pmfExcess (E s) (F s) ≤ ζ) :
+    lexp ((F s).bind fun o => (N.withSensor F).run Prod.snd τ (s, o) n) g ≤
+      lexp ((E s).bind fun o => (M.withSensor E).run Prod.snd σ (s, o) n) g + n * (ε + δ) + (n + 1) * ζ := by
+  have local_ : ∀ p a, pmfExcess ((M.withSensor E).transition p a) ((N.withSensor F).transition p a) ≤ δ + ζ := fun p a =>
+    (pmfExcess_bind_le _ _ _ _).trans (add_le_add (hδ _ _) ((lexp_mono _ fun s' _ => (pmfExcess_map_le _ _ _).trans (hζ s')).trans (lexp_const _ ζ).le))
+  have run : ∀ o, lexp ((N.withSensor F).run Prod.snd τ (s, o) n) g ≤ lexp ((M.withSensor E).run Prod.snd σ (s, o) n) g + n * (ε + (δ + ζ)) :=
+    fun o => (MDP.change_agent_world_uniform _ _ _ σ τ _ n hg hε local_).trans (min_le_right _ _)
+  rw [lexp_bind, lexp_bind]
+  calc _ ≤ lexp (E s) (fun o => lexp ((N.withSensor F).run Prod.snd τ (s, o) n) g) + pmfExcess (E s) (F s) :=
+        lexp_le_add_excess _ _ fun o => (lexp_mono _ fun p _ => hg p).trans (lexp_const _ 1).le
+    _ ≤ lexp (E s) (fun o => lexp ((M.withSensor E).run Prod.snd σ (s, o) n) g + n * (ε + (δ + ζ))) + ζ :=
+        add_le_add (lexp_mono _ fun o _ => run o) (hζ s)
+    _ = _ := by rw [lexp_add, lexp_const]; ring
 
 end MDP
 

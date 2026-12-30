@@ -26,6 +26,7 @@ and [`conjectures.yaml`](../conjectures.yaml).
 ## Guide (explain / process)
 
 - [How many checks](guide/how-many-checks.md) — from the rates of a monitor or a review to the number of checks, each with its theorem
+- [Keeping control](guide/keeping-control.md) — ten questions about teams of agents, votes, logs and releases, with the theorem where there is one
 - [Methodology](guide/methodology.md) — evidence rules, bridge lifecycle, trust
 - [Open work](guide/open-work.md) — research queue and strategy notes
 - [Contributor tasks](guide/contributor-tasks.md) — bounded CT units
@@ -132,7 +133,7 @@ Regenerate with `python3 scripts/generate_registry_views.py` (also refreshes
 
 **Start at the [bridge register](interpretation-reviews/README.md)** — one review
 file per bridge declaration, with what a signature means and where it is
-recorded. **37 bridges, all signed: 30 `REVIEWED`, 7 `STATEMENT_REVIEWED`.** The label lives on the declaration,
+recorded. **40 bridges: 33 `REVIEWED`, 7 `STATEMENT_REVIEWED`.** The label lives on the declaration,
 not the row.
 
 Signed:

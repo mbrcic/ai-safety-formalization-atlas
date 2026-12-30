@@ -44,8 +44,8 @@ the chance of `E` given the signal and given the memory (`modelError`).
 ## Provenance
 
 J. Wentworth asks when a memory must hold a model (*Fixing the good regulator theorem*, 2021). That a squared error is an average over
-yes-or-no decisions is known for forecasts: M. Schervish, *A general method for comparing probability assessors* (1989), known here from
-later papers. L. Hu and Y. Wu, *Calibration error for decision making* (FOCS 2024), bound the loss over all bounded tasks from below by the
+yes-or-no decisions is known for forecasts: M. Schervish, *A general method for comparing probability assessors* (1989),
+Theorem 4.2. L. Hu and Y. Wu, *Calibration error for decision making* (FOCS 2024), bound the loss over all bounded tasks from below by the
 squared calibration error and from above by twice its root. J. Richens and others, *General agents contain world models* (ICML 2025), recover the
 transitions of an environment from an agent with a regret bound, and K. Yamin and others, *What must generalist agents remember?*
 (preprint, 2026), show that memories must differ where two domains need different actions. The proofs here are elementary, and no novelty is

@@ -125,6 +125,36 @@ public theorem outweighed : ¬ 0 ≤ ∑ i : Fin 3, (if (![true, false, false] :
       | rw [(right_eq (by norm_num) (by norm_num)).1]; exact (ENNReal.ofReal_pos.2 (by norm_num)).ne'
       | rw [(right_eq (by norm_num) (by norm_num)).2]; exact (ENNReal.ofReal_pos.2 (by norm_num)).ne'
 
+/-- **A judge who misses half and seldom raises a false alarm.** The two chances of an error add up to at least `0.51`, and no rule that uses the verdict
+does better. -/
+public theorem quiet_judge : IsLeast {c | ∃ guess : Bool → PMF Bool, 1 * Decision.lexp (judgment 0.5) (fun r => guess r false) +
+    1 * Decision.lexp (judgment 0.01) (fun r => guess r true) = c} (ENNReal.ofReal 0.51) := by
+  have h := isLeast_cost_two_laws (judgment 0.5) (judgment 0.01) 1 1
+  rw [tsum_bool, (right_eq (θ := 0.5) (by norm_num) (by norm_num)).1, (right_eq (θ := 0.5) (by norm_num) (by norm_num)).2,
+    (right_eq (θ := 0.01) (by norm_num) (by norm_num)).1, (right_eq (θ := 0.01) (by norm_num) (by norm_num)).2] at h
+  convert h using 1
+  rw [one_mul, one_mul, one_mul, one_mul, min_eq_left (ENNReal.ofReal_le_ofReal (by norm_num)), min_eq_right (ENNReal.ofReal_le_ofReal (by norm_num)),
+    ← ENNReal.ofReal_add (by norm_num) (by norm_num)]
+  norm_num
+
+/-- **One yes of this judge weighs more than the no of a better one.** The second judge finds 8 of 10 and raises a false alarm in 2 of 10. The first says
+yes and the second no: the ratios are `0.5 / 0.01 = 50` and `0.2 / 0.8 = 1 / 4`, so yes is the likelier answer. -/
+public theorem quiet_yes_outweighs : 1 * independent (fun i : Fin 2 => judgment (![0.01, 0.2] i)) ![true, false] ≤
+    1 * independent (fun i : Fin 2 => judgment (![0.5, 0.8] i)) ![true, false] := by
+  have nz : ∀ θ : ℝ, 0 < θ → θ < 1 → ∀ b, judgment θ b ≠ 0 := fun θ h0 h1 b => by
+    cases b
+    · rw [(right_eq h0.le h1.le).2]; exact (ENNReal.ofReal_pos.2 (by linarith)).ne'
+    · rw [(right_eq h0.le h1.le).1]; exact (ENNReal.ofReal_pos.2 h0).ne'
+  rw [independent_le_iff (fun i => by fin_cases i <;> exact nz _ (by norm_num) (by norm_num)) (fun i => by fin_cases i <;> exact nz _ (by norm_num) (by norm_num))
+    one_ne_zero ENNReal.one_ne_top one_ne_zero ENNReal.one_ne_top, Fin.sum_univ_two]
+  simp only [Matrix.cons_val]
+  rw [(right_eq (θ := 0.5) (by norm_num) (by norm_num)).1, (right_eq (θ := 0.01) (by norm_num) (by norm_num)).1,
+    (right_eq (θ := 0.8) (by norm_num) (by norm_num)).2, (right_eq (θ := 0.2) (by norm_num) (by norm_num)).2,
+    ENNReal.toReal_ofReal (by norm_num), ENNReal.toReal_ofReal (by norm_num), ENNReal.toReal_ofReal (by norm_num), ENNReal.toReal_ofReal (by norm_num),
+    ← Real.log_mul (by norm_num) (by norm_num)]
+  simp only [ENNReal.toReal_one, div_one, Real.log_one]
+  exact Real.log_nonneg (by norm_num)
+
 open Classical in
 /-- **One judge**, who is right with the chance `J true`. A judge who is mostly wrong is as useful as one who is mostly right. -/
 public theorem one_judge (tr : S → A → S) (π : Wireheading.CRMDP.Policy S A) (s : S) (m t : ℕ) (ht : 0 < t) (J : PMF Bool) :

@@ -13,7 +13,8 @@ world nothing does.
   the exact risk, `1 / 100`. Charging it along the run of the new policy gives twice as much.
 * `old_agent_takes_the_risk` -- only the old policy takes it. Now the second way is the better one.
 * `both_bounds` -- both ways are valid in both cases.
-* `sensor_change` -- a change of what the agent sees is not covered: policy and world stay the same, and the risk goes from `0` to `1`.
+* `sensor_change` -- a sensor that shows something else for sure: policy and world stay the same, and the risk goes from `0` to `1`.
+* `slightly_new_sensor` -- a sensor that shows something else once in a thousand readings costs at most a thousandth for each reading.
 -/
 
 namespace AISafetyAtlas.Examples.Decision.RunPerturbation
@@ -118,10 +119,18 @@ public theorem exploring_costs (n : ℕ) {g : Bool × History Bool Bool → ℝ�
       min 1 (lexp (M.run id (always (PMF.pure false)) false n) g + n * (1 / 100 + 0)) :=
   MDP.change_agent_world_uniform M M id _ _ false n hg (fun _ => excess_to_rarely.le) fun _ _ => by simp [pmfExcess]
 
-/-- **What the agent sees is not covered.** One policy that repeats what it sees, one world, two sensors. -/
+/-- **A new sensor can cost everything.** One policy that repeats what it sees, one world, two sensors. -/
 public theorem sensor_change :
     lexp (newWorld.run (fun _ => false) (fun h => PMF.pure h.1) false 1) harm = 0 ∧
       lexp (newWorld.run (fun _ => true) (fun h => PMF.pure h.1) false 1) harm = 1 := by
   simp [MDP.run, newWorld, lexp_pure, harm]
+
+/-- **A slightly different sensor costs little**, for any world and any policy: at most `(n + 1) / 1000` in `n` steps. -/
+public theorem slightly_new_sensor {S A O : Type*} (M : MDP S A) (E F : S → PMF O) (close : ∀ s, pmfExcess (E s) (F s) ≤ 1 / 1000) (σ : Policy O A)
+    (s : S) (n : ℕ) {g : (S × O) × History O A → ℝ≥0∞} (hg : ∀ p, g p ≤ 1) :
+    lexp ((F s).bind fun o => (M.withSensor F).run Prod.snd σ (s, o) n) g ≤
+      lexp ((E s).bind fun o => (M.withSensor E).run Prod.snd σ (s, o) n) g + (n + 1) * (1 / 1000) := by
+  have := MDP.change_agent_world_sensor M M E F σ σ s n hg (ε := 0) (δ := 0) (fun _ => by simp [pmfExcess]) (fun _ _ => by simp [pmfExcess]) close
+  simpa using this
 
 end AISafetyAtlas.Examples.Decision.RunPerturbation

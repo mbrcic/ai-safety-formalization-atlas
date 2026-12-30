@@ -1,8 +1,8 @@
 {
   "counts": {
-    "declarations": 678,
-    "examples_only": 602,
-    "load_bearing": 76,
+    "declarations": 790,
+    "examples_only": 711,
+    "load_bearing": 79,
     "no_consumer": 0
   },
   "declarations": {
@@ -1047,6 +1047,14 @@
       "origin": "LAND-RUN-PERTURBATION-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Decision.MDP.change_agent_world_sensor": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Decision.RunPerturbation",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-RUN-PERTURBATION-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Decision.MDP.change_agent_world_uniform": {
       "consumers": [
         "AISafetyAtlas.Examples.Decision.RunPerturbation",
@@ -1403,10 +1411,11 @@
     "AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_comparisons": {
       "consumers": [
         "AISafetyAtlas.Examples.Goodhart.FeedbackLimit",
-        "AISafetyAtlas.Examples.Registry"
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Goodhart.FeedbackReached"
       ],
       "origin": "LAND-GOODHART-FEEDBACK-001",
-      "tier": "examples-only"
+      "tier": "load-bearing"
     },
     "AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_feedback": {
       "consumers": [
@@ -1414,6 +1423,22 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-GOODHART-FEEDBACK-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.FeedbackReached.reached_by_comparisons": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.FeedbackReached",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-TIGHTLIMIT-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.FeedbackReachedNoisy.reached_by_noisy_comparisons": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.FeedbackReached",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-TIGHTLIMIT-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Goodhart.FilteredPromotion.all_shadow_risk_le": {
@@ -1508,6 +1533,62 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-GOODHART-JUDGEPANEL-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.PairChoice.canTop_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.PairChoice",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-PAIRCHOICE-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.PairChoice.canTop_walk": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.PairChoice",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-PAIRCHOICE-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.PairChoice.exact_shares": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.PairChoice",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-PAIRCHOICE-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.PairChoice.fit_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.PairChoice",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-PAIRCHOICE-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.PairChoice.fit_unique": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.PairChoice",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-PAIRCHOICE-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.PairChoice.loser_never_top": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.PairChoice",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-PAIRCHOICE-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Goodhart.PairChoice.winner_displaced": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.PairChoice",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-PAIRCHOICE-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le": {
@@ -2665,6 +2746,14 @@
       "origin": "LAND-KNOW-JUDGEFLOOR-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Knowledge.JudgeFloor.stopping_early_saves_nothing": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Knowledge.JudgeFloor",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-KNOW-JUDGEFLOOR-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Knowledge.Knowable.mono": {
       "consumers": [
         "AISafetyAtlas.Causal.Knowability",
@@ -3077,6 +3166,13 @@
       "origin": "LAND-KNOW-SKIPPEDTESTS-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Knowledge.SlowDrift.alarm_from_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-KNOW-SLOWDRIFT-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Knowledge.SlowDrift.alarm_le": {
       "consumers": [
         "AISafetyAtlas.Examples.Knowledge.SlowDrift",
@@ -3109,6 +3205,28 @@
       "origin": "LAND-KNOW-SLOWDRIFT-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Knowledge.SlowDrift.every_plan_from": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Knowledge.SlowDrift",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-KNOW-SLOWDRIFT-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Knowledge.SpotChecks.error_ge_of_alike_prod": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-KNOW-SPOTCHECKS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Knowledge.SpotChecks.sharedAll_looks_ge_prod": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-KNOW-SPOTCHECKS-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_exact": {
       "consumers": [
         "AISafetyAtlas.Examples.Knowledge.SpotChecks",
@@ -3127,6 +3245,14 @@
       "tier": "load-bearing"
     },
     "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed_of_not_knowable": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Knowledge.SpotChecks",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-KNOW-SPOTCHECKS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed_varying": {
       "consumers": [
         "AISafetyAtlas.Examples.Knowledge.SpotChecks",
         "AISafetyAtlas.Examples.Registry"
@@ -3182,7 +3308,23 @@
       "origin": "LAND-TEMPORAL-001",
       "tier": "load-bearing"
     },
+    "AISafetyAtlas.Knowledge.UnequalJudges.independent_le_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Knowledge.UnequalJudges",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-KNOW-UNEQUALJUDGES-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Knowledge.UnequalJudges.independent_opposite_le_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Knowledge.UnequalJudges",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-KNOW-UNEQUALJUDGES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Knowledge.UnequalJudges.isLeast_cost_two_laws": {
       "consumers": [
         "AISafetyAtlas.Examples.Knowledge.UnequalJudges",
         "AISafetyAtlas.Examples.Registry"
@@ -3334,6 +3476,8 @@
         "AISafetyAtlas.Knowledge.Check",
         "AISafetyAtlas.Knowledge.IncidentCount",
         "AISafetyAtlas.Oversight.JointObservation.Coverage",
+        "AISafetyAtlas.Oversight.MissingLogs",
+        "AISafetyAtlas.Oversight.WhoChecksWhom",
         "AISafetyAtlas.Verification.BoundedMemory"
       ],
       "origin": "LAND-KNOW-001",
@@ -3586,6 +3730,14 @@
       "tier": "examples-only"
     },
     "AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_features": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.UnpredictableErrors",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-UNPREDICTABLE-ERRORS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_squares": {
       "consumers": [
         "AISafetyAtlas.Examples.Learning.UnpredictableErrors",
         "AISafetyAtlas.Examples.Registry"
@@ -4011,6 +4163,30 @@
       "origin": "LAND-CALIBRATED-CONSERVATISM-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Oversight.ChecksInTurn.in_turn": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.ChecksInTurn",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.ChecksInTurn.needs_turns": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.ChecksInTurn",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.ChecksInTurn.two_rounds": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.ChecksInTurn",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Oversight.Debate.alice_fast": {
       "consumers": [
         "AISafetyAtlas.Examples.Oversight.Debate",
@@ -4139,6 +4315,150 @@
       "origin": "LAND-OVERSIGHT-FINECAP-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Oversight.InheritedPowers.as_hard_as_cover": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.cut_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.flow_bound": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.harm_iff_order": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.hub": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.inherited_rule": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.layers": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.leaks": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.marks_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.one_by_one": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.one_power": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.removal_back": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.removal_example": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.removal_twice": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.strict_cut": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.strict_cut_off": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.strict_needs": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.InheritedPowers.strict_safe": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.InheritedPowers",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-INHERITEDPOWERS-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Oversight.JointObservation.consortium_covers_of_registry_covers": {
       "consumers": [
         "AISafetyAtlas.Examples.Oversight.JointObservationRegistry",
@@ -4259,6 +4579,54 @@
       "origin": "LAND-OVERSIGHT-MEMORYWIPE-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Oversight.MissingLogs.gaps_tell": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.MissingLogs",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-MISSINGLOGS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.MissingLogs.invisible_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.MissingLogs",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-MISSINGLOGS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.MissingLogs.needs_many": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.MissingLogs",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-MISSINGLOGS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.MissingLogs.rule_works": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.MissingLogs",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-MISSINGLOGS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.MissingLogs.same_verdict": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.MissingLogs",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-MISSINGLOGS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.MissingLogs.unsafe_knowable_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.MissingLogs",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-MISSINGLOGS-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Oversight.NestedFailures.loss_supermodular": {
       "consumers": [
         "AISafetyAtlas.Examples.Registry"
@@ -4306,6 +4674,166 @@
       "origin": "LAND-OVERSIGHT-NESTEDFAILURES-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Oversight.NextLook.can_follow": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.NextLook",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-NEXTLOOK-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.NextLook.full_load": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.NextLook",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-NEXTLOOK-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.NextLook.habits_fail": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.NextLook",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-NEXTLOOK-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.NextLook.half_limit": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.NextLook",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-NEXTLOOK-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.NextLook.half_rule": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.NextLook",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-NEXTLOOK-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.NextLook.overload": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.NextLook",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-NEXTLOOK-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.NextLook.relative_wait": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.NextLook",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-NEXTLOOK-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.NextLook.two_three": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.NextLook",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-NEXTLOOK-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.PoisonedSources.all_pairs": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.PoisonedSources",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-POISONEDSOURCES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.PoisonedSources.draws_exist": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.PoisonedSources",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-POISONEDSOURCES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.PoisonedSources.enough_runs": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.PoisonedSources",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-POISONEDSOURCES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.PoisonedSources.fewer_pairs": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.PoisonedSources",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-POISONEDSOURCES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.PoisonedSources.pairs_floor": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.PoisonedSources",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-POISONEDSOURCES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.PoisonedSources.plan_works": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.PoisonedSources",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-POISONEDSOURCES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.PoisonedSources.quick_rule": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.PoisonedSources",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-POISONEDSOURCES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.PoisonedSources.random_false": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.PoisonedSources",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-POISONEDSOURCES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.PoisonedSources.random_true": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.PoisonedSources",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-POISONEDSOURCES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.PoisonedSources.rule_safe": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.PoisonedSources",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-POISONEDSOURCES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.PoisonedSources.separate_accept": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.PoisonedSources",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-POISONEDSOURCES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.PoisonedSources.votes_fail": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.PoisonedSources",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-POISONEDSOURCES-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Oversight.ProbeGain.alone_says_nothing": {
       "consumers": [
         "AISafetyAtlas.Examples.Oversight.ProbeGain",
@@ -4336,6 +4864,54 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-OVERSIGHT-PROBEGAIN-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.ReleaseSteps.any_stages": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.ReleaseSteps",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-RELEASESTEPS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.ReleaseSteps.few_stages": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.ReleaseSteps",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-RELEASESTEPS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.ReleaseSteps.fixed_shares": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.ReleaseSteps",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-RELEASESTEPS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.ReleaseSteps.one_by_one": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.ReleaseSteps",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-RELEASESTEPS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.ReleaseSteps.simple_near_best": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.ReleaseSteps",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-RELEASESTEPS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.ReleaseSteps.steady_growth": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.ReleaseSteps",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-RELEASESTEPS-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Oversight.ReviewShopping.release_check": {
@@ -4432,6 +5008,248 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-STRATEGIC-AUDITS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.committee_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.equal_votes": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.five_enough": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.five_needed": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.four_by_four": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.four_by_four_votes": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.full_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.no_weights": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.rule_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.seven_enough": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.seven_needed": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.six_enough": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.six_needed": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.three_clouds": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.three_vendors": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.votes_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.VendorCloud.weights_fail": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.VendorCloud",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-VENDORCLOUD-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.WhoChecksWhom.enough": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.WhoChecksWhom",
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Oversight.ChecksInTurn"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Oversight.WhoChecksWhom.identifies_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.WhoChecksWhom",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.WhoChecksWhom.identifies_iff_knowable": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.WhoChecksWhom",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.WhoChecksWhom.majority_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.WhoChecksWhom",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.WhoChecksWhom.needs": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.WhoChecksWhom",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.WhoChecksWhom.pair_fails": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.WhoChecksWhom",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.WhoChecksWhom.ring_exact": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.WhoChecksWhom",
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Oversight.ChecksInTurn"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Oversight.WhoChecksWhom.some_enough": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.WhoChecksWhom",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.WhoChecksWhom.some_needs": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.WhoChecksWhom",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.WhoChecksWhom.some_ring": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.WhoChecksWhom",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.WhoChecksWhom.whole_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.WhoChecksWhom",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.WhoChecksWhom.whole_need": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.WhoChecksWhom",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.WhoChecksWhom.whole_ring": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.WhoChecksWhom",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-OVERSIGHT-WHOCHECKS-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Oversight.WorstRisk.less_on_average_more_risk": {
@@ -4772,6 +5590,46 @@
       "origin": "LAND-SOV-ASSESSMENT-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Sovereignty.CharterDrift.drift_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Examples.Sovereignty.CharterDrift"
+      ],
+      "origin": "LAND-SOV-CHARTERDRIFT-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Sovereignty.CharterDrift.drift_reached": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Examples.Sovereignty.CharterDrift"
+      ],
+      "origin": "LAND-SOV-CHARTERDRIFT-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Sovereignty.CharterDrift.one_by_one": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Examples.Sovereignty.CharterDrift"
+      ],
+      "origin": "LAND-SOV-CHARTERDRIFT-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Sovereignty.CharterDrift.one_by_one_max": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Examples.Sovereignty.CharterDrift"
+      ],
+      "origin": "LAND-SOV-CHARTERDRIFT-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Sovereignty.CharterDrift.safe_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Examples.Sovereignty.CharterDrift"
+      ],
+      "origin": "LAND-SOV-CHARTERDRIFT-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Sovereignty.Conformity.passes_every_check_and_not_operable": {
       "consumers": [
         "AISafetyAtlas.Examples.Registry",
@@ -4889,6 +5747,47 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-SOV-INDEPENDENCE-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Sovereignty.SharedAdviser.all_models_wrong": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Examples.Sovereignty.SharedAdviser"
+      ],
+      "origin": "LAND-SOV-SHAREDADVISER-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Sovereignty.SharedAdviser.few_followers": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Examples.Sovereignty.SharedAdviser"
+      ],
+      "origin": "LAND-SOV-SHAREDADVISER-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Sovereignty.SharedAdviser.majority": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.BackdoorDetection",
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Examples.Sovereignty.SharedAdviser"
+      ],
+      "origin": "LAND-SOV-SHAREDADVISER-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Sovereignty.SharedAdviser.one_model": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Examples.Sovereignty.SharedAdviser"
+      ],
+      "origin": "LAND-SOV-SHAREDADVISER-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Sovereignty.SharedAdviser.share": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Examples.Sovereignty.SharedAdviser"
+      ],
+      "origin": "LAND-SOV-SHAREDADVISER-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Sovereignty.ShutdownChannel.obedience_does_not_give_authority": {
@@ -5554,6 +6453,7 @@
     "AISafetyAtlas.Decision.J_linear",
     "AISafetyAtlas.Decision.MDP.change_agent_world",
     "AISafetyAtlas.Decision.MDP.change_agent_world_reference",
+    "AISafetyAtlas.Decision.MDP.change_agent_world_sensor",
     "AISafetyAtlas.Decision.MDP.change_agent_world_uniform",
     "AISafetyAtlas.Decision.lexp_le_add_excess",
     "AISafetyAtlas.Decision.vPiBdd_eq_vPi",
@@ -5595,8 +6495,9 @@
     "AISafetyAtlas.Goodhart.CorrectionLoop.ban_bad_le",
     "AISafetyAtlas.Goodhart.CorrectionLoop.exists_best_onFront",
     "AISafetyAtlas.Goodhart.CorrectionLoop.shortlist_pick_le",
-    "AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_comparisons",
     "AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_feedback",
+    "AISafetyAtlas.Goodhart.FeedbackReached.reached_by_comparisons",
+    "AISafetyAtlas.Goodhart.FeedbackReachedNoisy.reached_by_noisy_comparisons",
     "AISafetyAtlas.Goodhart.FilteredPromotion.all_shadow_risk_le",
     "AISafetyAtlas.Goodhart.FilteredPromotion.changing_filter_growth",
     "AISafetyAtlas.Goodhart.FilteredPromotion.changing_filter_sampling_risk",
@@ -5609,6 +6510,13 @@
     "AISafetyAtlas.Goodhart.JudgePanel.shared_blindspot_precision_le",
     "AISafetyAtlas.Goodhart.JudgePanel.veto_improves_iff",
     "AISafetyAtlas.Goodhart.JudgePanel.voteCount_exists_peak",
+    "AISafetyAtlas.Goodhart.PairChoice.canTop_iff",
+    "AISafetyAtlas.Goodhart.PairChoice.canTop_walk",
+    "AISafetyAtlas.Goodhart.PairChoice.exact_shares",
+    "AISafetyAtlas.Goodhart.PairChoice.fit_iff",
+    "AISafetyAtlas.Goodhart.PairChoice.fit_unique",
+    "AISafetyAtlas.Goodhart.PairChoice.loser_never_top",
+    "AISafetyAtlas.Goodhart.PairChoice.winner_displaced",
     "AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le",
     "AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le_exp",
     "AISafetyAtlas.Goodhart.PressurePolicy.overshoot_le_of_adaptive",
@@ -5740,6 +6648,7 @@
     "AISafetyAtlas.Knowledge.JudgeFloor.one_in_a_thousand",
     "AISafetyAtlas.Knowledge.JudgeFloor.people_alone",
     "AISafetyAtlas.Knowledge.JudgeFloor.right_flags",
+    "AISafetyAtlas.Knowledge.JudgeFloor.stopping_early_saves_nothing",
     "AISafetyAtlas.Knowledge.KnownRates.known_rates_enough",
     "AISafetyAtlas.Knowledge.KnownRates.known_rates_needed",
     "AISafetyAtlas.Knowledge.LiveChecks.measure_bet_alarm_le",
@@ -5787,17 +6696,24 @@
     "AISafetyAtlas.Knowledge.SkippedTests.no_rule",
     "AISafetyAtlas.Knowledge.SkippedTests.same_data",
     "AISafetyAtlas.Knowledge.SkippedTests.valid",
+    "AISafetyAtlas.Knowledge.SlowDrift.alarm_from_le",
     "AISafetyAtlas.Knowledge.SlowDrift.alarm_le",
     "AISafetyAtlas.Knowledge.SlowDrift.best_spacing",
     "AISafetyAtlas.Knowledge.SlowDrift.cubic_law",
     "AISafetyAtlas.Knowledge.SlowDrift.every_plan",
+    "AISafetyAtlas.Knowledge.SlowDrift.every_plan_from",
+    "AISafetyAtlas.Knowledge.SpotChecks.error_ge_of_alike_prod",
+    "AISafetyAtlas.Knowledge.SpotChecks.sharedAll_looks_ge_prod",
     "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_exact",
     "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed_of_not_knowable",
+    "AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed_varying",
     "AISafetyAtlas.Knowledge.StoppingCost.coinInfo_le_mul_checks",
     "AISafetyAtlas.Knowledge.StoppingCost.coinInfo_le_mul_of_unbounded",
     "AISafetyAtlas.Knowledge.StoppingCost.le_sq_mul_checks",
     "AISafetyAtlas.Knowledge.Temporal.collisionAt_of_not_knowableAt",
+    "AISafetyAtlas.Knowledge.UnequalJudges.independent_le_iff",
     "AISafetyAtlas.Knowledge.UnequalJudges.independent_opposite_le_iff",
+    "AISafetyAtlas.Knowledge.UnequalJudges.isLeast_cost_two_laws",
     "AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_follow_iff",
     "AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_one_judge_iff",
     "AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_panel",
@@ -5831,6 +6747,7 @@
     "AISafetyAtlas.Learning.StepwiseSimplification.meanError_eq",
     "AISafetyAtlas.Learning.UnpredictableErrors.exists_rule",
     "AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_features",
+    "AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_squares",
     "AISafetyAtlas.Learning.UnpredictableErrors.sq_loss_le_corrected",
     "AISafetyAtlas.Learning.card_observed_eq",
     "AISafetyAtlas.Learning.closedUnderPermutation_of_nfl",
@@ -5883,6 +6800,9 @@
     "AISafetyAtlas.Oversight.BackdoorDetection.tendsto_confidence_iff",
     "AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le",
     "AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le_of_margin",
+    "AISafetyAtlas.Oversight.ChecksInTurn.in_turn",
+    "AISafetyAtlas.Oversight.ChecksInTurn.needs_turns",
+    "AISafetyAtlas.Oversight.ChecksInTurn.two_rounds",
     "AISafetyAtlas.Oversight.Debate.alice_fast",
     "AISafetyAtlas.Oversight.Debate.bob_fast",
     "AISafetyAtlas.Oversight.Debate.completeness",
@@ -5899,6 +6819,24 @@
     "AISafetyAtlas.Oversight.FineCap.least_cap",
     "AISafetyAtlas.Oversight.FineCap.liability_iff",
     "AISafetyAtlas.Oversight.FineCap.with_refund",
+    "AISafetyAtlas.Oversight.InheritedPowers.as_hard_as_cover",
+    "AISafetyAtlas.Oversight.InheritedPowers.cut_iff",
+    "AISafetyAtlas.Oversight.InheritedPowers.flow_bound",
+    "AISafetyAtlas.Oversight.InheritedPowers.harm_iff_order",
+    "AISafetyAtlas.Oversight.InheritedPowers.hub",
+    "AISafetyAtlas.Oversight.InheritedPowers.inherited_rule",
+    "AISafetyAtlas.Oversight.InheritedPowers.layers",
+    "AISafetyAtlas.Oversight.InheritedPowers.leaks",
+    "AISafetyAtlas.Oversight.InheritedPowers.marks_iff",
+    "AISafetyAtlas.Oversight.InheritedPowers.one_by_one",
+    "AISafetyAtlas.Oversight.InheritedPowers.one_power",
+    "AISafetyAtlas.Oversight.InheritedPowers.removal_back",
+    "AISafetyAtlas.Oversight.InheritedPowers.removal_example",
+    "AISafetyAtlas.Oversight.InheritedPowers.removal_twice",
+    "AISafetyAtlas.Oversight.InheritedPowers.strict_cut",
+    "AISafetyAtlas.Oversight.InheritedPowers.strict_cut_off",
+    "AISafetyAtlas.Oversight.InheritedPowers.strict_needs",
+    "AISafetyAtlas.Oversight.InheritedPowers.strict_safe",
     "AISafetyAtlas.Oversight.JointObservation.consortium_covers_of_registry_covers",
     "AISafetyAtlas.Oversight.JointObservation.not_registry_covers_of_emit_collision",
     "AISafetyAtlas.Oversight.LayerFailures.both_guesses_fail",
@@ -5913,16 +6851,48 @@
     "AISafetyAtlas.Oversight.MemoryWipe.remembering_le",
     "AISafetyAtlas.Oversight.MemoryWipe.remembering_reached",
     "AISafetyAtlas.Oversight.MemoryWipe.worth_le",
+    "AISafetyAtlas.Oversight.MissingLogs.gaps_tell",
+    "AISafetyAtlas.Oversight.MissingLogs.invisible_iff",
+    "AISafetyAtlas.Oversight.MissingLogs.needs_many",
+    "AISafetyAtlas.Oversight.MissingLogs.rule_works",
+    "AISafetyAtlas.Oversight.MissingLogs.same_verdict",
+    "AISafetyAtlas.Oversight.MissingLogs.unsafe_knowable_iff",
     "AISafetyAtlas.Oversight.NestedFailures.loss_supermodular",
     "AISafetyAtlas.Oversight.NestedFailures.nested_law",
     "AISafetyAtlas.Oversight.NestedFailures.somebody_stranded",
     "AISafetyAtlas.Oversight.NestedFailures.two_suppliers",
     "AISafetyAtlas.Oversight.NestedFailures.worst_le",
     "AISafetyAtlas.Oversight.NestedFailures.worst_reached",
+    "AISafetyAtlas.Oversight.NextLook.can_follow",
+    "AISafetyAtlas.Oversight.NextLook.full_load",
+    "AISafetyAtlas.Oversight.NextLook.habits_fail",
+    "AISafetyAtlas.Oversight.NextLook.half_limit",
+    "AISafetyAtlas.Oversight.NextLook.half_rule",
+    "AISafetyAtlas.Oversight.NextLook.overload",
+    "AISafetyAtlas.Oversight.NextLook.relative_wait",
+    "AISafetyAtlas.Oversight.NextLook.two_three",
+    "AISafetyAtlas.Oversight.PoisonedSources.all_pairs",
+    "AISafetyAtlas.Oversight.PoisonedSources.draws_exist",
+    "AISafetyAtlas.Oversight.PoisonedSources.enough_runs",
+    "AISafetyAtlas.Oversight.PoisonedSources.fewer_pairs",
+    "AISafetyAtlas.Oversight.PoisonedSources.pairs_floor",
+    "AISafetyAtlas.Oversight.PoisonedSources.plan_works",
+    "AISafetyAtlas.Oversight.PoisonedSources.quick_rule",
+    "AISafetyAtlas.Oversight.PoisonedSources.random_false",
+    "AISafetyAtlas.Oversight.PoisonedSources.random_true",
+    "AISafetyAtlas.Oversight.PoisonedSources.rule_safe",
+    "AISafetyAtlas.Oversight.PoisonedSources.separate_accept",
+    "AISafetyAtlas.Oversight.PoisonedSources.votes_fail",
     "AISafetyAtlas.Oversight.ProbeGain.alone_says_nothing",
     "AISafetyAtlas.Oversight.ProbeGain.below_budget",
     "AISafetyAtlas.Oversight.ProbeGain.gain_iff",
     "AISafetyAtlas.Oversight.ProbeGain.no_gain",
+    "AISafetyAtlas.Oversight.ReleaseSteps.any_stages",
+    "AISafetyAtlas.Oversight.ReleaseSteps.few_stages",
+    "AISafetyAtlas.Oversight.ReleaseSteps.fixed_shares",
+    "AISafetyAtlas.Oversight.ReleaseSteps.one_by_one",
+    "AISafetyAtlas.Oversight.ReleaseSteps.simple_near_best",
+    "AISafetyAtlas.Oversight.ReleaseSteps.steady_growth",
     "AISafetyAtlas.Oversight.ReviewShopping.release_check",
     "AISafetyAtlas.Oversight.ReviewShopping.shopping_le",
     "AISafetyAtlas.Oversight.ReviewShopping.shopping_le_rate",
@@ -5935,6 +6905,34 @@
     "AISafetyAtlas.Oversight.StopOrder.some_law_needed",
     "AISafetyAtlas.Oversight.StrategicAudits.AuditGame.exists_adaptive_unique",
     "AISafetyAtlas.Oversight.StrategicAudits.AuditGame.pooling_top_isAdaptiveEquilibrium",
+    "AISafetyAtlas.Oversight.VendorCloud.committee_iff",
+    "AISafetyAtlas.Oversight.VendorCloud.equal_votes",
+    "AISafetyAtlas.Oversight.VendorCloud.five_enough",
+    "AISafetyAtlas.Oversight.VendorCloud.five_needed",
+    "AISafetyAtlas.Oversight.VendorCloud.four_by_four",
+    "AISafetyAtlas.Oversight.VendorCloud.four_by_four_votes",
+    "AISafetyAtlas.Oversight.VendorCloud.full_iff",
+    "AISafetyAtlas.Oversight.VendorCloud.no_weights",
+    "AISafetyAtlas.Oversight.VendorCloud.rule_iff",
+    "AISafetyAtlas.Oversight.VendorCloud.seven_enough",
+    "AISafetyAtlas.Oversight.VendorCloud.seven_needed",
+    "AISafetyAtlas.Oversight.VendorCloud.six_enough",
+    "AISafetyAtlas.Oversight.VendorCloud.six_needed",
+    "AISafetyAtlas.Oversight.VendorCloud.three_clouds",
+    "AISafetyAtlas.Oversight.VendorCloud.three_vendors",
+    "AISafetyAtlas.Oversight.VendorCloud.votes_iff",
+    "AISafetyAtlas.Oversight.VendorCloud.weights_fail",
+    "AISafetyAtlas.Oversight.WhoChecksWhom.identifies_iff",
+    "AISafetyAtlas.Oversight.WhoChecksWhom.identifies_iff_knowable",
+    "AISafetyAtlas.Oversight.WhoChecksWhom.majority_iff",
+    "AISafetyAtlas.Oversight.WhoChecksWhom.needs",
+    "AISafetyAtlas.Oversight.WhoChecksWhom.pair_fails",
+    "AISafetyAtlas.Oversight.WhoChecksWhom.some_enough",
+    "AISafetyAtlas.Oversight.WhoChecksWhom.some_needs",
+    "AISafetyAtlas.Oversight.WhoChecksWhom.some_ring",
+    "AISafetyAtlas.Oversight.WhoChecksWhom.whole_iff",
+    "AISafetyAtlas.Oversight.WhoChecksWhom.whole_need",
+    "AISafetyAtlas.Oversight.WhoChecksWhom.whole_ring",
     "AISafetyAtlas.Oversight.WorstRisk.less_on_average_more_risk",
     "AISafetyAtlas.Oversight.WorstRisk.price_le",
     "AISafetyAtlas.Oversight.WorstRisk.worst_risk_iff",
@@ -5973,6 +6971,11 @@
     "AISafetyAtlas.Sovereignty.CapabilityAssessment.no_procedure_on_output_recovers_fallback",
     "AISafetyAtlas.Sovereignty.CapabilityAssessment.protocols_are_incomparable",
     "AISafetyAtlas.Sovereignty.CapabilityAssessment.withdrawal_settles_and_no_output_procedure_does",
+    "AISafetyAtlas.Sovereignty.CharterDrift.drift_le",
+    "AISafetyAtlas.Sovereignty.CharterDrift.drift_reached",
+    "AISafetyAtlas.Sovereignty.CharterDrift.one_by_one",
+    "AISafetyAtlas.Sovereignty.CharterDrift.one_by_one_max",
+    "AISafetyAtlas.Sovereignty.CharterDrift.safe_iff",
     "AISafetyAtlas.Sovereignty.Conformity.passes_every_check_and_not_operable",
     "AISafetyAtlas.Sovereignty.DelegationChain.power_over_a_matter_does_not_compose",
     "AISafetyAtlas.Sovereignty.DoxasticAgent.mem_of_agent_forces",
@@ -5988,6 +6991,11 @@
     "AISafetyAtlas.Sovereignty.Represents.surjective_outcome",
     "AISafetyAtlas.Sovereignty.Setting.not_independenceFree_of_universal_threat",
     "AISafetyAtlas.Sovereignty.Setting.republicanFree_of_independenceFree",
+    "AISafetyAtlas.Sovereignty.SharedAdviser.all_models_wrong",
+    "AISafetyAtlas.Sovereignty.SharedAdviser.few_followers",
+    "AISafetyAtlas.Sovereignty.SharedAdviser.majority",
+    "AISafetyAtlas.Sovereignty.SharedAdviser.one_model",
+    "AISafetyAtlas.Sovereignty.SharedAdviser.share",
     "AISafetyAtlas.Sovereignty.ShutdownChannel.obedience_does_not_give_authority",
     "AISafetyAtlas.Sovereignty.SimpleGame.banzhafRaw_eq_swings_div",
     "AISafetyAtlas.Sovereignty.SimpleGame.shapleyShubik_eq_zero_iff",

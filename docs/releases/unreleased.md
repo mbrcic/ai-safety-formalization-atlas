@@ -34,7 +34,8 @@ arithmetic; tests compare it with exact calculations. See the [guide](../guide/h
   tests that the person passes about half of the time, and which part of
   such a loss stays hidden if people may skip the test.
 - `LAND-KNOW-SPOTCHECKS-001`, `LAND-KNOW-CHECKDETAIL-001`, `LAND-KNOW-AUDITFACTOR-001`: what random audits are worth. If a check shows the
-  answer and comes with the chance `q`, then `n` looks multiply the best possible loss by exactly `(1 - q) ^ n`.
+  answer and comes with the chance `q`, then `n` looks multiply the best possible loss by exactly `(1 - q) ^ n`. If the chance of an audit
+  changes over time, the errors that must remain are at least as large as a product.
 - `LAND-KNOW-AUDITMISTAKES-001`, `LAND-KNOW-HARDCASES-001`: the same if checks can be wrong. Mistakes that repeat leave an error that no
   number of checks removes.
 
@@ -76,6 +77,35 @@ arithmetic; tests compare it with exact calculations. See the [guide](../guide/h
 - `LAND-OVERSIGHT-STOPORDER-001`: logs of neighbouring links give no assurance that grows with the depth of a chain of subcontractors: all
   links can be slow together as often as two are.
 
+**Teams of agents**
+
+- `LAND-OVERSIGHT-INHERITEDPOWERS-001`: the Rule of Two for agents that write to each other. Agents with one dangerous power each can do harm
+  together; let every agent inherit the powers of those who write to it, and find the cheapest filters by a least cut. This is about private data that leave.
+  In a [test](../provenance/inherited-powers-on-a-real-team.md) on Magentic-One a web page got made-up private data out of the team in 19 of 20 runs, also with the terminal cut off, and in none with the repair by the rule.
+- `LAND-OVERSIGHT-WHOCHECKS-001`: who should check whom if some agents lie. For any 10 bad agents among 100 a fixed plan takes 1000 checks, a
+  vote on each agent 2000, and checks one after the other 109. If a whole vendor can go bad, a plan that is
+  fixed in advance needs checkers from other vendors.
+- `LAND-OVERSIGHT-VENDORCLOUD-001`: how many agents a committee needs if a whole model vendor and a whole cloud can fail together. With three vendors
+  no rule can both always let the other agents approve something and never approve two conflicting actions.
+- `LAND-OVERSIGHT-POISONEDSOURCES-001`: when to accept an answer of an AI that reads sources of which a few are poisoned. Equal answers can all come
+  from one bad page.
+- `LAND-OVERSIGHT-NEXTLOOK-001`: which agent a person should look at next. Sorting many agents by deadline or by waiting time can fail although
+  there is plenty of time.
+
+**Keeping control: votes, logs, advice and releases**
+
+- `LAND-SOV-CHARTERDRIFT-001`: with 51 of 100 votes each time, three amendments can lead to a charter that nobody prefers to the first one. If each
+  new version also has to win a vote against the first one, this cannot happen to the first one.
+- `LAND-SOV-SHAREDADVISER-001`: how many voters may follow the same AI model before a large vote is only as good as the model. The limit is
+  known for an opinion leader (Spiekermann and Goodin, 2012); the bound above the limit and the bounds for several models are added.
+- `LAND-OVERSIGHT-MISSINGLOGS-001`: from how many missing logs on the logs alone are worthless, whatever their number: about 4 percent, to tell 1 percent
+  failures from 5. Then only a look into the gaps helps.
+- `LAND-GOODHART-PAIRCHOICE-001`: which answers can be put first by choosing the pairs that people compare, without a false vote.
+- `LAND-OVERSIGHT-RELEASESTEPS-001`: in what steps a release should grow. A first stage of a fixed share is dear; a constant factor has a bound that
+  does not grow with the number of users, if failures are reported, and before the next stage.
+
+These two groups have their own calculator, `scripts/keep_control.py`, with ten questions. See the [guide](../guide/keeping-control.md).
+
 **What an agent has to know**
 
 - `BY-003`: the good regulator theorem of Conant and Ashby (1970), at print's scope and beyond it. It shows no model inside a regulator.
@@ -110,6 +140,11 @@ arithmetic; tests compare it with exact calculations. See the [guide](../guide/h
   that the reward of one answer says nothing about another, which a reward model that generalizes does not satisfy.
   The bound of Aouad, El Gadarri and Farias (preprint, 2026) for pairs fixed in advance extends to questions
   chosen as the replies come in, and to any kind of feedback.
+- **That limit is reached, up to a constant factor** (`LAND-GOODHART-TIGHTLIMIT-001`), also after Aouad, El Gadarri and Farias. If all pairs of about `√(2 M)`
+  answers are compared, the metric is the mean reward in view of the labels, and the starting policy draws from the admissible ones among these answers, every best policy
+  against it within the budget `K` gains at least
+  `√(v min(K, log(p √(2 M)))) / 140` if `p √(2 M) ≥ 4`. The same metric serves every budget. With noisy labels after Bradley and
+  Terry the constant depends on the width of the noise only, and is tiny. This shows that the limit has the right form, and not how many comparisons to collect.
 
 ## Corrections to a published bound
 
@@ -127,6 +162,12 @@ arithmetic; tests compare it with exact calculations. See the [guide](../guide/h
 
 ## Other changes since v0.10.1
 
+- The registry records which of the new results build on another one: 63 more typed links. The note of each link says which theorems the proofs use, or
+  that only definitions are shared.
+- Most of the new results that use a known method now name its source in the registry: 123 more works. The entry says what the result takes from the
+  work, and for many of them which part was read, or that a later work was read in its place.
+- Three new results have a proposed reading for AI systems, each with a review file: `inherited_rule`, `some_needs` and `invisible_iff`. All three are
+  reviewed.
 - **Text I/O names its encoding and newline** (#86, closes #85, fixes the
   encoding failures of #84). Every text-mode file call in `scripts/` and `tests/`
   passes `encoding="utf-8"`, every write also passes `newline="\n"`, and every
@@ -227,7 +268,7 @@ arithmetic; tests compare it with exact calculations. See the [guide](../guide/h
 - **What replacing an agent or its world can cost** (`LAND-RUN-PERTURBATION-001`). If policy and world change only a little at each step, the
   added risk over a finite run is at most the sum of the changes, averaged along a run. Such bounds are known for policies that read the
   state (Janner et al., NeurIPS 2019); here a policy may read its history. The part on the world is a simulation lemma, as in Lee et al.
-  (ICML 2023), Lemma E.1.
+  (ICML 2023), Lemma E.1. If the sensors of the agent change too, their largest change counts once for each reading.
 - **What others claim about the MAIS problems is on every MAIS row** (`upstream` in `conjectures.yaml`), so `OPEN` no longer reads as
   "nobody has an answer". [State of the 92 MAIS problems](../provenance/mais-problem-states.md) lists all of them. These claims are
   not checked here.

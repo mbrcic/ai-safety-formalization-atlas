@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`274` authored declarations in `AISafetyAtlas.Learning.*` (169 theorems). Compiler-generated companions and projections are dropped.
+`275` authored declarations in `AISafetyAtlas.Learning.*` (170 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -19,7 +19,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | Declaration | Named by |
 |---|---|
 | `LanguageFeedback.Problem` | 82 |
-| `Decoys.audited` | 50 |
+| `Decoys.audited` | 52 |
 | `LanguageFeedback.Problem.regret` | 41 |
 | `AdaptiveRule` | 40 |
 | `ruleVisit` | 31 |
@@ -259,6 +259,7 @@ None.
 | `UnpredictableErrors.exists_large_error_of_blind` | theorem | — |
 | `UnpredictableErrors.exists_rule` | theorem | `UnpredictableErrors.total` |
 | `UnpredictableErrors.exists_rule_features` | theorem | — |
+| `UnpredictableErrors.exists_rule_squares` | theorem | `UnpredictableErrors.total` |
 | `UnpredictableErrors.exists_run` | theorem | `UnpredictableErrors.total` |
 | `UnpredictableErrors.sq_loss_le_corrected` | theorem | — |
 | `UnpredictableErrors.total` | definition | — |

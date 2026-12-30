@@ -35,10 +35,10 @@ mathematics to AI systems.
 <!-- BEGIN GENERATED REGISTRY SCOPE -->
 | Metric | Current |
 |---|---:|
-| Declarations recorded in the registry | **678** |
+| Declarations recorded in the registry | **790** |
 | Results stating a source claim | **49** |
-| Results recording a formalization only | **168** (159 on root import) |
-| AI-system bridges (`BRIDGE` declarations) | **37**: 30 interpretation-reviewed, 7 statement-reviewed only |
+| Results recording a formalization only | **179** (170 on root import) |
+| AI-system bridges (`BRIDGE` declarations) | **40**: 33 interpretation-reviewed, 7 statement-reviewed only |
 | Source-claim rows with a reviewed AI interpretation | **3** (+1 statement-reviewed only) |
 | Open conjectures | **3** |
 | Claim results with statement-match | **17** |
@@ -398,6 +398,9 @@ See the [`v0.10 release non-claims`](docs/releases/v0.10.md#critical-non-claims)
 - [`scripts/how_many_checks.py`](scripts/how_many_checks.py) turns the rates of a
   monitor or a review into the number of checks that is enough, and names the
   theorem behind each number. See the [guide](docs/guide/how-many-checks.md).
+- [`scripts/keep_control.py`](scripts/keep_control.py) answers ten questions about
+  teams of agents, votes, logs and releases, with the theorem where there is one. See the
+  [guide](docs/guide/keeping-control.md).
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how to propose and verify changes.
 - [`ROADMAP.md`](ROADMAP.md) presents the public strategy and contributor entry points.
 - [`STATE.md`](STATE.md) reports the current phase, blockers, and next tasks.

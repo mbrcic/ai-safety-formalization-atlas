@@ -40,8 +40,8 @@ money if it moves these mixtures away from compliance.
 ## Provenance
 
 The proof is the separation of convex sets, as in the duality of linear programs. `any_cap_iff` is a case of the known condition for
-actions that a contract can bring about: no mixture of the other actions has the same law at a lower cost (B. Hermalin and M. Katz, Econometrica 59, 1991; as Proposition 2 in P. Dütting,
-T. Roughgarden and I. Talgam-Cohen, *Simple versus optimal contracts*, arXiv:1808.03713, which was read). A short search found no statement of `contract_iff` with a cap and a limit on
+actions that a contract can bring about: no mixture of the other actions has the same law at a lower cost (B. Hermalin and M. Katz, Econometrica 59, 1991, Proposition 2; also Proposition 2 in P. Dütting,
+T. Roughgarden and I. Talgam-Cohen, *Simple versus optimal contracts*, arXiv:1808.03713). A short search found no statement of `contract_iff` with a cap and a limit on
 what compliance costs. No novelty is claimed.
 -/
 
