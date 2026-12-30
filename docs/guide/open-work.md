@@ -233,7 +233,8 @@ one up does not re-open completed work.
    BY-044 is formalized in-atlas as `AISafetyAtlas.SelfAwareness` at
    `EQUIVALENT`, by a resource/composition argument rather than a bridge over a
    classical theorem.
-5. **Defer:** FairBot / PrudentBot / bounded-Löb cooperation; constraint-based
+5. **Defer:** FairBot / PrudentBot / bounded-Löb cooperation, which is in
+   `vendor/OpenSourceGameTheory/`, outside the main build (see [`external-formalizations.md`](../provenance/external-formalizations.md)); constraint-based
    design-space solver; population-ethics Isabelle partials; AFP
    `Deep_Learning` / no-flattening (BY-035-ish) until a named consumer needs
    them; TCSLib Fourier Arrow (already deferred above).

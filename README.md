@@ -35,9 +35,9 @@ mathematics to AI systems.
 <!-- BEGIN GENERATED REGISTRY SCOPE -->
 | Metric | Current |
 |---|---:|
-| Declarations recorded in the registry | **659** |
+| Declarations recorded in the registry | **678** |
 | Results stating a source claim | **49** |
-| Results recording a formalization only | **163** (154 on root import) |
+| Results recording a formalization only | **168** (159 on root import) |
 | AI-system bridges (`BRIDGE` declarations) | **37**: 30 interpretation-reviewed, 7 statement-reviewed only |
 | Source-claim rows with a reviewed AI interpretation | **3** (+1 statement-reviewed only) |
 | Open conjectures | **3** |
@@ -185,6 +185,10 @@ Three Atlas modules rest on it: the Wishart eigenvalue law in `AISafetyAtlas.Sin
 `AISafetyAtlas.InformationTheory.ValueOfInformation` and `AISafetyAtlas.Control.AdaptiveQuestions`.
 [`vendor/Cslib/`](vendor/Cslib/PROVENANCE.md) carries the VC dimension and one predictor from CSLib and cslib-frontier;
 `AISafetyAtlas.Oversight.BackdoorDetection` rests on it.
+[`vendor/OpenSourceGameTheory/`](vendor/OpenSourceGameTheory/PROVENANCE.md) is adopted from the repository
+[`ColombanD/open-source-game-theory`](https://github.com/ColombanD/open-source-game-theory) of C. Duclaux, R. Formenti, P. Cobben,
+T. J. Zhang, B. Schölkopf and Z. Jin: Löb's theorem for proofs of bounded length, and programs that cooperate after reading each
+other's source. The proofs are theirs. Their repository names no license.
 
 **Some results in that layer are conditional, and the atlas says which.**
 The clauses of MAIS-O70 ask for exact asymptotics, and are proved over a
@@ -667,4 +671,5 @@ you write a proof of your own.
 ## License
 
 Apache-2.0. Individual external formalizations remain subject to their own
-licenses; the registry records those licenses when verified.
+licenses; the registry records those licenses when verified. `vendor/OpenSourceGameTheory/`
+is the exception without a license: its authors keep all rights, see its [`PROVENANCE.md`](vendor/OpenSourceGameTheory/PROVENANCE.md).

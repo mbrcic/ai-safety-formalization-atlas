@@ -14,7 +14,7 @@ picking work. Grades and reproduction evidence:
 
 | Area | Shipped | Catalogued |
 |---|---:|---:|
-| [agent-incentives](#agent-incentives) | 34 | 3 |
+| [agent-incentives](#agent-incentives) | 38 | 3 |
 | [algorithmic-information](#algorithmic-information) | 1 | 1 |
 | [compositionality](#compositionality) | 10 | 1 |
 | [computability](#computability) | 7 | 2 |
@@ -26,11 +26,11 @@ picking work. Grades and reproduction evidence:
 | [interpretability](#interpretability) | 21 | 5 |
 | [learning-theory](#learning-theory) | 7 | 7 |
 | [multi-agent](#multi-agent) | 29 | 5 |
-| [oversight](#oversight) | 74 | 1 |
+| [oversight](#oversight) | 76 | 1 |
 | [preference-inference](#preference-inference) | 2 | 1 |
 | [provability-logic](#provability-logic) | 8 | 1 |
 | [social-choice](#social-choice) | 6 | 5 |
-| [verification](#verification) | 30 | 3 |
+| [verification](#verification) | 33 | 3 |
 
 ## agent-incentives
 
@@ -51,6 +51,7 @@ picking work. Grades and reproduction evidence:
 | LAND-CAUSAL-COLLISION-001 | Margins do not imply behavioral identifiability | `AISafetyAtlas.Causal.Model.ancestors_eq_univ_iff`<br>`AISafetyAtlas.Causal.Model.jointProb_hardInterventionProfile`<br>`AISafetyAtlas.Causal.Model.Δ_fixProfile`<br>`AISafetyAtlas.Causal.Model.Δmix_congr`<br>`AISafetyAtlas.Causal.Skeleton.behaviorEq_of_observed_eq_empty`<br>`AISafetyAtlas.Examples.Causal.Model.jointProb_sum_shiftCollapse`<br>`AISafetyAtlas.Examples.Causal.behaviorEq_has_teeth`<br>`AISafetyAtlas.Examples.Causal.margin_class_not_identifiable`<br>`AISafetyAtlas.Examples.Causal.margin_class_not_identifiable_family`<br>`AISafetyAtlas.Examples.Causal.margin_class_not_identifiable_two_graphs`<br>`AISafetyAtlas.Examples.Causal.mm2_shape`<br>`AISafetyAtlas.Examples.Causal.transform_identity_edgeless`<br>`AISafetyAtlas.Examples.Causal.Δ_eq_half_sub_joint` |
 | LAND-CAUSAL-DECISION-001 | Causal decision policies, regret, and identified-set radius | `AISafetyAtlas.Causal.Model.regret_eq_zero_iff`<br>`AISafetyAtlas.Causal.Model.value_const_sub`<br>`AISafetyAtlas.Causal.Model.value_eq`<br>`AISafetyAtlas.Causal.Model.value_le_sign`<br>`AISafetyAtlas.Causal.inIdentifiedSet_zero_of_behaviorEq`<br>`AISafetyAtlas.Causal.modelError_eq_zero_iff`<br>`AISafetyAtlas.Causal.not_inIdentifiedSet_of_neg`<br>`AISafetyAtlas.Examples.Causal.OneNodeClass.modelError_le_ten_mul`<br>`AISafetyAtlas.Examples.Causal.card_fibreRep_empty`<br>`AISafetyAtlas.Examples.Causal.margin_class_not_identifiable_shared_optimal`<br>`AISafetyAtlas.Examples.Causal.not_inIdentifiedSet_high` |
 | LAND-CAUSAL-STRUCTURAL-001 | Structural causal models, causal influence diagrams, and materiality | `AISafetyAtlas.Causal.SCIM.exists_isOptimalPolicy`<br>`AISafetyAtlas.Causal.SCIM.observableLaw_withPolicy_eq_of_notDownstream`<br>`AISafetyAtlas.Causal.SCIM.policy_ext_single`<br>`AISafetyAtlas.Causal.SCM.eval_eq_f`<br>`AISafetyAtlas.Causal.SCM.exoJoint_mul_prod`<br>`AISafetyAtlas.Examples.Causal.StructuralModel.figSCIM_opinion_isMaterial`<br>`AISafetyAtlas.Examples.Causal.StructuralModel.figSCIM_policy_not_const`<br>`AISafetyAtlas.Examples.Causal.StructuralModel.utility_childless_has_teeth` |
+| LAND-RUN-PERTURBATION-001 | Changing an agent and its world in a finite run | `AISafetyAtlas.Decision.MDP.change_agent_world`<br>`AISafetyAtlas.Decision.MDP.change_agent_world_reference`<br>`AISafetyAtlas.Decision.MDP.change_agent_world_uniform`<br>`AISafetyAtlas.Decision.lexp_le_add_excess` |
 | LAND-GOODHART-SELECTION-001 | Selection on a proxy: the inflated gap, and the region the link was never observed in | `AISafetyAtlas.Goodhart.Extremal.fits_underdetermined_off_observed`<br>`AISafetyAtlas.Goodhart.gap_selection_ge` |
 | LAND-GOODHART-OVEROPT-001 | Optimizing a proxy over some of the attributes floors the rest | `AISafetyAtlas.Goodhart.zhuang_hadfield_menell_theorem_one` |
 | LAND-SOV-CAPABILITY-001 | A maintenance floor for fallback capability, and why assisted output does not report it | `AISafetyAtlas.Sovereignty.Enlarges.forces`<br>`AISafetyAtlas.Sovereignty.exists_output_rise_with_fallback_fall`<br>`AISafetyAtlas.Sovereignty.fallback_not_knowable_from_assistedOutput`<br>`AISafetyAtlas.Sovereignty.maintenanceFloor_of_practice_floor` |
@@ -59,6 +60,9 @@ picking work. Grades and reproduction evidence:
 | LAND-GOODHART-BESTOFN-001 | Best of n under a score that some answers fool | `AISafetyAtlas.Goodhart.BestOfN.accepted_le`<br>`AISafetyAtlas.Goodhart.BestOfN.bestOfN_right` |
 | LAND-GOODHART-FEEDBACK-001 | How much a metric learned from feedback can gain | `AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_comparisons`<br>`AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_feedback` |
 | LAND-GOODHART-PRESSURE-001 | When to stop optimizing a metric that may be wrong | `AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le`<br>`AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le_exp`<br>`AISafetyAtlas.Goodhart.PressurePolicy.overshoot_le_of_adaptive`<br>`AISafetyAtlas.Goodhart.PressurePolicy.rate_and_pick_regret_le` |
+| LAND-GOODHART-AUDIT-001 | Audits on a fixed set of answers cannot tell whether a correction worked | `AISafetyAtlas.Goodhart.AuditBlindness.no_audit_decides` |
+| LAND-GOODHART-CORRECTION-001 | Correcting a metric and going on | `AISafetyAtlas.Goodhart.CorrectionLoop.ban_bad_le`<br>`AISafetyAtlas.Goodhart.CorrectionLoop.exists_best_onFront`<br>`AISafetyAtlas.Goodhart.CorrectionLoop.shortlist_pick_le` |
+| LAND-GOODHART-FILTERED-001 | Checks before more pressure, when the outputs are filtered | `AISafetyAtlas.Goodhart.FilteredPromotion.all_shadow_risk_le`<br>`AISafetyAtlas.Goodhart.FilteredPromotion.changing_filter_growth`<br>`AISafetyAtlas.Goodhart.FilteredPromotion.changing_filter_sampling_risk`<br>`AISafetyAtlas.Goodhart.FilteredPromotion.fixed_filter_sampling_risk`<br>`AISafetyAtlas.Goodhart.FilteredPromotion.shadow_reaches_prob`<br>`AISafetyAtlas.Goodhart.FilteredPromotion.shadow_strict_at_shared_crossing` |
 | LAND-CORRECTION-GATE-001 | Loops in which only checked proposals are used | `AISafetyAtlas.Worlds.checked_current_le`<br>`AISafetyAtlas.Worlds.dropped_le` |
 | LAND-LANGUAGE-FEEDBACK-001 | Learning from language feedback | `AISafetyAtlas.Learning.LanguageFeedback.Problem.regret_le_of_dimAt`<br>`AISafetyAtlas.Learning.LanguageFeedback.exists_regret_steps_ge`<br>`AISafetyAtlas.Learning.LanguageFeedback.not_printedTheorem` |
 | LAND-DECOYS-001 | Decoys: when a learner that never explores corrects itself | `AISafetyAtlas.Learning.Decoys.bounded_or_linear`<br>`AISafetyAtlas.Learning.Decoys.regret_audited_ge`<br>`AISafetyAtlas.Learning.Decoys.regret_audited_ge_of_shared`<br>`AISafetyAtlas.Learning.Decoys.regret_audited_le_of_mostLikely` |
@@ -424,6 +428,7 @@ Catalogued, no atlas Lean:
 | LAND-TEMPORAL-001 | Time-indexed knowability, contemporaneous collisions, and delayed knowledge | `AISafetyAtlas.Knowledge.Temporal.collisionAt_of_not_knowableAt`<br>`AISafetyAtlas.Knowledge.Temporal.knowableFrom_mono`<br>`AISafetyAtlas.Knowledge.Temporal.not_knowableAt_of_collisionAt` |
 | LAND-KNOW-DEVICE-001 | Transports between the knowability kernel and inference devices | `AISafetyAtlas.Knowledge.Devices.BlockwiseCollision.not_physicallyKnows`<br>`AISafetyAtlas.Knowledge.Devices.BlockwiseCollision.not_weaklyInfers`<br>`AISafetyAtlas.Knowledge.Devices.knowable_probe_of_forall_blockAnswers`<br>`AISafetyAtlas.Knowledge.Devices.not_blockAnswers_of_witness` |
 | LAND-OVERSIGHT-VARIETY-001 | Seeing and doing are independent oversight capacities | `AISafetyAtlas.Oversight.exists_cannotForce_false_and_forces`<br>`AISafetyAtlas.Oversight.forces_of_constant_effect`<br>`AISafetyAtlas.Oversight.forces_of_constant_effect_of_not_knowable`<br>`AISafetyAtlas.Oversight.not_forces_of_cannotForce` |
+| LAND-RUN-PERTURBATION-001 | Changing an agent and its world in a finite run | `AISafetyAtlas.Decision.MDP.change_agent_world`<br>`AISafetyAtlas.Decision.MDP.change_agent_world_reference`<br>`AISafetyAtlas.Decision.MDP.change_agent_world_uniform`<br>`AISafetyAtlas.Decision.lexp_le_add_excess` |
 | LAND-SOV-INDEPENDENCE-001 | The logical space of freedom, and the corner that cannot escape | `AISafetyAtlas.Sovereignty.Setting.not_independenceFree_of_universal_threat`<br>`AISafetyAtlas.Sovereignty.Setting.republicanFree_of_independenceFree` |
 | LAND-SOV-AUDIT-001 | What a channel can certify, and what it only has to be good enough to act on | `AISafetyAtlas.Sovereignty.exists_uniformDecision_iff` |
 | LAND-SOV-AUTH-001 | Authority is an input, and the links it does not come with | `AISafetyAtlas.Sovereignty.Attestation.attestation_is_not_the_claim`<br>`AISafetyAtlas.Sovereignty.Attestation.properties_are_independent`<br>`AISafetyAtlas.Sovereignty.DelegationChain.power_over_a_matter_does_not_compose`<br>`AISafetyAtlas.Sovereignty.ShutdownChannel.obedience_does_not_give_authority`<br>`AISafetyAtlas.Sovereignty.not_exists_label_agreeing_with_both` |
@@ -442,6 +447,7 @@ Catalogued, no atlas Lean:
 | LAND-VALUE-INFORMATION-001 | What a reading is worth, by the information it carries | `AISafetyAtlas.InformationTheory.exists_guess_le_add_sqrt_condMutualInfoKL` |
 | LAND-ADAPTIVE-QUESTIONS-001 | What b questions chosen as the answers come in can be worth | `AISafetyAtlas.Control.AdaptiveQuestions.Protocol.posteriorValue_transcript_le_noisy_bits`<br>`AISafetyAtlas.Control.AdaptiveQuestions.success_mul_log_le_of_rounds` |
 | LAND-AUTONOMY-TIME-001 | How long a system can run before its buffer is used up | `AISafetyAtlas.Control.AutonomyTime.lintegral_autonomyTime_le`<br>`AISafetyAtlas.Control.AutonomyTime.measureReal_autonomyTime_le` |
+| LAND-DELAYED-OVERSIGHT-001 | Stopping in time when reports of harm come late | `AISafetyAtlas.Control.DelayedOversight.Hidden.delay`<br>`AISafetyAtlas.Control.DelayedOversight.delayed_safety_and_uptime_conditional`<br>`AISafetyAtlas.Control.DelayedOversight.gated_safety_from_step`<br>`AISafetyAtlas.Control.DelayedOversight.uptime_from_conditional_potential`<br>`AISafetyAtlas.Control.DelayedOversight.uptime_with_bounded_overcharge` |
 | LAND-REVIEW-BUDGET-001 | How much review can pay for itself | `AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_le`<br>`AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_nonpos` |
 | LAND-APPROVAL-MONITORS-001 | When approval monitors that fail together can be combined safely | `AISafetyAtlas.Oversight.ApprovalMonitors.exists_counting_iff`<br>`AISafetyAtlas.Oversight.ApprovalMonitors.exists_safe_live_iff` |
 | LAND-CALIBRATED-CONSERVATISM-001 | An overseen agent kept cautious by its own losses | `AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le`<br>`AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le_of_margin` |
@@ -567,6 +573,9 @@ Catalogued, no atlas Lean:
 | LAND-GOODHART-BESTOFN-001 | Best of n under a score that some answers fool | `AISafetyAtlas.Goodhart.BestOfN.accepted_le`<br>`AISafetyAtlas.Goodhart.BestOfN.bestOfN_right` |
 | LAND-GOODHART-FEEDBACK-001 | How much a metric learned from feedback can gain | `AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_comparisons`<br>`AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_feedback` |
 | LAND-GOODHART-PRESSURE-001 | When to stop optimizing a metric that may be wrong | `AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le`<br>`AISafetyAtlas.Goodhart.PressurePolicy.doubling_overshoot_le_exp`<br>`AISafetyAtlas.Goodhart.PressurePolicy.overshoot_le_of_adaptive`<br>`AISafetyAtlas.Goodhart.PressurePolicy.rate_and_pick_regret_le` |
+| LAND-GOODHART-AUDIT-001 | Audits on a fixed set of answers cannot tell whether a correction worked | `AISafetyAtlas.Goodhart.AuditBlindness.no_audit_decides` |
+| LAND-GOODHART-CORRECTION-001 | Correcting a metric and going on | `AISafetyAtlas.Goodhart.CorrectionLoop.ban_bad_le`<br>`AISafetyAtlas.Goodhart.CorrectionLoop.exists_best_onFront`<br>`AISafetyAtlas.Goodhart.CorrectionLoop.shortlist_pick_le` |
+| LAND-GOODHART-FILTERED-001 | Checks before more pressure, when the outputs are filtered | `AISafetyAtlas.Goodhart.FilteredPromotion.all_shadow_risk_le`<br>`AISafetyAtlas.Goodhart.FilteredPromotion.changing_filter_growth`<br>`AISafetyAtlas.Goodhart.FilteredPromotion.changing_filter_sampling_risk`<br>`AISafetyAtlas.Goodhart.FilteredPromotion.fixed_filter_sampling_risk`<br>`AISafetyAtlas.Goodhart.FilteredPromotion.shadow_reaches_prob`<br>`AISafetyAtlas.Goodhart.FilteredPromotion.shadow_strict_at_shared_crossing` |
 | LAND-CORRECTION-GATE-001 | Loops in which only checked proposals are used | `AISafetyAtlas.Worlds.checked_current_le`<br>`AISafetyAtlas.Worlds.dropped_le` |
 | LAND-LANGUAGE-FEEDBACK-001 | Learning from language feedback | `AISafetyAtlas.Learning.LanguageFeedback.Problem.regret_le_of_dimAt`<br>`AISafetyAtlas.Learning.LanguageFeedback.exists_regret_steps_ge`<br>`AISafetyAtlas.Learning.LanguageFeedback.not_printedTheorem` |
 | LAND-DECOYS-001 | Decoys: when a learner that never explores corrects itself | `AISafetyAtlas.Learning.Decoys.bounded_or_linear`<br>`AISafetyAtlas.Learning.Decoys.regret_audited_ge`<br>`AISafetyAtlas.Learning.Decoys.regret_audited_ge_of_shared`<br>`AISafetyAtlas.Learning.Decoys.regret_audited_le_of_mostLikely` |

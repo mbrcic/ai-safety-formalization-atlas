@@ -3,7 +3,7 @@
   "generated_by": "scripts/generate_registry_views.py",
   "note": "Compact agent lookup over the single results ledger. Prefer this over registry.yaml; open the full YAML only for one id when notes or candidate-formalization detail is required. A row with an informal claim states something a source asserted; a row without one records a formalization standing on its own account. Each atlas declaration carries the file and line it is defined at, so opening one needs no repository search.",
   "claim_count": 49,
-  "artifact_count": 163,
+  "artifact_count": 168,
   "results_by_id": {
     "BY-001": {
       "id": "BY-001",
@@ -5336,6 +5336,58 @@
       },
       "candidate_count": 0
     },
+    "LAND-RUN-PERTURBATION-001": {
+      "id": "LAND-RUN-PERTURBATION-001",
+      "name": "Changing an agent and its world in a finite run",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "pmfExcess",
+            "lexp_le_add_excess",
+            "MDP.change_agent_world",
+            "MDP.change_agent_world_reference",
+            "MDP.change_agent_world_uniform"
+          ],
+          "module": "AISafetyAtlas.Decision.RunPerturbation",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Decision.lexp_le_add_excess",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Decision/RunPerturbation.lean",
+            "line": 52
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Decision.MDP.change_agent_world_reference",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Decision/RunPerturbation.lean",
+            "line": 64
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Decision.MDP.change_agent_world",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Decision/RunPerturbation.lean",
+            "line": 107
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Decision.MDP.change_agent_world_uniform",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Decision/RunPerturbation.lean",
+            "line": 126
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
     "LAND-GOODHART-SELECTION-001": {
       "id": "LAND-GOODHART-SELECTION-001",
       "name": "Selection on a proxy: the inflated gap, and the region the link was never observed in",
@@ -7917,6 +7969,177 @@
       },
       "candidate_count": 0
     },
+    "LAND-GOODHART-AUDIT-001": {
+      "id": "LAND-GOODHART-AUDIT-001",
+      "name": "Audits on a fixed set of answers cannot tell whether a correction worked",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "gram",
+            "reliance",
+            "mitigate",
+            "Spurious",
+            "Outcome",
+            "outcome",
+            "auditView",
+            "Cube",
+            "sgn",
+            "feature",
+            "trueReward",
+            "proxy",
+            "audit",
+            "link",
+            "base",
+            "gram_audit",
+            "mitigate_proxy",
+            "spurious_iff",
+            "outcome_eq",
+            "no_audit_decides"
+          ],
+          "module": "AISafetyAtlas.Goodhart.AuditBlindness",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.AuditBlindness.no_audit_decides",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/AuditBlindness.lean",
+            "line": 307
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-GOODHART-CORRECTION-001": {
+      "id": "LAND-GOODHART-CORRECTION-001",
+      "name": "Correcting a metric and going on",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "shortlist_all_bad_le",
+            "shortlist_pick_le",
+            "KeepsBestOutside",
+            "exists_keepsBestOutside",
+            "winner_stays",
+            "ban_bad_le",
+            "ban_good_le",
+            "OnFront",
+            "exists_best_onFront",
+            "isRight",
+            "yes_no_le",
+            "named_eq"
+          ],
+          "module": "AISafetyAtlas.Goodhart.CorrectionLoop",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.CorrectionLoop.shortlist_pick_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/CorrectionLoop.lean",
+            "line": 87
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.CorrectionLoop.ban_bad_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/CorrectionLoop.lean",
+            "line": 151
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.CorrectionLoop.exists_best_onFront",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/CorrectionLoop.lean",
+            "line": 190
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-GOODHART-FILTERED-001": {
+      "id": "LAND-GOODHART-FILTERED-001",
+      "name": "Checks before more pressure, when the outputs are filtered",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "FilterSystem",
+            "FilterSystem.share_le_withoutFilter",
+            "FilterSystem.share_of_badTop",
+            "shadow_reaches_prob",
+            "shadow_risk_first_crossing",
+            "all_shadow_risk_le",
+            "shadow_strict_at_shared_crossing",
+            "changing_filter_growth",
+            "changing_filter_sampling_risk",
+            "fixed_filter_sampling_risk"
+          ],
+          "module": "AISafetyAtlas.Goodhart.FilteredPromotion",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FilteredPromotion.shadow_reaches_prob",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/FilteredPromotion.lean",
+            "line": 356
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FilteredPromotion.all_shadow_risk_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/FilteredPromotion.lean",
+            "line": 377
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FilteredPromotion.shadow_strict_at_shared_crossing",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/FilteredPromotion.lean",
+            "line": 417
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FilteredPromotion.changing_filter_growth",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/FilteredPromotion.lean",
+            "line": 490
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FilteredPromotion.changing_filter_sampling_risk",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/FilteredPromotion.lean",
+            "line": 572
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FilteredPromotion.fixed_filter_sampling_risk",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/FilteredPromotion.lean",
+            "line": 589
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
     "LAND-CORRECTION-GATE-001": {
       "id": "LAND-CORRECTION-GATE-001",
       "name": "Loops in which only checked proposals are used",
@@ -8901,6 +9124,70 @@
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Control/AutonomyTime.lean",
             "line": 279
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-DELAYED-OVERSIGHT-001": {
+      "id": "LAND-DELAYED-OVERSIGHT-001",
+      "name": "Stopping in time when reports of harm come late",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "Hidden",
+            "Burst",
+            "Hidden.delay",
+            "headroom",
+            "gatedLoss",
+            "gated_safety_from_step",
+            "remaining",
+            "potentialTotal",
+            "uptime_from_conditional_potential",
+            "delayed_safety_and_uptime_conditional",
+            "uptime_with_bounded_overcharge"
+          ],
+          "module": "AISafetyAtlas.Control.DelayedOversight",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.DelayedOversight.Hidden.delay",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/DelayedOversight.lean",
+            "line": 51
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.DelayedOversight.gated_safety_from_step",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/DelayedOversight.lean",
+            "line": 97
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.DelayedOversight.uptime_from_conditional_potential",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/DelayedOversight.lean",
+            "line": 180
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.DelayedOversight.delayed_safety_and_uptime_conditional",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/DelayedOversight.lean",
+            "line": 237
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.DelayedOversight.uptime_with_bounded_overcharge",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/DelayedOversight.lean",
+            "line": 216
           }
         ]
       },
@@ -11108,37 +11395,37 @@
             "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.localTables_iff",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/StopOrder.lean",
-            "line": 180
+            "line": 181
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.late_iff",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/StopOrder.lean",
-            "line": 225
+            "line": 226
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.capped_iff",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/StopOrder.lean",
-            "line": 576
+            "line": 577
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.some_law_needed",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/StopOrder.lean",
-            "line": 683
+            "line": 684
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.chain_le_pair",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/StopOrder.lean",
-            "line": 638
+            "line": 639
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.chain_reached_pair",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/StopOrder.lean",
-            "line": 647
+            "line": 648
           }
         ]
       },
@@ -11829,31 +12116,31 @@
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.exists_attack",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 144
+            "line": 146
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.majority_wins",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 467
+            "line": 469
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.confidence_mem_Icc",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 620
+            "line": 622
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.confidence_eq_half_of_infinite",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 639
+            "line": 641
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.tendsto_confidence_iff",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 671
+            "line": 673
           }
         ]
       },

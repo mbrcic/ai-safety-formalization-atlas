@@ -1556,6 +1556,22 @@ CASES = [
         "has unknown kind",
     ),
     (
+        "conjectures: a MAIS row without its upstream record",
+        "validate_conjectures.py",
+        "conjectures.yaml",
+        lambda d: first(d["conjectures"], id="CONJ-016").pop("upstream"),
+        "must record upstream",
+    ),
+    (
+        "conjectures: an upstream claim with an unknown effect",
+        "validate_conjectures.py",
+        "conjectures.yaml",
+        lambda d: first(d["conjectures"], id="CONJ-016")["upstream"]["claims"][
+            0
+        ].__setitem__("effect", "PROVED"),
+        "has unknown effect",
+    ),
+    (
         "conjectures: lean_module naming no Lean file",
         "validate_conjectures.py",
         "conjectures.yaml",

@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`206` authored declarations in `AISafetyAtlas.Decision.*` (146 theorems). Compiler-generated companions and projections are dropped.
+`211` authored declarations in `AISafetyAtlas.Decision.*` (150 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -18,21 +18,21 @@ Named in the statements of eight or more others. A change to one of these is a c
 
 | Declaration | Named by |
 |---|---|
-| `MDP` | 256 |
-| `History` | 221 |
-| `Policy` | 160 |
+| `MDP` | 263 |
+| `History` | 230 |
+| `Policy` | 167 |
+| `lexp` | 59 |
 | `DetPolicy` | 54 |
-| `lexp` | 51 |
 | `expect` | 51 |
 | `vPi` | 36 |
+| `MDP.run` | 36 |
 | `J` | 32 |
-| `MDP.run` | 29 |
 | `vPiBdd` | 26 |
 | `MDP.ofDet` | 26 |
 | `overlap` | 25 |
+| `MDP.transition` | 24 |
 | `detHistoryUpTo` | 23 |
 | `vPiEpisodic` | 21 |
-| `MDP.transition` | 20 |
 | `Policy.ofDet` | 19 |
 | `shared` | 17 |
 | `scriptedTests` | 15 |
@@ -98,6 +98,9 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `J_linear` | theorem | `J`, `MDP` |
 | `J_smul` | theorem | `J`, `MDP` |
 | `MDP` | definition | — |
+| `MDP.change_agent_world` | theorem | `History`, `MDP`, `MDP.run`, `MDP.transition`, `Policy`, `lexp`, `pmfExcess` |
+| `MDP.change_agent_world_reference` | theorem | `History`, `MDP`, `MDP.run`, `MDP.transition`, `Policy`, `lexp`, `pmfExcess` |
+| `MDP.change_agent_world_uniform` | theorem | `History`, `MDP`, `MDP.run`, `MDP.transition`, `Policy`, `lexp`, `pmfExcess` |
 | `MDP.historyUpTo` | definition | `History`, `MDP`, `MDP.run`, `Policy` |
 | `MDP.historyUpTo_congr_obs` | theorem | `History`, `MDP`, `MDP.historyUpTo`, `Policy` |
 | `MDP.historyUpTo_ofDet` | theorem | `DetPolicy`, `History`, `MDP.historyUpTo`, `MDP.ofDet`, `Policy.ofDet`, `detHistoryUpTo` |
@@ -183,6 +186,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `lexp_const` | theorem | `lexp` |
 | `lexp_const_mul` | theorem | `lexp` |
 | `lexp_exp_le` | theorem | `expect`, `lexp` |
+| `lexp_le_add_excess` | theorem | `lexp`, `pmfExcess` |
 | `lexp_map` | theorem | `lexp` |
 | `lexp_mono` | theorem | `lexp` |
 | `lexp_ofReal` | theorem | `expect`, `lexp` |
@@ -202,6 +206,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `overlap_sq_le` | theorem | `overlap`, `shared` |
 | `overlap_sq_mul_le_lexp_add` | theorem | `lexp`, `overlap` |
 | `pairLaw` | definition | `History`, `MDP`, `MDP.run`, `Policy` |
+| `pmfExcess` | definition | — |
 | `qStar` | definition | `MDP`, `qVal`, `vStar` |
 | `qVal` | definition | `MDP`, `MDP.transition`, `expect` |
 | `rpow_half_mul_eq` | theorem | — |

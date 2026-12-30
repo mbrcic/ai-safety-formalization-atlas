@@ -125,6 +125,8 @@ Regenerate with `python3 scripts/generate_registry_views.py` (also refreshes
 - [MAIS submitted solutions](status/mais-solutions.md) — solutions other people
   filed against the MAIS open-problems agenda, with what checking each one found,
   kept apart from which artifact the ledger grades it against
+- [State of the 92 MAIS problems](provenance/mais-problem-states.md) — what MAIS
+  counts as resolved, what is claimed, and which rows here the claims reach
 
 ## Interpretation reviews (human semantic review)
 

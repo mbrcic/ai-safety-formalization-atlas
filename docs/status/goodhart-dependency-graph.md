@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`361` authored declarations in `AISafetyAtlas.Goodhart.*` (271 theorems). Compiler-generated companions and projections are dropped.
+`422` authored declarations in `AISafetyAtlas.Goodhart.*` (294 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -18,13 +18,14 @@ Named in the statements of eight or more others. A change to one of these is a c
 
 | Declaration | Named by |
 |---|---|
+| `BestOfN.draws` | 52 |
 | `TestTimeScaling.IsRocCurve` | 50 |
-| `BestOfN.draws` | 42 |
 | `TestTimeScaling.bonAcc` | 31 |
 | `BestOfN.success` | 29 |
 | `BestOfN.KeepsBest` | 27 |
 | `selected` | 25 |
 | `Extremal.selectedAt` | 22 |
+| `FilteredPromotion.FilterSystem` | 21 |
 | `TestTimeScaling.roc` | 18 |
 | `Extremal.FitsOn` | 18 |
 | `gap` | 17 |
@@ -34,25 +35,32 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `TestTimeScaling.rsAcc` | 15 |
 | `TestTimeScaling.levelAcc` | 15 |
 | `RegulatoryTarget.RegulatoryScheme.evidenceBase` | 15 |
+| `PressurePolicy.reaches` | 15 |
 | `JudgePanel.precision` | 15 |
 | `TestTimeScaling.IsLevelCDF` | 14 |
 | `JudgePanel.betaUnanimityTPR` | 14 |
+| `AuditBlindness.Cube` | 14 |
 | `goal` | 13 |
 | `Unhackable` | 13 |
 | `RegulatoryTarget.RegulatoryScheme.indicator` | 13 |
-| `PressurePolicy.reaches` | 13 |
 | `selectedGe` | 12 |
 | `TestTimeScaling.reject` | 12 |
 | `TestTimeScaling.bestCase` | 12 |
 | `TestTimeScaling.accept` | 12 |
+| `AuditBlindness.Outcome` | 12 |
 | `JudgePanel.acceptRate` | 11 |
 | `JudgePanel.acceptAcc` | 11 |
 | `TestTimeScaling.bonShare` | 10 |
 | `TestTimeScaling.RightCont` | 10 |
 | `StrictMonoCoord` | 10 |
 | `RegulatoryTarget.RegulatoryScheme` | 10 |
+| `AuditBlindness.feature` | 10 |
 | `TestTimeScaling.finiteCost` | 9 |
+| `TestTimeScaling.IsRegularizedOptimum` | 9 |
 | `RegulatoryTarget.certified` | 9 |
+| `FilteredPromotion.FilterSystem.share` | 9 |
+| `FilteredPromotion.FilterSystem.Checks` | 9 |
+| `AuditBlindness.audit` | 9 |
 | `Trivial` | 8 |
 | `TestTimeScaling.smooth` | 8 |
 | `TestTimeScaling.noise` | 8 |
@@ -73,6 +81,31 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 
 | Declaration | Kind | Names |
 |---|---|---|
+| `AuditBlindness.Cube` | definition | — |
+| `AuditBlindness.Outcome` | definition | — |
+| `AuditBlindness.Outcome.contaminated` | definition | `AuditBlindness.Outcome` |
+| `AuditBlindness.Outcome.overcorrection` | definition | `AuditBlindness.Outcome` |
+| `AuditBlindness.Outcome.silent` | definition | `AuditBlindness.Outcome` |
+| `AuditBlindness.Outcome.substitution` | definition | `AuditBlindness.Outcome` |
+| `AuditBlindness.Outcome.success` | definition | `AuditBlindness.Outcome` |
+| `AuditBlindness.Spurious` | definition | — |
+| `AuditBlindness.audit` | definition | `AuditBlindness.Cube` |
+| `AuditBlindness.auditView` | definition | — |
+| `AuditBlindness.base` | definition | `AuditBlindness.Cube`, `AuditBlindness.Outcome`, `AuditBlindness.audit`, `AuditBlindness.link` |
+| `AuditBlindness.feature` | definition | `AuditBlindness.Cube`, `AuditBlindness.sgn` |
+| `AuditBlindness.gram` | definition | — |
+| `AuditBlindness.gram_audit` | theorem | `AuditBlindness.Cube`, `AuditBlindness.audit`, `AuditBlindness.feature`, `AuditBlindness.gram` |
+| `AuditBlindness.link` | definition | `AuditBlindness.Cube`, `AuditBlindness.Outcome` |
+| `AuditBlindness.mitigate` | definition | `AuditBlindness.reliance` |
+| `AuditBlindness.mitigate_proxy` | theorem | `AuditBlindness.Cube`, `AuditBlindness.audit`, `AuditBlindness.feature`, `AuditBlindness.mitigate`, `AuditBlindness.proxy` |
+| `AuditBlindness.no_audit_decides` | theorem | `AuditBlindness.Cube`, `AuditBlindness.Outcome`, `AuditBlindness.audit`, `AuditBlindness.auditView`, `AuditBlindness.feature`, `AuditBlindness.mitigate`, `AuditBlindness.outcome`, `AuditBlindness.proxy`, `AuditBlindness.trueReward`, `TestTimeScaling.IsRegularizedOptimum` |
+| `AuditBlindness.outcome` | definition | `AuditBlindness.Outcome`, `AuditBlindness.Outcome.contaminated`, `AuditBlindness.Outcome.overcorrection`, `AuditBlindness.Outcome.silent`, `AuditBlindness.Outcome.substitution`, `AuditBlindness.Outcome.success` |
+| `AuditBlindness.outcome_eq` | theorem | `AuditBlindness.Cube`, `AuditBlindness.Outcome`, `AuditBlindness.audit`, `AuditBlindness.base`, `AuditBlindness.feature`, `AuditBlindness.mitigate`, `AuditBlindness.outcome`, `AuditBlindness.proxy`, `AuditBlindness.trueReward`, `TestTimeScaling.IsRegularizedOptimum` |
+| `AuditBlindness.proxy` | definition | `AuditBlindness.Cube`, `AuditBlindness.feature` |
+| `AuditBlindness.reliance` | definition | `AuditBlindness.gram` |
+| `AuditBlindness.sgn` | definition | — |
+| `AuditBlindness.spurious_iff` | theorem | `AuditBlindness.Cube`, `AuditBlindness.Spurious`, `AuditBlindness.audit`, `AuditBlindness.feature`, `AuditBlindness.trueReward` |
+| `AuditBlindness.trueReward` | definition | `AuditBlindness.Cube`, `AuditBlindness.feature` |
 | `BestOfN.FooledBy` | definition | — |
 | `BestOfN.KeepsBest` | definition | — |
 | `BestOfN.accepted_bits_le` | theorem | — |
@@ -93,6 +126,18 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `BestOfN.success_tendsto_one` | theorem | `BestOfN.success` |
 | `BestOfN.success_tendsto_zero` | theorem | `BestOfN.success` |
 | `CompleteOptimization` | definition | `feasibleStates`, `restrictAttrs` |
+| `CorrectionLoop.KeepsBestOutside` | definition | — |
+| `CorrectionLoop.OnFront` | definition | — |
+| `CorrectionLoop.ban_bad_le` | theorem | `BestOfN.draws`, `CorrectionLoop.KeepsBestOutside` |
+| `CorrectionLoop.ban_good_le` | theorem | `BestOfN.draws`, `CorrectionLoop.KeepsBestOutside` |
+| `CorrectionLoop.exists_best_onFront` | theorem | `CorrectionLoop.OnFront` |
+| `CorrectionLoop.exists_keepsBestOutside` | theorem | `CorrectionLoop.KeepsBestOutside` |
+| `CorrectionLoop.isRight` | definition | — |
+| `CorrectionLoop.named_eq` | theorem | `CorrectionLoop.isRight` |
+| `CorrectionLoop.shortlist_all_bad_le` | theorem | `BestOfN.draws` |
+| `CorrectionLoop.shortlist_pick_le` | theorem | `BestOfN.draws` |
+| `CorrectionLoop.winner_stays` | theorem | `CorrectionLoop.KeepsBestOutside` |
+| `CorrectionLoop.yes_no_le` | theorem | `CorrectionLoop.isRight` |
 | `Equivalent` | definition | — |
 | `Extremal.CollapsesOn` | definition | — |
 | `Extremal.FitsOn` | definition | — |
@@ -124,6 +169,30 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `FeedbackLimit.subgaussian_gaussianReal` | theorem | — |
 | `FeedbackLimit.world` | definition | — |
 | `FeedbackLimit.worth` | definition | — |
+| `FilteredPromotion.FilterSystem` | definition | — |
+| `FilteredPromotion.FilterSystem.BadOut` | definition | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Bad`, `FilteredPromotion.FilterSystem.output` |
+| `FilteredPromotion.FilterSystem.Checks` | definition | — |
+| `FilteredPromotion.FilterSystem.Top` | definition | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Removed`, `FilteredPromotion.FilterSystem.score` |
+| `FilteredPromotion.FilterSystem.checkLaw` | definition | `BestOfN.draws`, `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Checks`, `FilteredPromotion.FilterSystem.law` |
+| `FilteredPromotion.FilterSystem.filterAt` | definition | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Bad`, `FilteredPromotion.FilterSystem.withRemoved` |
+| `FilteredPromotion.FilterSystem.output` | definition | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.pick` |
+| `FilteredPromotion.FilterSystem.pick` | definition | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Top` |
+| `FilteredPromotion.FilterSystem.share` | definition | `BestOfN.draws`, `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.BadOut`, `FilteredPromotion.FilterSystem.law` |
+| `FilteredPromotion.FilterSystem.share_le_withoutFilter` | theorem | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.share`, `FilteredPromotion.FilterSystem.withoutFilter` |
+| `FilteredPromotion.FilterSystem.share_of_badTop` | theorem | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Bad`, `FilteredPromotion.FilterSystem.Removed`, `FilteredPromotion.FilterSystem.law`, `FilteredPromotion.FilterSystem.score`, `FilteredPromotion.FilterSystem.share` |
+| `FilteredPromotion.FilterSystem.withRemoved` | definition | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Bad`, `FilteredPromotion.FilterSystem.isProb`, `FilteredPromotion.FilterSystem.law`, `FilteredPromotion.FilterSystem.measurableSet_bad`, `FilteredPromotion.FilterSystem.measurable_score`, `FilteredPromotion.FilterSystem.noTies`, `FilteredPromotion.FilterSystem.score` |
+| `FilteredPromotion.FilterSystem.withoutFilter` | definition | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Bad`, `FilteredPromotion.FilterSystem.isProb`, `FilteredPromotion.FilterSystem.law`, `FilteredPromotion.FilterSystem.measurableSet_bad`, `FilteredPromotion.FilterSystem.measurable_score`, `FilteredPromotion.FilterSystem.noTies`, `FilteredPromotion.FilterSystem.score` |
+| `FilteredPromotion.all_shadow_risk_le` | theorem | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Checks`, `FilteredPromotion.FilterSystem.checkLaw`, `FilteredPromotion.FilterSystem.share`, `FilteredPromotion.FilterSystem.withoutFilter`, `FilteredPromotion.riskEvent`, `FilteredPromotion.shadow` |
+| `FilteredPromotion.changing_filter_growth` | theorem | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Bad`, `FilteredPromotion.FilterSystem.filterAt`, `FilteredPromotion.FilterSystem.law`, `FilteredPromotion.FilterSystem.share` |
+| `FilteredPromotion.changing_filter_sampling_risk` | theorem | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Bad`, `FilteredPromotion.FilterSystem.Checks`, `FilteredPromotion.FilterSystem.checkLaw`, `FilteredPromotion.FilterSystem.filterAt`, `FilteredPromotion.FilterSystem.law`, `FilteredPromotion.FilterSystem.share`, `FilteredPromotion.riskEvent` |
+| `FilteredPromotion.fixed_filter_sampling_risk` | theorem | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Checks`, `FilteredPromotion.FilterSystem.checkLaw`, `FilteredPromotion.FilterSystem.share`, `FilteredPromotion.riskEvent` |
+| `FilteredPromotion.passProduct` | definition | — |
+| `FilteredPromotion.rejects` | definition | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.BadOut`, `FilteredPromotion.FilterSystem.Checks` |
+| `FilteredPromotion.riskEvent` | definition | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Checks`, `FilteredPromotion.rejects`, `PressurePolicy.reaches` |
+| `FilteredPromotion.shadow` | definition | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.withoutFilter` |
+| `FilteredPromotion.shadow_reaches_prob` | theorem | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Checks`, `FilteredPromotion.FilterSystem.checkLaw`, `FilteredPromotion.FilterSystem.share`, `FilteredPromotion.FilterSystem.withoutFilter`, `FilteredPromotion.passProduct`, `FilteredPromotion.rejects`, `FilteredPromotion.shadow`, `PressurePolicy.reaches` |
+| `FilteredPromotion.shadow_risk_first_crossing` | theorem | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Checks`, `FilteredPromotion.FilterSystem.checkLaw`, `FilteredPromotion.FilterSystem.share`, `FilteredPromotion.FilterSystem.withoutFilter`, `FilteredPromotion.passProduct`, `FilteredPromotion.riskEvent`, `FilteredPromotion.shadow` |
+| `FilteredPromotion.shadow_strict_at_shared_crossing` | theorem | `FilteredPromotion.FilterSystem`, `FilteredPromotion.FilterSystem.Checks`, `FilteredPromotion.FilterSystem.checkLaw`, `FilteredPromotion.FilterSystem.share`, `FilteredPromotion.FilterSystem.withoutFilter`, `FilteredPromotion.riskEvent`, `FilteredPromotion.shadow` |
 | `Hackable` | definition | — |
 | `HackableRewards` | definition | `Hackable` |
 | `HumanOptimal` | definition | `feasibleStates` |

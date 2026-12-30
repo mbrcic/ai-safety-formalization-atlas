@@ -351,6 +351,12 @@ AISafetyAtlas.Goodhart.FeedbackLimit
 AISafetyAtlas.Examples.Goodhart.FeedbackLimit
 AISafetyAtlas.Goodhart.PressurePolicy
 AISafetyAtlas.Examples.Goodhart.PressurePolicy
+AISafetyAtlas.Goodhart.AuditBlindness
+AISafetyAtlas.Examples.Goodhart.AuditBlindness
+AISafetyAtlas.Goodhart.CorrectionLoop
+AISafetyAtlas.Examples.Goodhart.CorrectionLoop
+AISafetyAtlas.Goodhart.FilteredPromotion
+AISafetyAtlas.Examples.Goodhart.FilteredPromotion
 AISafetyAtlas.Goodhart.JudgePanel
 AISafetyAtlas.Examples.Goodhart.JudgePanel
 AISafetyAtlas.Worlds.Gate
@@ -377,6 +383,8 @@ AISafetyAtlas.Control.AdaptiveQuestions
 AISafetyAtlas.Examples.Control.AdaptiveQuestions
 AISafetyAtlas.Control.AutonomyTime
 AISafetyAtlas.Examples.Control.AutonomyTime
+AISafetyAtlas.Control.DelayedOversight
+AISafetyAtlas.Examples.Control.DelayedOversight
 AISafetyAtlas.Control.GoodRegulator
 AISafetyAtlas.Examples.Control.GoodRegulator
 AISafetyAtlas.Control.NearlyGoodRegulator
@@ -403,6 +411,8 @@ AISafetyAtlas.Decision.MDP
 AISafetyAtlas.Decision.Expect
 AISafetyAtlas.Decision.DiscountedValue
 AISafetyAtlas.Examples.Decision.MDP
+AISafetyAtlas.Decision.RunPerturbation
+AISafetyAtlas.Examples.Decision.RunPerturbation
 AISafetyAtlas.Examples.Decision.DiscountedValue
 AISafetyAtlas.Examples.Decision.Expect
 

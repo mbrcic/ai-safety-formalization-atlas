@@ -34,8 +34,8 @@ So violations fall exactly if that count goes up by one. If it stays, the review
 
 ## Provenance
 
-Inspection games are an old subject, and that better monitoring can lead to more violations is known there in other forms. The closest work found, by its abstract only, is a model
-by Y. Deutsch, N. Goldberg and Y. Perlman (European Journal of Operational Research 274, 2019) in which monitoring technology can make more firms pollute. No novelty is claimed.
+Inspection games are an old subject, and that better monitoring can lead to more violations is known there in other forms. The closest work found is a model
+by Y. Deutsch, N. Goldberg and Y. Perlman (European Journal of Operational Research 274, 2019) in which monitoring technology can make more firms pollute, shown there by examples. No novelty is claimed.
 -/
 
 namespace AISafetyAtlas.Oversight.ExtraSignal
