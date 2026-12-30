@@ -29,6 +29,8 @@ public import AISafetyAtlas.Control.AdaptiveQuestions
 public import AISafetyAtlas.Examples.Control.AdaptiveQuestions
 public import AISafetyAtlas.Control.AutonomyTime
 public import AISafetyAtlas.Examples.Control.AutonomyTime
+public import AISafetyAtlas.Control.DelayedOversight
+public import AISafetyAtlas.Examples.Control.DelayedOversight
 public import AISafetyAtlas.Control.GoodRegulator
 public import AISafetyAtlas.Examples.Control.GoodRegulator
 public import AISafetyAtlas.Control.NearlyGoodRegulator
@@ -48,6 +50,7 @@ public import AISafetyAtlas.Decision.MDP
 public import AISafetyAtlas.Decision.Expect
 public import AISafetyAtlas.Decision.ExpectENNReal
 public import AISafetyAtlas.Decision.RunOverlap
+public import AISafetyAtlas.Decision.RunPerturbation
 public import AISafetyAtlas.Decision.BoundedValue
 public import AISafetyAtlas.Decision.EpisodicValue
 public import AISafetyAtlas.Decision.DiscountedValue
@@ -68,6 +71,7 @@ public import AISafetyAtlas.Examples.Wireheading.GoalPreservationSource
 public import AISafetyAtlas.Examples.Wireheading.AgentEquations
 public import AISafetyAtlas.Examples.Wireheading.Objective
 public import AISafetyAtlas.Examples.Decision.MDP
+public import AISafetyAtlas.Examples.Decision.RunPerturbation
 public import AISafetyAtlas.Examples.Decision.DiscountedValue
 public import AISafetyAtlas.Examples.Decision.Expect
 public import AISafetyAtlas.Examples.Decision.BoundedValue
@@ -88,6 +92,12 @@ public import AISafetyAtlas.Goodhart.FeedbackLimit
 public import AISafetyAtlas.Examples.Goodhart.FeedbackLimit
 public import AISafetyAtlas.Goodhart.PressurePolicy
 public import AISafetyAtlas.Examples.Goodhart.PressurePolicy
+public import AISafetyAtlas.Goodhart.AuditBlindness
+public import AISafetyAtlas.Examples.Goodhart.AuditBlindness
+public import AISafetyAtlas.Goodhart.CorrectionLoop
+public import AISafetyAtlas.Examples.Goodhart.CorrectionLoop
+public import AISafetyAtlas.Goodhart.FilteredPromotion
+public import AISafetyAtlas.Examples.Goodhart.FilteredPromotion
 public import AISafetyAtlas.Goodhart.JudgePanel
 public import AISafetyAtlas.Examples.Goodhart.JudgePanel
 public import AISafetyAtlas.Worlds.Setting
@@ -495,6 +505,8 @@ of them; import one directly when only its result is wanted.
 | `AISafetyAtlas.Examples.Control.AdaptiveQuestions` | Two adaptive truthful answers find one of four goals, which attains the factor `4`; one noisy bit shows the constant in `√(c / 2)` cannot be improved |
 | `AISafetyAtlas.Control.AutonomyTime` | How long a random buffer lasts: at least `E[X 0] / δ` steps on average when the surviving runs lose at most `δ` per step and the average size of a step is bounded, at most `(E[X 0] + c) / δ` when they lose at least `δ` and overshoot by at most `c`, and, for a buffer that starts at `b` and never rises above `b`, an early end by step `n` has probability at most `δ * n / b` |
 | `AISafetyAtlas.Examples.Control.AutonomyTime` | Gaussian losses of any variance; a sudden failure, which attains all three bounds; and growing survivors, for which the lower bound fails without a bound on the size of a step |
+| `AISafetyAtlas.Control.DelayedOversight` | Stopping in time when reports of harm come late: the reserve to keep, and how long the system runs before the first stop |
+| `AISafetyAtlas.Examples.Control.DelayedOversight` | Without the reserve the limit is reached; losses that depend on each other, with an expected running time of 4 steps against the bound of 2 |
 | `AISafetyAtlas.Control.GoodRegulator` | The good regulator theorem of Conant and Ashby: a regulator that keeps the outcome as steady as possible can be a function of the state; and a memory that must serve every task has to hold a model of the state |
 | `AISafetyAtlas.Control.NearlyGoodRegulator` | The same with numbers: an agent whose memory costs it little in simple tasks nearly has a model of the state, and an agent that nearly has one is nearly as good in every task |
 | `AISafetyAtlas.Control.DelegatedModel` | The good regulator theorem when somebody else holds the model: you and a helper must hold it together, and one reply that names an action is enough for each task |
@@ -525,6 +537,8 @@ the result is not proved here.
 |---|---|
 | `AISafetyAtlas.Decision.MDP` | A **rewardless** Markov decision process `⟨S, A, T⟩` with `T : S → A → PMF S`, Turner and Tadepalli's Definition D.6, and the run it induces: an MDP, an observation map, and a policy over what is observed. Domain-neutral, and deliberately without a reward or a policy field — the reward is what a consumer adds, and the policy type is not part of the dynamics because a bare Markov decision process has no observation channel. `Wireheading.CRMDP` is its consumer |
 | `AISafetyAtlas.Decision.RunOverlap` | How alike the runs of two agents in two worlds stay: the shared mass and the Bhattacharyya coefficient multiply step by step |
+| `AISafetyAtlas.Decision.RunPerturbation` | What replacing a policy and the law of its world adds to a score over a finite run: two sums of local changes, along the old run or the new policy's |
+| `AISafetyAtlas.Examples.Decision.RunPerturbation` | Two cases in which one way of charging is half of the other, and a change of sensor that neither covers |
 | `AISafetyAtlas.Worlds.Setting` | What is known of the world an agent acts in and what is not: one state type, and a decision process and a sensor for each value of the unknown. A theorem about a `Setting` holds for every agent |
 | `AISafetyAtlas.Decision.Expect` | The expectation of a real function under a probability mass function, written once. The corrupt-reward cluster and the discounted value layer arrived at it independently -- a `tsum` there because a corrupt-reward MDP has no finiteness to spend, a `Finset.sum` here because the contraction argument fixes a finite state space -- and `expect_eq_sum` is the bridge that makes them the same function. Carries summability for a bounded integrand, the point-mass value, additivity and the constant |
 | `AISafetyAtlas.Decision.ExpectENNReal` | The average of a function with values in `[0, ∞]`, for exponential weights and likelihood ratios, with Hoeffding's lemma for one draw |
@@ -554,6 +568,12 @@ the result is not proved here.
 | `AISafetyAtlas.Examples.Goodhart.FeedbackLimit` | Three answers of normal quality: two comparisons, the second chosen by the first reply, and one pair fixed in advance |
 | `AISafetyAtlas.Goodhart.PressurePolicy` | When to stop optimizing a metric that may be wrong: double the pressure only after `c` checked winners were accepted, and the chance of ever using a bad level is at most `(1 - a / 2) ^ c`, for any number of doublings. Rating winners at each doubling gives a regret bound against every number of tries |
 | `AISafetyAtlas.Examples.Goodhart.PressurePolicy` | One answer in 1,000 fools the score: 59 checks per doubling keep the share of fooled winners at 10% or below with probability above 95%, where 4,096 unchecked tries are fooled 98% of the time |
+| `AISafetyAtlas.Goodhart.AuditBlindness` | One audit, five outcomes: in an example with eight answers, no measurement under the audit law tells, for every untrained model, whether removing a bias from a proxy reward helps the model trained on it. After Lamparth et al., 2026, Theorem 3.9 |
+| `AISafetyAtlas.Examples.Goodhart.AuditBlindness` | The same proxy, correction and audit raise the true reward for one untrained model and lower it for another |
+| `AISafetyAtlas.Goodhart.CorrectionLoop` | What a person can do when a metric stops being useful: pick from a shortlist (all `m` bad with probability at most `n.choose m * p ^ m`), ban bad answers and go on, choose on the front if every value is listed, say why |
+| `AISafetyAtlas.Examples.Goodhart.CorrectionLoop` | At 3,600 tries the top answer is fooled more than 97% of the time and any ten at most 10%; a value that truly counts is added and the choice becomes worse |
+| `AISafetyAtlas.Goodhart.FilteredPromotion` | Best of `n` with a filter that removes only bad answers: checks of the filtered outputs can make an unsafe level easier to reach, checks of the unfiltered ones cannot; what a changing filter costs |
+| `AISafetyAtlas.Examples.Goodhart.FilteredPromotion` | The chance of reaching the unsafe level goes from 81% to 81.9% when one of two checks sees only filtered outputs |
 | `AISafetyAtlas.Goodhart.JudgePanel` | Best of `N` with a panel of correlated, unequal judges: precision as the large-`N` limit, likelihood-ratio ordering that reverses static accuracy, when unanimous veto helps or hurts, polynomial `Ω(k ^ (-m))` slowdown under beta hard cases vs. exponential independence, permanent shared-blindspot ceilings, and vote-count Goodhart collapse |
 | `AISafetyAtlas.Examples.Goodhart.JudgePanel` | Worked models for `Goodhart.JudgePanel`: the 90/60/60 static-vs-Best-of-`N` reversal, a correlated judge that hurts even unanimous veto, high-correlation beta slowdown (`α = 0.34, β = 0.07`), a 10% shared blindspot ceiling, and a 3-judge vote-count collapse |
 | `AISafetyAtlas.Worlds.Gate` | Loops in which only checked proposals are used, for every proposer: `c` checks and one more after each rejection keep the chance of ever accepting a bad one at `(1 - a) ^ c / a`, without an end |

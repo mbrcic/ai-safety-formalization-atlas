@@ -209,6 +209,31 @@ arithmetic; tests compare it with exact calculations. See the [guide](../guide/h
   budgeted strategy, and under the stronger definition that its proof uses, the equality of Theorem 5 can
   fail when the budget is at most the threshold of that lemma. As printed, the equality is true. All of
   this is proved here.
+- **What to check when outputs are filtered** (`LAND-GOODHART-FILTERED-001`). A filter that removes only bad answers can make it more
+  likely that best of `n` is pushed to an unsafe level, because checks of the filtered outputs pass more easily: from 81% to 81.9% in the
+  example. Checking the unfiltered outputs prevents this. The checks are assumed to notice every bad output.
+- **What a correction is worth** (`LAND-GOODHART-CORRECTION-001`). A shortlist of `m` out of `n` independent answers is all bad with
+  probability at most `n.choose m * p ^ m`, for any metric. This helps if the person who picks recognizes bad answers. If only bad
+  answers are banned and scores do not tie, the winner at the same number of tries is bad at most as often. A front holds a best
+  candidate if every value that counts is listed and the true value never falls when they rise.
+- **Audits on a fixed set of answers** (`LAND-GOODHART-AUDIT-001`). In an example with eight answers, no measurement under one audit
+  law tells, for every untrained model, whether removing a bias from a reward model helps the model trained on it. An audit on the
+  untrained model's own answers is not covered. Theorem 3.9 of Lamparth et al.
+  (preprint, 2026), with one choice of untrained models for every strength of regularization.
+- **How much reserve late reports need** (`LAND-DELAYED-OVERSIGHT-001`). If harm is reported late, stop at the limit, minus the most harm
+  that can be unrecorded with the next step included, minus the most that can happen during the delay. The total then stays below the
+  limit. If reports never exceed the harm, the expected time to the first stop is at least the threshold divided by a bound on the mean
+  harm of a step. The losses may depend on each other. An example shows that the limit can be reached if the next step is forgotten.
+- **What replacing an agent or its world can cost** (`LAND-RUN-PERTURBATION-001`). If policy and world change only a little at each step, the
+  added risk over a finite run is at most the sum of the changes, averaged along a run. Such bounds are known for policies that read the
+  state (Janner et al., NeurIPS 2019); here a policy may read its history. The part on the world is a simulation lemma, as in Lee et al.
+  (ICML 2023), Lemma E.1.
+- **What others claim about the MAIS problems is on every MAIS row** (`upstream` in `conjectures.yaml`), so `OPEN` no longer reads as
+  "nobody has an answer". [State of the 92 MAIS problems](../provenance/mais-problem-states.md) lists all of them. These claims are
+  not checked here.
+- **Bounded Löb, and programs that read each other's source** (`vendor/OpenSourceGameTheory/`). Adopted from `ColombanD/open-source-game-theory`, by C. Duclaux,
+  R. Formenti, P. Cobben, T. J. Zhang, B. Schölkopf and Z. Jin: the bounded Löb theorem and the cooperation of programs with their copies, moved to the versions
+  of this repository. The proofs are theirs, and their repository names no license; see `PROVENANCE.md` there. It is not a part of the main build.
 - **MAIS-O77 is proved at volume order, both parts** (`CONJ-028`, now `RESOLVED`). Part (a), the
   local pair at every factorization and its minimal stratum, rested on the eigenvalue law of the
   real Wishart ensemble, which the tree stated and did not prove. The law is now a theorem, for

@@ -85,6 +85,18 @@ roots = ["Cslib", "CslibFrontier"]
 globs = ["Cslib", "Cslib.+", "CslibFrontier", "CslibFrontier.+"]
 leanOptions = { maxSynthPendingDepth = 3 }
 
+# Copied from ColombanD/open-source-game-theory, which has NO LICENSE: bounded
+# Löb and programs that read each other's source. Read PROVENANCE.md there
+# before reusing it. Not a default target: a build takes about an hour, and its
+# files are not `module` files, so nothing in the library can import them.
+# Upstream has a few hundred warnings, so warnings are not errors here.
+[[lean_lib]]
+name = "OpenSourceGameTheory"
+srcDir = "vendor/OpenSourceGameTheory"
+roots = ["BoundedLoeb", "ArithS", "PrisonersDilemma", "FoundationBackport"]
+globs = ["BoundedLoeb", "ArithS.+", "PrisonersDilemma.+", "FoundationBackport.+"]
+leanOptions = { warningAsError = false }
+
 # d-separation on finite DAGs: `Causalean.Graph.DAG.dSep`, the Bayes-Ball
 # reachability it is computed by, and the active-path characterisation. Taken
 # from a shared library rather than rebuilt, for the reason recorded in

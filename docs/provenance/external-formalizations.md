@@ -457,6 +457,31 @@ Surveyed and vendored 2026-12-29. [`leanprover/cslib`](https://github.com/leanpr
 whole, are in [`vendor/Cslib/`](../../vendor/Cslib/PROVENANCE.md), at the revision `4603bcca1e8e` of the second. They
 support `AISafetyAtlas.Oversight.BackdoorDetection` (`LAND-BACKDOOR-DETECTION-001`).
 
+## Lean 4: bounded Löb and open-source game theory (vendored, no license)
+
+Read and copied 2026-12-29. [`ColombanD/open-source-game-theory`](https://github.com/ColombanD/open-source-game-theory) at revision `cd0c37b20598`, by C. Duclaux,
+R. Formenti, P. Cobben, T. J. Zhang, B. Schölkopf and Z. Jin, for their paper *Formalization, Transparency, and Collusion in Open-Source Game Theory* (2026). It
+proves a bounded form of Löb's theorem, after A. Critch (*A Parametric, Resource-Bounded Generalization of Löb's Theorem*, Journal of Symbolic Logic, 2019), for
+an arithmetic with action constants, on top of Foundation.
+
+The 110 files that the two results below need are in [`vendor/OpenSourceGameTheory/`](../../vendor/OpenSourceGameTheory/PROVENANCE.md), moved to the versions of
+this repository. No statement changed. `BoundedLoeb.lean` there restates the results and checks their axioms:
+
+| Atlas name | Upstream | Says |
+|---|---|---|
+| `BoundedLoeb.bounded_loeb` | `family_found` with `boundedInnerNec_sixteen` | If every short enough proof of `p k` makes `p k` true, then `p k` has a proof shorter than `k`, for all large `k` |
+| `BoundedLoeb.cooperates_with_itself` | `dupoc_self_coop` | A program that cooperates if it finds a proof that its opponent cooperates does so with its copy, for all large `k` |
+
+| Point | Finding |
+|---|---|
+| License | **none at that revision.** The authors keep all rights; the maintainer of this repository decided to include the copy and answers for that |
+| Size | about 120,000 lines of the 212,000 upstream |
+| Build | `lake build OpenSourceGameTheory`, about an hour. Not a default target |
+| Use from the atlas | None of its files is a `module` file, so files of the library cannot import them |
+| In the atlas proper | Löb's theorem without a bound, from Foundation: `AISafetyAtlas.Logic.loeb` (`BY-027`) |
+
+There is no registry row for it, as the registry takes only formalizations with a license.
+
 ## Lean 4: Tau Ceti — the Morse lemma in a Banach space (vendored)
 
 Surveyed and vendored 2026-09-05. [`TauCetiProject/TauCeti`](https://github.com/TauCetiProject/TauCeti)

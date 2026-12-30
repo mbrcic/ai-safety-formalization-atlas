@@ -269,8 +269,9 @@ the provenance, pinned in
 
 A conjecture enters [`conjectures.yaml`](../../conjectures.yaml) only once its
 Lean statement compiles; everything before that lives in the GitHub issue.
-`OPEN` means unsettled, `RESOLVED` means proved or refuted, `WITHDRAWN` means
-retired. Both terminal states require a written `resolution`, so a conjecture
+`OPEN` means not settled by a check in this repository, `RESOLVED` means proved
+or refuted here, `WITHDRAWN` means retired. A solution claimed elsewhere is
+recorded in `upstream` and does not change `status`. Both terminal states require a written `resolution`, so a conjecture
 never leaves the queue as an undocumented decision.
 
 **A row may also leave the ledger entirely**, and the same obligation follows
@@ -299,6 +300,7 @@ a type that later changed with its shared assumptions.
   proposed_by: <name or handle>
   status: OPEN | RESOLVED | WITHDRAWN
   resolution: <free text, required exactly when RESOLVED or WITHDRAWN>
+  upstream: <for a MAIS row: when MAIS was read, what it says, and claimed solutions>
   source_ref: [<the one registry source whose statement is transcribed>]
   context_source_ref: [<registry sources the work draws on, graded against nothing>]
   source_scope: Same | Narrower | Mixed | Retired | Beyond

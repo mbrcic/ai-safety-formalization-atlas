@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`354` authored declarations in `AISafetyAtlas.Control.*` (255 theorems). Compiler-generated companions and projections are dropped.
+`365` authored declarations in `AISafetyAtlas.Control.*` (260 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -25,6 +25,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `GoodRegulator.Effects` | 25 |
 | `entropyReduction` | 23 |
 | `GoodRegulator.IsBest` | 22 |
+| `AutonomyTime.autonomyTime` | 22 |
 | `controlLoss` | 21 |
 | `GoodRegulator.Joint` | 21 |
 | `GoodRegulator.law` | 20 |
@@ -32,20 +33,19 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `admittedOutcomes` | 19 |
 | `GoodRegulator.entropy` | 19 |
 | `GoodRegulator.act` | 19 |
-| `AutonomyTime.autonomyTime` | 19 |
 | `AdaptiveQuestions.law` | 19 |
 | `AnswerBudget.columnMass` | 18 |
 | `IsPerfectRegulator` | 17 |
 | `GoodRegulator.HoldsModel` | 17 |
 | `minControlLoss` | 15 |
 | `OversightBudget.Oversight.hazard` | 15 |
+| `AnswerBudget.posteriorValue` | 15 |
 | `Purified` | 14 |
 | `AdaptiveQuestions.Protocol` | 14 |
 | `PriceOfForgetting.price` | 13 |
 | `AnswerBudget.priorValue` | 13 |
 | `traj` | 12 |
 | `ReviewBudget.expectedAsked` | 12 |
-| `AnswerBudget.posteriorValue` | 12 |
 | `ofWeights` | 11 |
 | `kernelOpenLoopReductionAt` | 11 |
 | `OversightBudget.Oversight.reading` | 11 |
@@ -132,6 +132,17 @@ None.
 | `AutonomyTime.nonpos_of_autonomyTime_eq` | theorem | `AutonomyTime.autonomyTime` |
 | `AutonomyTime.setIntegral_div_le_setLIntegral_autonomyTime` | theorem | `AutonomyTime.autonomyTime` |
 | `AutonomyTime.setLIntegral_autonomyTime_le` | theorem | `AutonomyTime.autonomyTime` |
+| `DelayedOversight.Burst` | definition | — |
+| `DelayedOversight.Hidden` | definition | — |
+| `DelayedOversight.Hidden.delay` | theorem | `DelayedOversight.Burst`, `DelayedOversight.Hidden` |
+| `DelayedOversight.delayed_safety_and_uptime_conditional` | theorem | `AutonomyTime.autonomyTime`, `DelayedOversight.Burst`, `DelayedOversight.Hidden`, `DelayedOversight.gatedLoss`, `DelayedOversight.headroom`, `DelayedOversight.remaining` |
+| `DelayedOversight.gatedLoss` | definition | — |
+| `DelayedOversight.gated_safety_from_step` | theorem | `DelayedOversight.Burst`, `DelayedOversight.Hidden`, `DelayedOversight.gatedLoss`, `DelayedOversight.headroom` |
+| `DelayedOversight.headroom` | definition | — |
+| `DelayedOversight.potentialTotal` | definition | — |
+| `DelayedOversight.remaining` | definition | — |
+| `DelayedOversight.uptime_from_conditional_potential` | theorem | `AutonomyTime.autonomyTime`, `DelayedOversight.potentialTotal`, `DelayedOversight.remaining` |
+| `DelayedOversight.uptime_with_bounded_overcharge` | theorem | `AutonomyTime.autonomyTime`, `DelayedOversight.potentialTotal`, `DelayedOversight.remaining` |
 | `DelegatedModel.card_le_of_holdsModel` | theorem | `GoodRegulator.HoldsModel` |
 | `DelegatedModel.conversation_as_good_iff` | theorem | `GoodRegulator.Effects`, `GoodRegulator.HoldsModel`, `GoodRegulator.Joint`, `GoodRegulator.Policies`, `GoodRegulator.law` |
 | `DelegatedModel.exists_context_and_reply` | theorem | `GoodRegulator.Effects`, `GoodRegulator.HoldsModel`, `GoodRegulator.IsBest`, `GoodRegulator.Joint`, `GoodRegulator.act` |

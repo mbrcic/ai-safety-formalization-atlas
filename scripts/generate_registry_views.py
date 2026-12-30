@@ -323,9 +323,16 @@ def render_mais_source_report(registry: dict, conjectures: dict) -> str:
         "Submitted solutions and what checking them found are a separate page:",
         "[MAIS submitted solutions](../mais-solutions.md).",
         "",
-        "| Problem | Agenda | Row | Kind | Status | Graded against "
-        "| Scope / fidelity | Graded declarations | Submitted |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "**`Status` is what a check in this repository settled, and nothing else.**",
+        "`OPEN` therefore does not mean that nobody has an answer. `At MAIS` is what",
+        "MAIS says about the problem, and `Claimed, not checked here` names solutions",
+        "that others claim and what each would do to the row if it holds:",
+        "`WOULD_ANSWER`, `WOULD_REFUTE`, or `NOT_COMPARED` with it yet. All 92 problems",
+        "are in [State of the 92 MAIS problems](../../provenance/mais-problem-states.md).",
+        "",
+        "| Problem | Agenda | Row | Kind | Status | At MAIS | Claimed, not checked here "
+        "| Graded against | Scope / fidelity | Graded declarations | Submitted |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for row in rows:
         agendas = ", ".join(_mais_agendas(row)) or "—"
@@ -365,9 +372,19 @@ def render_mais_source_report(registry: dict, conjectures: dict) -> str:
         graded_against = (
             "<br>".join(f"`{ref}`" for ref in row.get("source_ref") or []) or "—"
         )
+        upstream = row.get("upstream") or {}
+        claimed = (
+            "<br>".join(
+                f"`{claim['effect']}` [{claim['by']}]({claim['locator']})"
+                for claim in upstream.get("claims") or []
+            )
+            or "—"
+        )
+        at_mais = f"`{upstream['mais_status']}`" if upstream else "—"
         lines += [
             f"| {problem} | {agendas} | `{row['id']}` | {row.get('kind') or '—'} "
-            f"| `{row.get('status') or '—'}` | {graded_against} | {grade} "
+            f"| `{row.get('status') or '—'}` | {at_mais} | {claimed} "
+            f"| {graded_against} | {grade} "
             f"| {declarations} | {submitted} |"
         ]
 

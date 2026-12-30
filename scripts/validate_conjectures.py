@@ -127,6 +127,25 @@ REQUIRED_FIELDS = {
     "source_note",
 }
 
+# `status` says what a check in this repository settled, so a solution claimed
+# elsewhere does not move it. `upstream` records the other half on every row with
+# a printed problem: what MAIS says about the problem, and which solutions are
+# claimed that nobody here has checked. Without it a bare `OPEN` reads as
+# "nobody has an answer".
+OPTIONAL_FIELDS = {"upstream"}
+UPSTREAM_FIELDS = {"read", "mais_status", "claims"}
+UPSTREAM_STATUS_VALUES = {
+    "OPEN",
+    "PROGRESS_RECORDED",
+    "SOLUTION_PENDING_REVIEW",
+    "RESOLVED",
+}
+CLAIM_FIELDS = {"by", "locator", "lean", "effect"}
+# How much of the claimed solution its own authors have proved in Lean.
+CLAIM_LEAN_VALUES = {"ALL", "PART", "NONE"}
+# What the claim would do to the row if it holds.
+CLAIM_EFFECT_VALUES = {"WOULD_ANSWER", "WOULD_REFUTE", "NOT_COMPARED"}
+
 # A conjecture is what gets doubted and proved, so its `Prop` must be the
 # printed statement, not a version of it the atlas finds convenient. Definitions
 # are held to the same bar for the same reason — they are the objects under
@@ -209,6 +228,36 @@ def nonempty_text(value: object) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+def validate_upstream(cid: str, entry: dict) -> None:
+    """Check the record of what is claimed about a printed problem elsewhere."""
+    if "upstream" not in entry:
+        if entry["problem"]:
+            fail(f"{cid} has a printed problem, so it must record upstream")
+        return
+    if not entry["problem"]:
+        fail(f"{cid} records upstream but names no printed problem")
+    block = entry["upstream"]
+    if not isinstance(block, dict) or block.keys() != UPSTREAM_FIELDS:
+        fail(f"{cid} upstream must have exactly the fields {sorted(UPSTREAM_FIELDS)}")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(block["read"])):
+        fail(f"{cid} upstream read must be a date such as 2026-12-30")
+    if block["mais_status"] not in UPSTREAM_STATUS_VALUES:
+        fail(f"{cid} has unknown upstream mais_status {block['mais_status']!r}")
+    if not isinstance(block["claims"], list):
+        fail(f"{cid} upstream claims must be a list (empty is fine)")
+    for claim in block["claims"]:
+        if not isinstance(claim, dict) or claim.keys() != CLAIM_FIELDS:
+            fail(f"{cid} upstream claim must have exactly the fields {sorted(CLAIM_FIELDS)}")
+        if not nonempty_text(claim["by"]):
+            fail(f"{cid} upstream claim must say who makes it")
+        if not str(claim["locator"]).startswith("https://"):
+            fail(f"{cid} upstream claim locator must be an https link")
+        if claim["lean"] not in CLAIM_LEAN_VALUES:
+            fail(f"{cid} upstream claim has unknown lean {claim['lean']!r}")
+        if claim["effect"] not in CLAIM_EFFECT_VALUES:
+            fail(f"{cid} upstream claim has unknown effect {claim['effect']!r}")
+
+
 def main() -> None:
     try:
         data = json.loads(CONJECTURES.read_text(encoding="utf-8"))
@@ -276,7 +325,7 @@ def main() -> None:
         missing = REQUIRED_FIELDS - entry.keys()
         if missing:
             fail(f"conjecture {index} missing fields: {sorted(missing)}")
-        extra = entry.keys() - REQUIRED_FIELDS
+        extra = entry.keys() - REQUIRED_FIELDS - OPTIONAL_FIELDS
         if extra:
             fail(f"conjecture {index} has unknown fields: {sorted(extra)}")
 
@@ -341,6 +390,8 @@ def main() -> None:
                 f"{cid} problem {entry['problem']!r} must look like MAIS-O31 or "
                 "MAIS-O29(b); leave it empty for a row with no printed problem"
             )
+
+        validate_upstream(cid, entry)
 
         admissibility = entry["admissibility_status"]
         if admissibility not in ADMISSIBILITY_VALUES:

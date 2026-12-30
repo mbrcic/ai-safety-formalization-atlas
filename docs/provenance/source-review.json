@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-29T23:44:52Z",
-  "source_fingerprint": "671fc398e5be83daed87b6ac29786dd7fb8c28388a7cbfff2d09add6a63dcd8b",
+  "generated_at": "2026-12-30T00:30:26Z",
+  "source_fingerprint": "f3a2160762cde0173741ff2d9c769a6396c34f2e65b24f3e21a67ec67d9a8f96",
   "records": {
     "abramsky-zvesper-2010-lawvere-bk": {
       "input_fingerprint": "dfa19ffb17522e5ff53096980965c9725b79a002377731944c4a462de5900ec8",
@@ -3215,6 +3215,71 @@
       "status": "NO_AUTOMATED_FOLLOWUP",
       "notes": ""
     },
+    "janner-etal-2019-when-to-trust-your-model": {
+      "input_fingerprint": "3bdd5ff44e36bb9940e240220916a31cffbd7edac82248c3874f6684800c5e1a",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=1906.08253",
+      "checked_on": "2026-12-30T00:30:23Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:1906.08253",
+          "source_value": "arxiv:1906.08253",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "When to Trust Your Model: Model-Based Policy Optimization,",
+          "source_value": "When to Trust Your Model: Model-Based Policy Optimization",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "M. Janner, J. Fu, M. Zhang, and S. Levine",
+          "source_value": "Michael Janner; Justin Fu; Marvin Zhang; Sergey Levine",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2019",
+          "source_value": "2019-06-19T17:54:53Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "Advances in Neural Information Processing Systems 32 (NeurIPS 2019)",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/1906.08253",
+          "source_value": "https://arxiv.org/abs/1906.08253",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
     "jones-sergot-1996-institutionalised-power": {
       "input_fingerprint": "e9134b7dd8110348bf01afa3416cf8d3380b19c42b70af1f2d38e9bae0be4131",
       "provider": "crossref",
@@ -3561,6 +3626,71 @@
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
+    "lamparth-etal-2026-bias-substitution": {
+      "input_fingerprint": "9f122f1aaf229167bc7a49a487907db1ca0316bd6d0ec90b8c1a881f07dc6262",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2605.27996",
+      "checked_on": "2026-12-30T00:30:26Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2605.27996",
+          "source_value": "arxiv:2605.27996",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Reward bias substitution: Single-axis bias mitigations redirect optimization pressure,",
+          "source_value": "Reward Bias Substitution: Single-Axis Bias Mitigations Redirect Optimization Pressure",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "M. Lamparth, D. Fein, A. Haupt, M. Hussing, and M. J. Kochenderfer",
+          "source_value": "Max Lamparth; Daniel Fein; Andreas Haupt; Marcel Hussing; Mykel J. Kochenderfer",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2026-05-27T05:40:22Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2605.27996",
+          "source_value": "https://arxiv.org/abs/2605.27996",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "related_dois": [],
+      "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
+    },
     "lawvere-1969-diagonal-ccc": {
       "input_fingerprint": "adb4425ec9489005d5a04127fe9d0361e4b53ca5bb8ab7218254c775e6b2d023",
       "provider": "crossref",
@@ -3628,6 +3758,71 @@
             "start": "1969-01-01T00:00:00Z"
           }
         ]
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
+    "lee-etal-2023-hindsight-observability": {
+      "input_fingerprint": "85d26f07880ca6277c395def2e361896f36a67a89b88978c91de4fd33d816c56",
+      "provider": "html",
+      "lookup_status": "OK",
+      "checked_url": "https://proceedings.mlr.press/v202/lee23a.html",
+      "checked_on": "2026-12-30T00:30:26Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Learning in POMDPs is Sample-Efficient with Hindsight Observability,",
+          "source_value": "Learning in POMDPs is Sample-Efficient with Hindsight Observability",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "J. N. Lee, A. Agarwal, C. Dann, and T. Zhang",
+          "source_value": "Jonathan Lee; Alekh Agarwal; Christoph Dann; Tong Zhang",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2023",
+          "source_value": "2023/07/03",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "in Proceedings of the 40th International Conference on Machine Learning, PMLR 202, pp. 18733–18773, 2023",
+          "source_value": "International Conference on Machine Learning",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "18733–18773",
+          "source_value": "18733–18773",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://proceedings.mlr.press/v202/lee23a.html",
+          "source_value": "https://proceedings.mlr.press/v202/lee23a.html",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "NO_EXPLICIT_RIGHTS",
+        "details": "No explicit rights or license metadata was found in the source HTML.",
+        "url": "https://proceedings.mlr.press/v202/lee23a.html"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",

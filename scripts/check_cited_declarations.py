@@ -70,6 +70,8 @@ FIELDS = {
     "ai_interpretation_status", "original_source_refs", "paper_reference",
     "candidate_formalizations", "formal_library_search", "inspection_state",
     "relationship_review", "result_shape", "related_result_ids",
+    "mais_status", "PROGRESS_RECORDED", "SOLUTION_PENDING_REVIEW",
+    "WOULD_ANSWER", "WOULD_REFUTE", "NOT_COMPARED",
 }
 
 # Print's own notation, transliterated into ASCII by the ledger.

@@ -1308,6 +1308,27 @@
       "role": "work",
       "retrieved": "2026-12-29",
       "notes": "Theorem 5.1 and Lemma 5.3, for LAND-ERROR-OVER-BUDGETS-001. VERSION: sha256 2939504c1896d2babf80b708db1e2c1c5d0729cf8c12e35a8477292c2a3c788c, dated August 2026, file of 4 December 2026, linked from the page. The statements were read as images. Not a reviewed paper. The page reports a counterexample to its Conjecture 4.2, so that its main conjecture is very likely false; Theorem 5.1 does not rest on either."
+    },
+    "lamparth-etal-2026-bias-substitution": {
+      "citation": "M. Lamparth, D. Fein, A. Haupt, M. Hussing, and M. J. Kochenderfer, “Reward bias substitution: Single-axis bias mitigations redirect optimization pressure,” arXiv:2605.27996, 2026.",
+      "locator": "https://arxiv.org/abs/2605.27996",
+      "role": "work",
+      "retrieved": "2026-12-26",
+      "notes": "Source for LAND-GOODHART-AUDIT-001: Definitions 3.1 to 3.7, Assumption 3.2 and Theorem 3.9. VERSION: v3 (sha256 19bd511029c21b48097f5a9b0128f9456eb5cd6443506fc9082786d841e27bf5), page 4 rendered, the rest as text."
+    },
+    "lee-etal-2023-hindsight-observability": {
+      "citation": "J. N. Lee, A. Agarwal, C. Dann, and T. Zhang, “Learning in POMDPs is Sample-Efficient with Hindsight Observability,” in Proceedings of the 40th International Conference on Machine Learning, PMLR 202, pp. 18733–18773, 2023.",
+      "locator": "https://proceedings.mlr.press/v202/lee23a.html",
+      "role": "work",
+      "retrieved": "2026-12-27",
+      "notes": "Prior work for LAND-RUN-PERTURBATION-001: Lemma E.1, a simulation lemma for one history-dependent policy in two models, with the error averaged along runs of the true model. VERSION: the published one, sha256 799fc8b7497c187487e10ab605f19e9b769a8c596474a25776160dd4d5414844; page 37 read as an image."
+    },
+    "janner-etal-2019-when-to-trust-your-model": {
+      "citation": "M. Janner, J. Fu, M. Zhang, and S. Levine, “When to Trust Your Model: Model-Based Policy Optimization,” Advances in Neural Information Processing Systems 32 (NeurIPS 2019).",
+      "locator": "https://arxiv.org/abs/1906.08253",
+      "role": "work",
+      "retrieved": "2026-12-30",
+      "notes": "Prior work for LAND-RUN-PERTURBATION-001: Lemma B.3 bounds the difference of the returns when policy and dynamics both change; its proof bounds the distance of the state laws after t steps by t (e_m + e_pi). VERSION: arXiv v3 (sha256 89d12b6142a285e541f6315a8911db469bea33514f3b80bdbe6e52439197b149), because the published main file has no appendix; the appendix was read as text."
     }
   },
   "results": [
@@ -10768,6 +10789,83 @@
       }
     },
     {
+      "id": "LAND-RUN-PERTURBATION-001",
+      "name": "Changing an agent and its world in a finite run",
+      "tags": [
+        "oversight",
+        "agent-incentives"
+      ],
+      "notes": "CONTENT. With the same start and the same view of the state, replacing a history-dependent policy and the law of the world raises the mean of a score in [0,1] by at most two sums of local changes, each measured as added probability mass. change_agent_world_reference averages both along the old run; change_agent_world averages the change of the world along the run of the new policy in the old world. Neither is always better: Examples.Decision.RunPerturbation has a case for each, where the better one is exact or half of the other. change_agent_world_uniform uses the largest local changes: n (e + d) after n steps, never more than 1. Taking 'harm was done by step n' as the score bounds the added risk. GROUNDING. Bounds with both changed are known: Janner et al. 2019, Lemma B.3, for policies that read the state, bound the distance of the state laws after t steps by t times the sum of the largest changes. Here a policy may read its history, and the changes are also averaged along a run. The part on the world is a simulation lemma: Lee et al. 2023, Lemma E.1, bounds the L1 distance between the run laws of two models under one history-dependent policy. LIMITS. Both need the new laws at the inputs where the changes are averaged. A change of what the agent sees is not covered and can alone take the risk from 0 to 1 (sensor_change). The uniform bound says nothing after about 1 / (e + d) steps at the latest; the products in LAND-VERIF-TESTLENGTH-001 do not run out.",
+      "original_source_refs": [
+        "lee-etal-2023-hindsight-observability",
+        "janner-etal-2019-when-to-trust-your-model"
+      ],
+      "related_result_ids": [
+        "LAND-DEC-MDP-001",
+        "LAND-VERIF-TESTLENGTH-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "pmfExcess",
+            "lexp_le_add_excess",
+            "MDP.change_agent_world",
+            "MDP.change_agent_world_reference",
+            "MDP.change_agent_world_uniform"
+          ],
+          "module": "AISafetyAtlas.Decision.RunPerturbation",
+          "build_command": "lake build AISafetyAtlas.Decision.RunPerturbation AISafetyAtlas.Examples.Decision.RunPerturbation"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Decision.lexp_le_add_excess",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Decision.lexp"
+            ]
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Decision.MDP.change_agent_world_reference",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Decision.MDP.run",
+              "AISafetyAtlas.Decision.lexp_le_add_excess"
+            ]
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Decision.MDP.change_agent_world",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Decision.MDP.change_agent_world_reference"
+            ]
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Decision.MDP.change_agent_world_uniform",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Decision.MDP.change_agent_world_reference"
+            ]
+          }
+        ]
+      },
+      "public": {
+        "group": "Preferences, rewards and incentives",
+        "summary": "If a new policy and a changed world differ only a little at each step, then the risk over a short run grows by at most the sum of these differences.",
+        "use": "Bounding the added risk of an update of a model, or of a move from the test environment to the real one, over a limited number of steps.",
+        "title": "What replacing an agent or its world can cost",
+        "attribution": "After the simulation lemma and Janner, Fu, Zhang and Levine, NeurIPS 2019"
+      }
+    },
+    {
       "id": "LAND-GOODHART-SELECTION-001",
       "name": "Selection on a proxy: the inflated gap, and the region the link was never observed in",
       "tags": [
@@ -15054,7 +15152,8 @@
       ],
       "related_result_ids": [
         "LAND-GOODHART-BESTOFN-001",
-        "LAND-GOODHART-FEEDBACK-001"
+        "LAND-GOODHART-FEEDBACK-001",
+        "LAND-GOODHART-AUDIT-001"
       ],
       "root_import": true,
       "formalizations": [
@@ -15141,6 +15240,265 @@
       }
     },
     {
+      "id": "LAND-GOODHART-AUDIT-001",
+      "name": "Audits on a fixed set of answers cannot tell whether a correction worked",
+      "tags": [
+        "agent-incentives",
+        "verification"
+      ],
+      "notes": "CONTENT. A proxy reward relies on a spurious feature, which is measured on an audit law and subtracted; a model is then optimized against the corrected proxy. With the proxy, the correction, the true reward, the features and the audit law fixed, five untrained models give the five outcomes: success, success with another feature moving, substitution, overcorrection, no change, for every strength of regularization (outcome_eq). So nothing computed from the joint law that an audit sees, the true reward included, names the outcome for every untrained model (no_audit_decides). GROUNDING. Lamparth et al. 2026, Theorem 3.9. LIMITS. An existence result on one prompt and eight answers; it does not say that a given correction failed. One audit law serves all untrained models; an audit on the untrained model's own answers is not covered: if the strength of regularization is known, these can be reweighted to estimate the outcome (page 38 of the paper). Theorem 3.10, that measurements on the trained models settle the outcome, holds by definition of the outcome and is not stated.",
+      "original_source_refs": [
+        "lamparth-etal-2026-bias-substitution"
+      ],
+      "related_result_ids": [
+        "LAND-GOODHART-PRESSURE-001",
+        "LAND-GOODHART-ROC-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "gram",
+            "reliance",
+            "mitigate",
+            "Spurious",
+            "Outcome",
+            "outcome",
+            "auditView",
+            "Cube",
+            "sgn",
+            "feature",
+            "trueReward",
+            "proxy",
+            "audit",
+            "link",
+            "base",
+            "gram_audit",
+            "mitigate_proxy",
+            "spurious_iff",
+            "outcome_eq",
+            "no_audit_decides"
+          ],
+          "module": "AISafetyAtlas.Goodhart.AuditBlindness",
+          "build_command": "lake build AISafetyAtlas.Goodhart.AuditBlindness",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Lamparth et al., Theorem 3.9, on finite laws in place of normal laws. The theorem as printed lists four outcomes and its remark adds the fifth, no change; all five are here, and one choice of untrained models is proved to serve every strength of regularization. The spurious feature condition is the one described in print; equation (3) as written holds of every feature.",
+            "evidence": "docs/provenance/how-long-a-metric-lasts.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.AuditBlindness.no_audit_decides",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "no_audit_decides",
+              "outcome_eq"
+            ],
+            "application": "Testing a corrected reward model on a fixed benchmark cannot in general settle whether the correction helps, even if the benchmark knows the true reward: the answer also depends on the model that will be trained. Check the outputs of the optimized model. An audit on the untrained model's own answers is not covered."
+          }
+        ]
+      },
+      "public": {
+        "group": "Preferences, rewards and incentives",
+        "summary": "An example shows that a benchmark on a fixed set of answers cannot tell, for every model that may be trained, whether removing a bias from a reward model helps or hurts.",
+        "use": "Choosing where to audit after a reward model is corrected.",
+        "title": "Why corrected metrics must be checked on what they select",
+        "attribution": "After Lamparth et al."
+      }
+    },
+    {
+      "id": "LAND-GOODHART-CORRECTION-001",
+      "name": "Correcting a metric and going on",
+      "tags": [
+        "agent-incentives",
+        "verification"
+      ],
+      "notes": "CONTENT. What a person's moves are worth when a metric stops being useful. The shortlist: m answers chosen from n in any way are all bad with probability at most C(n, m) p^m, against n p for one (shortlist_all_bad_le), and flaws the person overlooks add n times their share (shortlist_pick_le). The ban: if only bad answers are banned, the winner at the same pressure is bad at most as often and good at least as often (ban_bad_le, ban_good_le). The front: it holds a best candidate if the true value only rises with the listed ones (exists_best_onFront). Reasons: b yes-or-no answers find one of K flaws with probability at most 2^b / K, a name finds it (yes_no_le, named_eq). GROUNDING. Elementary atlas statements; updating an incomplete objective is proposed by Zhuang and Hadfield-Menell 2020, section 4.2. LIMITS. Best of n from one law, not training.",
+      "original_source_refs": [
+        "atlas-ref-zhuang-hadfield-menell-2020-misaligned-ai"
+      ],
+      "related_result_ids": [
+        "LAND-GOODHART-PRESSURE-001",
+        "LAND-CORRECTION-GATE-001",
+        "LAND-ANSWER-BUDGET-001",
+        "LAND-GOODHART-OVEROPT-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "shortlist_all_bad_le",
+            "shortlist_pick_le",
+            "KeepsBestOutside",
+            "exists_keepsBestOutside",
+            "winner_stays",
+            "ban_bad_le",
+            "ban_good_le",
+            "OnFront",
+            "exists_best_onFront",
+            "isRight",
+            "yes_no_le",
+            "named_eq"
+          ],
+          "module": "AISafetyAtlas.Goodhart.CorrectionLoop",
+          "build_command": "lake build AISafetyAtlas.Goodhart.CorrectionLoop",
+          "relationship": "RELATED",
+          "scope_delta": {
+            "summary": "Atlas statements, not a transcription. Theorem 3 of Zhuang and Hadfield-Menell, that an updated proxy gains near the current state, is not here.",
+            "evidence": "docs/provenance/how-long-a-metric-lasts.md"
+          }
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.CorrectionLoop.shortlist_pick_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "shortlist_all_bad_le",
+              "shortlist_pick_le"
+            ],
+            "application": "Letting a person who recognizes bad answers choose among the ten answers a metric ranks highest, instead of using the highest: if one answer in 1,000 fools the metric, 3,600 tries leave at most a 10% chance that all ten do, where the highest alone is fooled more than 97% of the time. Flaws that the person overlooks are not reduced."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.CorrectionLoop.ban_bad_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "ban_bad_le",
+              "ban_good_le"
+            ],
+            "application": "Going on from the last good point after a correction: if the correction only forbids bad answers, the winner at the same number of tries is bad at most as often, so that point needs no new check."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.CorrectionLoop.exists_best_onFront",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "exists_best_onFront"
+            ],
+            "application": "Choosing among trade-offs when the weights are not known: the front is enough if every value that counts is listed and the true value never falls when they rise."
+          }
+        ]
+      },
+      "public": {
+        "group": "Preferences, rewards and incentives",
+        "summary": "A person who recognizes bad answers and picks among the ten that a metric ranks highest allows far more pressure than one who takes the top answer, for independent answers. Banning only bad answers never makes a bad winner more likely.",
+        "use": "Deciding what to do when a metric stops being useful.",
+        "title": "What a correction is worth",
+        "attribution": "Atlas statements"
+      }
+    },
+    {
+      "id": "LAND-GOODHART-FILTERED-001",
+      "name": "Checks before more pressure, when the outputs are filtered",
+      "tags": [
+        "agent-incentives",
+        "verification"
+      ],
+      "notes": "CONTENT. Extends Goodhart.PressurePolicy's doubling climb (reaches) to systems with a measurable filter removing only bad draws (FilterSystem). Partial shadow-check schedules have exact reach probability passProduct (shadow_reaches_prob, shadow_risk_first_crossing). At a shared unsafe crossing, any schedule that leaves a strictly improved earlier level without full shadow checks strictly increases reach risk (shadow_strict_at_shared_crossing), whereas full unfiltered shadow checks restore monotonicity even when the crossing shifts (all_shadow_risk_le). Under changing filters, newly admitted bad mass d j controls next-level growth by 1 - (1 - q j)^2 + 2 * 2^j * d j (changing_filter_growth) and bounds squared reach risk by (1 - a + η)^c under uniform budget 2 * 2^j * d j ≤ η, if the bad share at level 0 is at most a (changing_filter_sampling_risk). With one filter at all levels, or none, and a level 0 with bad share at most a, the reach risk is at most √(1 - a)^c (fixed_filter_sampling_risk), which for 0 < a ≤ 1 and c > 0 is below the (1 - a/2)^c of PressurePolicy.doubling_overshoot_le. GROUNDING. Atlas statements over PressurePolicy.reaches. Evaluating a model without its safeguards is recommended practice (Bowen et al., arXiv:2503.17388v1, position paper, section 3.1); the statements here are about promotion decisions that rest on such checks. Examples.Goodhart.FilteredPromotion witnesses the 81% vs 81.9% vs 81% shared-crossing reversal, the 90% to 85.7375% delayed-crossing improvement, the changing-filter and fixed-filter ceilings, and a filter that is dropped after level 0: the bad share goes from 0 to 19%, against the bound of 20%. RELATED. Wachi et al. (preprint, 2026, arXiv:2608.22915) study filters that miss bad outputs, which selection may then prefer. LIMITS. A check rejects exactly the bad outputs, so checks that miss some of them are not covered. Fixed answer law, fixed tie-free score, deterministic filters removing only bad answers, and fresh independent check batches; empty filtered outputs count as safe.",
+      "original_source_refs": [],
+      "related_result_ids": [
+        "LAND-GOODHART-PRESSURE-001",
+        "LAND-GOODHART-BESTOFN-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "FilterSystem",
+            "FilterSystem.share_le_withoutFilter",
+            "FilterSystem.share_of_badTop",
+            "shadow_reaches_prob",
+            "shadow_risk_first_crossing",
+            "all_shadow_risk_le",
+            "shadow_strict_at_shared_crossing",
+            "changing_filter_growth",
+            "changing_filter_sampling_risk",
+            "fixed_filter_sampling_risk"
+          ],
+          "module": "AISafetyAtlas.Goodhart.FilteredPromotion",
+          "build_command": "lake build AISafetyAtlas.Goodhart.FilteredPromotion AISafetyAtlas.Examples.Goodhart.FilteredPromotion"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FilteredPromotion.shadow_reaches_prob",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Goodhart.PressurePolicy.reaches"
+            ]
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FilteredPromotion.all_shadow_risk_le",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Goodhart.FilteredPromotion.FilterSystem.share_le_withoutFilter"
+            ],
+            "application": "Checking the outputs before the filter: the filter then never raises the chance of reaching an unsafe level."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FilteredPromotion.shadow_strict_at_shared_crossing",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Goodhart.FilteredPromotion.shadow_risk_first_crossing"
+            ],
+            "application": "Checking the outputs after the filter: if the filter only makes the earlier levels look better, the chance of reaching the unsafe level goes up."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FilteredPromotion.changing_filter_growth",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Goodhart.PressurePolicy.draws_injective"
+            ]
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FilteredPromotion.changing_filter_sampling_risk",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Goodhart.FilteredPromotion.changing_filter_growth",
+              "AISafetyAtlas.Goodhart.PressurePolicy.reaches"
+            ],
+            "application": "Changing the filter between two levels: how much newly admitted bad output the checks can carry."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FilteredPromotion.fixed_filter_sampling_risk",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Goodhart.FilteredPromotion.changing_filter_sampling_risk"
+            ]
+          }
+        ]
+      },
+      "public": {
+        "group": "Preferences, rewards and incentives",
+        "summary": "A filter that removes only bad answers can make it more likely that best of N is pushed to an unsafe level, because the checks of the filtered outputs then pass more easily. Checking the unfiltered outputs prevents this, if the checks notice every bad output.",
+        "use": "Deciding what to check before the number of samples is raised, and how much a filter may be loosened between two levels.",
+        "title": "Check the model without its filter before you push harder",
+        "attribution": "Atlas statements"
+      }
+    },
+    {
       "id": "LAND-CORRECTION-GATE-001",
       "name": "Loops in which only checked proposals are used",
       "tags": [
@@ -15153,7 +15511,8 @@
         "feng-etal-2022-sequential-modification"
       ],
       "related_result_ids": [
-        "LAND-GOODHART-PRESSURE-001"
+        "LAND-GOODHART-PRESSURE-001",
+        "LAND-GOODHART-CORRECTION-001"
       ],
       "root_import": true,
       "formalizations": [
@@ -16656,6 +17015,96 @@
       }
     },
     {
+      "id": "LAND-DELAYED-OVERSIGHT-001",
+      "name": "Stopping in time when reports of harm come late",
+      "tags": [
+        "oversight"
+      ],
+      "notes": "CONTENT. Pairs an additive delayed-report safety contract (Hidden, Burst, Hidden.delay, gated_safety_from_step) with Control.AutonomyTime's filtration lower bound (uptime_from_conditional_potential, delayed_safety_and_uptime_conditional). Reserving B + D r of headroom keeps cumulative depletion strictly below b at every step despite report lag r. When nonnegative potential losses are revealed one step later and conditionally capped by δ given the past filtration, expected time to first gate closure is at least headroom / δ and early closure by step n has probability at most min 1 (δ n / headroom), without requiring independent losses. If the report exceeds the potential loss by at most ρ < h, for example because charges are made before the harm is confirmed, both first-closure bounds hold with h - ρ in place of h (uptime_with_bounded_overcharge). GROUNDING. Atlas result composing the delayed-report contract with AutonomyTime. B covers the step that is about to run, so it is at least the largest harm of one step even with a perfect record; without it the limit can be reached (Examples.Control.DelayedOversight.next_step_forgotten). The same examples exhibit delayed unit-loss safety, unreserved and residual-loss exhaustion boundaries, and a dependent fair-bit delayed gate (b = 4, B = 1, r = 1, h = 2, δ = 1) with exact closure times 3 and 5 and expected uptime 4 against floor 2, and the same losses with a record that charges one unit in advance. LIMITS. Applies to bounded additive depletion with enforceable stopping and nonnegative adapted potential losses; general non-monotone reports can reopen after first closure. The combined theorem needs a report that never exceeds the executed depletion; the bound with overcharge is about first closure only.",
+      "original_source_refs": [],
+      "related_result_ids": [
+        "LAND-AUTONOMY-TIME-001",
+        "LAND-CALIBRATED-CONSERVATISM-001"
+      ],
+      "root_import": true,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE",
+          "license": "Apache-2.0",
+          "reproduced": true,
+          "build_environment": "leanprover/lean4:v4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d; atlas IN_TREE",
+          "declarations": [
+            "Hidden",
+            "Burst",
+            "Hidden.delay",
+            "headroom",
+            "gatedLoss",
+            "gated_safety_from_step",
+            "remaining",
+            "potentialTotal",
+            "uptime_from_conditional_potential",
+            "delayed_safety_and_uptime_conditional",
+            "uptime_with_bounded_overcharge"
+          ],
+          "module": "AISafetyAtlas.Control.DelayedOversight",
+          "build_command": "lake build AISafetyAtlas.Control.DelayedOversight AISafetyAtlas.Examples.Control.DelayedOversight"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.DelayedOversight.Hidden.delay",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Control.DelayedOversight.Hidden",
+              "AISafetyAtlas.Control.DelayedOversight.Burst"
+            ]
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.DelayedOversight.gated_safety_from_step",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Control.DelayedOversight.Hidden.delay"
+            ],
+            "application": "Choosing the stopping point: the limit, minus the most harm that can be unrecorded with the next step included, minus the most that can happen during the delay."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.DelayedOversight.uptime_from_conditional_potential",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Control.AutonomyTime.setIntegral_div_le_setLIntegral_autonomyTime",
+              "AISafetyAtlas.Control.AutonomyTime.drain"
+            ]
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.DelayedOversight.delayed_safety_and_uptime_conditional",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Control.DelayedOversight.gated_safety_from_step",
+              "AISafetyAtlas.Control.DelayedOversight.uptime_from_conditional_potential"
+            ],
+            "application": "The running time that is still guaranteed: the expected time to the first stop is at least the threshold divided by an upper bound on the mean harm of a step, if reports never exceed the harm."
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.DelayedOversight.uptime_with_bounded_overcharge",
+            "type": "NEW_PROOF",
+            "source_declarations": [
+              "AISafetyAtlas.Control.DelayedOversight.uptime_from_conditional_potential"
+            ]
+          }
+        ]
+      },
+      "public": {
+        "group": "Limits of control and regulation",
+        "summary": "If harm is reported late, stopping at the limit is too late. A reserve for the harm not yet recorded, the next step included, and for the largest harm during the delay keeps the total strictly below the limit, and the system can still be expected to run for a time that the theorem bounds from below.",
+        "use": "Setting the point at which a system is stopped when incidents are confirmed only days later, and the running time to expect.",
+        "title": "How much reserve late reports need",
+        "attribution": "Atlas statements"
+      }
+    },
+    {
       "id": "LAND-REVIEW-BUDGET-001",
       "name": "How much review can pay for itself",
       "tags": [
@@ -17516,7 +17965,8 @@
       "original_source_refs": [],
       "related_result_ids": [
         "LAND-DECOYS-001",
-        "LAND-DEC-MDP-001"
+        "LAND-DEC-MDP-001",
+        "LAND-RUN-PERTURBATION-001"
       ],
       "root_import": true,
       "formalizations": [
