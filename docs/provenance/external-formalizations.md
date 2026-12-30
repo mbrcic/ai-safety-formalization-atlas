@@ -460,8 +460,9 @@ support `AISafetyAtlas.Oversight.BackdoorDetection` (`LAND-BACKDOOR-DETECTION-00
 ## Lean 4: bounded Löb and open-source game theory (vendored, no license)
 
 Read and copied 2026-12-29. [`ColombanD/open-source-game-theory`](https://github.com/ColombanD/open-source-game-theory) at revision `cd0c37b20598`, by C. Duclaux,
-R. Formenti, P. Cobben, T. J. Zhang, B. Schölkopf and Z. Jin, for their paper *Formalization, Transparency, and Collusion in Open-Source Game Theory* (2026). It
-proves a bounded form of Löb's theorem, after A. Critch (*A Parametric, Resource-Bounded Generalization of Löb's Theorem*, Journal of Symbolic Logic, 2019), for
+R. Formenti, P. Cobben, T. J. Zhang, B. Schölkopf and Z. Jin, for their paper *Formalization, Transparency, and Collusion in Open-Source Game Theory* (2026, arXiv:2611.33193). It
+proves a bounded form of Löb's theorem, after A. Critch (*A Parametric, Resource-Bounded Generalization of Löb's Theorem, and a Robust Cooperation Criterion for Open-Source Game Theory*, Journal of Symbolic
+Logic 84(4), 2019), for
 an arithmetic with action constants, on top of Foundation.
 
 The 110 files that the two results below need are in [`vendor/OpenSourceGameTheory/`](../../vendor/OpenSourceGameTheory/PROVENANCE.md), moved to the versions of
@@ -470,7 +471,7 @@ this repository. No statement changed. `BoundedLoeb.lean` there restates the res
 | Atlas name | Upstream | Says |
 |---|---|---|
 | `BoundedLoeb.bounded_loeb` | `family_found` with `boundedInnerNec_sixteen` | If every short enough proof of `p k` makes `p k` true, then `p k` has a proof shorter than `k`, for all large `k` |
-| `BoundedLoeb.cooperates_with_itself` | `dupoc_self_coop` | A program that cooperates if it finds a proof that its opponent cooperates does so with its copy, for all large `k` |
+| `BoundedLoeb.cooperates_with_itself` | `dupoc_self_coop` | A program that cooperates if it finds a proof that its opponent cooperates does so with its copy, for all large `k`. This is Theorem 3.7 of A. Critch, M. Dennis and S. Russell, *Cooperative and Uncooperative Institution Designs* (2022, arXiv:2208.07006), and the other half of the statement, on programs that defect, is their Theorem 3.4 |
 
 | Point | Finding |
 |---|---|

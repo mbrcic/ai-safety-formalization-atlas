@@ -9,7 +9,9 @@ for the programme of the Alignment Research Center (ARC) on explaining the behav
 Source: P. Christiano, J. Hilton, V. Lecomte and M. Xu, *Backdoor Defense, Learnability and Obfuscation*, ITCS 2025, LIPIcs 325, 38:1-38:21
 (sha256 `c835ef125be4e547c313a07db1ce1c5f41c348b70c64cab5e06b27e0a8a414e9`). The published version refers to an appendix for the proof. It is in
 arXiv:2409.03077 (sha256 `b97edb51dc7fd6359dcab40bf51b336917f0e0684e42dd362c3217468279e5a4`), of which pages 5 and 25 were read as images,
-and pages 4, 6 and 26 as text. Theorem 4.1 reads the same in both.
+and pages 4, 6 and 26 as text. Theorem 4.1 reads the same in both. Its
+authors say that the proof is closely modeled on that of S. Hanneke, A. Karbasi, M. Mahmoody, I. Mehalel and S. Moran, *On Optimal Learning Under Targeted Data
+Poisoning*, NeurIPS 2022 (arXiv:2210.02713), Theorem 3.1.
 
 | Printed | Here | Relation |
 |---|---|---|

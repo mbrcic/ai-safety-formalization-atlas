@@ -8,8 +8,8 @@ solutions found is in [MAIS submitted solutions](../status/mais-solutions.md).
 
 ## In short
 
-- **MAIS counts one problem as resolved**: O60. No other submission carries its
-  `verified` label.
+- **MAIS counts one problem as resolved**: O60. No submission carries its
+  `verified` label; the one for O60 is marked `recorded`.
 - **A full solution is claimed for 83 of the 92**, all of them in pull request
   #105 by Seinari's AI-assisted research group, and many also in
   earlier issues by other people. The pull request is open and calls its entries
@@ -91,7 +91,7 @@ including partial results and corrections.
 | O44 | Does penalizing average interference lower coherence? | open | some parts in Lean, rest in prose | [#64](https://github.com/Math-for-AI-Safety/MAIS/issues/64) | — |
 | O45 | Does penalizing interference make features recoverable by dictionary learning? | open | supporting lemmas in Lean, main argument in prose | [#62](https://github.com/Math-for-AI-Safety/MAIS/issues/62) | — |
 | O46 | Does lower coherence imply better dictionary recovery? | open | some parts in Lean, rest in prose | [#20](https://github.com/Math-for-AI-Safety/MAIS/issues/20) | — |
-| O47 | Uniqueness of ReLU toy-model minimizers up to symmetry | open | some parts in Lean, rest in prose | [#37](https://github.com/Math-for-AI-Safety/MAIS/issues/37) [#52](https://github.com/Math-for-AI-Safety/MAIS/issues/52) | — |
+| O47 | Uniqueness of ReLU toy-model minimizers up to symmetry | open | some parts in Lean, rest in prose | [#37](https://github.com/Math-for-AI-Safety/MAIS/issues/37) [#52](https://github.com/Math-for-AI-Safety/MAIS/issues/52) | `IN-001` to `IN-006` OPEN ([intake](../../intake.yaml), not graded) |
 | O48 | Loss frontier for neuron-feature alignment under a bottleneck | open | all in Lean | [#58](https://github.com/Math-for-AI-Safety/MAIS/issues/58) | — |
 | O49 | Exact cost of weight sparsity in the ReLU toy model | open | supporting lemmas in Lean, main argument in prose | [#60](https://github.com/Math-for-AI-Safety/MAIS/issues/60) | — |
 | O50 | Which minima does gradient flow select from random initialization? | open | supporting lemmas in Lean, main argument in prose | [#61](https://github.com/Math-for-AI-Safety/MAIS/issues/61) | — |

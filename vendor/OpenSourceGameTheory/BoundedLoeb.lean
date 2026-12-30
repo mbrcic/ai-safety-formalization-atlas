@@ -28,7 +28,8 @@ theorem bounded_loeb (p : Semisentence LAct 1) {S₀ S₁ : ℕ} (h : LoebSound 
       a + S₀ + S₁ * formulaLen LAct (instB (⌜p⌝ : ℕ) k) ≤ k ∧ LenBoxUnbounded TAct a (instB (⌜p⌝ : ℕ) k) :=
   family_found p boundedInnerNec_sixteen h
 
-/-- **Cooperation between copies** (Theorem 3.7 of A. Critch). `0` stands for cooperation and `1` for defection. The first program cooperates if it finds
+/-- **Cooperation between copies** (Theorems 3.7 and 3.4 of A. Critch, M. Dennis and S. Russell, *Cooperative and uncooperative institution
+designs*, 2022, arXiv:2208.07006). `0` stands for cooperation and `1` for defection. The first program cooperates if it finds
 a proof that the other one cooperates; the second one defects if it finds a proof that the other one defects. -/
 theorem cooperates_with_itself :
     ∃ k₀ : ℕ, ∀ k : ℕ, k₀ < k →

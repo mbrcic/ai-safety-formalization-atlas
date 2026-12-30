@@ -36,7 +36,8 @@ when it hears nothing.
 
 ## Provenance
 
-Consistent tables on a tree have a joint law: this is the junction tree theorem, known since the 1980s (S. Lauritzen and D. Spiegelhalter), and the gluing lemma of optimal transport. No
+Consistent tables on a tree have a joint law: this is known since N. Vorob’ev (1962) and H. Kellerer (1964), is used as clique
+marginals by S. Lauritzen and D. Spiegelhalter (*Local computations with probabilities on graphical structures*, 1988, section 7.4), and is the gluing lemma of optimal transport. No
 novelty is claimed.
 -/
 

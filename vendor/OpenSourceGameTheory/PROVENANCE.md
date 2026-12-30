@@ -5,7 +5,7 @@
 | Upstream | https://github.com/ColombanD/open-source-game-theory |
 | Pin | `cd0c37b20598861e5b9a68f9f33617a51cef45cc` |
 | Authors | Colomban Duclaux, Riccardo Formenti, Pepijn Cobben, Terry Jingchen Zhang, Bernhard Schölkopf and Zhijing Jin |
-| Paper | *Formalization, Transparency, and Collusion in Open-Source Game Theory* (2026) |
+| Paper | *Formalization, Transparency, and Collusion in Open-Source Game Theory* (2026), [arXiv:2611.33193](https://arxiv.org/abs/2611.33193) |
 | Upstream toolchain | Lean `v4.33.1`, Foundation `58c76ac8b26cfda45d0d5430511750489d39b25a` |
 | Atlas toolchain | Lean `v4.33.0`, Mathlib `v4.33.0`, Foundation `30a16ffa93d79d73ab4d02427fa00f50e039bf29` |
 | License | **None at that revision.** See below |
@@ -21,8 +21,10 @@ reuse these files elsewhere without asking their authors. `FoundationBackport/` 
 
 ## What is here and why
 
-Löb's theorem for proofs of bounded length, after A. Critch, *A Parametric, Resource-Bounded Generalization of Löb's Theorem*, Journal of Symbolic Logic,
-2019, and the cooperation of programs that search for a proof about each other. The theory is Peano arithmetic with two constants for the two actions.
+Löb's theorem for proofs of bounded length, after A. Critch, *A Parametric, Resource-Bounded Generalization of Löb's Theorem, and a Robust Cooperation Criterion
+for Open-Source Game Theory*, Journal of Symbolic Logic 84(4), 2019, and the cooperation of programs that search for a proof about each other: Theorems 3.7 and 3.4 of
+A. Critch, M. Dennis and S. Russell, *Cooperative and Uncooperative Institution Designs* (2022, [arXiv:2208.07006](https://arxiv.org/abs/2208.07006)). Comments in
+upstream's files call the first one Critch's. The theory is Peano arithmetic with two constants for the two actions.
 The rest of upstream, with the matrix of outcomes between programs, is not here.
 
 | Path | Origin |

@@ -47,7 +47,9 @@ about how the classifier was made that this game does not give.
 ## Provenance
 
 P. Christiano, J. Hilton, V. Lecomte and M. Xu, "Backdoor Defense, Learnability and Obfuscation", ITCS 2025, Definition 3.1 and
-Theorem 4.1, with the proof in Appendix B of arXiv 2409.03077. The cases `d = 0` and `d = ∞`, the number of samples and the
+Theorem 4.1, with the proof in Appendix B of arXiv 2409.03077. They say that
+their proof is closely modeled on that of S. Hanneke, A. Karbasi, M. Mahmoody, I. Mehalel and S. Moran, "On Optimal Learning Under Targeted Data Poisoning",
+NeurIPS 2022, Theorem 3.1. The cases `d = 0` and `d = ∞`, the number of samples and the
 hypothesis `d ≥ 2` are written out here. The predictor is the one-inclusion graph of D. Haussler, N. Littlestone and M. Warmuth (1994);
 its proof is by S. Schlesinger, copied from `cslib-frontier` (see `vendor/Cslib/PROVENANCE.md`). No novelty is claimed.
 -/

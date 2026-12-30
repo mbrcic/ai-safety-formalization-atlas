@@ -11395,37 +11395,37 @@
             "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.localTables_iff",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/StopOrder.lean",
-            "line": 180
+            "line": 181
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.late_iff",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/StopOrder.lean",
-            "line": 225
+            "line": 226
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.capped_iff",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/StopOrder.lean",
-            "line": 576
+            "line": 577
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.some_law_needed",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/StopOrder.lean",
-            "line": 683
+            "line": 684
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.chain_le_pair",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/StopOrder.lean",
-            "line": 638
+            "line": 639
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.chain_reached_pair",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/StopOrder.lean",
-            "line": 647
+            "line": 648
           }
         ]
       },
@@ -12116,31 +12116,31 @@
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.exists_attack",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 144
+            "line": 146
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.majority_wins",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 467
+            "line": 469
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.confidence_mem_Icc",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 620
+            "line": 622
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.confidence_eq_half_of_infinite",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 639
+            "line": 641
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.tendsto_confidence_iff",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 671
+            "line": 673
           }
         ]
       },
