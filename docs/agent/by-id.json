@@ -3,7 +3,7 @@
   "generated_by": "scripts/generate_registry_views.py",
   "note": "Compact agent lookup over the single results ledger. Prefer this over registry.yaml; open the full YAML only for one id when notes or candidate-formalization detail is required. A row with an informal claim states something a source asserted; a row without one records a formalization standing on its own account. Each atlas declaration carries the file and line it is defined at, so opening one needs no repository search.",
   "claim_count": 49,
-  "artifact_count": 121,
+  "artifact_count": 163,
   "results_by_id": {
     "BY-001": {
       "id": "BY-001",
@@ -118,8 +118,53 @@
       "name": "Good Regulator Theorem",
       "ai_interpretation_status": "HUMAN_REVIEW",
       "informal_claim": "Every maximally simple optimal regulator must embody a model of the regulated system.",
-      "formalizations": [],
-      "lean_artifact": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "EXACT",
+          "reproduced": true,
+          "declarations": [
+            "AISafetyAtlas.Control.GoodRegulator.conant_ashby"
+          ],
+          "module": "AISafetyAtlas.Control.GoodRegulator",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.GoodRegulator.conant_ashby",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/GoodRegulator.lean",
+            "line": 299
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.GoodRegulator.conant_ashby_lemma",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/GoodRegulator.lean",
+            "line": 289
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.GoodRegulator.exists_mapping",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/GoodRegulator.lean",
+            "line": 206
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.GoodRegulator.conant_ashby_common_input",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/GoodRegulator.lean",
+            "line": 386
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Examples.Control.GoodRegulator.constant_is_best",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Examples/Control/GoodRegulator.lean",
+            "line": 44
+          }
+        ]
+      },
       "candidate_count": 0
     },
     "BY-004": {
@@ -8613,6 +8658,85 @@
       },
       "candidate_count": 0
     },
+    "LAND-GOODHART-JUDGEPANEL-001": {
+      "id": "LAND-GOODHART-JUDGEPANEL-001",
+      "name": "Best of n with a panel of correlated, unequal judges",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "acceptAcc_eq_levelAcc",
+            "acceptAcc_tendsto",
+            "acceptAcc_mono",
+            "precision_lt_iff",
+            "eventually_acceptAcc_lt",
+            "veto_improves_iff",
+            "veto_independent_improves",
+            "veto_correlated_hurts",
+            "betaUnanimityOdds_eq_prod",
+            "indep_odds_lt_betaUnanimityOdds",
+            "betaUnanimityOdds_ge_poly",
+            "betaUnanimityOdds_ge_inv_linear",
+            "asymOdds_succ_lt_iff",
+            "asymOdds_tendsto",
+            "precision_unanimous_zero",
+            "precision_unanimous_one",
+            "precision_unanimous_le",
+            "acceptAcc_unanimous_base",
+            "shared_blindspot_precision_le",
+            "voteCount_exists_peak"
+          ],
+          "module": "AISafetyAtlas.Goodhart.JudgePanel",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.JudgePanel.eventually_acceptAcc_lt",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/JudgePanel.lean",
+            "line": 177
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.JudgePanel.veto_improves_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/JudgePanel.lean",
+            "line": 191
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.JudgePanel.betaUnanimityOdds_ge_poly",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/JudgePanel.lean",
+            "line": 344
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.JudgePanel.precision_unanimous_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/JudgePanel.lean",
+            "line": 492
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.JudgePanel.shared_blindspot_precision_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/JudgePanel.lean",
+            "line": 553
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.JudgePanel.voteCount_exists_peak",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/JudgePanel.lean",
+            "line": 581
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
     "LAND-ANSWER-BUDGET-001": {
       "id": "LAND-ANSWER-BUDGET-001",
       "name": "What b yes-or-no answers can be worth",
@@ -8818,6 +8942,227 @@
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Control/ReviewBudget.lean",
             "line": 137
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-CONTROL-MEMORYMODEL-001": {
+      "id": "LAND-CONTROL-MEMORYMODEL-001",
+      "name": "A memory that serves every task holds a model",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "memory_as_good_iff",
+            "exists_law_eq_of_model",
+            "exists_mapping_of_model",
+            "effect_eq_of_isBest",
+            "eq_act_of_simplest",
+            "law_act_eq",
+            "exists_isBest",
+            "strictConcaveOn_entropy",
+            "continuous_entropy",
+            "effects_bet"
+          ],
+          "module": "AISafetyAtlas.Control.GoodRegulator",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.GoodRegulator.memory_as_good_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/GoodRegulator.lean",
+            "line": 413
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.GoodRegulator.exists_law_eq_of_model",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/GoodRegulator.lean",
+            "line": 316
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.GoodRegulator.exists_mapping_of_model",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/GoodRegulator.lean",
+            "line": 357
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.GoodRegulator.effect_eq_of_isBest",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/GoodRegulator.lean",
+            "line": 173
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-CONTROL-NEARLYMODEL-001": {
+      "id": "LAND-CONTROL-NEARLYMODEL-001",
+      "name": "Nearly as good, so nearly a model",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "modelError_le_of_loss",
+            "modelError_le_of_entropy",
+            "average_loss",
+            "exists_law_le",
+            "good_at_all",
+            "isLeast_leastFail",
+            "law_trial",
+            "law_forget",
+            "joint_forget",
+            "effects_trial",
+            "on_nonneg",
+            "on_le_mass"
+          ],
+          "module": "AISafetyAtlas.Control.NearlyGoodRegulator",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.GoodRegulator.modelError_le_of_loss",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/NearlyGoodRegulator.lean",
+            "line": 305
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.GoodRegulator.modelError_le_of_entropy",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/NearlyGoodRegulator.lean",
+            "line": 355
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.GoodRegulator.average_loss",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/NearlyGoodRegulator.lean",
+            "line": 255
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.GoodRegulator.exists_law_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/NearlyGoodRegulator.lean",
+            "line": 403
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.GoodRegulator.good_at_all",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/NearlyGoodRegulator.lean",
+            "line": 471
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-CONTROL-DELEGATED-001": {
+      "id": "LAND-CONTROL-DELEGATED-001",
+      "name": "A model that somebody else holds",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "conversation_as_good_iff",
+            "helper_as_good_iff",
+            "exists_reply",
+            "exists_context_and_reply",
+            "card_le_of_holdsModel"
+          ],
+          "module": "AISafetyAtlas.Control.DelegatedModel",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.DelegatedModel.conversation_as_good_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/DelegatedModel.lean",
+            "line": 64
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.DelegatedModel.helper_as_good_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/DelegatedModel.lean",
+            "line": 52
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.DelegatedModel.exists_context_and_reply",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/DelegatedModel.lean",
+            "line": 79
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.DelegatedModel.card_le_of_holdsModel",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/DelegatedModel.lean",
+            "line": 87
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-CONTROL-JITMODEL-001": {
+      "id": "LAND-CONTROL-JITMODEL-001",
+      "name": "A model for the tasks at hand",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "serves_iff",
+            "serves_iff_knowable",
+            "card_rows_le",
+            "exists_memory_card_rows",
+            "card_rows_le_pow",
+            "serves_mono"
+          ],
+          "module": "AISafetyAtlas.Control.JustInTimeModel",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.JustInTimeModel.serves_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/JustInTimeModel.lean",
+            "line": 55
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.JustInTimeModel.exists_memory_card_rows",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/JustInTimeModel.lean",
+            "line": 116
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.JustInTimeModel.card_rows_le_pow",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/JustInTimeModel.lean",
+            "line": 130
           }
         ]
       },
@@ -9259,6 +9604,2042 @@
       },
       "candidate_count": 0
     },
+    "LAND-KNOW-AUDITFACTOR-001": {
+      "id": "LAND-KNOW-AUDITFACTOR-001",
+      "name": "What random audits are worth",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "mul_risk_le_risk_audited",
+            "exists_risk_audited_eq",
+            "isLeast_risk_audited",
+            "risk_wrong",
+            "isLeast_error_unaudited",
+            "isLeast_error_audited",
+            "isLeast_error_audited_of_not_knowable",
+            "isLeast_error_audited_of_no_common_answer",
+            "audits_needed_of_not_uniformlyActionable",
+            "ncard_good_lt_of_few_groups",
+            "audits_needed_of_few_groups"
+          ],
+          "module": "AISafetyAtlas.Knowledge.AuditFactor",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AuditFactor.isLeast_risk_audited",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AuditFactor.lean",
+            "line": 176
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AuditFactor.isLeast_error_audited",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AuditFactor.lean",
+            "line": 273
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AuditFactor.isLeast_error_audited_of_not_knowable",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AuditFactor.lean",
+            "line": 281
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AuditFactor.isLeast_error_audited_of_no_common_answer",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AuditFactor.lean",
+            "line": 324
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AuditFactor.audits_needed_of_not_uniformlyActionable",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AuditFactor.lean",
+            "line": 364
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AuditFactor.audits_needed_of_few_groups",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AuditFactor.lean",
+            "line": 401
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-AUDITMISTAKES-001": {
+      "id": "LAND-KNOW-AUDITMISTAKES-001",
+      "name": "Audits that can be wrong",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "audits_needed_of_shared",
+            "risk_majority",
+            "isLeast_error_mixed",
+            "le_error_mixed",
+            "isLeast_error_majority",
+            "isLeast_error_sameMistakes",
+            "le_error_sameMistakes"
+          ],
+          "module": "AISafetyAtlas.Knowledge.AuditMistakes",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AuditMistakes.audits_needed_of_shared",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AuditMistakes.lean",
+            "line": 104
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AuditMistakes.isLeast_error_mixed",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AuditMistakes.lean",
+            "line": 322
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AuditMistakes.le_error_mixed",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AuditMistakes.lean",
+            "line": 371
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AuditMistakes.isLeast_error_majority",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AuditMistakes.lean",
+            "line": 412
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AuditMistakes.isLeast_error_sameMistakes",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AuditMistakes.lean",
+            "line": 435
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.AuditMistakes.le_error_sameMistakes",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/AuditMistakes.lean",
+            "line": 522
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-HARDCASES-001": {
+      "id": "LAND-KNOW-HARDCASES-001",
+      "name": "Judges who find some cases harder than others",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "judgment",
+            "betaMeasure_moment",
+            "isLeast_error_beta",
+            "le_error_beta"
+          ],
+          "module": "AISafetyAtlas.Knowledge.HardCases",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.HardCases.isLeast_error_beta",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/HardCases.lean",
+            "line": 157
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.HardCases.le_error_beta",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/HardCases.lean",
+            "line": 166
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-UNEQUALJUDGES-001": {
+      "id": "LAND-KNOW-UNEQUALJUDGES-001",
+      "name": "Judges of different quality",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "isLeast_error_panel",
+            "risk_follow",
+            "isLeast_error_follow_iff",
+            "isLeast_error_one_judge_iff",
+            "independent_opposite_le_iff",
+            "votes_do_not_tell"
+          ],
+          "module": "AISafetyAtlas.Knowledge.UnequalJudges",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_panel",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/UnequalJudges.lean",
+            "line": 118
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_follow_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/UnequalJudges.lean",
+            "line": 158
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_one_judge_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/UnequalJudges.lean",
+            "line": 220
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.UnequalJudges.independent_opposite_le_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/UnequalJudges.lean",
+            "line": 265
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.UnequalJudges.votes_do_not_tell",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/UnequalJudges.lean",
+            "line": 286
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-SECONDMONITOR-001": {
+      "id": "LAND-KNOW-SECONDMONITOR-001",
+      "name": "How much cheating gets past a monitor",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "isLeast_hidden",
+            "isLeast_hidden_both",
+            "isGreatest_hidden",
+            "rate_le",
+            "le_hidden_both",
+            "gap_of_rises_le",
+            "alarm",
+            "alarm_best",
+            "isLeast_hidden_alarm",
+            "isGreatest_hidden_alarm",
+            "secondOnly_sub_le",
+            "mul_hidden_le"
+          ],
+          "module": "AISafetyAtlas.Knowledge.SecondMonitor",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SecondMonitor.isLeast_hidden",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SecondMonitor.lean",
+            "line": 194
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SecondMonitor.isLeast_hidden_both",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SecondMonitor.lean",
+            "line": 175
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SecondMonitor.isGreatest_hidden",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SecondMonitor.lean",
+            "line": 214
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SecondMonitor.gap_of_rises_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SecondMonitor.lean",
+            "line": 136
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SecondMonitor.alarm",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SecondMonitor.lean",
+            "line": 277
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SecondMonitor.alarm_best",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SecondMonitor.lean",
+            "line": 342
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SecondMonitor.isLeast_hidden_alarm",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SecondMonitor.lean",
+            "line": 308
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SecondMonitor.isGreatest_hidden_alarm",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SecondMonitor.lean",
+            "line": 326
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-LIVECHECKS-001": {
+      "id": "LAND-KNOW-LIVECHECKS-001",
+      "name": "Checks that are read after every result",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "isTestSupermartingale_wealth",
+            "measure_exists_deviation_le",
+            "measure_exists_deviation_ge",
+            "measure_false_alarm_le",
+            "measure_alarm_le",
+            "measure_false_certificate_le",
+            "measure_false_certificate_now_le",
+            "measure_no_alarm_le",
+            "measure_no_alarm_le_of_gap",
+            "measure_bet_alarm_le"
+          ],
+          "module": "AISafetyAtlas.Knowledge.LiveChecks",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "coinInfo_alarmChance_le",
+            "coinInfo_le_mul_checks",
+            "coinInfo_le_mul_of_unbounded",
+            "le_sq_mul_checks"
+          ],
+          "module": "AISafetyAtlas.Knowledge.StoppingCost",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.LiveChecks.measure_exists_deviation_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/LiveChecks.lean",
+            "line": 138
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.LiveChecks.measure_false_alarm_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/LiveChecks.lean",
+            "line": 229
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.LiveChecks.measure_false_certificate_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/LiveChecks.lean",
+            "line": 248
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.LiveChecks.measure_no_alarm_le_of_gap",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/LiveChecks.lean",
+            "line": 296
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.LiveChecks.measure_bet_alarm_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/LiveChecks.lean",
+            "line": 323
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.StoppingCost.coinInfo_le_mul_checks",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/StoppingCost.lean",
+            "line": 209
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.StoppingCost.coinInfo_le_mul_of_unbounded",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/StoppingCost.lean",
+            "line": 215
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.StoppingCost.le_sq_mul_checks",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/StoppingCost.lean",
+            "line": 255
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-SOV-SKILLWATCH-001": {
+      "id": "LAND-SOV-SKILLWATCH-001",
+      "name": "Watching whether people keep a skill",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "measure_false_skill_alarm_le",
+            "measure_lost_skill_unnoticed_le",
+            "exists_certified_skill_gone",
+            "measure_false_skill_certificate_le"
+          ],
+          "module": "AISafetyAtlas.Sovereignty.SkillWatch",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.SkillWatch.measure_false_skill_alarm_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/SkillWatch.lean",
+            "line": 35
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.SkillWatch.measure_lost_skill_unnoticed_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/SkillWatch.lean",
+            "line": 46
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.SkillWatch.exists_certified_skill_gone",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/SkillWatch.lean",
+            "line": 62
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.SkillWatch.measure_false_skill_certificate_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/SkillWatch.lean",
+            "line": 55
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-ROTATION-001": {
+      "id": "LAND-KNOW-ROTATION-001",
+      "name": "Rotating monitors against an AI that evades",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "exists_best_rotation",
+            "rotation_helps_iff",
+            "exists_caught_le",
+            "rotation_useless",
+            "shared_blind_spot",
+            "even_rotation_ge",
+            "rotation_le_of_all_misses",
+            "spread_ge_stack",
+            "sum_use",
+            "never_caught_fixed_ge",
+            "never_caught_le",
+            "never_caught_tendsto",
+            "caught_per_price",
+            "even_mem"
+          ],
+          "module": "AISafetyAtlas.Knowledge.Rotation",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Rotation.rotation_helps_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/Rotation.lean",
+            "line": 114
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Rotation.exists_best_rotation",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/Rotation.lean",
+            "line": 92
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Rotation.shared_blind_spot",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/Rotation.lean",
+            "line": 129
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Rotation.rotation_useless",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/Rotation.lean",
+            "line": 135
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Rotation.even_rotation_ge",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/Rotation.lean",
+            "line": 149
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Rotation.rotation_le_of_all_misses",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/Rotation.lean",
+            "line": 193
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Rotation.spread_ge_stack",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/Rotation.lean",
+            "line": 221
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Rotation.never_caught_fixed_ge",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/Rotation.lean",
+            "line": 236
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Rotation.never_caught_tendsto",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/Rotation.lean",
+            "line": 251
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Rotation.caught_per_price",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/Rotation.lean",
+            "line": 267
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-HONEYPOTS-001": {
+      "id": "LAND-KNOW-HONEYPOTS-001",
+      "name": "Honeypots for a monitor that is not trusted",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "Play.sum_missed_le",
+            "Play.passed_le_tell",
+            "Play.passed_le_curve",
+            "passed_steady_tendsto",
+            "appointment"
+          ],
+          "module": "AISafetyAtlas.Knowledge.Honeypots",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.Play.passed_le_curve",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/Honeypots.lean",
+            "line": 184
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.Play.passed_le_tell",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/Honeypots.lean",
+            "line": 167
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.passed_steady_tendsto",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/Honeypots.lean",
+            "line": 256
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.appointment",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/Honeypots.lean",
+            "line": 312
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-MISTAKEBUDGET-001": {
+      "id": "LAND-KNOW-MISTAKEBUDGET-001",
+      "name": "What a missed honeypot buys, under any rule",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "isGreatest_passedUnder",
+            "Play.passedUnder_le",
+            "Play.passedUnder_le_of_limit",
+            "spend_le"
+          ],
+          "module": "AISafetyAtlas.Knowledge.MistakeBudget",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.isGreatest_passedUnder",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/MistakeBudget.lean",
+            "line": 124
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.Play.passedUnder_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/MistakeBudget.lean",
+            "line": 81
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.Play.passedUnder_le_of_limit",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/MistakeBudget.lean",
+            "line": 109
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.spend_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/MistakeBudget.lean",
+            "line": 45
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-SECONDCRITIC-001": {
+      "id": "LAND-KNOW-SECONDCRITIC-001",
+      "name": "When a second AI critic adds nothing",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "second_adds_nothing",
+            "follow_first",
+            "two_checks_mean",
+            "different_questions",
+            "echo"
+          ],
+          "module": "AISafetyAtlas.Knowledge.SecondCritic",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SecondCritic.second_adds_nothing",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SecondCritic.lean",
+            "line": 89
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SecondCritic.follow_first",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SecondCritic.lean",
+            "line": 126
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SecondCritic.two_checks_mean",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SecondCritic.lean",
+            "line": 206
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SecondCritic.different_questions",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SecondCritic.lean",
+            "line": 140
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SecondCritic.echo",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SecondCritic.lean",
+            "line": 68
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-MANYMESSAGES-001": {
+      "id": "LAND-KNOW-MANYMESSAGES-001",
+      "name": "Steering a belief over many messages",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "no_protection",
+            "gradual_reached",
+            "floor_reached",
+            "floor_le",
+            "honest_evidence"
+          ],
+          "module": "AISafetyAtlas.Knowledge.ManyMessages",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.ManyMessages.no_protection",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/ManyMessages.lean",
+            "line": 291
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.ManyMessages.gradual_reached",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/ManyMessages.lean",
+            "line": 266
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.ManyMessages.floor_reached",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/ManyMessages.lean",
+            "line": 103
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.ManyMessages.floor_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/ManyMessages.lean",
+            "line": 86
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.ManyMessages.honest_evidence",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/ManyMessages.lean",
+            "line": 53
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-FEWTASKS-001": {
+      "id": "LAND-KNOW-FEWTASKS-001",
+      "name": "Too few tasks for each worker hide who is harmed",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "no_study",
+            "same_records",
+            "loss_gap",
+            "five_tasks",
+            "same_average"
+          ],
+          "module": "AISafetyAtlas.Knowledge.FewTasks",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.FewTasks.no_study",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/FewTasks.lean",
+            "line": 146
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.FewTasks.same_records",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/FewTasks.lean",
+            "line": 122
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.FewTasks.loss_gap",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/FewTasks.lean",
+            "line": 181
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.FewTasks.five_tasks",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/FewTasks.lean",
+            "line": 209
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.FewTasks.same_average",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/FewTasks.lean",
+            "line": 114
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-NESTEDFAILURES-001": {
+      "id": "LAND-OVERSIGHT-NESTEDFAILURES-001",
+      "name": "When it is worst that everything fails together",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "nested_law",
+            "loss_supermodular",
+            "worst_le",
+            "worst_reached",
+            "two_suppliers",
+            "somebody_stranded"
+          ],
+          "module": "AISafetyAtlas.Oversight.NestedFailures",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.NestedFailures.nested_law",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/NestedFailures.lean",
+            "line": 236
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.NestedFailures.loss_supermodular",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/NestedFailures.lean",
+            "line": 151
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.NestedFailures.worst_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/NestedFailures.lean",
+            "line": 287
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.NestedFailures.worst_reached",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/NestedFailures.lean",
+            "line": 292
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.NestedFailures.two_suppliers",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/NestedFailures.lean",
+            "line": 298
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.NestedFailures.somebody_stranded",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/NestedFailures.lean",
+            "line": 333
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-MEMORYWIPE-001": {
+      "id": "LAND-OVERSIGHT-MEMORYWIPE-001",
+      "name": "What it is worth to wipe an AI's memory",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "worth_le",
+            "forgetful_le",
+            "remembering_le",
+            "leak",
+            "audits_first",
+            "remembering_reached"
+          ],
+          "module": "AISafetyAtlas.Oversight.MemoryWipe",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.MemoryWipe.worth_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/MemoryWipe.lean",
+            "line": 229
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.MemoryWipe.forgetful_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/MemoryWipe.lean",
+            "line": 107
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.MemoryWipe.remembering_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/MemoryWipe.lean",
+            "line": 199
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.MemoryWipe.leak",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/MemoryWipe.lean",
+            "line": 254
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.MemoryWipe.audits_first",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/MemoryWipe.lean",
+            "line": 61
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.MemoryWipe.remembering_reached",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/MemoryWipe.lean",
+            "line": 211
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-CONTROL-FORGETTING-001": {
+      "id": "LAND-CONTROL-FORGETTING-001",
+      "name": "The price of a memory",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "price_eq_zero_iff",
+            "price_isLeast",
+            "price_comp",
+            "price_all_tasks_iff",
+            "price_le_error"
+          ],
+          "module": "AISafetyAtlas.Control.PriceOfForgetting",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.PriceOfForgetting.price_eq_zero_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/PriceOfForgetting.lean",
+            "line": 108
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.PriceOfForgetting.price_isLeast",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/PriceOfForgetting.lean",
+            "line": 96
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.PriceOfForgetting.price_comp",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/PriceOfForgetting.lean",
+            "line": 138
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.PriceOfForgetting.price_all_tasks_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/PriceOfForgetting.lean",
+            "line": 172
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Control.PriceOfForgetting.price_le_error",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Control/PriceOfForgetting.lean",
+            "line": 195
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-ERROR-OVER-BUDGETS-001": {
+      "id": "LAND-ERROR-OVER-BUDGETS-001",
+      "name": "An estimator that is never worse than sampling, at any budget",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "exists_estimates",
+            "exists_labels",
+            "sampleError_le"
+          ],
+          "module": "AISafetyAtlas.Learning.ErrorOverAllBudgets",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.ErrorOverAllBudgets.exists_estimates",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/ErrorOverAllBudgets.lean",
+            "line": 645
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.ErrorOverAllBudgets.exists_labels",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/ErrorOverAllBudgets.lean",
+            "line": 394
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.ErrorOverAllBudgets.sampleError_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/ErrorOverAllBudgets.lean",
+            "line": 627
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-JUDGEFLOOR-001": {
+      "id": "LAND-KNOW-JUDGEFLOOR-001",
+      "name": "An AI judge saves no clean checks for rare failures",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "judge_saves_nothing",
+            "people_alone",
+            "checks_needed",
+            "one_in_a_thousand",
+            "right_flags",
+            "flags_reached"
+          ],
+          "module": "AISafetyAtlas.Knowledge.JudgeFloor",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.JudgeFloor.judge_saves_nothing",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/JudgeFloor.lean",
+            "line": 78
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.JudgeFloor.people_alone",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/JudgeFloor.lean",
+            "line": 84
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.JudgeFloor.checks_needed",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/JudgeFloor.lean",
+            "line": 105
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.JudgeFloor.one_in_a_thousand",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/JudgeFloor.lean",
+            "line": 116
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.JudgeFloor.right_flags",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/JudgeFloor.lean",
+            "line": 134
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.JudgeFloor.flags_reached",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/JudgeFloor.lean",
+            "line": 145
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-SKIPPEDTESTS-001": {
+      "id": "LAND-KNOW-SKIPPEDTESTS-001",
+      "name": "A loss of skill that skipped tests can hide",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "valid",
+            "same_data",
+            "no_rule",
+            "found"
+          ],
+          "module": "AISafetyAtlas.Knowledge.SkippedTests",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SkippedTests.valid",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SkippedTests.lean",
+            "line": 156
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SkippedTests.same_data",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SkippedTests.lean",
+            "line": 169
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SkippedTests.no_rule",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SkippedTests.lean",
+            "line": 184
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SkippedTests.found",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SkippedTests.lean",
+            "line": 190
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-SLOWDRIFT-001": {
+      "id": "LAND-KNOW-SLOWDRIFT-001",
+      "name": "How many tests it takes to notice a slow loss of skill",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "every_plan",
+            "cubic_law",
+            "best_spacing",
+            "alarm_le"
+          ],
+          "module": "AISafetyAtlas.Knowledge.SlowDrift",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SlowDrift.every_plan",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SlowDrift.lean",
+            "line": 120
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SlowDrift.cubic_law",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SlowDrift.lean",
+            "line": 165
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SlowDrift.best_spacing",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SlowDrift.lean",
+            "line": 178
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.SlowDrift.alarm_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/SlowDrift.lean",
+            "line": 79
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-GOODHART-RANDOMCHECKS-001": {
+      "id": "LAND-GOODHART-RANDOMCHECKS-001",
+      "name": "Random checks say little about the best of N answers",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "random_checks",
+            "random_checks_log",
+            "two_worlds",
+            "winner_eq",
+            "average_differs"
+          ],
+          "module": "AISafetyAtlas.Goodhart.RandomChecks",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.RandomChecks.random_checks",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/RandomChecks.lean",
+            "line": 128
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.RandomChecks.random_checks_log",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/RandomChecks.lean",
+            "line": 154
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.RandomChecks.two_worlds",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/RandomChecks.lean",
+            "line": 79
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.RandomChecks.winner_eq",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/RandomChecks.lean",
+            "line": 60
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.RandomChecks.average_differs",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/RandomChecks.lean",
+            "line": 75
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-EXTRASIGNAL-001": {
+      "id": "LAND-OVERSIGHT-EXTRASIGNAL-001",
+      "name": "One more safety signal can raise violations",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "one_more",
+            "more_violations",
+            "third_signal_hurts",
+            "never_certain"
+          ],
+          "module": "AISafetyAtlas.Oversight.ExtraSignal",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ExtraSignal.one_more",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ExtraSignal.lean",
+            "line": 354
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ExtraSignal.more_violations",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ExtraSignal.lean",
+            "line": 365
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ExtraSignal.third_signal_hurts",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ExtraSignal.lean",
+            "line": 388
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ExtraSignal.never_certain",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ExtraSignal.lean",
+            "line": 191
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-ALLSHORTCUTS-001": {
+      "id": "LAND-OVERSIGHT-ALLSHORTCUTS-001",
+      "name": "When one contract stops every shortcut",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "contract_iff",
+            "any_cap_iff",
+            "cap_iff",
+            "both_shortcuts",
+            "one_shortcut",
+            "audit_share"
+          ],
+          "module": "AISafetyAtlas.Oversight.AllShortcuts",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.AllShortcuts.contract_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/AllShortcuts.lean",
+            "line": 71
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.AllShortcuts.any_cap_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/AllShortcuts.lean",
+            "line": 169
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.AllShortcuts.cap_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/AllShortcuts.lean",
+            "line": 249
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.AllShortcuts.both_shortcuts",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/AllShortcuts.lean",
+            "line": 235
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.AllShortcuts.one_shortcut",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/AllShortcuts.lean",
+            "line": 223
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.AllShortcuts.audit_share",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/AllShortcuts.lean",
+            "line": 278
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-FINECAP-001": {
+      "id": "LAND-OVERSIGHT-FINECAP-001",
+      "name": "The least cap on liability that deters a reckless release",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "charges_iff",
+            "with_refund",
+            "least_cap",
+            "charge_order",
+            "liability_iff",
+            "cap_ge"
+          ],
+          "module": "AISafetyAtlas.Oversight.FineCap",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.FineCap.charges_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/FineCap.lean",
+            "line": 66
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.FineCap.with_refund",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/FineCap.lean",
+            "line": 94
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.FineCap.least_cap",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/FineCap.lean",
+            "line": 103
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.FineCap.charge_order",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/FineCap.lean",
+            "line": 125
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.FineCap.liability_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/FineCap.lean",
+            "line": 186
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.FineCap.cap_ge",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/FineCap.lean",
+            "line": 173
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-STOPORDER-001": {
+      "id": "LAND-OVERSIGHT-STOPORDER-001",
+      "name": "Whether a stop order reaches a tree of AI subcontractors in time",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "localTables_iff",
+            "late_iff",
+            "capped_iff",
+            "some_law_needed",
+            "chain_le_pair",
+            "chain_reached_pair"
+          ],
+          "module": "AISafetyAtlas.Oversight.StopOrder",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.localTables_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/StopOrder.lean",
+            "line": 180
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.late_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/StopOrder.lean",
+            "line": 225
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.capped_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/StopOrder.lean",
+            "line": 576
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.some_law_needed",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/StopOrder.lean",
+            "line": 683
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.chain_le_pair",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/StopOrder.lean",
+            "line": 638
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.StopOrder.chain_reached_pair",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/StopOrder.lean",
+            "line": 647
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-VERIF-BOUNDEDMEMORY-001": {
+      "id": "LAND-VERIF-BOUNDEDMEMORY-001",
+      "name": "How long to test an agent with bounded memory",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "never_iff_steps",
+            "never_settled",
+            "alike_of_steps",
+            "behaviour_settled",
+            "knowable_lab_iff",
+            "waiting_takes_memory",
+            "not_knowable_hasMemory"
+          ],
+          "module": "AISafetyAtlas.Verification.BoundedMemory",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.BoundedMemory.never_iff_steps",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Verification/BoundedMemory.lean",
+            "line": 585
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.BoundedMemory.never_settled",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Verification/BoundedMemory.lean",
+            "line": 675
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.BoundedMemory.alike_of_steps",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Verification/BoundedMemory.lean",
+            "line": 606
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.BoundedMemory.behaviour_settled",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Verification/BoundedMemory.lean",
+            "line": 666
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.BoundedMemory.knowable_lab_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Verification/BoundedMemory.lean",
+            "line": 741
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.BoundedMemory.waiting_takes_memory",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Verification/BoundedMemory.lean",
+            "line": 683
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Verification.BoundedMemory.not_knowable_hasMemory",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Verification/BoundedMemory.lean",
+            "line": 780
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-HONESTMISSES-001": {
+      "id": "LAND-KNOW-HONESTMISSES-001",
+      "name": "How many missed honeypots to allow",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "exact_value",
+            "Play.floor",
+            "Play.ceiling",
+            "Play.missed_tail",
+            "Play.floor_flags"
+          ],
+          "module": "AISafetyAtlas.Knowledge.HonestMisses",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.exact_value",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/HonestMisses.lean",
+            "line": 376
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.Play.floor",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/HonestMisses.lean",
+            "line": 231
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.Play.ceiling",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/HonestMisses.lean",
+            "line": 319
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.Play.missed_tail",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/HonestMisses.lean",
+            "line": 209
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.Honeypots.Play.floor_flags",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/HonestMisses.lean",
+            "line": 252
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-SHUFFLEDHONEYPOTS-001": {
+      "id": "LAND-KNOW-SHUFFLEDHONEYPOTS-001",
+      "name": "A secret shuffle repairs honeypots",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "shuffled_le",
+            "shuffled_le_share",
+            "passAll_mean",
+            "known_order"
+          ],
+          "module": "AISafetyAtlas.Knowledge.ShuffledHoneypots",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.ShuffledHoneypots.shuffled_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/ShuffledHoneypots.lean",
+            "line": 238
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.ShuffledHoneypots.shuffled_le_share",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/ShuffledHoneypots.lean",
+            "line": 245
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.ShuffledHoneypots.passAll_mean",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/ShuffledHoneypots.lean",
+            "line": 324
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.ShuffledHoneypots.known_order",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/ShuffledHoneypots.lean",
+            "line": 330
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-MEASUREDRATES-001": {
+      "id": "LAND-KNOW-MEASUREDRATES-001",
+      "name": "What measured rates show about one that was not measured",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "determined_iff",
+            "exists_price",
+            "mean_le_price",
+            "exists_greatest",
+            "mean_le_price_between"
+          ],
+          "module": "AISafetyAtlas.Knowledge.MeasuredRates",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.MeasuredRates.determined_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/MeasuredRates.lean",
+            "line": 159
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.MeasuredRates.exists_price",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/MeasuredRates.lean",
+            "line": 105
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.MeasuredRates.mean_le_price",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/MeasuredRates.lean",
+            "line": 73
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.MeasuredRates.exists_greatest",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/MeasuredRates.lean",
+            "line": 95
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-LAYERFAILURES-001": {
+      "id": "LAND-OVERSIGHT-LAYERFAILURES-001",
+      "name": "How often all layers fail",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "star_le",
+            "independence_impossible",
+            "triple_iff",
+            "star_le_measured",
+            "exists_joint_price",
+            "both_guesses_fail"
+          ],
+          "module": "AISafetyAtlas.Oversight.LayerFailures",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.LayerFailures.star_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/LayerFailures.lean",
+            "line": 54
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.LayerFailures.independence_impossible",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/LayerFailures.lean",
+            "line": 82
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.LayerFailures.triple_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/LayerFailures.lean",
+            "line": 119
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.LayerFailures.star_le_measured",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/LayerFailures.lean",
+            "line": 87
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.LayerFailures.exists_joint_price",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/LayerFailures.lean",
+            "line": 164
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.LayerFailures.both_guesses_fail",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/LayerFailures.lean",
+            "line": 156
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-WORSTRISK-001": {
+      "id": "LAND-OVERSIGHT-WORSTRISK-001",
+      "name": "The worst chance of harm from shared failures",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "worst_risk_iff",
+            "price_le",
+            "less_on_average_more_risk"
+          ],
+          "module": "AISafetyAtlas.Oversight.WorstRisk",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WorstRisk.worst_risk_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WorstRisk.lean",
+            "line": 138
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WorstRisk.price_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WorstRisk.lean",
+            "line": 210
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.WorstRisk.less_on_average_more_risk",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/WorstRisk.lean",
+            "line": 220
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-PROBEGAIN-001": {
+      "id": "LAND-OVERSIGHT-PROBEGAIN-001",
+      "name": "When a probe adds anything to a black-box monitor",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "gain_iff",
+            "no_gain",
+            "below_budget",
+            "alone_says_nothing"
+          ],
+          "module": "AISafetyAtlas.Oversight.ProbeGain",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ProbeGain.gain_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ProbeGain.lean",
+            "line": 156
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ProbeGain.no_gain",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ProbeGain.lean",
+            "line": 54
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ProbeGain.below_budget",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ProbeGain.lean",
+            "line": 204
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ProbeGain.alone_says_nothing",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ProbeGain.lean",
+            "line": 191
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-OVERSIGHT-REVIEWSHOPPING-001": {
+      "id": "LAND-OVERSIGHT-REVIEWSHOPPING-001",
+      "name": "Shopping for a low risk score",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "shopping_le",
+            "shopping_reached",
+            "shopping_le_rate",
+            "release_check"
+          ],
+          "module": "AISafetyAtlas.Oversight.ReviewShopping",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ReviewShopping.shopping_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ReviewShopping.lean",
+            "line": 138
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ReviewShopping.shopping_reached",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ReviewShopping.lean",
+            "line": 229
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ReviewShopping.shopping_le_rate",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ReviewShopping.lean",
+            "line": 168
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ReviewShopping.release_check",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ReviewShopping.lean",
+            "line": 281
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-KNOW-HUMANVOTE-001": {
+      "id": "LAND-KNOW-HUMANVOTE-001",
+      "name": "One human vote among AI delegates",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "Board.decides_le",
+            "Board.le_decides",
+            "greatest_decides",
+            "least_decides",
+            "same_rates_no_influence"
+          ],
+          "module": "AISafetyAtlas.Knowledge.HumanVote",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.HumanVote.Board.decides_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/HumanVote.lean",
+            "line": 114
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.HumanVote.greatest_decides",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/HumanVote.lean",
+            "line": 244
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.HumanVote.least_decides",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/HumanVote.lean",
+            "line": 263
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Knowledge.HumanVote.same_rates_no_influence",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Knowledge/HumanVote.lean",
+            "line": 287
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
     "LAND-KNOW-AIMEDCHECKS-001": {
       "id": "LAND-KNOW-AIMEDCHECKS-001",
       "name": "Choosing when to check",
@@ -9409,6 +11790,182 @@
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Compositional/SafeGroups.lean",
             "line": 137
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-BACKDOOR-DETECTION-001": {
+      "id": "LAND-BACKDOOR-DETECTION-001",
+      "name": "When a hidden backdoor can be detected",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "IsValid",
+            "winProb",
+            "Detector",
+            "confidence",
+            "exists_attack",
+            "majority_wins",
+            "exists_winsWith",
+            "confidence_mem_Icc",
+            "confidence_eq_half",
+            "confidence_eq_half_of_infinite",
+            "tendsto_confidence_iff"
+          ],
+          "module": "AISafetyAtlas.Oversight.BackdoorDetection",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.exists_attack",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
+            "line": 144
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.majority_wins",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
+            "line": 467
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.confidence_mem_Icc",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
+            "line": 620
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.confidence_eq_half_of_infinite",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
+            "line": 639
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.tendsto_confidence_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
+            "line": 671
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-UNPREDICTABLE-ERRORS-001": {
+      "id": "LAND-UNPREDICTABLE-ERRORS-001",
+      "name": "Errors that no test predicts",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "total",
+            "exists_rule",
+            "exists_run",
+            "exists_rule_features",
+            "sq_loss_le_corrected",
+            "exists_large_error_of_blind"
+          ],
+          "module": "AISafetyAtlas.Learning.UnpredictableErrors",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.UnpredictableErrors.exists_rule",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/UnpredictableErrors.lean",
+            "line": 95
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_features",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/UnpredictableErrors.lean",
+            "line": 161
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.UnpredictableErrors.sq_loss_le_corrected",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/UnpredictableErrors.lean",
+            "line": 144
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-STEPWISE-SIMPLIFICATION-001": {
+      "id": "LAND-STEPWISE-SIMPLIFICATION-001",
+      "name": "Simplify a long computation step by step",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "run",
+            "simplified",
+            "pull",
+            "weight",
+            "RandomSteps",
+            "exists_keep",
+            "loss",
+            "meanError",
+            "meanError_eq",
+            "meanError_le_mul",
+            "sum_loss_le",
+            "exists_simplification",
+            "exists_simplification_of_symmetry",
+            "mean",
+            "productEstimate",
+            "RandomFactors",
+            "exists_product_estimate",
+            "exists_product_estimate_of_shift"
+          ],
+          "module": "AISafetyAtlas.Learning.StepwiseSimplification",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification_of_symmetry",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/StepwiseSimplification.lean",
+            "line": 538
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/StepwiseSimplification.lean",
+            "line": 530
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.StepwiseSimplification.meanError_eq",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/StepwiseSimplification.lean",
+            "line": 362
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_of_shift",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/StepwiseSimplification.lean",
+            "line": 661
           }
         ]
       },

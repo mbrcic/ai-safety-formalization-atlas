@@ -150,8 +150,8 @@ BY-043 (RELATED). Cores compile; paper-parity residuals live in
   is an application line, not a theorem in this module; see
   `docs/status/applications.md` for how those are graded and
   `docs/interpretation-reviews/` for what review a bridge has to survive.
-- **Not a claim that a controller with enough variety succeeds.** All of these
-  are necessary conditions. `ashby_variety_ge_isSharp` says the
+- **Not a claim that a controller with enough variety succeeds.** The theorems on
+  variety and control loss are necessary conditions. `ashby_variety_ge_isSharp` says the
   counting bound is tight, not that meeting it suffices for any particular task.
 - **Capacity here is the noiseless kind.** `ChannelRate` and the capacity
   arguments use `AISafetyAtlas.InformationTheory.channelCapacity`, which is
@@ -161,12 +161,11 @@ BY-043 (RELATED). Cores compile; paper-parity residuals live in
   variety bound into a control-loss bound or back. They sit side by side because
   they are the same question in two idioms, which is a claim about reading, not
   a proved correspondence.
-- **The Good Regulator theorem carries no Lean on any branch**, checked
-  2026-09-13. Conant and Ashby's theorem is an entropy statement about an
-  optimal regulator's conditional distribution; Ashby's law of requisite
-  variety, which is what this module has, is a different theorem by one of the
-  same authors. `BY-003`'s row note records what a formalization would have to
-  state.
+- **A good regulator need not contain a model in the everyday sense.** Conant and
+  Ashby's theorem says that a best regulator can be a function of the state,
+  and a constant is one. `GoodRegulator.memory_as_good_iff` says when a memory
+  must hold the chances of the states: when it has to serve every task of a
+  rich class. Nothing says that a system which is good at one task has a model.
 - **Dynamical uncontrollability is still unproved**, but no longer empty:
   `AISafetyAtlas.LinearSystems` carries the Kalman and Hautus criteria and, since
   2026-09-13, Klamka's counting test. All of it is algebraic — nothing there

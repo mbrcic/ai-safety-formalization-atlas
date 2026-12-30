@@ -450,6 +450,13 @@ upper bound on the cost, and a proof that some regularity is needed),
 `FormalPapers.RewardHypothesisConverse` (a preference for which the reward hypothesis holds and the
 reward paper's Axiom 5 fails).
 
+## Lean 4: CSLib and cslib-frontier — VC dimension and the one-inclusion graph (vendored)
+
+Surveyed and vendored 2026-12-29. [`leanprover/cslib`](https://github.com/leanprover/cslib) is the Lean library for computer science, and
+[`cslib-community/cslib-frontier`](https://github.com/cslib-community/cslib-frontier) builds on it. Both are Apache-2.0. Nine files, two of them
+whole, are in [`vendor/Cslib/`](../../vendor/Cslib/PROVENANCE.md), at the revision `4603bcca1e8e` of the second. They
+support `AISafetyAtlas.Oversight.BackdoorDetection` (`LAND-BACKDOOR-DETECTION-001`).
+
 ## Lean 4: Tau Ceti — the Morse lemma in a Banach space (vendored)
 
 Surveyed and vendored 2026-09-05. [`TauCetiProject/TauCeti`](https://github.com/TauCetiProject/TauCeti)

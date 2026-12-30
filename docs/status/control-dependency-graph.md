@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`276` authored declarations in `AISafetyAtlas.Control.*` (205 theorems). Compiler-generated companions and projections are dropped.
+`354` authored declarations in `AISafetyAtlas.Control.*` (255 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -21,38 +21,52 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `plantOutcome` | 45 |
 | `AdaptiveQuestions.Answers` | 30 |
 | `AdaptiveQuestions.instMeasurableSpaceAnswers` | 28 |
+| `GoodRegulator.Policies` | 26 |
+| `GoodRegulator.Effects` | 25 |
 | `entropyReduction` | 23 |
+| `GoodRegulator.IsBest` | 22 |
 | `controlLoss` | 21 |
+| `GoodRegulator.Joint` | 21 |
+| `GoodRegulator.law` | 20 |
 | `AdaptiveQuestions.fairCoin` | 20 |
 | `admittedOutcomes` | 19 |
+| `GoodRegulator.entropy` | 19 |
+| `GoodRegulator.act` | 19 |
 | `AutonomyTime.autonomyTime` | 19 |
 | `AdaptiveQuestions.law` | 19 |
 | `AnswerBudget.columnMass` | 18 |
 | `IsPerfectRegulator` | 17 |
+| `GoodRegulator.HoldsModel` | 17 |
 | `minControlLoss` | 15 |
 | `OversightBudget.Oversight.hazard` | 15 |
 | `Purified` | 14 |
 | `AdaptiveQuestions.Protocol` | 14 |
+| `PriceOfForgetting.price` | 13 |
 | `AnswerBudget.priorValue` | 13 |
 | `traj` | 12 |
 | `ReviewBudget.expectedAsked` | 12 |
 | `AnswerBudget.posteriorValue` | 12 |
+| `ofWeights` | 11 |
 | `kernelOpenLoopReductionAt` | 11 |
 | `OversightBudget.Oversight.reading` | 11 |
 | `OversightBudget.Oversight.outcome` | 11 |
+| `GoodRegulator.seen` | 11 |
 | `purifySeed` | 10 |
 | `purifiedState` | 10 |
-| `ofWeights` | 10 |
 | `atomLoss` | 10 |
 | `IsPlant` | 10 |
 | `purifyMap` | 9 |
 | `purifiedLaw` | 9 |
 | `openLoopMax` | 9 |
 | `kernelEntropyReduction` | 9 |
+| `JustInTimeModel.ServesTasks` | 9 |
+| `GoodRegulator.trial` | 9 |
+| `GoodRegulator.forget` | 9 |
 | `purifiedSeed` | 8 |
 | `purifiedAction` | 8 |
 | `achievedVariety` | 8 |
 | `IsInputPolicy` | 8 |
+| `GoodRegulator.table` | 8 |
 
 ## Definitions no statement and no example mentions
 
@@ -118,19 +132,97 @@ None.
 | `AutonomyTime.nonpos_of_autonomyTime_eq` | theorem | `AutonomyTime.autonomyTime` |
 | `AutonomyTime.setIntegral_div_le_setLIntegral_autonomyTime` | theorem | `AutonomyTime.autonomyTime` |
 | `AutonomyTime.setLIntegral_autonomyTime_le` | theorem | `AutonomyTime.autonomyTime` |
+| `DelegatedModel.card_le_of_holdsModel` | theorem | `GoodRegulator.HoldsModel` |
+| `DelegatedModel.conversation_as_good_iff` | theorem | `GoodRegulator.Effects`, `GoodRegulator.HoldsModel`, `GoodRegulator.Joint`, `GoodRegulator.Policies`, `GoodRegulator.law` |
+| `DelegatedModel.exists_context_and_reply` | theorem | `GoodRegulator.Effects`, `GoodRegulator.HoldsModel`, `GoodRegulator.IsBest`, `GoodRegulator.Joint`, `GoodRegulator.act` |
+| `DelegatedModel.exists_reply` | theorem | `GoodRegulator.Effects`, `GoodRegulator.HoldsModel`, `GoodRegulator.IsBest`, `GoodRegulator.Joint`, `GoodRegulator.act` |
+| `DelegatedModel.helper_as_good_iff` | theorem | `GoodRegulator.Effects`, `GoodRegulator.HoldsModel`, `GoodRegulator.IsBest`, `GoodRegulator.Joint`, `GoodRegulator.act` |
 | `FactorsThrough` | definition | — |
+| `GoodRegulator.Effects` | definition | — |
+| `GoodRegulator.HoldsModel` | definition | — |
+| `GoodRegulator.IsBest` | definition | `GoodRegulator.Policies`, `GoodRegulator.law` |
+| `GoodRegulator.Joint` | definition | — |
+| `GoodRegulator.Policies` | definition | — |
+| `GoodRegulator.act` | definition | — |
+| `GoodRegulator.act_mem` | theorem | `GoodRegulator.Policies`, `GoodRegulator.act` |
+| `GoodRegulator.actions` | definition | — |
+| `GoodRegulator.average_loss` | theorem | `GoodRegulator.forget`, `GoodRegulator.leastFail`, `GoodRegulator.modelError` |
+| `GoodRegulator.bet` | definition | — |
+| `GoodRegulator.conant_ashby` | theorem | `GoodRegulator.IsBest`, `GoodRegulator.Policies`, `GoodRegulator.act`, `GoodRegulator.actions`, `GoodRegulator.entropy`, `GoodRegulator.seen`, `GoodRegulator.table` |
+| `GoodRegulator.conant_ashby_common_input` | theorem | `GoodRegulator.IsBest`, `GoodRegulator.act`, `GoodRegulator.entropy`, `GoodRegulator.table` |
+| `GoodRegulator.conant_ashby_lemma` | theorem | `GoodRegulator.IsBest`, `GoodRegulator.Policies`, `GoodRegulator.entropy`, `GoodRegulator.seen`, `GoodRegulator.table` |
+| `GoodRegulator.continuous_entropy` | theorem | `GoodRegulator.entropy` |
+| `GoodRegulator.effect_eq_of_isBest` | theorem | `GoodRegulator.Effects`, `GoodRegulator.IsBest`, `GoodRegulator.Joint`, `GoodRegulator.Policies` |
+| `GoodRegulator.effects_bet` | theorem | `GoodRegulator.Effects`, `GoodRegulator.bet` |
+| `GoodRegulator.effects_table` | theorem | `GoodRegulator.Effects`, `GoodRegulator.table` |
+| `GoodRegulator.effects_trial` | theorem | `GoodRegulator.Effects`, `GoodRegulator.trial` |
+| `GoodRegulator.entropy` | definition | — |
+| `GoodRegulator.eq_act_of_simplest` | theorem | `GoodRegulator.Effects`, `GoodRegulator.IsBest`, `GoodRegulator.Joint`, `GoodRegulator.Policies`, `GoodRegulator.act`, `GoodRegulator.actions` |
+| `GoodRegulator.exists_isBest` | theorem | `GoodRegulator.Effects`, `GoodRegulator.IsBest`, `GoodRegulator.Joint`, `GoodRegulator.Policies` |
+| `GoodRegulator.exists_law_eq_of_model` | theorem | `GoodRegulator.HoldsModel`, `GoodRegulator.Policies`, `GoodRegulator.law` |
+| `GoodRegulator.exists_law_le` | theorem | `GoodRegulator.Effects`, `GoodRegulator.Joint`, `GoodRegulator.Policies`, `GoodRegulator.law`, `GoodRegulator.modelError` |
+| `GoodRegulator.exists_mapping` | theorem | `GoodRegulator.Effects`, `GoodRegulator.IsBest`, `GoodRegulator.Joint`, `GoodRegulator.act` |
+| `GoodRegulator.exists_mapping_of_model` | theorem | `GoodRegulator.Effects`, `GoodRegulator.HoldsModel`, `GoodRegulator.IsBest`, `GoodRegulator.Joint`, `GoodRegulator.act` |
+| `GoodRegulator.forget` | definition | — |
+| `GoodRegulator.good_at_all` | theorem | `GoodRegulator.Effects`, `GoodRegulator.Joint`, `GoodRegulator.Policies`, `GoodRegulator.law`, `GoodRegulator.trial` |
+| `GoodRegulator.isLeast_leastFail` | theorem | `GoodRegulator.Policies`, `GoodRegulator.law`, `GoodRegulator.leastFail`, `GoodRegulator.trial` |
+| `GoodRegulator.joint_forget` | theorem | `GoodRegulator.Joint`, `GoodRegulator.forget` |
+| `GoodRegulator.joint_seen` | theorem | `GoodRegulator.Joint`, `GoodRegulator.seen` |
+| `GoodRegulator.law` | definition | — |
+| `GoodRegulator.law_act` | theorem | `GoodRegulator.act`, `GoodRegulator.law` |
+| `GoodRegulator.law_act_eq` | theorem | `GoodRegulator.Effects`, `GoodRegulator.IsBest`, `GoodRegulator.Joint`, `GoodRegulator.Policies`, `GoodRegulator.act`, `GoodRegulator.law` |
+| `GoodRegulator.law_forget` | theorem | `GoodRegulator.forget`, `GoodRegulator.law` |
+| `GoodRegulator.law_mem` | theorem | `GoodRegulator.Effects`, `GoodRegulator.Joint`, `GoodRegulator.Policies`, `GoodRegulator.law` |
+| `GoodRegulator.law_trial` | theorem | `GoodRegulator.law`, `GoodRegulator.mass`, `GoodRegulator.on`, `GoodRegulator.trial` |
+| `GoodRegulator.leastFail` | definition | `GoodRegulator.mass`, `GoodRegulator.on` |
+| `GoodRegulator.mass` | definition | — |
+| `GoodRegulator.memory_as_good_iff` | theorem | `GoodRegulator.Effects`, `GoodRegulator.HoldsModel`, `GoodRegulator.Joint`, `GoodRegulator.Policies`, `GoodRegulator.law` |
+| `GoodRegulator.modelError` | definition | `GoodRegulator.forget`, `GoodRegulator.mass`, `GoodRegulator.post` |
+| `GoodRegulator.modelError_le_of_entropy` | theorem | `GoodRegulator.Joint`, `GoodRegulator.Policies`, `GoodRegulator.entropy`, `GoodRegulator.law`, `GoodRegulator.modelError`, `GoodRegulator.trial` |
+| `GoodRegulator.modelError_le_of_loss` | theorem | `GoodRegulator.Joint`, `GoodRegulator.Policies`, `GoodRegulator.law`, `GoodRegulator.modelError`, `GoodRegulator.trial` |
+| `GoodRegulator.on` | definition | — |
+| `GoodRegulator.on_le_mass` | theorem | `GoodRegulator.mass`, `GoodRegulator.on` |
+| `GoodRegulator.on_nonneg` | theorem | `GoodRegulator.on` |
+| `GoodRegulator.post` | definition | `GoodRegulator.mass`, `GoodRegulator.on` |
+| `GoodRegulator.seen` | definition | — |
+| `GoodRegulator.strictConcaveOn_entropy` | theorem | `GoodRegulator.entropy` |
+| `GoodRegulator.table` | definition | — |
+| `GoodRegulator.trial` | definition | — |
 | `IsInputPolicy` | definition | — |
 | `IsInputPolicy.condIndep` | theorem | `IsInputPolicy` |
 | `IsInputPolicy.measurable` | theorem | `IsInputPolicy` |
 | `IsPerfectRegulator` | definition | — |
 | `IsPlant` | definition | — |
 | `IsPurification` | definition | — |
+| `JustInTimeModel.Occurs` | definition | — |
+| `JustInTimeModel.OnlyBest` | definition | `GoodRegulator.IsBest`, `GoodRegulator.Policies`, `GoodRegulator.act`, `JustInTimeModel.Occurs` |
+| `JustInTimeModel.ServesTasks` | definition | `GoodRegulator.IsBest`, `GoodRegulator.Policies` |
+| `JustInTimeModel.actionRows` | definition | `JustInTimeModel.Occurs` |
+| `JustInTimeModel.card_rows_le` | theorem | `JustInTimeModel.OnlyBest`, `JustInTimeModel.ServesTasks`, `JustInTimeModel.actionRows` |
+| `JustInTimeModel.card_rows_le_pow` | theorem | `JustInTimeModel.actionRows` |
+| `JustInTimeModel.exists_memory_card_rows` | theorem | `GoodRegulator.Joint`, `JustInTimeModel.OnlyBest`, `JustInTimeModel.ServesTasks`, `JustInTimeModel.actionRows` |
+| `JustInTimeModel.serves_iff` | theorem | `JustInTimeModel.Occurs`, `JustInTimeModel.OnlyBest`, `JustInTimeModel.ServesTasks` |
+| `JustInTimeModel.serves_iff_knowable` | theorem | `JustInTimeModel.Occurs`, `JustInTimeModel.OnlyBest`, `JustInTimeModel.ServesTasks` |
+| `JustInTimeModel.serves_mono` | theorem | `JustInTimeModel.ServesTasks` |
 | `OpenLoopBound` | definition | — |
 | `OversightBudget.Oversight` | definition | — |
 | `OversightBudget.blind_channel_buys_nothing` | theorem | `IsPlant`, `OversightBudget.Oversight`, `OversightBudget.Oversight.hazard`, `OversightBudget.Oversight.outcome`, `OversightBudget.Oversight.reading`, `entropyReduction`, `openLoopMax` |
 | `OversightBudget.budget_is_the_channel_not_the_volume` | theorem | `IsPlant`, `OversightBudget.Oversight`, `OversightBudget.Oversight.hazard`, `OversightBudget.Oversight.outcome`, `OversightBudget.Oversight.reading`, `entropyReduction`, `openLoopMax` |
 | `OversightBudget.oversight_reduction_le_budget` | theorem | `IsPlant`, `OversightBudget.Oversight`, `OversightBudget.Oversight.hazard`, `OversightBudget.Oversight.outcome`, `OversightBudget.Oversight.reading`, `entropyReduction`, `openLoopMax` |
 | `PerfectlyObservable` | definition | — |
+| `PriceOfForgetting.cost` | definition | — |
+| `PriceOfForgetting.least` | definition | `PriceOfForgetting.cost` |
+| `PriceOfForgetting.price` | definition | `GoodRegulator.forget`, `PriceOfForgetting.least` |
+| `PriceOfForgetting.price_all_tasks_iff` | theorem | `GoodRegulator.HoldsModel`, `PriceOfForgetting.price` |
+| `PriceOfForgetting.price_comp` | theorem | `GoodRegulator.forget`, `PriceOfForgetting.price` |
+| `PriceOfForgetting.price_eq_zero_iff` | theorem | `PriceOfForgetting.cost`, `PriceOfForgetting.price` |
+| `PriceOfForgetting.price_eq_zero_of_model` | theorem | `GoodRegulator.HoldsModel`, `PriceOfForgetting.price` |
+| `PriceOfForgetting.price_isLeast` | theorem | `PriceOfForgetting.cost`, `PriceOfForgetting.least`, `PriceOfForgetting.price` |
+| `PriceOfForgetting.price_le_error` | theorem | `PriceOfForgetting.price`, `PriceOfForgetting.recalled` |
+| `PriceOfForgetting.price_le_of_random` | theorem | `GoodRegulator.Policies`, `PriceOfForgetting.cost`, `PriceOfForgetting.least`, `PriceOfForgetting.price` |
+| `PriceOfForgetting.price_nonneg` | theorem | `PriceOfForgetting.price` |
+| `PriceOfForgetting.recalled` | definition | `GoodRegulator.forget`, `GoodRegulator.mass` |
+| `PriceOfForgetting.yesNo` | definition | `GoodRegulator.trial` |
 | `Purified` | definition | — |
 | `ReviewBudget.exists_blind_integral_ge_of_asked` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law`, `ReviewBudget.expectedAsked` |
 | `ReviewBudget.exists_blind_net_gain_le` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law`, `ReviewBudget.expectedAsked` |

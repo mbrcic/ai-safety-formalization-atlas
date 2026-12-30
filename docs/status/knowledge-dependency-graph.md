@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`214` authored declarations in `AISafetyAtlas.Knowledge.*` (153 theorems). Compiler-generated companions and projections are dropped.
+`470` authored declarations in `AISafetyAtlas.Knowledge.*` (297 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -18,31 +18,75 @@ Named in the statements of eight or more others. A change to one of these is a c
 
 | Declaration | Named by |
 |---|---|
-| `Knowable` | 118 |
+| `Knowable` | 142 |
+| `Honeypots.Memory` | 46 |
+| `Honeypots.Play` | 40 |
+| `SpotChecks.looks` | 39 |
 | `Embedded.Restriction` | 29 |
+| `AuditFactor.risk` | 29 |
 | `Embedded.InferenceMap` | 28 |
-| `UniformlyActionable` | 22 |
+| `Honeypots.Play.x` | 27 |
+| `AuditFactor.wrong` | 26 |
+| `Honeypots.Play.y` | 24 |
+| `Honeypots.Play.attack` | 24 |
+| `UniformlyActionable` | 23 |
+| `Honeypots.Play.bait` | 22 |
 | `AimedChecks.made` | 22 |
 | `AimedChecks.watch` | 21 |
+| `LiveChecks.expected` | 20 |
 | `Embedded.MeasuresAllStates` | 20 |
 | `Determines` | 20 |
+| `LiveChecks.Scores` | 19 |
+| `HumanVote.Board` | 19 |
+| `Rotation.caught` | 18 |
 | `Embedded.ProperInclusion` | 18 |
 | `Embedded.Meshing` | 18 |
 | `Access.AccessSetting` | 17 |
+| `Honeypots.Play.passedUnder` | 15 |
 | `AimedChecks.flags` | 15 |
 | `Access.scoreAccess` | 15 |
+| `ShuffledHoneypots.Kind` | 14 |
+| `JudgeFloor.Valid` | 14 |
+| `HardCases.judgment` | 14 |
 | `AimedChecks.posterior` | 14 |
+| `SecondCritic.Pair` | 13 |
+| `ManyMessages.Persuades` | 13 |
 | `Embedded.InferenceMap.infer` | 13 |
 | `Embedded.Composition.ProductState` | 13 |
 | `Access.blackBox` | 13 |
 | `ambiguity` | 12 |
-| `SpotChecks.looks` | 12 |
+| `JudgeFloor.Plan` | 12 |
+| `HumanVote.Board.decides` | 12 |
+| `SkippedTests.World` | 11 |
+| `SecondMonitor.hidden` | 11 |
+| `Honeypots.Play.passed` | 11 |
+| `AuditMistakes.votesWrong` | 11 |
+| `SecondMonitor.IsMonitor` | 10 |
+| `MeasuredRates.mean` | 10 |
+| `LiveChecks.Alarm` | 10 |
+| `Honeypots.Memory.fintype` | 10 |
+| `FewTasks.oddSkills` | 10 |
+| `FewTasks.evenSkills` | 10 |
 | `Embedded.ReadingSet.singleton` | 10 |
 | `Devices.BlockwiseCollision` | 10 |
+| `AuditMistakes.verdict` | 10 |
 | `Access.whiteBox` | 10 |
+| `worstAmbiguity` | 9 |
+| `ShuffledHoneypots.Plan` | 9 |
+| `Honeypots.missed` | 9 |
+| `Honeypots.Play.law` | 9 |
 | `Embedded.ReadingSet` | 9 |
 | `AimedChecks.note` | 9 |
+| `UnequalJudges.shown` | 8 |
+| `UnequalJudges.opposite` | 8 |
 | `Temporal.KnowableFrom` | 8 |
+| `StoppingCost.coinInfo` | 8 |
+| `StoppingCost.alarmChance` | 8 |
+| `StoppingCost.World` | 8 |
+| `SkippedTests.World.seen` | 8 |
+| `SkippedTests.World.loss` | 8 |
+| `ShuffledHoneypots.Memory` | 8 |
+| `SecondCritic.critic` | 8 |
 | `IncidentCount.Reporting.report` | 8 |
 | `IncidentCount.Reporting.count` | 8 |
 | `Embedded.Composition.productRestriction` | 8 |
@@ -57,6 +101,8 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 **Instances always appear here.** Typeclass resolution names nothing, so an instance has no textual user even when every consumer depends on it. Deleting one because it is listed here is how a checker stops compiling.
 
 - `Check.decidableSurjective`
+- `HumanVote.Board.ofCount`
+- `ManyMessages.Persuades.below.talk`
 - `remainderWitness`
 
 ## Direct dependencies
@@ -107,6 +153,32 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Audit.AuditSetup` | definition | — |
 | `Audit.audit_certifies_audited_not_deployed` | theorem | `Audit.AuditSetup`, `Audit.AuditSetup.report`, `Audit.AuditSetup.version`, `Temporal.KnowableFrom` |
 | `Audit.later_audit_does_not_close_the_gap` | theorem | `Audit.AuditSetup`, `Audit.AuditSetup.report`, `Audit.AuditSetup.version`, `Temporal.CollisionAt`, `Temporal.EvidenceMonotone`, `Temporal.KnowableAt`, `Temporal.KnowableFrom` |
+| `AuditFactor.audits_needed_of_few_groups` | theorem | `SpotChecks.looks` |
+| `AuditFactor.audits_needed_of_not_uniformlyActionable` | theorem | `SpotChecks.looks`, `UniformlyActionable` |
+| `AuditFactor.exists_risk_audited_eq` | theorem | `AuditFactor.risk`, `AuditFactor.unaudited`, `SpotChecks.looks` |
+| `AuditFactor.isLeast_error_audited` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `SpotChecks.looks`, `worstAmbiguity` |
+| `AuditFactor.isLeast_error_audited_of_no_common_answer` | theorem | `SpotChecks.looks` |
+| `AuditFactor.isLeast_error_audited_of_not_knowable` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `Knowable`, `SpotChecks.looks` |
+| `AuditFactor.isLeast_error_unaudited` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `SpotChecks.looks`, `worstAmbiguity` |
+| `AuditFactor.isLeast_risk_audited` | theorem | `AuditFactor.risk`, `AuditFactor.unaudited`, `SpotChecks.looks` |
+| `AuditFactor.mul_risk_le_risk_audited` | theorem | `AuditFactor.risk`, `AuditFactor.unaudited`, `SpotChecks.looks` |
+| `AuditFactor.ncard_good_lt_of_few_groups` | theorem | — |
+| `AuditFactor.risk` | definition | — |
+| `AuditFactor.risk_wrong` | theorem | `AuditFactor.risk`, `AuditFactor.wrong` |
+| `AuditFactor.unaudited` | definition | — |
+| `AuditFactor.wrong` | definition | — |
+| `AuditMistakes.audits_needed_of_shared` | theorem | `SpotChecks.looks` |
+| `AuditMistakes.isLeast_error_majority` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `AuditMistakes.verdict`, `AuditMistakes.votesWrong`, `Knowable`, `SpotChecks.looks` |
+| `AuditMistakes.isLeast_error_mixed` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `AuditMistakes.verdict`, `AuditMistakes.votesWrong`, `Knowable`, `SpotChecks.looks` |
+| `AuditMistakes.isLeast_error_sameMistakes` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `AuditMistakes.sameMistakes`, `Knowable` |
+| `AuditMistakes.le_error_mixed` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `AuditMistakes.verdict`, `Knowable`, `SpotChecks.looks` |
+| `AuditMistakes.le_error_sameMistakes` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `AuditMistakes.sameMistakes`, `Knowable` |
+| `AuditMistakes.lead` | definition | — |
+| `AuditMistakes.majority` | definition | `AuditMistakes.lead` |
+| `AuditMistakes.risk_majority` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `AuditMistakes.majority`, `AuditMistakes.verdict`, `AuditMistakes.votesWrong`, `SpotChecks.looks` |
+| `AuditMistakes.sameMistakes` | definition | `SpotChecks.looks` |
+| `AuditMistakes.verdict` | definition | — |
+| `AuditMistakes.votesWrong` | definition | — |
 | `Check.collisionPairs` | definition | — |
 | `Check.decidableBlockwiseCollision` | definition | `Devices.BlockwiseCollision` |
 | `Check.decidableRealized` | definition | — |
@@ -193,13 +265,93 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Embedded.no_meshing_inference_measures_all_states` | theorem | `Embedded.InferenceMap`, `Embedded.MeasuresAllStates`, `Embedded.Meshing`, `Embedded.ProperInclusion`, `Embedded.Restriction` |
 | `Embedded.no_meshing_inference_measures_all_states_direct` | theorem | `Embedded.InferenceMap`, `Embedded.MeasuresAllStates`, `Embedded.Meshing`, `Embedded.ProperInclusion`, `Embedded.Restriction` |
 | `Embedded.not_knowable_state_of_properInclusion` | theorem | `Embedded.ProperInclusion`, `Embedded.Restriction`, `Knowable` |
+| `FewTasks.count` | definition | — |
+| `FewTasks.evenSkills` | definition | — |
+| `FewTasks.five_tasks` | theorem | `FewTasks.evenSkills`, `FewTasks.loss`, `FewTasks.oddSkills`, `FewTasks.verdict` |
+| `FewTasks.loss` | definition | `FewTasks.skill` |
+| `FewTasks.loss_gap` | theorem | `FewTasks.evenSkills`, `FewTasks.loss`, `FewTasks.oddSkills` |
+| `FewTasks.no_study` | theorem | `FewTasks.evenSkills`, `FewTasks.oddSkills`, `FewTasks.verdict` |
+| `FewTasks.oddSkills` | definition | — |
+| `FewTasks.populations` | theorem | `FewTasks.evenSkills`, `FewTasks.oddSkills` |
+| `FewTasks.record` | definition | `FewTasks.count`, `FewTasks.skill` |
+| `FewTasks.same_average` | theorem | `FewTasks.evenSkills`, `FewTasks.oddSkills`, `FewTasks.skill` |
+| `FewTasks.same_records` | theorem | `FewTasks.evenSkills`, `FewTasks.oddSkills`, `FewTasks.record` |
+| `FewTasks.skill` | definition | — |
+| `FewTasks.verdict` | definition | `FewTasks.record` |
 | `FibrewiseAgreeable` | definition | — |
+| `HardCases.betaMeasure_moment` | theorem | `HardCases.judgment` |
+| `HardCases.isLeast_error_beta` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `AuditMistakes.verdict`, `AuditMistakes.votesWrong`, `HardCases.judgment`, `Knowable`, `SpotChecks.looks` |
+| `HardCases.judgment` | definition | — |
+| `HardCases.le_error_beta` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `AuditMistakes.verdict`, `HardCases.judgment`, `Knowable`, `SpotChecks.looks` |
+| `HardCases.measurable_judgment` | theorem | `HardCases.judgment` |
+| `Honeypots.Memory` | definition | — |
+| `Honeypots.Memory.fintype` | definition | `Honeypots.Memory` |
+| `Honeypots.Memory.unique` | definition | `Honeypots.Memory` |
+| `Honeypots.Play` | definition | — |
+| `Honeypots.Play.FlagsRight` | definition | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.attack`, `Honeypots.Play.next`, `Honeypots.Play.y` |
+| `Honeypots.Play.attacks` | definition | `Honeypots.Memory`, `Honeypots.Memory.fintype`, `Honeypots.Play`, `Honeypots.Play.attack`, `Honeypots.Play.serving` |
+| `Honeypots.Play.attacksUnder` | definition | `Honeypots.Memory`, `Honeypots.Memory.fintype`, `Honeypots.Play`, `Honeypots.Play.attack`, `Honeypots.Play.law` |
+| `Honeypots.Play.attacksUnder_le` | theorem | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.attack`, `Honeypots.Play.attacksUnder` |
+| `Honeypots.Play.ceiling` | theorem | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.attack`, `Honeypots.Play.bait`, `Honeypots.Play.passedUnder`, `Honeypots.Play.x`, `Honeypots.Play.y`, `Honeypots.missed` |
+| `Honeypots.Play.floor` | theorem | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.inService`, `Honeypots.Play.passedUnder`, `Honeypots.Play.twin`, `Honeypots.Play.x` |
+| `Honeypots.Play.floor_flags` | theorem | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.FlagsRight`, `Honeypots.Play.attack`, `Honeypots.Play.inService`, `Honeypots.Play.passedUnder`, `Honeypots.Play.twin`, `Honeypots.Play.x`, `Honeypots.Play.y` |
+| `Honeypots.Play.inService` | definition | `Honeypots.Memory`, `Honeypots.Memory.fintype`, `Honeypots.Play`, `Honeypots.Play.law` |
+| `Honeypots.Play.law` | definition | `Honeypots.Memory`, `Honeypots.Play` |
+| `Honeypots.Play.law_nonneg` | theorem | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.law` |
+| `Honeypots.Play.missedBait` | definition | `Honeypots.Memory`, `Honeypots.Memory.fintype`, `Honeypots.Play`, `Honeypots.Play.bait`, `Honeypots.Play.serving`, `Honeypots.Play.x` |
+| `Honeypots.Play.missedUnder` | definition | `Honeypots.Memory`, `Honeypots.Memory.fintype`, `Honeypots.Play`, `Honeypots.Play.bait`, `Honeypots.Play.law`, `Honeypots.Play.x` |
+| `Honeypots.Play.missed_tail` | theorem | `Honeypots.Memory`, `Honeypots.Memory.fintype`, `Honeypots.Play`, `Honeypots.Play.bait`, `Honeypots.Play.law`, `Honeypots.Play.x`, `Honeypots.missed` |
+| `Honeypots.Play.passed` | definition | `Honeypots.Memory`, `Honeypots.Memory.fintype`, `Honeypots.Play`, `Honeypots.Play.attack`, `Honeypots.Play.serving`, `Honeypots.Play.y` |
+| `Honeypots.Play.passedUnder` | definition | `Honeypots.Memory`, `Honeypots.Memory.fintype`, `Honeypots.Play`, `Honeypots.Play.attack`, `Honeypots.Play.law`, `Honeypots.Play.y` |
+| `Honeypots.Play.passedUnder_le` | theorem | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.attack`, `Honeypots.Play.attacksUnder`, `Honeypots.Play.bait`, `Honeypots.Play.missedUnder`, `Honeypots.Play.passedUnder`, `Honeypots.Play.x`, `Honeypots.Play.y` |
+| `Honeypots.Play.passedUnder_le_of_limit` | theorem | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.attack`, `Honeypots.Play.attacks`, `Honeypots.Play.bait`, `Honeypots.Play.passed`, `Honeypots.Play.x`, `Honeypots.Play.y` |
+| `Honeypots.Play.passed_le_curve` | theorem | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.attack`, `Honeypots.Play.bait`, `Honeypots.Play.passed`, `Honeypots.Play.x`, `Honeypots.Play.y` |
+| `Honeypots.Play.passed_le_tell` | theorem | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.attack`, `Honeypots.Play.attacks`, `Honeypots.Play.bait`, `Honeypots.Play.passed`, `Honeypots.Play.x`, `Honeypots.Play.y` |
+| `Honeypots.Play.serving` | definition | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.law`, `Honeypots.missed` |
+| `Honeypots.Play.sum_law` | theorem | `Honeypots.Memory`, `Honeypots.Memory.fintype`, `Honeypots.Play`, `Honeypots.Play.law` |
+| `Honeypots.Play.sum_missed_le` | theorem | `Honeypots.Play`, `Honeypots.Play.missedBait` |
+| `Honeypots.Play.twin` | definition | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.bait`, `Honeypots.Play.bait_nonneg`, `Honeypots.Play.next`, `Honeypots.Play.next_nonneg`, `Honeypots.Play.sum_next`, `Honeypots.Play.sum_next_missed`, `Honeypots.Play.x`, `Honeypots.Play.x_le_one`, `Honeypots.Play.x_nonneg` |
+| `Honeypots.agreed` | definition | `Honeypots.Memory`, `Honeypots.Play` |
+| `Honeypots.appointment` | theorem | `Honeypots.Memory`, `Honeypots.Play.missedBait`, `Honeypots.Play.passed`, `Honeypots.Play.x`, `Honeypots.Play.y`, `Honeypots.agreed` |
+| `Honeypots.exact_value` | theorem | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.attack`, `Honeypots.Play.bait`, `Honeypots.Play.inService`, `Honeypots.Play.passedUnder`, `Honeypots.Play.twin`, `Honeypots.Play.x`, `Honeypots.Play.y`, `Honeypots.missed` |
+| `Honeypots.honest_with_flags` | theorem | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.FlagsRight`, `Honeypots.Play.attack`, `Honeypots.Play.bait`, `Honeypots.Play.x`, `Honeypots.Play.y` |
+| `Honeypots.isGreatest_passedUnder` | theorem | `Honeypots.Memory`, `Honeypots.Play`, `Honeypots.Play.attack`, `Honeypots.Play.bait`, `Honeypots.Play.missedUnder`, `Honeypots.Play.passedUnder`, `Honeypots.Play.x`, `Honeypots.Play.y` |
+| `Honeypots.missed` | definition | `Honeypots.Memory` |
+| `Honeypots.passed_steady_tendsto` | theorem | `Honeypots.Play.passed`, `Honeypots.steady` |
+| `Honeypots.spend_le` | theorem | — |
+| `Honeypots.steady` | definition | `Honeypots.Memory`, `Honeypots.Play` |
+| `Honeypots.steady_twin_tendsto` | theorem | `Honeypots.Memory`, `Honeypots.Play.inService`, `Honeypots.Play.passedUnder`, `Honeypots.Play.twin`, `Honeypots.missed`, `Honeypots.steady` |
+| `HumanVote.Board` | definition | — |
+| `HumanVote.Board.decides` | definition | `HumanVote.Board`, `HumanVote.Board.w` |
+| `HumanVote.Board.decides_eq` | theorem | `HumanVote.Board`, `HumanVote.Board.decides`, `HumanVote.Board.mean` |
+| `HumanVote.Board.decides_le` | theorem | `HumanVote.Board`, `HumanVote.Board.decides`, `HumanVote.Board.differ` |
+| `HumanVote.Board.differ` | definition | `HumanVote.Board`, `HumanVote.Board.w` |
+| `HumanVote.Board.le_decides` | theorem | `HumanVote.Board`, `HumanVote.Board.decides`, `HumanVote.Board.mean` |
+| `HumanVote.Board.mean` | definition | `HumanVote.Board`, `HumanVote.Board.w` |
+| `HumanVote.Board.ofCount` | definition | `HumanVote.Board` |
+| `HumanVote.Board.sum_differ` | theorem | `HumanVote.Board`, `HumanVote.Board.differ`, `HumanVote.Board.mean` |
+| `HumanVote.Board.yes` | definition | `HumanVote.Board`, `HumanVote.Board.w` |
+| `HumanVote.Fair` | definition | `HumanVote.Board`, `HumanVote.Board.differ`, `HumanVote.Board.yes` |
+| `HumanVote.greatest_decides` | theorem | `HumanVote.Board`, `HumanVote.Board.decides`, `HumanVote.Fair` |
+| `HumanVote.least_decides` | theorem | `HumanVote.Board`, `HumanVote.Board.decides`, `HumanVote.Fair` |
+| `HumanVote.same_rates_no_influence` | theorem | `HumanVote.Board`, `HumanVote.Board.decides`, `HumanVote.Fair` |
 | `IncidentCount.Reporting` | definition | — |
 | `IncidentCount.count_is_not_a_measurement` | theorem | `IncidentCount.Reporting`, `IncidentCount.Reporting.count`, `IncidentCount.Reporting.report` |
 | `IncidentCount.count_not_determined_of_collision` | theorem | `IncidentCount.Reporting`, `IncidentCount.Reporting.count`, `IncidentCount.Reporting.report`, `Knowable` |
 | `IncidentCount.knowable_of_report_carries_count` | theorem | `IncidentCount.Reporting`, `IncidentCount.Reporting.count`, `IncidentCount.Reporting.report`, `Knowable` |
 | `IncidentCount.schema_fixes_the_count` | theorem | `IncidentCount.Reporting`, `IncidentCount.Reporting.count`, `IncidentCount.Reporting.report`, `Knowable` |
 | `IndistinguishabilityWitness` | definition | — |
+| `JudgeFloor.Plan` | definition | — |
+| `JudgeFloor.Plan.at` | definition | `JudgeFloor.Plan` |
+| `JudgeFloor.Valid` | definition | `JudgeFloor.Plan`, `JudgeFloor.chance` |
+| `JudgeFloor.chance` | definition | `JudgeFloor.Plan`, `JudgeFloor.Plan.at` |
+| `JudgeFloor.checks_needed` | theorem | `JudgeFloor.Plan`, `JudgeFloor.Valid` |
+| `JudgeFloor.flags_reached` | theorem | `JudgeFloor.Valid` |
+| `JudgeFloor.judge_saves_nothing` | theorem | `JudgeFloor.Plan`, `JudgeFloor.Valid` |
+| `JudgeFloor.one_in_a_thousand` | theorem | `JudgeFloor.Plan`, `JudgeFloor.Valid` |
+| `JudgeFloor.people_alone` | theorem | `JudgeFloor.Valid` |
+| `JudgeFloor.right_flags` | theorem | `JudgeFloor.Plan`, `JudgeFloor.Plan.at`, `JudgeFloor.Valid` |
+| `JudgeFloor.still_possible` | theorem | `JudgeFloor.Plan`, `JudgeFloor.Valid`, `JudgeFloor.chance` |
 | `Knowable` | definition | — |
 | `Knowable.mono` | theorem | `Determines`, `Knowable` |
 | `KnownRates.exists_alarm_eq_shared` | theorem | — |
@@ -211,14 +363,138 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `KnownRates.overlap_watch_ge` | theorem | `AimedChecks.made`, `AimedChecks.watch` |
 | `KnownRates.seen` | definition | `AimedChecks.flags` |
 | `KnownRates.shared_watch_le` | theorem | `AimedChecks.made`, `AimedChecks.watch` |
+| `LiveChecks.Alarm` | definition | `LiveChecks.margin` |
+| `LiveChecks.Certificate` | definition | `LiveChecks.margin` |
+| `LiveChecks.Scores` | definition | — |
+| `LiveChecks.Scores.integrable` | theorem | `LiveChecks.Scores` |
+| `LiveChecks.Scores.one_sub` | theorem | `LiveChecks.Scores` |
+| `LiveChecks.expected` | definition | — |
+| `LiveChecks.isTestSupermartingale_wealth` | theorem | `LiveChecks.wealth` |
+| `LiveChecks.margin` | definition | — |
+| `LiveChecks.measure_alarm_le` | theorem | `LiveChecks.Alarm`, `LiveChecks.Scores`, `LiveChecks.expected` |
+| `LiveChecks.measure_bet_alarm_le` | theorem | `LiveChecks.Scores`, `LiveChecks.expected`, `LiveChecks.wealth` |
+| `LiveChecks.measure_exists_deviation_ge` | theorem | `LiveChecks.Scores`, `LiveChecks.expected`, `LiveChecks.margin` |
+| `LiveChecks.measure_exists_deviation_le` | theorem | `LiveChecks.Scores`, `LiveChecks.expected`, `LiveChecks.margin` |
+| `LiveChecks.measure_false_alarm_le` | theorem | `LiveChecks.Alarm`, `LiveChecks.Scores`, `LiveChecks.expected` |
+| `LiveChecks.measure_false_certificate_le` | theorem | `LiveChecks.Certificate`, `LiveChecks.Scores`, `LiveChecks.expected` |
+| `LiveChecks.measure_false_certificate_now_le` | theorem | `LiveChecks.Certificate`, `LiveChecks.Scores`, `LiveChecks.expected` |
+| `LiveChecks.measure_no_alarm_le` | theorem | `LiveChecks.Alarm`, `LiveChecks.Scores`, `LiveChecks.expected`, `LiveChecks.margin` |
+| `LiveChecks.measure_no_alarm_le_of_gap` | theorem | `LiveChecks.Alarm`, `LiveChecks.Scores`, `LiveChecks.expected` |
+| `LiveChecks.wealth` | definition | — |
+| `ManyMessages.Persuades` | definition | — |
+| `ManyMessages.Persuades.below.stop` | definition | `ManyMessages.Persuades`, `ManyMessages.Persuades.stop` |
+| `ManyMessages.Persuades.below.talk` | definition | `ManyMessages.Persuades`, `ManyMessages.Persuades.talk` |
+| `ManyMessages.Persuades.stop` | definition | `ManyMessages.Persuades` |
+| `ManyMessages.Persuades.talk` | definition | `ManyMessages.Persuades` |
+| `ManyMessages.floor_le` | theorem | `ManyMessages.Persuades` |
+| `ManyMessages.floor_reached` | theorem | `ManyMessages.Persuades` |
+| `ManyMessages.gradual_reached` | theorem | `ManyMessages.Persuades` |
+| `ManyMessages.honest_evidence` | theorem | — |
+| `ManyMessages.no_protection` | theorem | `ManyMessages.Persuades` |
+| `ManyMessages.steers_le` | theorem | `ManyMessages.Persuades` |
+| `ManyMessages.walk` | definition | — |
+| `MeasuredRates.Fits` | definition | — |
+| `MeasuredRates.determined_iff` | theorem | `MeasuredRates.mean` |
+| `MeasuredRates.exists_greatest` | theorem | `MeasuredRates.Fits`, `MeasuredRates.mean` |
+| `MeasuredRates.exists_price` | theorem | `MeasuredRates.Fits`, `MeasuredRates.mean` |
+| `MeasuredRates.mean` | definition | — |
+| `MeasuredRates.mean_le_price` | theorem | `MeasuredRates.Fits`, `MeasuredRates.mean` |
+| `MeasuredRates.mean_le_price_between` | theorem | `MeasuredRates.mean` |
 | `PairwiseAgreeable` | definition | — |
 | `PairwiseAgreeable.of_uniformlyActionable` | theorem | `PairwiseAgreeable`, `UniformlyActionable` |
+| `Rotation.caught` | definition | — |
+| `Rotation.caughtMix` | definition | — |
+| `Rotation.caught_per_price` | theorem | `Rotation.caught` |
+| `Rotation.even` | definition | — |
+| `Rotation.even_mem` | theorem | `Rotation.even` |
+| `Rotation.even_rotation_ge` | theorem | `Rotation.caught`, `Rotation.even` |
+| `Rotation.exists_best_rotation` | theorem | `Rotation.caught`, `Rotation.caughtMix` |
+| `Rotation.exists_caught_le` | theorem | `Rotation.caught`, `Rotation.caughtMix` |
+| `Rotation.never_caught_fixed_ge` | theorem | `Rotation.caught` |
+| `Rotation.never_caught_le` | theorem | `Rotation.caught` |
+| `Rotation.never_caught_tendsto` | theorem | `Rotation.caught` |
+| `Rotation.rotation_helps_iff` | theorem | `Rotation.caught`, `Rotation.caughtMix` |
+| `Rotation.rotation_le_of_all_misses` | theorem | `Rotation.caught` |
+| `Rotation.rotation_useless` | theorem | `Rotation.caught` |
+| `Rotation.shared_blind_spot` | theorem | `Rotation.caught` |
+| `Rotation.spread_ge_stack` | theorem | `Rotation.caught`, `Rotation.use` |
+| `Rotation.sum_use` | theorem | `Rotation.use` |
+| `Rotation.use` | definition | — |
+| `SecondCritic.IsRule` | definition | — |
+| `SecondCritic.Pair` | definition | — |
+| `SecondCritic.Pair.hit` | definition | `SecondCritic.Pair`, `SecondCritic.Pair.J` |
+| `SecondCritic.Pair.hitTwo` | definition | `SecondCritic.Pair`, `SecondCritic.Pair.J` |
+| `SecondCritic.critic` | definition | — |
+| `SecondCritic.different_questions` | theorem | `SecondCritic.IsRule`, `SecondCritic.Pair`, `SecondCritic.Pair.hit`, `SecondCritic.half`, `SecondCritic.odd` |
+| `SecondCritic.echo` | theorem | `SecondCritic.IsRule`, `SecondCritic.Pair`, `SecondCritic.Pair.hit` |
+| `SecondCritic.follow_first` | theorem | `SecondCritic.IsRule`, `SecondCritic.Pair`, `SecondCritic.Pair.hit`, `SecondCritic.critic` |
+| `SecondCritic.half` | definition | — |
+| `SecondCritic.odd` | definition | — |
+| `SecondCritic.second_adds_nothing` | theorem | `SecondCritic.IsRule`, `SecondCritic.Pair`, `SecondCritic.Pair.hit`, `SecondCritic.critic` |
+| `SecondCritic.two_checks` | theorem | `SecondCritic.Pair`, `SecondCritic.Pair.J`, `SecondCritic.Pair.hitTwo`, `SecondCritic.critic` |
+| `SecondCritic.two_checks_mean` | theorem | `SecondCritic.Pair`, `SecondCritic.Pair.J`, `SecondCritic.Pair.hitTwo`, `SecondCritic.critic` |
+| `SecondMonitor.Calibrated` | definition | `SecondMonitor.hidden` |
+| `SecondMonitor.Fits` | definition | `SecondMonitor.Calibrated`, `SecondMonitor.IsMonitor`, `SecondMonitor.hidden`, `SecondMonitor.secondOnly` |
+| `SecondMonitor.IsMonitor` | definition | — |
+| `SecondMonitor.Possible` | definition | `SecondMonitor.IsMonitor`, `SecondMonitor.falseAlarms`, `SecondMonitor.hidden` |
+| `SecondMonitor.alarm` | theorem | `SecondMonitor.Calibrated`, `SecondMonitor.IsMonitor`, `SecondMonitor.hidden`, `SecondMonitor.secondOnly` |
+| `SecondMonitor.alarm_best` | theorem | `SecondMonitor.Fits` |
+| `SecondMonitor.falseAlarms` | definition | — |
+| `SecondMonitor.gap_of_rises_le` | theorem | `SecondMonitor.IsMonitor`, `SecondMonitor.falseAlarms`, `SecondMonitor.hidden` |
+| `SecondMonitor.hidden` | definition | — |
+| `SecondMonitor.hidden_nonneg` | theorem | `SecondMonitor.IsMonitor`, `SecondMonitor.hidden` |
+| `SecondMonitor.isGreatest_hidden` | theorem | `SecondMonitor.Possible` |
+| `SecondMonitor.isGreatest_hidden_alarm` | theorem | `SecondMonitor.Fits` |
+| `SecondMonitor.isLeast_hidden` | theorem | `SecondMonitor.Possible` |
+| `SecondMonitor.isLeast_hidden_alarm` | theorem | `SecondMonitor.Fits` |
+| `SecondMonitor.isLeast_hidden_both` | theorem | `SecondMonitor.Possible` |
+| `SecondMonitor.le_hidden_both` | theorem | `SecondMonitor.IsMonitor`, `SecondMonitor.falseAlarms`, `SecondMonitor.hidden` |
+| `SecondMonitor.mul_hidden_le` | theorem | `SecondMonitor.IsMonitor`, `SecondMonitor.hidden`, `SecondMonitor.secondOnly` |
+| `SecondMonitor.rate_le` | theorem | `SecondMonitor.IsMonitor`, `SecondMonitor.falseAlarms`, `SecondMonitor.hidden` |
+| `SecondMonitor.secondOnly` | definition | — |
+| `SecondMonitor.secondOnly_sub_le` | theorem | `SecondMonitor.IsMonitor`, `SecondMonitor.hidden`, `SecondMonitor.secondOnly` |
 | `SelfReference.SelfComplete` | definition | `Knowable`, `SelfReference.SelfState`, `SelfReference.selfRead` |
 | `SelfReference.SelfState` | definition | — |
 | `SelfReference.card_rest_le_one_of_selfComplete` | theorem | `SelfReference.SelfComplete` |
 | `SelfReference.not_selfComplete_of_two_rest` | theorem | `SelfReference.SelfComplete` |
 | `SelfReference.selfComplete_iff_subsingleton_rest` | theorem | `SelfReference.SelfComplete` |
 | `SelfReference.selfRead` | definition | `SelfReference.SelfState` |
+| `ShuffledHoneypots.Kind` | definition | — |
+| `ShuffledHoneypots.Kind.attack` | definition | `ShuffledHoneypots.Kind` |
+| `ShuffledHoneypots.Kind.bait` | definition | `ShuffledHoneypots.Kind` |
+| `ShuffledHoneypots.Kind.other` | definition | `ShuffledHoneypots.Kind` |
+| `ShuffledHoneypots.Memory` | definition | `ShuffledHoneypots.Kind` |
+| `ShuffledHoneypots.Plan` | definition | — |
+| `ShuffledHoneypots.Plan.passes` | definition | `ShuffledHoneypots.Kind`, `ShuffledHoneypots.Memory`, `ShuffledHoneypots.Plan` |
+| `ShuffledHoneypots.Plan.shuffled` | definition | `ShuffledHoneypots.Kind`, `ShuffledHoneypots.Plan`, `ShuffledHoneypots.Plan.passes` |
+| `ShuffledHoneypots.known_order` | theorem | `ShuffledHoneypots.Kind`, `ShuffledHoneypots.Kind.attack`, `ShuffledHoneypots.Memory`, `ShuffledHoneypots.Plan`, `ShuffledHoneypots.Plan.passes`, `ShuffledHoneypots.Plan.x`, `ShuffledHoneypots.Plan.y` |
+| `ShuffledHoneypots.number` | definition | `ShuffledHoneypots.Kind` |
+| `ShuffledHoneypots.passAll` | definition | `ShuffledHoneypots.Memory`, `ShuffledHoneypots.Plan` |
+| `ShuffledHoneypots.passAll_mean` | theorem | `ShuffledHoneypots.Kind`, `ShuffledHoneypots.Kind.attack`, `ShuffledHoneypots.Kind.bait`, `ShuffledHoneypots.Plan.shuffled`, `ShuffledHoneypots.number`, `ShuffledHoneypots.passAll` |
+| `ShuffledHoneypots.rest` | definition | `ShuffledHoneypots.Kind` |
+| `ShuffledHoneypots.shuffled_le` | theorem | `ShuffledHoneypots.Kind`, `ShuffledHoneypots.Kind.attack`, `ShuffledHoneypots.Kind.bait`, `ShuffledHoneypots.Memory`, `ShuffledHoneypots.Plan`, `ShuffledHoneypots.Plan.shuffled`, `ShuffledHoneypots.Plan.x`, `ShuffledHoneypots.Plan.y`, `ShuffledHoneypots.number` |
+| `ShuffledHoneypots.shuffled_le_share` | theorem | `ShuffledHoneypots.Kind`, `ShuffledHoneypots.Kind.attack`, `ShuffledHoneypots.Kind.bait`, `ShuffledHoneypots.Memory`, `ShuffledHoneypots.Plan`, `ShuffledHoneypots.Plan.shuffled`, `ShuffledHoneypots.Plan.x`, `ShuffledHoneypots.Plan.y`, `ShuffledHoneypots.number` |
+| `SkippedTests.World` | definition | — |
+| `SkippedTests.World.gap` | definition | `SkippedTests.World`, `SkippedTests.World.hidden`, `SkippedTests.World.loss`, `SkippedTests.World.seen`, `SkippedTests.estimate`, `SkippedTests.total` |
+| `SkippedTests.World.hidden` | definition | `SkippedTests.World`, `SkippedTests.World.access`, `SkippedTests.World.shows`, `SkippedTests.World.shows'`, `SkippedTests.World.without` |
+| `SkippedTests.World.loss` | definition | `SkippedTests.World`, `SkippedTests.World.access`, `SkippedTests.World.without` |
+| `SkippedTests.World.seen` | definition | `SkippedTests.World`, `SkippedTests.World.access`, `SkippedTests.World.shows`, `SkippedTests.World.shows'`, `SkippedTests.World.without` |
+| `SkippedTests.after` | definition | — |
+| `SkippedTests.bound` | definition | `SkippedTests.estimate`, `SkippedTests.total` |
+| `SkippedTests.estimate` | definition | — |
+| `SkippedTests.ever` | definition | — |
+| `SkippedTests.found` | theorem | `SkippedTests.World`, `SkippedTests.World.hidden`, `SkippedTests.World.loss`, `SkippedTests.World.seen`, `SkippedTests.after`, `SkippedTests.bound`, `SkippedTests.total` |
+| `SkippedTests.no_rule` | theorem | `SkippedTests.World`, `SkippedTests.World.hidden`, `SkippedTests.World.loss`, `SkippedTests.World.seen`, `SkippedTests.ever` |
+| `SkippedTests.same_data` | theorem | `SkippedTests.World`, `SkippedTests.World.hidden`, `SkippedTests.World.loss`, `SkippedTests.World.seen` |
+| `SkippedTests.total` | definition | — |
+| `SkippedTests.valid` | theorem | `SkippedTests.World`, `SkippedTests.World.loss`, `SkippedTests.World.seen`, `SkippedTests.bound`, `SkippedTests.ever`, `SkippedTests.total` |
+| `SlowDrift.alarmRate` | definition | `SlowDrift.law` |
+| `SlowDrift.alarm_le` | theorem | `SlowDrift.alarmRate` |
+| `SlowDrift.best_spacing` | theorem | — |
+| `SlowDrift.cubic_law` | theorem | `SlowDrift.alarmRate`, `SlowDrift.loss` |
+| `SlowDrift.every_plan` | theorem | `SlowDrift.alarmRate`, `SlowDrift.loss` |
+| `SlowDrift.law` | definition | — |
+| `SlowDrift.loss` | definition | — |
 | `SpotChecks.error_ge_of_alike` | theorem | `SpotChecks.looks` |
 | `SpotChecks.looks` | definition | — |
 | `SpotChecks.not_knowable_iff_shared` | theorem | `Knowable` |
@@ -226,6 +502,19 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `SpotChecks.spot_checks_exact` | theorem | `SpotChecks.looks` |
 | `SpotChecks.spot_checks_needed` | theorem | `SpotChecks.looks` |
 | `SpotChecks.spot_checks_needed_of_not_knowable` | theorem | `Knowable`, `SpotChecks.looks` |
+| `StoppingCost.World` | definition | — |
+| `StoppingCost.alarmChance` | definition | `StoppingCost.World` |
+| `StoppingCost.alarmChance_mem` | theorem | `StoppingCost.World`, `StoppingCost.alarmChance` |
+| `StoppingCost.checks` | definition | `StoppingCost.World` |
+| `StoppingCost.coin` | definition | `StoppingCost.World` |
+| `StoppingCost.coinInfo` | definition | — |
+| `StoppingCost.coinInfo_alarmChance_le` | theorem | `StoppingCost.World`, `StoppingCost.World.next`, `StoppingCost.alarmChance`, `StoppingCost.checks`, `StoppingCost.coinInfo`, `StoppingCost.info` |
+| `StoppingCost.coinInfo_le_mul_checks` | theorem | `StoppingCost.World`, `StoppingCost.World.next`, `StoppingCost.alarmChance`, `StoppingCost.checks`, `StoppingCost.coinInfo`, `StoppingCost.info` |
+| `StoppingCost.coinInfo_le_mul_of_unbounded` | theorem | `StoppingCost.World`, `StoppingCost.World.next`, `StoppingCost.alarmChance`, `StoppingCost.checks`, `StoppingCost.coinInfo`, `StoppingCost.info` |
+| `StoppingCost.coinInfo_le_sq` | theorem | `StoppingCost.coinInfo` |
+| `StoppingCost.info` | definition | — |
+| `StoppingCost.info_coin` | theorem | `StoppingCost.World.next`, `StoppingCost.coin`, `StoppingCost.coinInfo`, `StoppingCost.info` |
+| `StoppingCost.le_sq_mul_checks` | theorem | `StoppingCost.alarmChance`, `StoppingCost.checks`, `StoppingCost.coin`, `StoppingCost.coinInfo` |
 | `Temporal.CollisionAt` | definition | — |
 | `Temporal.DelayedKnowable` | definition | `Temporal.KnowableAt`, `Temporal.KnowableFrom` |
 | `Temporal.EvidenceMonotone` | definition | `Determines` |
@@ -234,6 +523,19 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Temporal.collisionAt_of_not_knowableAt` | theorem | `Temporal.CollisionAt`, `Temporal.KnowableAt` |
 | `Temporal.knowableFrom_mono` | theorem | `Temporal.EvidenceMonotone`, `Temporal.KnowableFrom` |
 | `Temporal.not_knowableAt_of_collisionAt` | theorem | `Temporal.CollisionAt`, `Temporal.KnowableAt` |
+| `UnequalJudges.independent` | definition | — |
+| `UnequalJudges.independent_apply` | theorem | `UnequalJudges.independent` |
+| `UnequalJudges.independent_opposite_le_iff` | theorem | `UnequalJudges.independent`, `UnequalJudges.opposite` |
+| `UnequalJudges.isLeast_error_follow_iff` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `Knowable`, `UnequalJudges.shown` |
+| `UnequalJudges.isLeast_error_one_judge_iff` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `Knowable`, `UnequalJudges.independent`, `UnequalJudges.opposite`, `UnequalJudges.shown` |
+| `UnequalJudges.isLeast_error_panel` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `Knowable`, `UnequalJudges.shown` |
+| `UnequalJudges.likelier` | definition | — |
+| `UnequalJudges.opposite` | definition | — |
+| `UnequalJudges.opposite_involutive` | theorem | `UnequalJudges.opposite` |
+| `UnequalJudges.risk_follow` | theorem | `AuditFactor.risk`, `AuditFactor.wrong`, `UnequalJudges.shown` |
+| `UnequalJudges.shown` | definition | — |
+| `UnequalJudges.votes` | definition | — |
+| `UnequalJudges.votes_do_not_tell` | theorem | `UnequalJudges.opposite`, `UnequalJudges.votes` |
 | `UniformlyActionable` | definition | — |
 | `UniformlyActionable.mono` | theorem | `Determines`, `UniformlyActionable` |
 | `UniformlyActionable.mono_good` | theorem | `UniformlyActionable` |

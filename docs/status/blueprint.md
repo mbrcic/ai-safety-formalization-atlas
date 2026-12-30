@@ -5,7 +5,7 @@ Every other generated view here names **declarations**. This one names **claims*
 and links each to the Lean that realizes it — in both directions, so a reader
 holding a theorem name can find the sentence it was written for.
 
-**25** of **49** claim rows are realized by atlas Lean; **24** are not and say why in [`uncovered-rows.md`](uncovered-rows.md).
+**26** of **49** claim rows are realized by atlas Lean; **23** are not and say why in [`uncovered-rows.md`](uncovered-rows.md).
 
 The machine-readable form is [`blueprint.json`](../agent/blueprint.json), which
 carries the reverse index — declaration name to claim — and the file and line of
@@ -23,6 +23,7 @@ already contained and nothing exposed.
 |---|---|---|
 | **BY-001** — Unobservability<br>A system's internal state cannot in general be reconstructed from its observable outputs. | `AISafetyAtlas.LinearSystems.determinesStateSolOn_iff_isObservable`, `AISafetyAtlas.Examples.LinearSystems.pair_not_determinesStateSolOn`, `AISafetyAtlas.LinearSystems.determinesStateOn_iff_isObservable`, `AISafetyAtlas.LinearSystems.not_determinesStateOn_of_not_isObservable` (+1) | — |
 | **BY-002** — Uncontrollability of dynamical systems<br>Some dynamical systems cannot be driven between arbitrary states by available controls. | `AISafetyAtlas.LinearSystems.isCompletelyReachableSol_iff_isControllable`, `AISafetyAtlas.Examples.LinearSystems.pair_not_isCompletelyReachableSol`, `AISafetyAtlas.LinearSystems.isCompletelyReachable_iff_isControllable`, `AISafetyAtlas.LinearSystems.not_isReachable_of_not_isControllable` (+1) | — |
+| **BY-003** — Good Regulator Theorem<br>Every maximally simple optimal regulator must embody a model of the regulated system. | `AISafetyAtlas.Control.GoodRegulator.conant_ashby`, `AISafetyAtlas.Control.GoodRegulator.conant_ashby_lemma`, `AISafetyAtlas.Control.GoodRegulator.exists_mapping`, `AISafetyAtlas.Control.GoodRegulator.conant_ashby_common_input` (+1) | — |
 | **BY-004** — Law of Requisite Variety<br>Perfect regulation requires sufficient controller variety under perfect information and unbounded response speed. | `AISafetyAtlas.Control.ashby_variety_ge`, `AISafetyAtlas.Control.card_ceilDiv_le_admittedOutcomes`, `AISafetyAtlas.Control.ashby_variety_ge_isSharp`, `AISafetyAtlas.Control.ashby_logVariety_ge_mul` (+15) | `ADD_RESOURCE` |
 | **BY-005** — Information-theoretical control limits<br>Information constraints impose lower bounds on achievable control. | `AISafetyAtlas.Control.entropy_noise_sub_controlLoss`, `AISafetyAtlas.Control.entropyReduction_le_of_openLoopBound`, `AISafetyAtlas.Control.condEntropy_ge_of_openLoopBound`, `AISafetyAtlas.Control.controlLoss_le_entropy_noise` (+24) | — |
 | **BY-007** — Arrow's impossibility theorem<br>No rank-order voting rule satisfies Arrow's full set of fairness conditions for three or more alternatives. | `AISafetyAtlas.SocialChoice.arrow`, `AISafetyAtlas.SocialChoice.Utility.arrow` | — |
@@ -54,7 +55,6 @@ index built from declarations can never show. The verdict says what was checked.
 
 | Claim | Verdict | Missing |
 |---|---|---|
-| **BY-003** — Good Regulator Theorem<br>Every maximally simple optimal regulator must embody a model of the regulated system. | `TRIAGED_DISTINCT` | — |
 | **BY-006** — (Anti)codifiability thesis<br>The survey groups moral-particularist arguments against complete codification of virtue. | `UNTRIAGED` | — |
 | **BY-008** — Impossibility theorems in population ethics<br>No population axiology simultaneously satisfies the cited set of adequacy conditions. | `TRIAGED_DISTINCT` | — |
 | **BY-009** — Impossibility theorems in AI alignment<br>The cited work derives incompatibilities among desiderata for utility-based value alignment. | `TRIAGED_DISTINCT` | — |

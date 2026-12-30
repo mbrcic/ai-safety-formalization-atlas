@@ -18,15 +18,15 @@ Named in the statements of eight or more others. A change to one of these is a c
 
 | Declaration | Named by |
 |---|---|
-| `MDP` | 254 |
-| `History` | 198 |
-| `Policy` | 129 |
+| `MDP` | 256 |
+| `History` | 221 |
+| `Policy` | 160 |
 | `DetPolicy` | 54 |
+| `lexp` | 51 |
 | `expect` | 51 |
-| `lexp` | 50 |
 | `vPi` | 36 |
 | `J` | 32 |
-| `MDP.run` | 27 |
+| `MDP.run` | 29 |
 | `vPiBdd` | 26 |
 | `MDP.ofDet` | 26 |
 | `overlap` | 25 |
@@ -35,6 +35,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `MDP.transition` | 20 |
 | `Policy.ofDet` | 19 |
 | `shared` | 17 |
+| `scriptedTests` | 15 |
 | `MDP.stateAt` | 15 |
 | `vPiTerm` | 13 |
 | `bellmanPolicyOp` | 13 |
@@ -42,11 +43,12 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `vStar` | 11 |
 | `vPiStopped` | 11 |
 | `stateOcc` | 11 |
+| `sharedAll` | 11 |
 | `BoundsAndBudgets.Run` | 11 |
-| `sharedAll` | 9 |
 | `detStateAt` | 9 |
 | `visitCount` | 8 |
 | `bellmanOptOp` | 8 |
+| `History.mapObs` | 8 |
 
 ## Definitions no statement and no example mentions
 

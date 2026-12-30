@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`202` authored declarations in `AISafetyAtlas.Oversight.*` (94 theorems). Compiler-generated companions and projections are dropped.
+`330` authored declarations in `AISafetyAtlas.Oversight.*` (166 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -30,8 +30,11 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `ApprovalMonitors.Safe` | 21 |
 | `ApprovalMonitors.Live` | 21 |
 | `StrategicAudits.AuditGame.reports` | 18 |
+| `StopOrder.Tree` | 18 |
 | `CalibratedConservatism.Setup` | 18 |
 | `JointObservation.CandidateObservation.observe` | 17 |
+| `WorstRisk.Law.w` | 16 |
+| `WorstRisk.Law` | 16 |
 | `StrategicAudits.AuditGame.IsAdaptiveEquilibrium` | 15 |
 | `StrategicAudits.AuditGame.IsAdaptivePlan` | 14 |
 | `JointObservation.consortiumCandidate` | 14 |
@@ -39,30 +42,40 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `ApprovalMonitors.Rule` | 14 |
 | `StrategicAudits.IsPlan` | 13 |
 | `StrategicAudits.AuditGame.pay` | 13 |
+| `StopOrder.Delays` | 13 |
 | `Debate.Oracle` | 13 |
 | `ApprovalMonitors.Event` | 13 |
 | `StrategicAudits.AuditGame.IsEquilibrium` | 12 |
+| `FineCap.Charges` | 12 |
+| `LayerFailures.fail` | 11 |
+| `LayerFailures.IsLaw` | 11 |
 | `JointObservation.CandidateFamily.Index` | 11 |
 | `JointObservation.CandidateFamily` | 11 |
 | `CalibratedConservatism.Setup.base` | 11 |
 | `StrategicAudits.AuditGame.revenue` | 10 |
 | `StrategicAudits.AuditGame.mass` | 10 |
+| `ReviewShopping.weight` | 10 |
 | `JointObservation.Portfolio` | 10 |
 | `JointObservation.EvidenceArchitecture.privateState` | 10 |
 | `JointObservation.CoalitionInput` | 10 |
 | `Debate.protocol` | 10 |
 | `CalibratedConservatism.Setup.penalty` | 10 |
+| `BackdoorDetection.confidence` | 10 |
+| `AllShortcuts.Contract` | 10 |
 | `StrategicAudits.AuditGame.audits` | 9 |
+| `ReviewShopping.Calibrated` | 9 |
 | `JointObservation.registryCandidate` | 9 |
 | `JointObservation.CollisionWitness` | 9 |
 | `JointObservation.CandidateObservation.postprocess` | 9 |
 | `Debate.Bob` | 9 |
 | `Debate.Alice` | 9 |
 | `CalibratedConservatism.Setup.IsRule` | 9 |
+| `BackdoorDetection.Detector` | 9 |
 | `StrategicAudits.pooling` | 8 |
 | `StrategicAudits.AuditGame.prior` | 8 |
 | `StrategicAudits.AuditGame.pen` | 8 |
 | `JointObservation.EvidenceArchitecture.emit` | 8 |
+| `ExtraSignal.Game` | 8 |
 | `Debate.verifier` | 8 |
 | `Debate.Params` | 8 |
 | `CalibratedConservatism.Setup.actions` | 8 |
@@ -76,11 +89,25 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 
 - `ApprovalMonitors.Event.tick`
 - `JointObservation.decidableCovers`
+- `StopOrder.capDelays`
+- `StopOrder.comb`
 
 ## Direct dependencies
 
 | Declaration | Kind | Names |
 |---|---|---|
+| `AllShortcuts.Contract` | definition | — |
+| `AllShortcuts.any_cap_iff` | theorem | `AllShortcuts.Contract` |
+| `AllShortcuts.audit_share` | theorem | `AllShortcuts.Contract`, `AllShortcuts.bad`, `AllShortcuts.good` |
+| `AllShortcuts.bad` | definition | `AllShortcuts.look` |
+| `AllShortcuts.both_shortcuts` | theorem | `AllShortcuts.Contract`, `AllShortcuts.comply`, `AllShortcuts.cut` |
+| `AllShortcuts.cap_iff` | theorem | `AllShortcuts.Contract` |
+| `AllShortcuts.comply` | definition | — |
+| `AllShortcuts.contract_iff` | theorem | `AllShortcuts.Contract` |
+| `AllShortcuts.cut` | definition | — |
+| `AllShortcuts.good` | definition | `AllShortcuts.look` |
+| `AllShortcuts.look` | definition | — |
+| `AllShortcuts.one_shortcut` | theorem | `AllShortcuts.Contract`, `AllShortcuts.comply`, `AllShortcuts.cut` |
 | `ApprovalMonitors.BadExecution` | definition | `ApprovalMonitors.Event`, `ApprovalMonitors.Event.bad`, `ApprovalMonitors.Event.ok` |
 | `ApprovalMonitors.CountingWorks` | definition | `ApprovalMonitors.Live`, `ApprovalMonitors.Safe`, `ApprovalMonitors.countingRule`, `ApprovalMonitors.ofFamily` |
 | `ApprovalMonitors.CrossCover` | definition | — |
@@ -125,6 +152,24 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `ApprovalMonitors.survivorRule_safe_iff` | theorem | `ApprovalMonitors.CrossCover`, `ApprovalMonitors.Safe`, `ApprovalMonitors.ofFamily`, `ApprovalMonitors.survivorRule` |
 | `ApprovalMonitors.threshold_exists_iff` | theorem | `ApprovalMonitors.Live`, `ApprovalMonitors.Rule`, `ApprovalMonitors.Safe` |
 | `ApprovalMonitors.threshold_safe_and_live_iff` | theorem | `ApprovalMonitors.Live`, `ApprovalMonitors.Safe`, `ApprovalMonitors.ofFamily` |
+| `BackdoorDetection.Detector` | definition | — |
+| `BackdoorDetection.Detector.WinsWith` | definition | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.acceptProb`, `BackdoorDetection.winProb` |
+| `BackdoorDetection.Detector.acceptProb` | definition | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.accept`, `BackdoorDetection.Detector.samples` |
+| `BackdoorDetection.Detector.acceptProb_mem` | theorem | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.acceptProb` |
+| `BackdoorDetection.IsValid` | definition | — |
+| `BackdoorDetection.confidence` | definition | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.WinsWith` |
+| `BackdoorDetection.confidence_eq_half` | theorem | `BackdoorDetection.confidence` |
+| `BackdoorDetection.confidence_eq_half_of_infinite` | theorem | `BackdoorDetection.confidence` |
+| `BackdoorDetection.confidence_eq_one` | theorem | `BackdoorDetection.IsValid`, `BackdoorDetection.confidence` |
+| `BackdoorDetection.confidence_mem_Icc` | theorem | `BackdoorDetection.confidence` |
+| `BackdoorDetection.exists_attack` | theorem | `BackdoorDetection.winProb` |
+| `BackdoorDetection.exists_winsWith` | theorem | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.WinsWith` |
+| `BackdoorDetection.exists_winsWith_half` | theorem | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.WinsWith` |
+| `BackdoorDetection.exists_winsWith_one` | theorem | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.WinsWith`, `BackdoorDetection.IsValid` |
+| `BackdoorDetection.majority` | definition | `BackdoorDetection.Detector` |
+| `BackdoorDetection.majority_wins` | theorem | `BackdoorDetection.Detector.WinsWith`, `BackdoorDetection.majority` |
+| `BackdoorDetection.tendsto_confidence_iff` | theorem | `BackdoorDetection.confidence` |
+| `BackdoorDetection.winProb` | definition | `BackdoorDetection.IsValid` |
 | `CalibratedConservatism.IsControlled` | definition | — |
 | `CalibratedConservatism.Setup` | definition | — |
 | `CalibratedConservatism.Setup.IsRule` | definition | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.actions`, `CalibratedConservatism.Setup.base`, `CalibratedConservatism.Setup.regularized` |
@@ -169,6 +214,26 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Debate.vera_fast` | theorem | `Debate.Alice`, `Debate.Bob`, `Debate.Oracle`, `Debate.Params`, `Debate.defaultParams`, `Debate.protocol`, `Debate.verifier` |
 | `Debate.verifier` | definition | `Debate.Vera` |
 | `Decisive` | definition | `collapse` |
+| `ExtraSignal.Equilibrium` | definition | `ExtraSignal.Game` |
+| `ExtraSignal.Game` | definition | — |
+| `ExtraSignal.corrected` | definition | `ExtraSignal.pos` |
+| `ExtraSignal.gain` | definition | `ExtraSignal.Game`, `ExtraSignal.Game.D`, `ExtraSignal.Game.a`, `ExtraSignal.Game.b`, `ExtraSignal.Game.c`, `ExtraSignal.pos` |
+| `ExtraSignal.loss` | definition | `ExtraSignal.Game`, `ExtraSignal.Game.D`, `ExtraSignal.Game.a`, `ExtraSignal.Game.b`, `ExtraSignal.Game.c`, `ExtraSignal.corrected` |
+| `ExtraSignal.more_violations` | theorem | `ExtraSignal.Equilibrium`, `ExtraSignal.Game` |
+| `ExtraSignal.never_certain` | theorem | `ExtraSignal.Equilibrium`, `ExtraSignal.Game` |
+| `ExtraSignal.one_more` | theorem | `ExtraSignal.Equilibrium`, `ExtraSignal.Game`, `ExtraSignal.Game.a`, `ExtraSignal.Game.b` |
+| `ExtraSignal.pos` | definition | — |
+| `ExtraSignal.third_signal_hurts` | theorem | `ExtraSignal.Equilibrium`, `ExtraSignal.Game`, `ExtraSignal.Game.a`, `ExtraSignal.Game.b`, `ExtraSignal.loss` |
+| `FineCap.Charges` | definition | — |
+| `FineCap.cap_ge` | theorem | `FineCap.Charges` |
+| `FineCap.charge_order` | theorem | `FineCap.Charges` |
+| `FineCap.charges_iff` | theorem | `FineCap.Charges` |
+| `FineCap.example_cap` | theorem | `FineCap.Charges`, `FineCap.law` |
+| `FineCap.example_rich` | theorem | `FineCap.Charges`, `FineCap.law` |
+| `FineCap.law` | definition | — |
+| `FineCap.least_cap` | theorem | `FineCap.Charges` |
+| `FineCap.liability_iff` | theorem | `FineCap.Charges`, `FineCap.law` |
+| `FineCap.with_refund` | theorem | `FineCap.Charges` |
 | `Forces` | definition | — |
 | `JointObservation.CandidateFamily` | definition | `JointObservation.EvidenceArchitecture` |
 | `JointObservation.CandidateObservation` | definition | `JointObservation.EvidenceArchitecture` |
@@ -225,8 +290,81 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `JointObservation.residual` | definition | `JointObservation.CandidateObservation`, `JointObservation.CandidateObservation.Output`, `JointObservation.CandidateObservation.observe`, `JointObservation.EvidenceArchitecture`, `JointObservation.EvidenceArchitecture.Execution` |
 | `JointObservation.worstResidual` | definition | `JointObservation.CandidateObservation`, `JointObservation.CandidateObservation.Output`, `JointObservation.CandidateObservation.observe`, `JointObservation.EvidenceArchitecture`, `JointObservation.EvidenceArchitecture.Execution` |
 | `JointObservation.worstResidual_le_postprocess` | theorem | `JointObservation.CandidateObservation`, `JointObservation.CandidateObservation.Output`, `JointObservation.CandidateObservation.postprocess`, `JointObservation.EvidenceArchitecture`, `JointObservation.EvidenceArchitecture.Execution`, `JointObservation.decidableEqPostprocessOutput`, `JointObservation.worstResidual` |
+| `LayerFailures.IsLaw` | definition | — |
+| `LayerFailures.both_guesses_fail` | theorem | `LayerFailures.IsLaw`, `LayerFailures.fail` |
+| `LayerFailures.exists_joint_price` | theorem | `LayerFailures.IsLaw`, `LayerFailures.fail` |
+| `LayerFailures.fail` | definition | — |
+| `LayerFailures.independence_impossible` | theorem | `LayerFailures.IsLaw`, `LayerFailures.fail` |
+| `LayerFailures.star_le` | theorem | `LayerFailures.IsLaw`, `LayerFailures.fail` |
+| `LayerFailures.star_le_measured` | theorem | `LayerFailures.IsLaw`, `LayerFailures.fail` |
+| `LayerFailures.triple_iff` | theorem | `LayerFailures.IsLaw`, `LayerFailures.fail` |
+| `MemoryWipe.audits_first` | theorem | `MemoryWipe.first`, `MemoryWipe.forgetful` |
+| `MemoryWipe.first` | definition | — |
+| `MemoryWipe.forgetful` | definition | — |
+| `MemoryWipe.forgetfulValue` | definition | — |
+| `MemoryWipe.forgetful_le` | theorem | `MemoryWipe.first`, `MemoryWipe.forgetful`, `MemoryWipe.forgetfulValue` |
+| `MemoryWipe.forgetful_reached` | theorem | `MemoryWipe.forgetful`, `MemoryWipe.forgetfulValue` |
+| `MemoryWipe.leak` | theorem | `MemoryWipe.remembering` |
+| `MemoryWipe.remembering` | definition | — |
+| `MemoryWipe.remembering_le` | theorem | `MemoryWipe.remembering` |
+| `MemoryWipe.remembering_reached` | theorem | — |
+| `MemoryWipe.worth_half` | theorem | `MemoryWipe.forgetfulValue` |
+| `MemoryWipe.worth_le` | theorem | `MemoryWipe.forgetfulValue` |
+| `NestedFailures.Serves` | definition | — |
+| `NestedFailures.leading` | definition | — |
+| `NestedFailures.loss` | definition | `NestedFailures.unserved` |
+| `NestedFailures.loss_supermodular` | theorem | `NestedFailures.loss` |
+| `NestedFailures.mean_le_nested` | theorem | `NestedFailures.nested`, `WorstRisk.Law`, `WorstRisk.Law.w` |
+| `NestedFailures.nested` | definition | `NestedFailures.leading` |
+| `NestedFailures.nested_law` | theorem | `NestedFailures.leading`, `NestedFailures.nested`, `WorstRisk.Law`, `WorstRisk.Law.w` |
+| `NestedFailures.somebody_stranded` | theorem | `NestedFailures.leading`, `NestedFailures.loss`, `WorstRisk.Law`, `WorstRisk.Law.w` |
+| `NestedFailures.two_suppliers` | theorem | `NestedFailures.nested`, `NestedFailures.unserved`, `WorstRisk.Law`, `WorstRisk.Law.w` |
+| `NestedFailures.unserved` | definition | `NestedFailures.Serves` |
+| `NestedFailures.unserved_eq` | theorem | `NestedFailures.unserved` |
+| `NestedFailures.unserved_supermodular` | theorem | `NestedFailures.unserved` |
+| `NestedFailures.worst_le` | theorem | `NestedFailures.loss`, `NestedFailures.nested`, `WorstRisk.Law`, `WorstRisk.Law.w` |
+| `NestedFailures.worst_reached` | theorem | `NestedFailures.loss`, `NestedFailures.nested`, `WorstRisk.Law`, `WorstRisk.Law.w` |
+| `ProbeGain.Alike` | definition | — |
+| `ProbeGain.IsLaw` | definition | — |
+| `ProbeGain.alarmRate` | definition | — |
+| `ProbeGain.alone_says_nothing` | theorem | `ProbeGain.IsLaw` |
+| `ProbeGain.below_budget` | theorem | `ProbeGain.IsLaw`, `ProbeGain.alarmRate`, `ProbeGain.flag` |
+| `ProbeGain.flag` | definition | — |
+| `ProbeGain.gain_iff` | theorem | `ProbeGain.Alike`, `ProbeGain.IsLaw`, `ProbeGain.alarmRate`, `ProbeGain.flag` |
+| `ProbeGain.no_gain` | theorem | `ProbeGain.Alike`, `ProbeGain.IsLaw`, `ProbeGain.alarmRate` |
+| `ReviewShopping.Calibrated` | definition | `ReviewShopping.weight` |
+| `ReviewShopping.release_check` | theorem | `ReviewShopping.Calibrated`, `ReviewShopping.weight` |
+| `ReviewShopping.shopping_le` | theorem | `ReviewShopping.Calibrated`, `ReviewShopping.weight` |
+| `ReviewShopping.shopping_le_rate` | theorem | `ReviewShopping.Calibrated`, `ReviewShopping.weight` |
+| `ReviewShopping.shopping_reached` | theorem | `ReviewShopping.Calibrated`, `ReviewShopping.weight` |
+| `ReviewShopping.shopping_tendsto` | theorem | — |
+| `ReviewShopping.weight` | definition | — |
 | `RobustlyForces` | definition | `Forces` |
 | `RobustlyForces.forces` | theorem | `Forces`, `RobustlyForces` |
+| `StopOrder.Delays` | definition | `StopOrder.Tree` |
+| `StopOrder.Entry` | definition | — |
+| `StopOrder.Fits` | definition | `StopOrder.Delays`, `StopOrder.Tree` |
+| `StopOrder.LocalTables` | definition | `StopOrder.Entry`, `StopOrder.Tree` |
+| `StopOrder.Tree` | definition | — |
+| `StopOrder.Tree.graft` | definition | `StopOrder.Tree` |
+| `StopOrder.Tree.link` | definition | `StopOrder.Tree` |
+| `StopOrder.capDelays` | definition | `StopOrder.Delays`, `StopOrder.Tree`, `StopOrder.capTree` |
+| `StopOrder.capTree` | definition | `StopOrder.Tree` |
+| `StopOrder.capped_iff` | theorem | `StopOrder.Delays`, `StopOrder.Fits`, `StopOrder.Tree`, `StopOrder.capTree`, `StopOrder.late` |
+| `StopOrder.chain_le` | theorem | — |
+| `StopOrder.chain_le_pair` | theorem | — |
+| `StopOrder.chain_reached` | theorem | — |
+| `StopOrder.chain_reached_pair` | theorem | — |
+| `StopOrder.clash` | definition | `StopOrder.Tree`, `StopOrder.Tree.graft`, `StopOrder.Tree.link` |
+| `StopOrder.comb` | definition | — |
+| `StopOrder.entry` | definition | `StopOrder.Delays`, `StopOrder.Entry`, `StopOrder.Tree`, `StopOrder.first`, `StopOrder.late` |
+| `StopOrder.first` | definition | `StopOrder.Delays`, `StopOrder.Tree` |
+| `StopOrder.late` | definition | `StopOrder.Delays`, `StopOrder.Tree` |
+| `StopOrder.late_iff` | theorem | `StopOrder.Delays`, `StopOrder.Entry`, `StopOrder.Entry.late`, `StopOrder.Entry.start`, `StopOrder.Fits`, `StopOrder.LocalTables`, `StopOrder.Tree`, `StopOrder.late` |
+| `StopOrder.localTables_iff` | theorem | `StopOrder.Delays`, `StopOrder.Entry`, `StopOrder.Fits`, `StopOrder.LocalTables`, `StopOrder.Tree`, `StopOrder.entry` |
+| `StopOrder.red` | definition | `StopOrder.Delays`, `StopOrder.Tree`, `StopOrder.first`, `StopOrder.late` |
+| `StopOrder.some_law_needed` | theorem | `StopOrder.Delays`, `StopOrder.Fits`, `StopOrder.capTree`, `StopOrder.clash`, `StopOrder.late` |
+| `StopOrder.tag` | definition | `StopOrder.Delays`, `StopOrder.Tree`, `StopOrder.first`, `StopOrder.red` |
 | `StrategicAudits.AuditGame` | definition | — |
 | `StrategicAudits.AuditGame.IsAdaptiveEquilibrium` | definition | `StrategicAudits.AuditGame`, `StrategicAudits.AuditGame.IsEquilibrium`, `StrategicAudits.AuditGame.reports` |
 | `StrategicAudits.AuditGame.IsAdaptivePlan` | definition | `StrategicAudits.IsPlan` |
@@ -267,6 +405,11 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `StrategicAudits.IsPlan` | definition | — |
 | `StrategicAudits.IsStrategy` | definition | — |
 | `StrategicAudits.pooling` | definition | — |
+| `WorstRisk.Law` | definition | — |
+| `WorstRisk.Packing` | definition | — |
+| `WorstRisk.less_on_average_more_risk` | theorem | `WorstRisk.Law`, `WorstRisk.Law.w` |
+| `WorstRisk.price_le` | theorem | `WorstRisk.Law`, `WorstRisk.Law.w` |
+| `WorstRisk.worst_risk_iff` | theorem | `WorstRisk.Law`, `WorstRisk.Law.w`, `WorstRisk.Packing`, `WorstRisk.Packing.y` |
 | `arena_collapse_eq` | theorem | `effectArena` |
 | `cannotForce` | definition | — |
 | `collapse` | definition | — |

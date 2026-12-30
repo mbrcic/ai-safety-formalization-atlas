@@ -1,6 +1,6 @@
 name = "ai-safety-formalization-atlas"
 version = "0.10.1"
-defaultTargets = ["AISafetyAtlas", "TauCeti", "FormalPapers"]
+defaultTargets = ["AISafetyAtlas", "TauCeti", "FormalPapers", "Cslib"]
 
 [leanOptions]
 warningAsError = true
@@ -73,6 +73,18 @@ roots = ["FormalPapers", "PaperLib", "Papers"]
 globs = ["FormalPapers", "FormalPapers.+", "PaperLib.+", "Papers.+"]
 leanOptions = { maxSynthPendingDepth = 3 }
 
+# Vendored from leanprover/cslib and cslib-community/cslib-frontier (Apache-2.0):
+# VC dimension and the one-inclusion graph predictor. Vendored rather than
+# required because upstream pins Lean v4.38.0-rc2. Module names are upstream's,
+# so a later `require` replaces this copy without touching imports.
+# Revisions, changed lines and checks: vendor/Cslib/PROVENANCE.md.
+[[lean_lib]]
+name = "Cslib"
+srcDir = "vendor/Cslib"
+roots = ["Cslib", "CslibFrontier"]
+globs = ["Cslib", "Cslib.+", "CslibFrontier", "CslibFrontier.+"]
+leanOptions = { maxSynthPendingDepth = 3 }
+
 # d-separation on finite DAGs: `Causalean.Graph.DAG.dSep`, the Bayes-Ball
 # reachability it is computed by, and the active-path characterisation. Taken
 # from a shared library rather than rebuilt, for the reason recorded in
@@ -93,7 +105,8 @@ leanOptions = { maxSynthPendingDepth = 3 }
 # to active walks (`IsActiveWalk`, `HasActiveWalk`); the definitions are otherwise
 # unchanged, and its lakefile sets `requiresModuleSystem = true`.
 #
-# Only the graph layer is consumed. `Causalean.SCM` carries arbitrary measurable
+# The graph layer is consumed, and Ville's inequality from
+# `Causalean.Experimentation.Sequential.Ville`, which imports only Mathlib. `Causalean.SCM` carries arbitrary measurable
 # domains where `AISafetyAtlas.Causal.SCM` is finite, so its do-calculus does not
 # transfer at this repository's SCM -- see §8.3 of the provenance note.
 [[require]]

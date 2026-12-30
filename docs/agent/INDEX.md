@@ -34,7 +34,7 @@ the task requires that particular inventory, domain, or evidence.
 | [`docs/guide/contributor-tasks.md`](../guide/contributor-tasks.md) | choosing or implementing a CT unit |
 | [`docs/provenance/a1-a3-b1-b3-b7-reverification.md`](../provenance/a1-a3-b1-b3-b7-reverification.md) | working on those domain residuals |
 | [`docs/guide/atlas-check.md`](../guide/atlas-check.md) | answering a question about one finite model — `lake exe atlas-check` decides it and names the theorem, no Lean to write |
-| [`docs/guide/how-many-checks.md`](../guide/how-many-checks.md) | asking how many checks a monitor, an optimized metric or a changing agent needs — `scripts/how_many_checks.py` gives the number and names the theorem |
+| [`docs/guide/how-many-checks.md`](../guide/how-many-checks.md) | asking how many checks a monitor, an optimized metric or a changing agent needs, or how often to audit at random — `scripts/how_many_checks.py` gives the number and names the theorem |
 | [`docs/status/consumers.json`](../status/consumers.json) | asking what depends on a declaration, or picking a target with no downstream consumer — the committed view; `scripts/report_consumers.py` recomputes it in about two seconds |
 | `docs/status/<cluster>-dependency-graph.md` | **reading** one cluster's declaration dependencies |
 | Facade modules under `AISafetyAtlas/*.lean` | writing Lean for the relevant domain |

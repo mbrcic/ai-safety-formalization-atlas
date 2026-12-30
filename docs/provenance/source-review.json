@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-27T22:24:29Z",
-  "source_fingerprint": "6076bb1ed984c78d7bf243d88ddef9a4c143fbdec4d060f1fb96cfe387144a24",
+  "generated_at": "2026-12-29T23:44:52Z",
+  "source_fingerprint": "671fc398e5be83daed87b6ac29786dd7fb8c28388a7cbfff2d09add6a63dcd8b",
   "records": {
     "abramsky-zvesper-2010-lawvere-bk": {
       "input_fingerprint": "dfa19ffb17522e5ff53096980965c9725b79a002377731944c4a462de5900ec8",
@@ -1447,6 +1447,71 @@
       "status": "NEEDS_HUMAN",
       "notes": "Crossref returned HTTP 404; checked the source locator instead."
     },
+    "basu-2026-outperforming-monte-carlo": {
+      "input_fingerprint": "e6e5124c2ab5341d023e2a21c0bcab4262291d023aa980ba112134558a1f0b2a",
+      "provider": "html",
+      "lookup_status": "OK",
+      "checked_url": "https://www.alignment.org/blog/on-cumulative-squared-error-for-mechanistic-estimators/",
+      "checked_on": "2026-12-29T22:33:37Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Outperforming Monte Carlo in the average case using mechanistic estimators,",
+          "source_value": "On cumulative squared error for mechanistic estimators",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "A. Basu et al.",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2026-12-04T16:26:27.000Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "Alignment Research Center, 2026",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://www.alignment.org/blog/on-cumulative-squared-error-for-mechanistic-estimators/",
+          "source_value": "https://www.alignment.org/blog/on-cumulative-squared-error-for-mechanistic-estimators/",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "NO_EXPLICIT_RIGHTS",
+        "details": "No explicit rights or license metadata was found in the source HTML.",
+        "url": "https://www.alignment.org/blog/on-cumulative-squared-error-for-mechanistic-estimators/"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
     "brandenburger-keisler-2006": {
       "input_fingerprint": "474d207385053a7d0d45b32e0c05e7ced432825b3a2ac9062ba47a1efafd44ed",
       "provider": "crossref",
@@ -1871,6 +1936,136 @@
       "related_dois": [],
       "status": "NO_AUTOMATED_FOLLOWUP",
       "notes": "arXiv API lookup failed (HTTP 406); checked the source locator instead."
+    },
+    "christiano-etal-2024-iterated-expectations": {
+      "input_fingerprint": "04ac0ca6b2627deb628867b00bf152e83ef688f68ecb22de479d486ecc920800",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2410.01290",
+      "checked_on": "2026-12-29T20:54:13Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2410.01290",
+          "source_value": "arxiv:2410.01290",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Towards a Law of Iterated Expectations for Heuristic Estimators,",
+          "source_value": "Towards a Law of Iterated Expectations for Heuristic Estimators",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "P. Christiano, J. Hilton, A. Lincoln, E. Neyman, and M. Xu",
+          "source_value": "Paul Christiano; Jacob Hilton; Andrea Lincoln; Eric Neyman; Mark Xu",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2024",
+          "source_value": "2024-10-02T07:33:27Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2410.01290",
+          "source_value": "https://arxiv.org/abs/2410.01290",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "related_dois": [],
+      "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
+    },
+    "christiano-etal-2025-backdoor": {
+      "input_fingerprint": "7561f21a6af8b92e5dcd60f122c8c42050390c8db4812c0fccf1e41d4e89e9d3",
+      "provider": "html",
+      "lookup_status": "OK",
+      "checked_url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2025.38",
+      "checked_on": "2026-12-29T20:53:38Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "doi:10.4230/lipics.itcs.2025.38",
+          "source_value": "doi:10.4230/lipics.itcs.2025.38",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Backdoor Defense, Learnability and Obfuscation,",
+          "source_value": "Backdoor Defense, Learnability and Obfuscation",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "P. Christiano, J. Hilton, V. Lecomte, and M. Xu",
+          "source_value": "Christiano, Paul; Hilton, Jacob; Lecomte, Victor; Xu, Mark",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2025",
+          "source_value": "2025",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "in 16th Innovations in Theoretical Computer Science Conference (ITCS 2025), LIPIcs 325, pp. 38:1–38:21, 2025",
+          "source_value": "16th Innovations in Theoretical Computer Science Conference (ITCS 2025)",
+          "outcome": "POSSIBLE_CONFLICT"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "38:1–38:21",
+          "outcome": "MISSING_IN_CATALOGUE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://doi.org/10.4230/LIPIcs.ITCS.2025.38",
+          "source_value": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2025.38",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": "Crossref returned HTTP 404; checked the source locator instead."
     },
     "cover-thomas-2006": {
       "input_fingerprint": "56fc80517a5424fc671d067b595742cf7dcf59a5d6985edbedc7eca35f187b10",
@@ -2678,6 +2873,71 @@
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
         "url": "https://research.tue.nl/en/publications/controllability-and-observability-conditions-of-linear-autonomous/"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
+    "hilton-2025-halfspace-intersections": {
+      "input_fingerprint": "9af67dcbad9843c2302eced650bb084dcc33a5b37bf036ff36d156beeb559783",
+      "provider": "html",
+      "lookup_status": "OK",
+      "checked_url": "https://storage.ghost.io/c/28/54/2854d6f9-e89b-45f1-9aa3-f33676f42daf/content/files/2026/05/deductive_estimation_for_random_halfspace_intersections.pdf",
+      "checked_on": "2026-12-29T21:25:12Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Deductive estimation for random halfspace intersections,",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "J. Hilton",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2025",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "Alignment Research Center, note, 2025",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://www.alignment.org/content/files/2026/05/deductive_estimation_for_random_halfspace_intersections.pdf",
+          "source_value": "https://storage.ghost.io/c/28/54/2854d6f9-e89b-45f1-9aa3-f33676f42daf/content/files/2026/05/deductive_estimation_for_random_halfspace_intersections.pdf",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "NO_EXPLICIT_RIGHTS",
+        "details": "No explicit rights or license metadata was found in the source HTML.",
+        "url": "https://storage.ghost.io/c/28/54/2854d6f9-e89b-45f1-9aa3-f33676f42daf/content/files/2026/05/deductive_estimation_for_random_halfspace_intersections.pdf"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
@@ -5101,6 +5361,71 @@
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
+    "perdomo-recht-2025-defensive-forecasting": {
+      "input_fingerprint": "045dd0abd7676f591dd63f57b1fc863736baa3239340e857df98f005ebdd54fb",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2506.11848",
+      "checked_on": "2026-12-29T21:25:12Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2506.11848",
+          "source_value": "arxiv:2506.11848",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "In Defense of Defensive Forecasting,",
+          "source_value": "In Defense of Defensive Forecasting",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "J. C. Perdomo and B. Recht",
+          "source_value": "Juan Carlos Perdomo; Benjamin Recht",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2025",
+          "source_value": "2025-06-13T14:57:19Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2506.11848",
+          "source_value": "https://arxiv.org/abs/2506.11848",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      "related_dois": [],
+      "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
+    },
     "power-sovereignty-proposal-unpublished": {
       "input_fingerprint": "3c05d99de744ccfea3787835e3b6eaee3ae3576ee16531102d9f4e3c4a7087a1",
       "provider": "none",
@@ -6191,7 +6516,7 @@
       "provider": "crossref",
       "lookup_status": "OK",
       "checked_url": "https://api.crossref.org/v1/works/10.1080%2F00207727008920220",
-      "checked_on": "2026-09-19T18:58:25Z",
+      "checked_on": "2026-12-29T23:44:52Z",
       "metadata": [
         {
           "field": "identifier",
@@ -10117,6 +10442,71 @@
       },
       "related_dois": [],
       "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
+    },
+    "wu-2026-symmetric-random-products": {
+      "input_fingerprint": "ec6811f6efd1bc954ebf6f1050f10ef92668ae70112462fde2759cf64db14c87",
+      "provider": "html",
+      "lookup_status": "OK",
+      "checked_url": "https://storage.ghost.io/c/28/54/2854d6f9-e89b-45f1-9aa3-f33676f42daf/content/files/2026/05/rand_sym_dedproj.pdf",
+      "checked_on": "2026-12-29T21:25:13Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Products of symmetric random functions,",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "W. Wu",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "Alignment Research Center, note, 2026",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://www.alignment.org/content/files/2026/05/rand_sym_dedproj.pdf",
+          "source_value": "https://storage.ghost.io/c/28/54/2854d6f9-e89b-45f1-9aa3-f33676f42daf/content/files/2026/05/rand_sym_dedproj.pdf",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "NO_EXPLICIT_RIGHTS",
+        "details": "No explicit rights or license metadata was found in the source HTML.",
+        "url": "https://storage.ghost.io/c/28/54/2854d6f9-e89b-45f1-9aa3-f33676f42daf/content/files/2026/05/rand_sym_dedproj.pdf"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "wu-etal-2026-statistical-goedel": {
