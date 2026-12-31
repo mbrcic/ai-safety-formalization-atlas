@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`274` authored declarations in `AISafetyAtlas.Learning.*` (169 theorems). Compiler-generated companions and projections are dropped.
+`409` authored declarations in `AISafetyAtlas.Learning.*` (275 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -19,17 +19,20 @@ Named in the statements of eight or more others. A change to one of these is a c
 | Declaration | Named by |
 |---|---|
 | `LanguageFeedback.Problem` | 82 |
-| `Decoys.audited` | 50 |
+| `Decoys.audited` | 52 |
 | `LanguageFeedback.Problem.regret` | 41 |
 | `AdaptiveRule` | 40 |
 | `ruleVisit` | 31 |
+| `WeightCapacity.loss` | 31 |
 | `LanguageFeedback.steps` | 29 |
 | `observed` | 23 |
 | `LanguageFeedback.Problem.reward` | 22 |
 | `LanguageFeedback.Problem.Best` | 21 |
 | `LanguageFeedback.Problem.IsGreedy` | 19 |
 | `Decoys.likelihood` | 19 |
+| `SharedRuleCapacity.openGiven` | 18 |
 | `LanguageFeedback.Problem.feedback` | 18 |
+| `SharedRuleCapacity.taskLoss` | 17 |
 | `ObjectiveWeight` | 17 |
 | `LanguageFeedback.Problem.Unbiased` | 17 |
 | `LanguageFeedback.Problem.world` | 16 |
@@ -37,17 +40,24 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `LanguageFeedback.contradicts` | 15 |
 | `PermInvariant` | 14 |
 | `CostPerformance` | 14 |
+| `SharedRuleCapacity.demand` | 13 |
 | `LanguageFeedback.firstWrong` | 13 |
 | `LanguageFeedback.Problem.dimAt` | 13 |
+| `ReshapeCost.pair` | 12 |
 | `LanguageFeedback.correction` | 12 |
 | `LanguageFeedback.Problem.dim` | 12 |
+| `FreeEnergyScaling.factEnergy` | 12 |
 | `induced` | 11 |
+| `MemoryPrice.Reach` | 11 |
+| `FreeEnergyScaling.freeEnergy` | 11 |
 | `weightedTrace` | 10 |
 | `weightedPerformance` | 10 |
 | `scheduleRule` | 10 |
+| `ReshapeCost.reshape` | 10 |
 | `LanguageFeedback.Problem.gap` | 10 |
 | `LanguageFeedback.Problem.Bounded` | 10 |
 | `traceRun` | 9 |
+| `ReshapeCost.tilt` | 9 |
 | `LanguageFeedback.trap` | 9 |
 | `LanguageFeedback.Problem.blur` | 9 |
 | `permRule` | 8 |
@@ -69,6 +79,16 @@ None.
 | Declaration | Kind | Names |
 |---|---|---|
 | `AdaptiveRule` | definition | — |
+| `AddressLimits.card_computed_le` | theorem | `AddressLimits.runProb` |
+| `AddressLimits.guests_le` | theorem | — |
+| `AddressLimits.host_le` | theorem | — |
+| `AddressLimits.length_mul_le` | theorem | — |
+| `AddressLimits.program_le` | theorem | `AddressLimits.runProb` |
+| `AddressLimits.program_lt_rote` | theorem | `AddressLimits.runProb` |
+| `AddressLimits.runProb` | definition | — |
+| `AddressLimits.softmax_le` | theorem | — |
+| `AddressLimits.spread_ge` | theorem | — |
+| `AddressLimits.sum_runProb_le` | theorem | `AddressLimits.runProb` |
 | `CostPerformance` | definition | — |
 | `Decoys.GapGE` | definition | `Decoys.kl` |
 | `Decoys.IsMostLikely` | definition | `Decoys.likelihood`, `Decoys.likelihoodOf`, `LanguageFeedback.Problem.Best` |
@@ -121,7 +141,37 @@ None.
 | `ErrorOverAllBudgets.productError` | definition | `StepwiseSimplification.mean`, `StepwiseSimplification.productEstimate` |
 | `ErrorOverAllBudgets.sampleError` | definition | `StepwiseSimplification.mean` |
 | `ErrorOverAllBudgets.sampleError_le` | theorem | `ErrorOverAllBudgets.sampleError`, `StepwiseSimplification.RandomFactors` |
+| `FreeEnergyScaling.evidence` | definition | — |
+| `FreeEnergyScaling.factEnergy` | definition | — |
+| `FreeEnergyScaling.factEnergy_le` | theorem | `FreeEnergyScaling.factEnergy` |
+| `FreeEnergyScaling.factEnergy_le_total` | theorem | `FreeEnergyScaling.factEnergy`, `WeightCapacity.loss` |
+| `FreeEnergyScaling.factEnergy_power_le` | theorem | `FreeEnergyScaling.factEnergy` |
+| `FreeEnergyScaling.factEnergy_sub_le` | theorem | `FreeEnergyScaling.factEnergy`, `WeightCapacity.loss` |
+| `FreeEnergyScaling.factEnergy_succ` | theorem | `FreeEnergyScaling.factEnergy` |
+| `FreeEnergyScaling.freeEnergy` | definition | — |
+| `FreeEnergyScaling.freeEnergy_le_log` | theorem | `FreeEnergyScaling.freeEnergy` |
+| `FreeEnergyScaling.freeEnergy_le_log_of_parts` | theorem | `FreeEnergyScaling.freeEnergy` |
+| `FreeEnergyScaling.freeEnergy_le_mul` | theorem | `FreeEnergyScaling.freeEnergy` |
+| `FreeEnergyScaling.freeEnergy_mono` | theorem | `FreeEnergyScaling.freeEnergy` |
+| `FreeEnergyScaling.freeEnergy_parts` | theorem | `FreeEnergyScaling.freeEnergy` |
+| `FreeEnergyScaling.freeEnergy_pos` | theorem | `FreeEnergyScaling.freeEnergy` |
+| `FreeEnergyScaling.freeEnergy_power_le` | theorem | `FreeEnergyScaling.freeEnergy` |
+| `FreeEnergyScaling.le_factEnergy` | theorem | `FreeEnergyScaling.factEnergy` |
+| `FreeEnergyScaling.le_factEnergy_power` | theorem | `FreeEnergyScaling.factEnergy` |
+| `FreeEnergyScaling.le_freeEnergy_power` | theorem | `FreeEnergyScaling.freeEnergy` |
+| `FreeEnergyScaling.mean_neg_log_evidence` | theorem | `FreeEnergyScaling.evidence`, `FreeEnergyScaling.factEnergy` |
+| `FreeEnergyScaling.neg_log_evidence` | theorem | `FreeEnergyScaling.evidence` |
 | `HomogeneousLoss` | definition | — |
+| `JointLimits.best_price` | theorem | `JointLimits.jointBound`, `JointLimits.seenInfo` |
+| `JointLimits.jointBound` | definition | — |
+| `JointLimits.joint_strictly_dominates` | theorem | — |
+| `JointLimits.keep` | definition | — |
+| `JointLimits.keep_loss` | theorem | `JointLimits.keep`, `JointLimits.tell`, `WeightCapacity.loss` |
+| `JointLimits.memory_add_data_le` | theorem | `WeightCapacity.loss` |
+| `JointLimits.memory_counts` | theorem | `JointLimits.jointBound`, `JointLimits.seenInfo` |
+| `JointLimits.price_add_unseen_le` | theorem | `WeightCapacity.loss` |
+| `JointLimits.seenInfo` | definition | — |
+| `JointLimits.tell` | definition | — |
 | `LanguageFeedback.PrintedTheorem` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.Bounded`, `LanguageFeedback.Problem.IsCover`, `LanguageFeedback.Problem.IsHELiX`, `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.Problem.dim`, `LanguageFeedback.Problem.printedScale`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.Problem.width` |
 | `LanguageFeedback.Problem` | definition | — |
 | `LanguageFeedback.Problem.Best` | definition | `LanguageFeedback.Problem`, `LanguageFeedback.Problem.reward` |
@@ -232,10 +282,92 @@ None.
 | `LanguageFeedback.trap_regret_ge` | theorem | `LanguageFeedback.Problem.IsHELiX`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.trap` |
 | `LanguageFeedback.trap_unbiased` | theorem | `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.trap` |
 | `LanguageFeedback.yesNo` | definition | — |
+| `MemoryPrice.Reach` | definition | `WeightCapacity.loss` |
+| `MemoryPrice.above_price_le` | theorem | `WeightCapacity.loss` |
+| `MemoryPrice.below_price_le` | theorem | `WeightCapacity.loss` |
+| `MemoryPrice.isLeast_insert` | theorem | `MemoryPrice.Reach` |
+| `MemoryPrice.isLeast_of_price` | theorem | `MemoryPrice.Reach` |
+| `MemoryPrice.isLeast_of_use` | theorem | `MemoryPrice.Reach` |
+| `MemoryPrice.memory_worth_le` | theorem | `MemoryPrice.Reach` |
+| `MemoryPrice.power_law_price` | theorem | `MemoryPrice.Reach` |
+| `MemoryPrice.price_antitone` | theorem | — |
 | `NonadaptiveSchedule` | definition | — |
 | `NonadaptiveSchedule.embedding` | definition | `NonadaptiveSchedule`, `NonadaptiveSchedule.injective`, `NonadaptiveSchedule.sample` |
 | `ObjectiveWeight` | definition | — |
 | `PermInvariant` | definition | `ObjectiveWeight` |
+| `PoisonCount.copies` | definition | — |
+| `PoisonCount.copies_balanced` | theorem | `PoisonCount.copies` |
+| `PoisonCount.copies_le` | theorem | `WeightCapacity.loss` |
+| `PoisonCount.copies_mul` | theorem | `PoisonCount.copies` |
+| `PoisonCount.copies_proportional` | theorem | `PoisonCount.copies` |
+| `PoisonCount.isLeast_of_copies` | theorem | `MemoryPrice.Reach` |
+| `ReshapeCost.cov` | definition | — |
+| `ReshapeCost.dual_isGreatest` | theorem | `ReshapeCost.partition`, `ReshapeCost.reshape`, `ReshapeCost.tilt` |
+| `ReshapeCost.event_le_of_pointwise` | theorem | — |
+| `ReshapeCost.hasDerivAt_mean` | theorem | `ReshapeCost.cov`, `ReshapeCost.score`, `ReshapeCost.tilt` |
+| `ReshapeCost.le_pair_new` | theorem | `ReshapeCost.pair` |
+| `ReshapeCost.lift` | definition | — |
+| `ReshapeCost.lift_event` | theorem | `ReshapeCost.lift` |
+| `ReshapeCost.lift_pos` | theorem | `ReshapeCost.lift` |
+| `ReshapeCost.lift_sum` | theorem | `ReshapeCost.lift` |
+| `ReshapeCost.max_div_iff_uniform_ratio` | theorem | — |
+| `ReshapeCost.mean_eq_of_cov_eq_zero` | theorem | `ReshapeCost.cov`, `ReshapeCost.score` |
+| `ReshapeCost.pair` | definition | — |
+| `ReshapeCost.pair_new_le` | theorem | `ReshapeCost.pair` |
+| `ReshapeCost.pair_old_le` | theorem | `ReshapeCost.pair` |
+| `ReshapeCost.partition` | definition | `ReshapeCost.score` |
+| `ReshapeCost.raise_isLeast` | theorem | `ReshapeCost.pair`, `ReshapeCost.reshape` |
+| `ReshapeCost.reshape` | definition | — |
+| `ReshapeCost.reshape_eq_tilt` | theorem | `ReshapeCost.partition`, `ReshapeCost.reshape`, `ReshapeCost.tilt` |
+| `ReshapeCost.reshape_nonneg` | theorem | `ReshapeCost.reshape` |
+| `ReshapeCost.reshape_old_lift` | theorem | `ReshapeCost.lift`, `ReshapeCost.pair`, `ReshapeCost.reshape` |
+| `ReshapeCost.reverse_kl_tail_explosion` | theorem | `ReshapeCost.pair` |
+| `ReshapeCost.score` | definition | — |
+| `ReshapeCost.tilt` | definition | `ReshapeCost.partition`, `ReshapeCost.score` |
+| `ReshapeCost.tilt_isLeast` | theorem | `ReshapeCost.reshape`, `ReshapeCost.tilt` |
+| `ReshapeCost.tilt_pos` | theorem | `ReshapeCost.tilt` |
+| `ReshapeCost.tilt_sum` | theorem | `ReshapeCost.tilt` |
+| `ScalingLimits.chance_unseen` | theorem | — |
+| `ScalingLimits.data_le` | theorem | `WeightCapacity.loss` |
+| `ScalingLimits.data_power_law_le` | theorem | — |
+| `ScalingLimits.half_le_of_rare` | theorem | — |
+| `ScalingLimits.power_law_le` | theorem | `WeightCapacity.loss` |
+| `ScalingLimits.size_le_loss_of_unseen` | theorem | `WeightCapacity.loss` |
+| `ScalingLimits.tail_le` | theorem | `WeightCapacity.loss` |
+| `ScalingLimits.tail_power_le` | theorem | — |
+| `SharedRuleCapacity.agree` | definition | — |
+| `SharedRuleCapacity.condEntropy_le_taskLoss` | theorem | `SharedRuleCapacity.openGiven`, `SharedRuleCapacity.taskLoss` |
+| `SharedRuleCapacity.demand` | definition | — |
+| `SharedRuleCapacity.demandWithout` | definition | — |
+| `SharedRuleCapacity.exists_best_reader` | theorem | `SharedRuleCapacity.openGiven`, `SharedRuleCapacity.taskLoss` |
+| `SharedRuleCapacity.openGiven` | definition | `SharedRuleCapacity.agree` |
+| `SharedRuleCapacity.openGiven_anti` | theorem | `SharedRuleCapacity.openGiven` |
+| `SharedRuleCapacity.openGiven_le_size` | theorem | `SharedRuleCapacity.openGiven` |
+| `SharedRuleCapacity.openGiven_le_sum` | theorem | `SharedRuleCapacity.openGiven` |
+| `SharedRuleCapacity.openGiven_nonneg` | theorem | `SharedRuleCapacity.openGiven` |
+| `SharedRuleCapacity.prefixOpen` | definition | `SharedRuleCapacity.openGiven` |
+| `SharedRuleCapacity.shared_rule_above_price_le` | theorem | `SharedRuleCapacity.demand`, `SharedRuleCapacity.openGiven`, `SharedRuleCapacity.prefixOpen`, `SharedRuleCapacity.taskLoss` |
+| `SharedRuleCapacity.shared_rule_price_attained` | theorem | `SharedRuleCapacity.demand`, `SharedRuleCapacity.taskLoss` |
+| `SharedRuleCapacity.shared_rule_price_le` | theorem | `SharedRuleCapacity.demand`, `SharedRuleCapacity.taskLoss` |
+| `SharedRuleCapacity.shared_rule_set_above_price_le` | theorem | `SharedRuleCapacity.demand`, `SharedRuleCapacity.openGiven`, `SharedRuleCapacity.taskLoss` |
+| `SharedRuleCapacity.shared_rule_set_below_price_le` | theorem | `SharedRuleCapacity.demand`, `SharedRuleCapacity.openGiven`, `SharedRuleCapacity.taskLoss` |
+| `SharedRuleCapacity.size_sub_le_openGiven` | theorem | `SharedRuleCapacity.openGiven` |
+| `SharedRuleCapacity.taskLoss` | definition | — |
+| `SharedRuleCapacity.weighted_shearer_condEntropy` | theorem | `SharedRuleCapacity.demand`, `SharedRuleCapacity.openGiven`, `SharedRuleCapacity.prefixOpen` |
+| `SharedRuleCapacity.zero_data_dual_use_overhang` | theorem | `SharedRuleCapacity.demand`, `SharedRuleCapacity.demandWithout`, `SharedRuleCapacity.openGiven`, `SharedRuleCapacity.taskLoss` |
+| `SharedRuleCapacity.zero_data_overhang_attained` | theorem | `SharedRuleCapacity.demand`, `SharedRuleCapacity.demandWithout`, `SharedRuleCapacity.taskLoss` |
+| `SharedRules.jointEntropy` | definition | `SharedRules.part` |
+| `SharedRules.jointEntropy_made` | theorem | `SharedRules.jointEntropy`, `SharedRules.made` |
+| `SharedRules.jointEntropy_sub_le` | theorem | `SharedRules.jointEntropy`, `SharedRules.meanLoss` |
+| `SharedRules.levels_le` | theorem | `SharedRules.jointEntropy`, `SharedRules.meanLoss` |
+| `SharedRules.made` | definition | — |
+| `SharedRules.made_isLaw` | theorem | `SharedRules.made` |
+| `SharedRules.meanLoss` | definition | — |
+| `SharedRules.part` | definition | — |
+| `SharedRules.shared_attained` | theorem | `SharedRules.textLoss` |
+| `SharedRules.shared_power_le` | theorem | `SharedRules.jointEntropy`, `SharedRules.meanLoss` |
+| `SharedRules.shared_price_le` | theorem | `SharedRules.textLoss` |
+| `SharedRules.textLoss` | definition | — |
 | `StepwiseSimplification.RandomFactors` | definition | — |
 | `StepwiseSimplification.RandomSteps` | definition | — |
 | `StepwiseSimplification.exists_keep` | theorem | — |
@@ -259,9 +391,22 @@ None.
 | `UnpredictableErrors.exists_large_error_of_blind` | theorem | — |
 | `UnpredictableErrors.exists_rule` | theorem | `UnpredictableErrors.total` |
 | `UnpredictableErrors.exists_rule_features` | theorem | — |
+| `UnpredictableErrors.exists_rule_squares` | theorem | `UnpredictableErrors.total` |
 | `UnpredictableErrors.exists_run` | theorem | `UnpredictableErrors.total` |
 | `UnpredictableErrors.sq_loss_le_corrected` | theorem | — |
 | `UnpredictableErrors.total` | definition | — |
+| `WeightCapacity.answered_le` | theorem | — |
+| `WeightCapacity.card_le_of_robust` | theorem | — |
+| `WeightCapacity.card_short_le` | theorem | — |
+| `WeightCapacity.entropy_sub_le` | theorem | — |
+| `WeightCapacity.exists_robust` | theorem | — |
+| `WeightCapacity.loss` | definition | — |
+| `WeightCapacity.memory_price_le` | theorem | `WeightCapacity.loss` |
+| `WeightCapacity.one_weight_suffices` | theorem | — |
+| `WeightCapacity.price_attained` | theorem | `WeightCapacity.loss` |
+| `WeightCapacity.saving_le` | theorem | `WeightCapacity.loss` |
+| `WeightCapacity.saving_le_of_precision` | theorem | `WeightCapacity.loss` |
+| `WeightCapacity.trained_le` | theorem | — |
 | `adaptive_constraint_card` | theorem | `AdaptiveRule`, `ruleVisit` |
 | `aggregateOffTrainingLoss` | definition | `SupervisedLearner`, `offTrainingLoss`, `predict` |
 | `aggregateOffTrainingLoss_eq` | theorem | `SupervisedLearner`, `aggregateOffTrainingLoss` |

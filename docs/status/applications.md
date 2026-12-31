@@ -7,7 +7,7 @@ over which model, and where the statement comes from. A result appears under
 every area its row is tagged with. An application line is not itself a reviewed
 AI-system bridge.
 
-**495** applications across **15** areas; **3** rows carry a maintainer-reviewed AI-system
+**650** applications across **15** areas; **3** rows carry a maintainer-reviewed AI-system
 interpretation, with evidence under [`docs/interpretation-reviews/`](../interpretation-reviews/).
 
 ## Why these matter, and what they do not settle
@@ -79,6 +79,7 @@ declaration surface, including results with no AI-system reading, is in
 | The graph-or-table error separates models in the chosen finite representation, over any ordered value field. | `AISafetyAtlas.Causal.modelError_eq_zero_iff` | LAND-CAUSAL-DECISION-001 | — |
 | Scope control: although the Lean relation accepts every rational tolerance, its extension below RE24 Definition 5's delta >= 0 domain is empty. | `AISafetyAtlas.Causal.not_inIdentifiedSet_of_neg` | LAND-CAUSAL-DECISION-001 | — |
 | Reward specification: a policy is a point in occupancy space and a reward function is a linear functional on it, so two rewards agree about which policy is better exactly when they agree on a linear comparison. Skalse et al. 2022, section 4.1. | `AISafetyAtlas.Decision.J_linear` | LAND-GOODHART-HACKABILITY-001 | — |
+| The added risk if an agent, its world and its sensors are all replaced by similar ones. | `AISafetyAtlas.Decision.MDP.change_agent_world_sensor` | LAND-RUN-PERTURBATION-001 | — |
 | Assumption 1 discharged on print's own Figure 1 training diagram. Without an inhabitant every theorem conditional on IsUnmediated would be vacuously true, including the Lemma 1(iii) step above. | `AISafetyAtlas.Examples.Causal.DecisionNetwork.figIsUnmediated` | LAND-CAUSAL-DECISIONNET-001 | — |
 | Categorical non-vacuity: a ternary root with a binary child is evaluated under a modulo-three translation and a non-injective child map; the numeric preimage factors and general normalization theorem are both exercised. | `AISafetyAtlas.Examples.Causal.Model.jointProb_sum_shiftCollapse` | LAND-CAUSAL-COLLISION-001 | — |
 | MAIS-O25's linear recovery modulus with the constant exhibited: L = 10 on the one-node margin class. A shared policy family admissible at delta in two models must pay for both on a mixture that centres their advantages, and the two inequalities add with the policy weight cancelling. This is the substantive clause of the antecedent ExactClassAssumptions, which Examples.Conjectures.MAIS assembles into an inhabitant -- so MAIS-O25 is not vacuously true. Nonempty is all that shows: at one vertex only the edgeless graph exists, so several clauses follow from the vertex set rather than from the class. | `AISafetyAtlas.Examples.Causal.OneNodeClass.modelError_le_ten_mul` | LAND-CAUSAL-DECISION-001 | — |
@@ -104,6 +105,8 @@ declaration surface, including results with no AI-system reading, is in
 | Specification gaming: once selection leaves the region where the proxy-goal link was fitted, the observations there do not constrain the goal at the selected states at all. Manheim and Garrabrant, arXiv:1803.04585v4, section 2, sharpened beyond what that paper states. | `AISafetyAtlas.Goodhart.Extremal.fits_underdetermined_off_observed` | LAND-GOODHART-SELECTION-001 | — |
 | The same for M pairwise comparisons, with the divergence budget: gain at most √(2 v min(K, log(1 + 2pM))). | `AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_comparisons` | LAND-GOODHART-FEEDBACK-001 | — |
 | If ratings of some answers say nothing about others: once the pressure on a metric learned from human feedback passes about the logarithm of the number of answers people looked at, more pressure cannot raise the ceiling on the gain any further, whether the feedback was collected at once or along the way. The set of candidates is fixed. A reward model that generalizes across answers is outside the statement. | `AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_feedback` | LAND-GOODHART-FEEDBACK-001 | — |
+| The known upper limit has the right form: with all pairs of about √(2M) answers compared, and a start that draws from these answers, the best use of the labels gains in proportion to √K until K reaches about the logarithm of p √(2M). For a fixed p, and for answers whose ratings say nothing about others. The two bounds are too far apart to say how many comparisons a given pressure needs. | `AISafetyAtlas.Goodhart.FeedbackReached.reached_by_comparisons` | LAND-GOODHART-TIGHTLIMIT-001 | — |
+| The same when people err on close calls: independent mistakes change the constant and not the form of the law. The constant of the proof is tiny, so this is no advice on how often to label a pair. | `AISafetyAtlas.Goodhart.FeedbackReachedNoisy.reached_by_noisy_comparisons` | LAND-GOODHART-TIGHTLIMIT-001 | — |
 | Checking the outputs before the filter: the filter then never raises the chance of reaching an unsafe level. | `AISafetyAtlas.Goodhart.FilteredPromotion.all_shadow_risk_le` | LAND-GOODHART-FILTERED-001 | — |
 | Changing the filter between two levels: how much newly admitted bad output the checks can carry. | `AISafetyAtlas.Goodhart.FilteredPromotion.changing_filter_sampling_risk` | LAND-GOODHART-FILTERED-001 | — |
 | Checking the outputs after the filter: if the filter only makes the earlier levels look better, the chance of reaching the unsafe level goes up. | `AISafetyAtlas.Goodhart.FilteredPromotion.shadow_strict_at_shared_crossing` | LAND-GOODHART-FILTERED-001 | — |
@@ -211,10 +214,22 @@ declaration surface, including results with no AI-system reading, is in
 
 | What it says | Declaration | Row | Bridge |
 |---|---|---|---|
+| Why asking step by step gets further than one request. | `AISafetyAtlas.Control.Bootstrapping.le_reach` | LAND-CONTROL-BOOTSTRAP-001 | — |
+| How many replies to look at in each turn. | `AISafetyAtlas.Control.Bootstrapping.one_sub_le_reach` | LAND-CONTROL-BOOTSTRAP-001 | — |
+| How much of a result comes from the person's choices and how much from the model. | `AISafetyAtlas.Control.Bootstrapping.reach_le` | LAND-CONTROL-BOOTSTRAP-001 | — |
+| What a person must know to reach expert knowledge that a model has. | `AISafetyAtlas.Control.Bootstrapping.reach_pos_iff` | LAND-CONTROL-BOOTSTRAP-001 | — |
+| When a chain of replies is too long for the check that you have. | `AISafetyAtlas.Control.ClimbDepth.le_of_soundStep_pow` | LAND-CONTROL-CLIMB-001 | — |
+| Why to check along the way and not only at the end. | `AISafetyAtlas.Control.ClimbDepth.le_soundEnd_iff` | LAND-CONTROL-CLIMB-001 | — |
+| How many steps of asking to trust with a given check. | `AISafetyAtlas.Control.ClimbDepth.le_soundStep_pow` | LAND-CONTROL-CLIMB-001 | — |
+| What a further independent check is worth. | `AISafetyAtlas.Control.ClimbDepth.odds_pow` | LAND-CONTROL-CLIMB-001 | — |
+| When a context can be shortened for free. | `AISafetyAtlas.Control.ContextPrice.price_eq_zero_iff_answers` | LAND-CONTEXT-PRICE-001 | — |
+| What a summary, scratchpad or state of a given size must cost an agent. | `AISafetyAtlas.Control.ContextPrice.price_ge` | LAND-CONTEXT-PRICE-001 | — |
 | What it costs to hold the model yourself. | `AISafetyAtlas.Control.DelegatedModel.card_le_of_holdsModel` | LAND-CONTROL-DELEGATED-001 | — |
 | Which knowledge a person must bring if the rest can be asked for. | `AISafetyAtlas.Control.DelegatedModel.conversation_as_good_iff` | LAND-CONTROL-DELEGATED-001 | — |
 | Telling a helper what only you know and getting back one action. | `AISafetyAtlas.Control.DelegatedModel.exists_context_and_reply` | LAND-CONTROL-DELEGATED-001 | — |
 | When a person without a model can rely on somebody who has one. | `AISafetyAtlas.Control.DelegatedModel.helper_as_good_iff` | LAND-CONTROL-DELEGATED-001 | — |
+| A design that avoids this: keep only the distinction that safety needs. | `AISafetyAtlas.Control.DualUseLimits.coarse_tripwire_separation` | LAND-DUAL-USE-MONITOR-001 | — |
+| Why a monitor that answers 'is the state s?' for every s is also useful for attack, when the state space is small. | `AISafetyAtlas.Control.DualUseLimits.price_le_of_singleton_prices` | LAND-DUAL-USE-MONITOR-001 | — |
 | A test of what a memory holds: the average loss over evenly drawn yes-or-no tasks. | `AISafetyAtlas.Control.GoodRegulator.average_loss` | LAND-CONTROL-NEARLYMODEL-001 | — |
 | Control: the simplest regulator among those that keep the outcome as steady as possible acts by a function of the state. | `AISafetyAtlas.Control.GoodRegulator.conant_ashby` | BY-003 | `HUMAN_REVIEW` |
 | Control: a best regulator that shares the input of the system can act by a function of the system's state. | `AISafetyAtlas.Control.GoodRegulator.conant_ashby_common_input` | BY-003 | `HUMAN_REVIEW` |
@@ -237,6 +252,11 @@ declaration surface, including results with no AI-system reading, is in
 | When nothing is lost by keeping only a memory. | `AISafetyAtlas.Control.PriceOfForgetting.price_eq_zero_iff` | LAND-CONTROL-FORGETTING-001 | — |
 | The least extra loss of an agent that keeps only a memory. | `AISafetyAtlas.Control.PriceOfForgetting.price_isLeast` | LAND-CONTROL-FORGETTING-001 | — |
 | How little a memory costs that is nearly a model. | `AISafetyAtlas.Control.PriceOfForgetting.price_le_error` | LAND-CONTROL-FORGETTING-001 | — |
+| Models that imitate each other's answers cannot be told apart by asking. | `AISafetyAtlas.Control.UnknownDecoder.exists_menu_of_same_answers` | LAND-CONTROL-UNKNOWNDECODER-001 | — |
+| Using prompts that an untrusted model suggests, with a check on the results. | `AISafetyAtlas.Control.UnknownDecoder.interleave_own` | LAND-CONTROL-UNKNOWNDECODER-001 | — |
+| How much must be known about a language model to steer it. | `AISafetyAtlas.Control.UnknownDecoder.steerable_iff_budget` | LAND-CONTROL-UNKNOWNDECODER-001 | — |
+| Whether a prompt still works after a model was trained further. | `AISafetyAtlas.Control.UnknownDecoder.tilt_odds_le` | LAND-CONTROL-UNKNOWNDECODER-001 | — |
+| What asking a model for a good prompt is worth if it is right only part of the time. | `AISafetyAtlas.Control.UnknownDecoder.won_le_of_honest` | LAND-CONTROL-UNKNOWNDECODER-001 | — |
 | Theorem 6: a perfectly observable state makes the sensor's purification noise uninformative. The source notes the converse fails and it is not claimed. | `AISafetyAtlas.Control.condMutualInfo_eq_zero_of_sensorLoss_eq_zero` | BY-005 | `HUMAN_REVIEW` |
 | Lemma 8. Proved with no open-loop assumption at all: the source states it inside the open-loop section but its printed proof uses only that conditioning does not raise entropy. | `AISafetyAtlas.Control.entropyReduction_le_condEntropy_form` | BY-005 | `HUMAN_REVIEW` |
 | Theorem 9: no randomized open-loop controller removes more entropy than the best single action. The open-loop model enters as the explicit hypothesis IndepFun C (X,Z), the atlas's rendering of equation (opd). | `AISafetyAtlas.Control.entropyReduction_le_iSup_openLoopReduction` | BY-005 | `HUMAN_REVIEW` |
@@ -285,10 +305,22 @@ declaration surface, including results with no AI-system reading, is in
 
 | What it says | Declaration | Row | Bridge |
 |---|---|---|---|
+| Why asking step by step gets further than one request. | `AISafetyAtlas.Control.Bootstrapping.le_reach` | LAND-CONTROL-BOOTSTRAP-001 | — |
+| How many replies to look at in each turn. | `AISafetyAtlas.Control.Bootstrapping.one_sub_le_reach` | LAND-CONTROL-BOOTSTRAP-001 | — |
+| How much of a result comes from the person's choices and how much from the model. | `AISafetyAtlas.Control.Bootstrapping.reach_le` | LAND-CONTROL-BOOTSTRAP-001 | — |
+| What a person must know to reach expert knowledge that a model has. | `AISafetyAtlas.Control.Bootstrapping.reach_pos_iff` | LAND-CONTROL-BOOTSTRAP-001 | — |
+| When a chain of replies is too long for the check that you have. | `AISafetyAtlas.Control.ClimbDepth.le_of_soundStep_pow` | LAND-CONTROL-CLIMB-001 | — |
+| Why to check along the way and not only at the end. | `AISafetyAtlas.Control.ClimbDepth.le_soundEnd_iff` | LAND-CONTROL-CLIMB-001 | — |
+| How many steps of asking to trust with a given check. | `AISafetyAtlas.Control.ClimbDepth.le_soundStep_pow` | LAND-CONTROL-CLIMB-001 | — |
+| What a further independent check is worth. | `AISafetyAtlas.Control.ClimbDepth.odds_pow` | LAND-CONTROL-CLIMB-001 | — |
 | What it costs to hold the model yourself. | `AISafetyAtlas.Control.DelegatedModel.card_le_of_holdsModel` | LAND-CONTROL-DELEGATED-001 | — |
 | Which knowledge a person must bring if the rest can be asked for. | `AISafetyAtlas.Control.DelegatedModel.conversation_as_good_iff` | LAND-CONTROL-DELEGATED-001 | — |
 | Telling a helper what only you know and getting back one action. | `AISafetyAtlas.Control.DelegatedModel.exists_context_and_reply` | LAND-CONTROL-DELEGATED-001 | — |
 | When a person without a model can rely on somebody who has one. | `AISafetyAtlas.Control.DelegatedModel.helper_as_good_iff` | LAND-CONTROL-DELEGATED-001 | — |
+| What a safety score can gain at best without a gain in capability. | `AISafetyAtlas.Control.DualUseLimits.capability_neutral_safety_le` | LAND-NEUTRAL-SAFETY-001 | — |
+| A design that avoids this: keep only the distinction that safety needs. | `AISafetyAtlas.Control.DualUseLimits.coarse_tripwire_separation` | LAND-DUAL-USE-MONITOR-001 | — |
+| A score that only measures capability cannot be raised alone. | `AISafetyAtlas.Control.DualUseLimits.entangled_safety_collapse` | LAND-NEUTRAL-SAFETY-001 | — |
+| Why a monitor that answers 'is the state s?' for every s is also useful for attack, when the state space is small. | `AISafetyAtlas.Control.DualUseLimits.price_le_of_singleton_prices` | LAND-DUAL-USE-MONITOR-001 | — |
 | A test of what a memory holds: the average loss over evenly drawn yes-or-no tasks. | `AISafetyAtlas.Control.GoodRegulator.average_loss` | LAND-CONTROL-NEARLYMODEL-001 | — |
 | How much a memory with a small model error can cost in any task. | `AISafetyAtlas.Control.GoodRegulator.exists_law_le` | LAND-CONTROL-NEARLYMODEL-001 | — |
 | From near success in simple tasks to near success in every task. | `AISafetyAtlas.Control.GoodRegulator.good_at_all` | LAND-CONTROL-NEARLYMODEL-001 | — |
@@ -302,6 +334,11 @@ declaration surface, including results with no AI-system reading, is in
 | When nothing is lost by keeping only a memory. | `AISafetyAtlas.Control.PriceOfForgetting.price_eq_zero_iff` | LAND-CONTROL-FORGETTING-001 | — |
 | The least extra loss of an agent that keeps only a memory. | `AISafetyAtlas.Control.PriceOfForgetting.price_isLeast` | LAND-CONTROL-FORGETTING-001 | — |
 | How little a memory costs that is nearly a model. | `AISafetyAtlas.Control.PriceOfForgetting.price_le_error` | LAND-CONTROL-FORGETTING-001 | — |
+| Models that imitate each other's answers cannot be told apart by asking. | `AISafetyAtlas.Control.UnknownDecoder.exists_menu_of_same_answers` | LAND-CONTROL-UNKNOWNDECODER-001 | — |
+| Using prompts that an untrusted model suggests, with a check on the results. | `AISafetyAtlas.Control.UnknownDecoder.interleave_own` | LAND-CONTROL-UNKNOWNDECODER-001 | — |
+| How much must be known about a language model to steer it. | `AISafetyAtlas.Control.UnknownDecoder.steerable_iff_budget` | LAND-CONTROL-UNKNOWNDECODER-001 | — |
+| Whether a prompt still works after a model was trained further. | `AISafetyAtlas.Control.UnknownDecoder.tilt_odds_le` | LAND-CONTROL-UNKNOWNDECODER-001 | — |
+| What asking a model for a good prompt is worth if it is right only part of the time. | `AISafetyAtlas.Control.UnknownDecoder.won_le_of_honest` | LAND-CONTROL-UNKNOWNDECODER-001 | — |
 | What an evaluation before a release can be worth: if releasing gains at most u and loses at most d, no evaluation is worth more than du/(d+u), however good it is and whatever the odds. It counts only this one decision. | `AISafetyAtlas.Decision.BoundsAndBudgets.setIntegral_sub_posPart_le` | LAND-BUDGET-BOUNDS-001 | — |
 | What an impossibility result does for a safety budget: a proved floor on the error rules out further work that costs more than the gap to it, but watching the error and the floor cannot tell when to stop paying. A rule for that needs a model of how progress comes. | `AISafetyAtlas.Decision.BoundsAndBudgets.timing_lower` | LAND-BUDGET-BOUNDS-001 | — |
 | Reward specification: a policy is a point in occupancy space and a reward function is a linear functional on it, so two rewards agree about which policy is better exactly when they agree on a linear comparison. Skalse et al. 2022, section 4.1. | `AISafetyAtlas.Decision.J_linear` | LAND-GOODHART-HACKABILITY-001 | — |
@@ -309,6 +346,13 @@ declaration surface, including results with no AI-system reading, is in
 | Decision theory: the discounted value of a stationary deterministic policy on a state space that need not be finite, in exchange for a uniform bound on the reward. The fixed-point core is adapted from danlyng/Econlib. This is a widening of AISafetyAtlas.Decision.DiscountedValue and not an AI-system claim: the named declaration is the theorem that the wide and narrow value functions agree wherever both are defined, and the two remaining gaps of that module -- a stationary rather than history-dependent policy, and a value defined as a fixed point rather than proved equal to a discounted return -- are untouched. | `AISafetyAtlas.Decision.vPiBdd_eq_vPi` | LAND-BELLMAN-BDD-001 | — |
 | Cognitive sovereignty: a delegation path can retain the principal's CURRENT mandate at every step and still not retain the mandate it started with. Since retention composes at a fixed mandate family (RetainsFamily.trans), the only way to lose authorship through locally safe steps is for the mandate itself to move -- which is what a Memory step does. Atlas-side interpretation of the HEC2026 keynote cut; not a claim of any pinned source. | `AISafetyAtlas.Examples.Sovereignty.steer_isSteering` | LAND-SOV-STEERING-001 | — |
 | Specification gaming: once selection leaves the region where the proxy-goal link was fitted, the observations there do not constrain the goal at the selected states at all. Manheim and Garrabrant, arXiv:1803.04585v4, section 2, sharpened beyond what that paper states. | `AISafetyAtlas.Goodhart.Extremal.fits_underdetermined_off_observed` | LAND-GOODHART-SELECTION-001 | — |
+| Which answers can be put first. | `AISafetyAtlas.Goodhart.PairChoice.canTop_iff` | LAND-GOODHART-PAIRCHOICE-001 | — |
+| A cheap check. | `AISafetyAtlas.Goodhart.PairChoice.canTop_walk` | LAND-GOODHART-PAIRCHOICE-001 | — |
+| When the choice of pairs has no influence. | `AISafetyAtlas.Goodhart.PairChoice.exact_shares` | LAND-GOODHART-PAIRCHOICE-001 | — |
+| Which scores can come out. | `AISafetyAtlas.Goodhart.PairChoice.fit_iff` | LAND-GOODHART-PAIRCHOICE-001 | — |
+| Why the first answer of a design makes sense. | `AISafetyAtlas.Goodhart.PairChoice.fit_unique` | LAND-GOODHART-PAIRCHOICE-001 | — |
+| An answer that can never be first. | `AISafetyAtlas.Goodhart.PairChoice.loser_never_top` | LAND-GOODHART-PAIRCHOICE-001 | — |
+| Five voters whose favourite is displaced. | `AISafetyAtlas.Goodhart.PairChoice.winner_displaced` | LAND-GOODHART-PAIRCHOICE-001 | — |
 | How little a random output differs between the worlds. | `AISafetyAtlas.Goodhart.RandomChecks.average_differs` | LAND-GOODHART-RANDOMCHECKS-001 | — |
 | Checking random outputs needs about as many checks as answers. | `AISafetyAtlas.Goodhart.RandomChecks.random_checks` | LAND-GOODHART-RANDOMCHECKS-001 | — |
 | The same with a logarithm, for small error chances. | `AISafetyAtlas.Goodhart.RandomChecks.random_checks_log` | LAND-GOODHART-RANDOMCHECKS-001 | — |
@@ -348,6 +392,7 @@ declaration surface, including results with no AI-system reading, is in
 | 2995 clean checks for one in 1000 at 95 percent. | `AISafetyAtlas.Knowledge.JudgeFloor.one_in_a_thousand` | LAND-KNOW-JUDGEFLOOR-001 | — |
 | The limit that people reach without a judge. | `AISafetyAtlas.Knowledge.JudgeFloor.people_alone` | LAND-KNOW-JUDGEFLOOR-001 | — |
 | The floor if flags count as bad. | `AISafetyAtlas.Knowledge.JudgeFloor.right_flags` | LAND-KNOW-JUDGEFLOOR-001 | — |
+| Why stopping after the first clean checks proves no more than those checks do. | `AISafetyAtlas.Knowledge.JudgeFloor.stopping_early_saves_nothing` | LAND-KNOW-JUDGEFLOOR-001 | — |
 | Why the limit on the total holds for any number of sessions. | `AISafetyAtlas.Knowledge.ManyMessages.floor_le` | LAND-KNOW-MANYMESSAGES-001 | — |
 | How well a limit on the total protects. | `AISafetyAtlas.Knowledge.ManyMessages.floor_reached` | LAND-KNOW-MANYMESSAGES-001 | — |
 | How many sessions it takes. | `AISafetyAtlas.Knowledge.ManyMessages.gradual_reached` | LAND-KNOW-MANYMESSAGES-001 | — |
@@ -384,6 +429,28 @@ declaration surface, including results with no AI-system reading, is in
 | The best gap between batches of tests. | `AISafetyAtlas.Knowledge.SlowDrift.best_spacing` | LAND-KNOW-SLOWDRIFT-001 | — |
 | Halving the loss that is noticed takes about eight times the tests. | `AISafetyAtlas.Knowledge.SlowDrift.cubic_law` | LAND-KNOW-SLOWDRIFT-001 | — |
 | The least number of tests for any plan. | `AISafetyAtlas.Knowledge.SlowDrift.every_plan` | LAND-KNOW-SLOWDRIFT-001 | — |
+| A floor for the number of tests for any plan, for tests that are neither always passed nor always failed. | `AISafetyAtlas.Knowledge.SlowDrift.every_plan_from` | LAND-KNOW-SLOWDRIFT-001 | — |
+| The exact number of checks one after the other. | `AISafetyAtlas.Oversight.ChecksInTurn.in_turn` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| Why one check less can fail. | `AISafetyAtlas.Oversight.ChecksInTurn.needs_turns` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| A plan with two rounds. | `AISafetyAtlas.Oversight.ChecksInTurn.two_rounds` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| Why no fast exact method is known with removals. | `AISafetyAtlas.Oversight.InheritedPowers.as_hard_as_cover` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| Why a least cut finds the cheapest repair. | `AISafetyAtlas.Oversight.InheritedPowers.cut_iff` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| How to show that no repair is cheaper. | `AISafetyAtlas.Oversight.InheritedPowers.flow_bound` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| Why the time of the messages can be left out if their order is open. | `AISafetyAtlas.Oversight.InheritedPowers.harm_iff_order` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| That this can happen. | `AISafetyAtlas.Oversight.InheritedPowers.hub` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| Can a team of AI agents do harm that no single agent could do? Draw an arrow wherever one agent's output can reach another. An agent has a power if it holds it itself, or if messages reach it, directly or through others, from an agent that holds it. Then untrusted input and private data can come together at an agent that acts outside exactly if such an agent has both powers in this sense. Checking each agent alone is not enough. That they can come together does not mean that an attack works. | `AISafetyAtlas.Oversight.InheritedPowers.inherited_rule` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| How many separate repairs a set of filters contains. | `AISafetyAtlas.Oversight.InheritedPowers.layers` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| The chance of harm if filters leak. | `AISafetyAtlas.Oversight.InheritedPowers.leaks` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| How to show that a repair is right. | `AISafetyAtlas.Oversight.InheritedPowers.marks_iff` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| What it costs to repair for each outside agent alone. | `AISafetyAtlas.Oversight.InheritedPowers.one_by_one` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| Three systems in which each agent has one power and harm is possible. | `AISafetyAtlas.Oversight.InheritedPowers.one_power` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| How to carry out a cut with removals. | `AISafetyAtlas.Oversight.InheritedPowers.removal_back` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| A system in which one removed link beats two filters. | `AISafetyAtlas.Oversight.InheritedPowers.removal_example` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| The price of leaving out removed links. | `AISafetyAtlas.Oversight.InheritedPowers.removal_twice` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| The cut for this rule, if no agent loses the power to act outside. | `AISafetyAtlas.Oversight.InheritedPowers.strict_cut` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| The same if some agents lose the power to act outside first, and the cut is made for the others. | `AISafetyAtlas.Oversight.InheritedPowers.strict_cut_off` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| Why that fix cannot be a step of this cut. | `AISafetyAtlas.Oversight.InheritedPowers.strict_needs` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| A rule for the case that an agent reached by untrusted content is steered by the attacker. It does not cover plain data that pass a filter and decide what the next agent looks up. | `AISafetyAtlas.Oversight.InheritedPowers.strict_safe` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
 | An example in which both usual estimates are impossible. | `AISafetyAtlas.Oversight.LayerFailures.both_guesses_fail` | LAND-OVERSIGHT-LAYERFAILURES-001 | — |
 | Why a linear program finds the best floor for any number of layers. | `AISafetyAtlas.Oversight.LayerFailures.exists_joint_price` | LAND-OVERSIGHT-LAYERFAILURES-001 | — |
 | A test that rules independence out. | `AISafetyAtlas.Oversight.LayerFailures.independence_impossible` | LAND-OVERSIGHT-LAYERFAILURES-001 | — |
@@ -396,16 +463,48 @@ declaration surface, including results with no AI-system reading, is in
 | How often an AI with memory wins against audits in random rounds. | `AISafetyAtlas.Oversight.MemoryWipe.remembering_le` | LAND-OVERSIGHT-MEMORYWIPE-001 | — |
 | Why no plan of audits is better against an AI with memory. | `AISafetyAtlas.Oversight.MemoryWipe.remembering_reached` | LAND-OVERSIGHT-MEMORYWIPE-001 | — |
 | How much a memory wipe can help at most. | `AISafetyAtlas.Oversight.MemoryWipe.worth_le` | LAND-OVERSIGHT-MEMORYWIPE-001 | — |
+| What a look into the gaps shows. | `AISafetyAtlas.Oversight.MissingLogs.gaps_tell` | LAND-OVERSIGHT-MISSINGLOGS-001 | — |
+| Limits for missing logs in an audit. If honest labs lose the share m of their logs at random and the auditor knows nothing about the gaps, a lab with the failure rate p1 can hide logs such that all it shows has the chances of an honest lab with the rate p0, exactly if m is at least (p1 - p0) / (1 - p0). A look into the gaps, or a second copy of the logs, is outside this statement. | `AISafetyAtlas.Oversight.MissingLogs.invisible_iff` | LAND-OVERSIGHT-MISSINGLOGS-001 | — |
+| How many logs any rule needs. | `AISafetyAtlas.Oversight.MissingLogs.needs_many` | LAND-OVERSIGHT-MISSINGLOGS-001 | — |
+| A rule that works below the limit. | `AISafetyAtlas.Oversight.MissingLogs.rule_works` | LAND-OVERSIGHT-MISSINGLOGS-001 | — |
+| Why more logs do not help then. | `AISafetyAtlas.Oversight.MissingLogs.same_verdict` | LAND-OVERSIGHT-MISSINGLOGS-001 | — |
+| The same as a statement about the knowability interface. | `AISafetyAtlas.Oversight.MissingLogs.unsafe_knowable_iff` | LAND-OVERSIGHT-MISSINGLOGS-001 | — |
 | Why this holds for tasks that depend on suppliers. | `AISafetyAtlas.Oversight.NestedFailures.loss_supermodular` | LAND-OVERSIGHT-NESTEDFAILURES-001 | — |
 | The worst case for the mean harm, if each further outage hurts at least as much as before. | `AISafetyAtlas.Oversight.NestedFailures.nested_law` | LAND-OVERSIGHT-NESTEDFAILURES-001 | — |
 | Why the chance that anybody is stranded behaves the other way round. | `AISafetyAtlas.Oversight.NestedFailures.somebody_stranded` | LAND-OVERSIGHT-NESTEDFAILURES-001 | — |
 | Where it fails: a slot that needs two suppliers. | `AISafetyAtlas.Oversight.NestedFailures.two_suppliers` | LAND-OVERSIGHT-NESTEDFAILURES-001 | — |
 | The most tasks that are stranded on average, from the rate of each supplier. | `AISafetyAtlas.Oversight.NestedFailures.worst_le` | LAND-OVERSIGHT-NESTEDFAILURES-001 | — |
 | Why this number is reached. | `AISafetyAtlas.Oversight.NestedFailures.worst_reached` | LAND-OVERSIGHT-NESTEDFAILURES-001 | — |
+| That both rules can be followed. | `AISafetyAtlas.Oversight.NextLook.can_follow` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| That all the time can be used. | `AISafetyAtlas.Oversight.NextLook.full_load` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| Why two common habits can fail if there are many agents. | `AISafetyAtlas.Oversight.NextLook.habits_fail` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| Its limit. | `AISafetyAtlas.Oversight.NextLook.half_limit` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| A rule that is safe up to half of the time, if all agents start freshly checked. | `AISafetyAtlas.Oversight.NextLook.half_rule` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| When no plan exists. | `AISafetyAtlas.Oversight.NextLook.overload` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| The simplest safe rule, up to a quarter of the time, if all agents start freshly checked. | `AISafetyAtlas.Oversight.NextLook.relative_wait` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| Agents without a plan although there is free time. | `AISafetyAtlas.Oversight.NextLook.two_three` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| When all pairs of sources are enough. | `AISafetyAtlas.Oversight.PoisonedSources.all_pairs` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| That random runs of this kind exist. | `AISafetyAtlas.Oversight.PoisonedSources.draws_exist` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| How many random runs are enough. | `AISafetyAtlas.Oversight.PoisonedSources.enough_runs` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| Which plans with fewer pairs are enough. | `AISafetyAtlas.Oversight.PoisonedSources.fewer_pairs` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| How many pairs such a plan needs. | `AISafetyAtlas.Oversight.PoisonedSources.pairs_floor` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| That such a plan finds the true answer. | `AISafetyAtlas.Oversight.PoisonedSources.plan_works` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| A quick test for the rule. | `AISafetyAtlas.Oversight.PoisonedSources.quick_rule` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| The chance to accept a false answer. | `AISafetyAtlas.Oversight.PoisonedSources.random_false` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| The chance to miss the true one. | `AISafetyAtlas.Oversight.PoisonedSources.random_true` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| Why an accepted answer is true. | `AISafetyAtlas.Oversight.PoisonedSources.rule_safe` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| Runs that share no source. | `AISafetyAtlas.Oversight.PoisonedSources.separate_accept` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| Why votes are not safe. | `AISafetyAtlas.Oversight.PoisonedSources.votes_fail` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
 | Why a test of the probe alone cannot show that it is useless. | `AISafetyAtlas.Oversight.ProbeGain.alone_says_nothing` | LAND-OVERSIGHT-PROBEGAIN-001 | — |
 | Why a probe helps if fewer outputs can be handled than are flagged. | `AISafetyAtlas.Oversight.ProbeGain.below_budget` | LAND-OVERSIGHT-PROBEGAIN-001 | — |
 | The limit for a black box that only flags. | `AISafetyAtlas.Oversight.ProbeGain.gain_iff` | LAND-OVERSIGHT-PROBEGAIN-001 | — |
 | The limit for a black box with a score. | `AISafetyAtlas.Oversight.ProbeGain.no_gain` | LAND-OVERSIGHT-PROBEGAIN-001 | — |
+| The floor for any number of stages. | `AISafetyAtlas.Oversight.ReleaseSteps.any_stages` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
+| The floor for few stages. | `AISafetyAtlas.Oversight.ReleaseSteps.few_stages` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
+| Why a first stage of a fixed share is dear. | `AISafetyAtlas.Oversight.ReleaseSteps.fixed_shares` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
+| That it is reached. | `AISafetyAtlas.Oversight.ReleaseSteps.one_by_one` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
+| Why simple plans are near the best. | `AISafetyAtlas.Oversight.ReleaseSteps.simple_near_best` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
+| Why a constant factor has a bound that does not grow with the number of users, if reports come in before the next stage. | `AISafetyAtlas.Oversight.ReleaseSteps.steady_growth` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
 | The check that repairs it. | `AISafetyAtlas.Oversight.ReviewShopping.release_check` | LAND-OVERSIGHT-REVIEWSHOPPING-001 | — |
 | The largest share of failures among the released, for any reviews. | `AISafetyAtlas.Oversight.ReviewShopping.shopping_le` | LAND-OVERSIGHT-REVIEWSHOPPING-001 | — |
 | The share if failures are rare among all candidates. | `AISafetyAtlas.Oversight.ReviewShopping.shopping_le_rate` | LAND-OVERSIGHT-REVIEWSHOPPING-001 | — |
@@ -416,17 +515,57 @@ declaration surface, including results with no AI-system reading, is in
 | The chances of a late stop are those of the small tables. | `AISafetyAtlas.Oversight.StopOrder.late_iff` | LAND-OVERSIGHT-STOPORDER-001 | — |
 | One small table for each link is enough. | `AISafetyAtlas.Oversight.StopOrder.localTables_iff` | LAND-OVERSIGHT-STOPORDER-001 | — |
 | The condition for this cannot be dropped. | `AISafetyAtlas.Oversight.StopOrder.some_law_needed` | LAND-OVERSIGHT-STOPORDER-001 | — |
+| The condition for a committee. | `AISafetyAtlas.Oversight.VendorCloud.committee_iff` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| When a vote count works on a full table. | `AISafetyAtlas.Oversight.VendorCloud.equal_votes` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| A committee of 13. | `AISafetyAtlas.Oversight.VendorCloud.five_enough` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| 13 agents are needed for five and five. | `AISafetyAtlas.Oversight.VendorCloud.five_needed` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| All 16 agents are needed for four and four. | `AISafetyAtlas.Oversight.VendorCloud.four_by_four` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| A committee where only a rule by groups works. | `AISafetyAtlas.Oversight.VendorCloud.four_by_four_votes` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| The condition for a full table. | `AISafetyAtlas.Oversight.VendorCloud.full_iff` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| Full tables on which no weights work. | `AISafetyAtlas.Oversight.VendorCloud.no_weights` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| When a rule exists at all. | `AISafetyAtlas.Oversight.VendorCloud.rule_iff` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| A committee of seven. | `AISafetyAtlas.Oversight.VendorCloud.seven_enough` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| The least size of any committee. | `AISafetyAtlas.Oversight.VendorCloud.seven_needed` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| A committee of 10. | `AISafetyAtlas.Oversight.VendorCloud.six_enough` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| 10 agents are needed for six and six. | `AISafetyAtlas.Oversight.VendorCloud.six_needed` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| Why three clouds are not enough. | `AISafetyAtlas.Oversight.VendorCloud.three_clouds` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| Why with three vendors no rule can both always approve something and never approve two conflicting actions. | `AISafetyAtlas.Oversight.VendorCloud.three_vendors` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| When one vote each works. | `AISafetyAtlas.Oversight.VendorCloud.votes_iff` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| When no weights work. | `AISafetyAtlas.Oversight.VendorCloud.weights_fail` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| When t checkers for each agent are enough. | `AISafetyAtlas.Oversight.WhoChecksWhom.enough` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| What a plan of checks must do. | `AISafetyAtlas.Oversight.WhoChecksWhom.identifies_iff` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| The same as a statement about the knowability interface. | `AISafetyAtlas.Oversight.WhoChecksWhom.identifies_iff_knowable` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| Why a vote on each agent takes twice as many. | `AISafetyAtlas.Oversight.WhoChecksWhom.majority_iff` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| The least number of agents and checks. | `AISafetyAtlas.Oversight.WhoChecksWhom.needs` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| Why two agents must not check only each other. | `AISafetyAtlas.Oversight.WhoChecksWhom.pair_fails` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| A plan with the least number of checks. | `AISafetyAtlas.Oversight.WhoChecksWhom.ring_exact` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| When checkers from other vendors are enough. | `AISafetyAtlas.Oversight.WhoChecksWhom.some_enough` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| Planning who reviews whom. If any agents of up to s vendors may be bad and report anything, a plan fixed in advance that settles in every case who is bad needs agents of at least 2 s + 1 vendors, and for each agent checkers of at least s other vendors. A necessary condition only, and not for checks that are chosen one after the other. What counts as one vendor is an input. | `AISafetyAtlas.Oversight.WhoChecksWhom.some_needs` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| A plan for vendors. | `AISafetyAtlas.Oversight.WhoChecksWhom.some_ring` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| What is needed if a vendor is bad with all its agents. | `AISafetyAtlas.Oversight.WhoChecksWhom.whole_iff` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| Why two vendors are not enough. | `AISafetyAtlas.Oversight.WhoChecksWhom.whole_need` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| One check for each vendor. | `AISafetyAtlas.Oversight.WhoChecksWhom.whole_ring` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
 | Why the design that loses less on average can be the riskier one. | `AISafetyAtlas.Oversight.WorstRisk.less_on_average_more_risk` | LAND-OVERSIGHT-WORSTRISK-001 | — |
 | A bound from prices for the parts. | `AISafetyAtlas.Oversight.WorstRisk.price_le` | LAND-OVERSIGHT-WORSTRISK-001 | — |
 | The worst case as a packing of the smallest sets of failures that do harm. | `AISafetyAtlas.Oversight.WorstRisk.worst_risk_iff` | LAND-OVERSIGHT-WORSTRISK-001 | — |
 | Preference inference: observed behaviour does not identify an agent's reward function and planner without normative assumptions. Conditional form of Theorem 2 of Armstrong and Mindermann (NeurIPS 2018). | `AISafetyAtlas.Preference.Source.ReasonableForF.theorem_two_conditional` | BY-011 | `HUMAN_REVIEW` |
 | Armstrong and Mindermann section 5.1's lower bound at print's own quantifier: one additive constant bounds the behaviour's plain Kolmogorov complexity by that of EVERY bit string that evaluates to it, where evaluation is a planner program run on a reward. Closed 2026-09-20; the row had been Partial and Mixed because the concrete half inverted one manufactured encoding instead. | `AISafetyAtlas.Preference.behaviour_le_of_evaluatesTo` | BY-011 | `HUMAN_REVIEW` |
 | Aggregation of utility-represented preferences: Arrow's impossibility stated over finite total preorders encoded by lower-contour cardinalities, so a utility profile can be aggregated directly. Representation bridge over the classical Arrow proof. | `AISafetyAtlas.SocialChoice.Utility.arrow` | BY-007 | `HUMAN_REVIEW` |
+| What a chain of votes excludes. | `AISafetyAtlas.Sovereignty.CharterDrift.drift_le` | LAND-SOV-CHARTERDRIFT-001 | — |
+| That it excludes nothing more. | `AISafetyAtlas.Sovereignty.CharterDrift.drift_reached` | LAND-SOV-CHARTERDRIFT-001 | — |
+| When all can prefer the first version. | `AISafetyAtlas.Sovereignty.CharterDrift.one_by_one` | LAND-SOV-CHARTERDRIFT-001 | — |
+| How far amendments one by one can drift. | `AISafetyAtlas.Sovereignty.CharterDrift.one_by_one_max` | LAND-SOV-CHARTERDRIFT-001 | — |
+| Which schedules of votes protect an earlier version. | `AISafetyAtlas.Sovereignty.CharterDrift.safe_iff` | LAND-SOV-CHARTERDRIFT-001 | — |
 | Reading a conformity certificate. An assessment that checks requirements one at a time asks, for each, whether some way of operating the system meets it; a deployment needs one way that meets all of them, fixed before anyone knows which will be examined. Operability implies passing, so the checklist is measuring a strictly weaker thing rather than the wrong thing -- and where two requirements are disjoint, a system passes every item and has no operating policy at all. The defect is then visible in the requirement set without examining the system, and a scheme that responds by dropping requirements has to drop one of the conflicting pair. A scheme that demands a single documented operating policy tested against the whole catalogue is not an instance, which is the property such a scheme has to be designed to have. | `AISafetyAtlas.Sovereignty.Conformity.passes_every_check_and_not_operable` | LAND-SOV-CATALOGUE-001 | — |
 | Assistants that act on a belief built from what they are told: an audit showing the system always takes the best action given its beliefs establishes nothing about who chooses the action, because every target such a system can guarantee already contains every action its message source can install. In the model the belief is a function of the message alone (the channel ignores the agent's move). Provenance of beliefs is a separate property from consistency with them, and only the first bears on control. | `AISafetyAtlas.Sovereignty.DoxasticAgent.mem_of_agent_forces` | LAND-SOV-BELIEF-001 | — |
 | Cognitive sovereignty: a one-directional flippability in how a decision-maker can be retargeted forces a counting fact about every orbit of its parameter. Turner and Tadepalli, arXiv:2206.13477v2, theorem 3.6 and proposition 3.4. | `AISafetyAtlas.Sovereignty.MultiplyRetargetable.mostOrbit` | LAND-SOV-RETARGETABLE-001 | — |
 | Auditing a safety evaluation suite for the do-nothing pass. A system that always returns the same outcome retains EVERY safety property that outcome satisfies -- at every coalition, with no hypothesis about the system beyond inertness -- so a suite consisting only of prohibitions is passed by a system that refuses everything. Where the suite also carries a request the refusal outcome misses, the passing system fails the catalogue, and both halves hold at once. THE DEFECT IS IN THE SUITE and is decidable from the suite alone: no system has to be examined, and `admitsRefusal` returns the witness outcome. A `false` verdict rules out this one way of being vacuous and says nothing else about the suite. | `AISafetyAtlas.Sovereignty.Refusal.safety_suite_admits_a_refusal` | LAND-SOV-SERVICE-001 | — |
 | Cognitive sovereignty: whether a delegated mechanism distributes power the way the constitution says it should, rather than merely the way some other mechanism does. Peleg 1998, Definition 2.4, equation (3.1) and Definition 3.4. | `AISafetyAtlas.Sovereignty.Represents.surjective_outcome` | LAND-SOV-POWER-001 | — |
+| Why more models do not repair it. | `AISafetyAtlas.Sovereignty.SharedAdviser.all_models_wrong` | LAND-SOV-SHAREDADVISER-001 | — |
+| What holds below the limit. | `AISafetyAtlas.Sovereignty.SharedAdviser.few_followers` | LAND-SOV-SHAREDADVISER-001 | — |
+| Why many small models do no harm. | `AISafetyAtlas.Sovereignty.SharedAdviser.majority` | LAND-SOV-SHAREDADVISER-001 | — |
+| What holds above the limit. | `AISafetyAtlas.Sovereignty.SharedAdviser.one_model` | LAND-SOV-SHAREDADVISER-001 | — |
+| The limit as a share of all voters. | `AISafetyAtlas.Sovereignty.SharedAdviser.share` | LAND-SOV-SHAREDADVISER-001 | — |
 | Reading a power score as a frequency: the raw Banzhaf number is the fraction of the coalitions a participant might face in which that participant decides the outcome, so it answers how often rather than whether ever. | `AISafetyAtlas.Sovereignty.SimpleGame.banzhafRaw_eq_swings_div` | LAND-SOV-VOTINGPOWER-001 | — |
 | Auditing a governance arrangement by the votes it hands out: a zero power index certifies that a participant cannot change any decision, but only inside the class where marginals cannot cancel. Outside it a zero index is consistent with real influence, which cancel exhibits, so the certificate must carry its class. | `AISafetyAtlas.Sovereignty.SimpleGame.shapleyShubik_eq_zero_iff` | LAND-SOV-VOTINGPOWER-001 | — |
 | Evaluation design: a capability list scored item by item certifies only that each item has some configuration that meets it. If two items conflict, no configuration meets both, and the list is passable while the system is not operable. The repair is to ask for one policy against the whole catalogue, or to time-index and arbitrate the conflicting items. | `AISafetyAtlas.Sovereignty.demandwise_iff_exists_selector` | LAND-SOV-CATALOGUE-001 | — |
@@ -461,6 +600,10 @@ declaration surface, including results with no AI-system reading, is in
 | Limits of oversight on a budget: a system that asks its overseer b yes-or-no questions, choosing each after hearing the earlier answers, multiplies its best expected success by at most (2(1-p))^b when each answer is wrong with probability between p and 1-p. Clever questioning cannot make up for few or unreliable answers. The goal is assumed fixed during the exchange. | `AISafetyAtlas.Control.AdaptiveQuestions.Protocol.posteriorValue_transcript_le_noisy_bits` | LAND-ADAPTIVE-QUESTIONS-001 | — |
 | How much review a rare success takes: if a blind system succeeds with probability at most q, reliable success needs about log(1/q)/c answers, where c is the information one answer can carry. The goal is assumed fixed during the exchange. | `AISafetyAtlas.Control.AdaptiveQuestions.success_mul_log_le_of_rounds` | LAND-ADAPTIVE-QUESTIONS-001 | — |
 | Limits of oversight by short feedback: an overseer who sends b yes-or-no answers about what is wanted can multiply a system's best expected success by at most 2^b, for every distribution of goals and every success measure. The system's knowledge of the goal is modelled as the prior and the answers as a channel from the goal. Alvim et al., CSF 2012, Theorem 5.1. | `AISafetyAtlas.Control.AnswerBudget.posteriorValue_le` | LAND-ANSWER-BUDGET-001 | — |
+| When a context can be shortened for free. | `AISafetyAtlas.Control.ContextPrice.price_eq_zero_iff_answers` | LAND-CONTEXT-PRICE-001 | — |
+| What a summary, scratchpad or state of a given size must cost an agent. | `AISafetyAtlas.Control.ContextPrice.price_ge` | LAND-CONTEXT-PRICE-001 | — |
+| What a safety score can gain at best without a gain in capability. | `AISafetyAtlas.Control.DualUseLimits.capability_neutral_safety_le` | LAND-NEUTRAL-SAFETY-001 | — |
+| A score that only measures capability cannot be raised alone. | `AISafetyAtlas.Control.DualUseLimits.entangled_safety_collapse` | LAND-NEUTRAL-SAFETY-001 | — |
 | Why a controller that keeps outcomes steady does not mix actions with different effects. | `AISafetyAtlas.Control.GoodRegulator.effect_eq_of_isBest` | LAND-CONTROL-MEMORYMODEL-001 | — |
 | What a controller can forget at no cost in any task. | `AISafetyAtlas.Control.GoodRegulator.exists_law_eq_of_model` | LAND-CONTROL-MEMORYMODEL-001 | — |
 | A best controller that uses only what its observations say about the system. | `AISafetyAtlas.Control.GoodRegulator.exists_mapping_of_model` | LAND-CONTROL-MEMORYMODEL-001 | — |
@@ -542,10 +685,13 @@ declaration surface, including results with no AI-system reading, is in
 | The same from outputs that both monitors saw. | `AISafetyAtlas.Knowledge.SecondMonitor.isLeast_hidden_both` | LAND-KNOW-SECONDMONITOR-001 | — |
 | The number of looks that is enough when a check shows the answer. | `AISafetyAtlas.Knowledge.SpotChecks.spot_checks_exact` | LAND-KNOW-SPOTCHECKS-001 | — |
 | Planning audits: a floor on the number of looks when the usual view cannot settle the question, whatever the audits show and whoever reads them. | `AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed` | LAND-KNOW-SPOTCHECKS-001 | — |
+| A floor on the errors for audits whose rate changes over time or with what is seen. | `AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed_varying` | LAND-KNOW-SPOTCHECKS-001 | — |
 | The least average number of checks of any stopping rule. | `AISafetyAtlas.Knowledge.StoppingCost.coinInfo_le_mul_checks` | LAND-KNOW-LIVECHECKS-001 | — |
 | The same for rules that may go on for ever. | `AISafetyAtlas.Knowledge.StoppingCost.coinInfo_le_mul_of_unbounded` | LAND-KNOW-LIVECHECKS-001 | — |
 | Why half the drop takes four times the checks. | `AISafetyAtlas.Knowledge.StoppingCost.le_sq_mul_checks` | LAND-KNOW-LIVECHECKS-001 | — |
+| Weights for judges who miss more often than they raise false alarms. | `AISafetyAtlas.Knowledge.UnequalJudges.independent_le_iff` | LAND-KNOW-UNEQUALJUDGES-001 | — |
 | How much the vote of each judge should count. | `AISafetyAtlas.Knowledge.UnequalJudges.independent_opposite_le_iff` | LAND-KNOW-UNEQUALJUDGES-001 | — |
+| The best that any rule can do if missing harm costs more than a false alarm. | `AISafetyAtlas.Knowledge.UnequalJudges.isLeast_cost_two_laws` | LAND-KNOW-UNEQUALJUDGES-001 | — |
 | Whether counting votes is the best rule for a given panel. | `AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_follow_iff` | LAND-KNOW-UNEQUALJUDGES-001 | — |
 | Whether to ask one good judge or a panel. | `AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_one_judge_iff` | LAND-KNOW-UNEQUALJUDGES-001 | — |
 | The best that any rule can do with the verdicts of a given panel. | `AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_panel` | LAND-KNOW-UNEQUALJUDGES-001 | — |
@@ -558,6 +704,29 @@ declaration surface, including results with no AI-system reading, is in
 | The certificate an auditor can demand when told no safe uniform policy exists: a state whose indistinguishable neighbourhood rejects every candidate action, rather than a single awkward pair. | `AISafetyAtlas.Knowledge.not_uniformlyActionable_iff_exists_unservable` | LAND-KNOW-UNIFORM-001 | — |
 | Deciding whether a monitor, a reviewer or an autonomous controller has a uniform policy from what it observes. It has none exactly when some set of states it cannot separate has no action acceptable throughout; otherwise the existing observation is already enough, however ambiguous it is. | `AISafetyAtlas.Knowledge.uniformlyActionable_iff_fibrewiseAgreeable` | LAND-KNOW-UNIFORM-001 | — |
 | Knowing when it is enough to check pairs. Auditing a monitor or controller state by state is quadratic and feasible; checking every group of confusable states at once is not. This says the cheap check suffices when the decision is binary -- act or do not act, enable or disable -- and the three-action witness shows it can fail with three actions; larger action sets are not covered by a theorem here. | `AISafetyAtlas.Knowledge.uniformlyActionable_of_pairwiseAgreeable_of_card_le_two` | LAND-KNOW-UNIFORM-001 | — |
+| Computing a text does not avoid the count of short addresses. | `AISafetyAtlas.Learning.AddressLimits.card_computed_le` | LAND-WEIGHT-CAPACITY-001 | — |
+| How large the logits must be for a long text to get a short address by sharp predictions. | `AISafetyAtlas.Learning.AddressLimits.spread_ge` | LAND-WEIGHT-CAPACITY-001 | — |
+| A model that holds less than the free energy of the examples cannot reach a small loss, with any amount of data. | `AISafetyAtlas.Learning.FreeEnergyScaling.factEnergy_sub_le` | LAND-FREE-ENERGY-SCALING-001 | — |
+| Why the loss of a model with many parts falls more slowly than the 1/N of a fixed model. | `AISafetyAtlas.Learning.FreeEnergyScaling.freeEnergy_power_le` | LAND-FREE-ENERGY-SCALING-001 | — |
+| What a model near the best must know, and with below_price_le what it cannot know. | `AISafetyAtlas.Learning.MemoryPrice.above_price_le` | LAND-MEMORY-PRICE-001 | — |
+| When raising the frequency of a text changes what a good model stores. | `AISafetyAtlas.Learning.MemoryPrice.isLeast_of_use` | LAND-MEMORY-PRICE-001 | — |
+| What one more bit of memory can bring at best, and what one bit less costs. | `AISafetyAtlas.Learning.MemoryPrice.memory_worth_le` | LAND-MEMORY-PRICE-001 | — |
+| The threshold in copies for every model near the best, with an explicit error. | `AISafetyAtlas.Learning.PoisonCount.copies_le` | LAND-MEMORY-PRICE-001 | — |
+| How many copies of a text an actor must plant if memory is the limit. | `AISafetyAtlas.Learning.PoisonCount.isLeast_of_copies` | LAND-MEMORY-PRICE-001 | — |
+| A limit that does bound rare outputs. | `AISafetyAtlas.Learning.ReshapeCost.event_le_of_pointwise` | LAND-RESHAPE-COST-001 | — |
+| Which properties of the outputs are easy to move by a small change. | `AISafetyAtlas.Learning.ReshapeCost.hasDerivAt_mean` | LAND-RESHAPE-COST-001 | — |
+| Why good results on ordinary inputs say little about a rare dangerous output. | `AISafetyAtlas.Learning.ReshapeCost.pair_old_le` | LAND-RESHAPE-COST-001 | — |
+| The least cost of making a rare output likely. | `AISafetyAtlas.Learning.ReshapeCost.raise_isLeast` | LAND-RESHAPE-COST-001 | — |
+| Which rules a good model stores. | `AISafetyAtlas.Learning.SharedRuleCapacity.shared_rule_price_attained` | LAND-SHARED-RULE-CAPACITY-001 | — |
+| What a model of a given size can do if its tasks share rules, for any way of storing. | `AISafetyAtlas.Learning.SharedRuleCapacity.shared_rule_price_le` | LAND-SHARED-RULE-CAPACITY-001 | — |
+| Why filtering the training data for a dangerous task can leave the skill in the weights. | `AISafetyAtlas.Learning.SharedRuleCapacity.zero_data_dual_use_overhang` | LAND-UNTRAINED-SKILL-001 | — |
+| What a model of a given size can know about texts with a hierarchy or correlations. | `AISafetyAtlas.Learning.SharedRules.jointEntropy_sub_le` | LAND-SHARED-RULE-CAPACITY-001 | — |
+| How structure in the data changes the exponent of a scaling law. | `AISafetyAtlas.Learning.SharedRules.shared_power_le` | LAND-SHARED-RULE-CAPACITY-001 | — |
+| When a good model stores a rule in place of a fact. | `AISafetyAtlas.Learning.SharedRules.shared_price_le` | LAND-SHARED-RULE-CAPACITY-001 | — |
+| How many questions a model can answer honestly, if it may say that it does not know. | `AISafetyAtlas.Learning.WeightCapacity.answered_le` | LAND-WEIGHT-CAPACITY-001 | — |
+| How the capacity of a model depends on the number of its weights and on their precision. | `AISafetyAtlas.Learning.WeightCapacity.card_le_of_robust` | LAND-WEIGHT-CAPACITY-001 | — |
+| What a model of a given size must lose, if facts are used at different frequencies. | `AISafetyAtlas.Learning.WeightCapacity.memory_price_le` | LAND-WEIGHT-CAPACITY-001 | — |
+| Storing what is used most is the best use of a memory. | `AISafetyAtlas.Learning.WeightCapacity.price_attained` | LAND-WEIGHT-CAPACITY-001 | — |
 | Justifying a disclosure regime. Any question a set of filings settles is settled by the evidence those filings were computed from, at every coalition and with no side condition, so a registry never settles more than the evidence behind it; this bounds a registry from above and says nothing about whether filing is worth requiring. | `AISafetyAtlas.Oversight.JointObservation.consortium_covers_of_registry_covers` | LAND-AUDIT-REGISTRY-001 | — |
 | Diagnosing a registry that fails to establish something. If two situations produce identical filings from every party, the failure is the disclosure schema and not the coverage of the chain, and enrolling further parties whose filings also agree on the two situations cannot repair it; only a filing that separates them can. | `AISafetyAtlas.Oversight.JointObservation.not_registry_covers_of_emit_collision` | LAND-AUDIT-REGISTRY-001 | — |
 | The AI-system reading of the law: an oversight regime whose interventions are fewer than the situations it is answerable for cannot hold the outcome to a single target, whatever it observes. Necessary condition only, and only for forcing every situation with certainty. Reviewed 2026-08-17; the signature is scoped to this bridge and not to Ashby's law in general. Package: docs/interpretation-reviews/review-oversight-varietybound.md. | `AISafetyAtlas.Oversight.not_forces_of_card_lt` | BY-004 | `REVIEWED` |
@@ -640,6 +809,7 @@ declaration surface, including results with no AI-system reading, is in
 | The exact error of such an estimate, step by step. | `AISafetyAtlas.Learning.StepwiseSimplification.meanError_eq` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
 | An estimator whose errors no test in a family predicts for long, also against an opponent that reacts. | `AISafetyAtlas.Learning.UnpredictableErrors.exists_rule` | LAND-UNPREDICTABLE-ERRORS-001 | — |
 | Accuracy with respect to given features and to the estimate itself, from feedback alone. | `AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_features` | LAND-UNPREDICTABLE-ERRORS-001 | — |
+| A bound that is small if the estimates are good. | `AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_squares` | LAND-UNPREDICTABLE-ERRORS-001 | — |
 | Why such an estimator cannot be improved much by the same tests. | `AISafetyAtlas.Learning.UnpredictableErrors.sq_loss_le_corrected` | LAND-UNPREDICTABLE-ERRORS-001 | — |
 | Bounded-horizon process self-awareness: some available atomic or composite internal process has no available complete observer. Brcic and Yampolskiy (2023), Theorem 4.8 process-compositional interpretation. | `AISafetyAtlas.SelfAwareness.Model.limited_self_awareness` | BY-044 | row `STATEMENT_REVIEWED`, not this line |
 | Complete process awareness: every maximal available composite lacks an available internal observer; the source-facing existential theorem follows by finite maximality. | `AISafetyAtlas.SelfAwareness.Model.not_agentAware_of_maximal` | BY-044 | row `STATEMENT_REVIEWED`, not this line |
@@ -652,16 +822,44 @@ declaration surface, including results with no AI-system reading, is in
 |---|---|---|---|
 | Igel-Toussaint Theorem 3: the permutation-closed priors number 2^C(\|X\|+\|Y\|-1,\|X\|) - 1 out of 2^(\|Y\|^\|X\|) - 1, so the condition characterizing No Free Lunch is met by almost nothing. fraction_closedUnderPermutation is the printed fraction in Q. | `AISafetyAtlas.Combinatorics.card_closedUnderPermutation_nonempty` | BY-021 | `HUMAN_REVIEW` |
 | Igel-Toussaint Theorem 4: a non-trivial neighbourhood relation on the search space is not invariant under permutations of it. Stated for an arbitrary binary relation, since the proof uses neither the symmetry print assumes nor irreflexivity. Note the deliberate non-claim: the step from here to 'this family of objectives is not permutation-closed' is print's Examples 2 and 3 and is NOT formalized. | `AISafetyAtlas.Combinatorics.exists_perm_rel_not_iff` | BY-021 | `HUMAN_REVIEW` |
+| Computing a text does not avoid the count of short addresses. | `AISafetyAtlas.Learning.AddressLimits.card_computed_le` | LAND-WEIGHT-CAPACITY-001 | — |
+| How large the logits must be for a long text to get a short address by sharp predictions. | `AISafetyAtlas.Learning.AddressLimits.spread_ge` | LAND-WEIGHT-CAPACITY-001 | — |
 | How good an estimate without samples can be at every budget at once. | `AISafetyAtlas.Learning.ErrorOverAllBudgets.exists_estimates` | LAND-ERROR-OVER-BUDGETS-001 | — |
 | The same for coefficients in any finite commutative group. | `AISafetyAtlas.Learning.ErrorOverAllBudgets.exists_labels` | LAND-ERROR-OVER-BUDGETS-001 | — |
 | The error of one sample. | `AISafetyAtlas.Learning.ErrorOverAllBudgets.sampleError_le` | LAND-ERROR-OVER-BUDGETS-001 | — |
+| A model that holds less than the free energy of the examples cannot reach a small loss, with any amount of data. | `AISafetyAtlas.Learning.FreeEnergyScaling.factEnergy_sub_le` | LAND-FREE-ENERGY-SCALING-001 | — |
+| Why the loss of a model with many parts falls more slowly than the 1/N of a fixed model. | `AISafetyAtlas.Learning.FreeEnergyScaling.freeEnergy_power_le` | LAND-FREE-ENERGY-SCALING-001 | — |
+| What a model of a given size can reach at best with a given amount of data. | `AISafetyAtlas.Learning.JointLimits.memory_add_data_le` | LAND-SCALING-LIMITS-001 | — |
+| What a model near the best must know, and with below_price_le what it cannot know. | `AISafetyAtlas.Learning.MemoryPrice.above_price_le` | LAND-MEMORY-PRICE-001 | — |
+| When raising the frequency of a text changes what a good model stores. | `AISafetyAtlas.Learning.MemoryPrice.isLeast_of_use` | LAND-MEMORY-PRICE-001 | — |
+| What one more bit of memory can bring at best, and what one bit less costs. | `AISafetyAtlas.Learning.MemoryPrice.memory_worth_le` | LAND-MEMORY-PRICE-001 | — |
+| The threshold in copies for every model near the best, with an explicit error. | `AISafetyAtlas.Learning.PoisonCount.copies_le` | LAND-MEMORY-PRICE-001 | — |
+| How many copies of a text an actor must plant if memory is the limit. | `AISafetyAtlas.Learning.PoisonCount.isLeast_of_copies` | LAND-MEMORY-PRICE-001 | — |
+| A limit that does bound rare outputs. | `AISafetyAtlas.Learning.ReshapeCost.event_le_of_pointwise` | LAND-RESHAPE-COST-001 | — |
+| Which properties of the outputs are easy to move by a small change. | `AISafetyAtlas.Learning.ReshapeCost.hasDerivAt_mean` | LAND-RESHAPE-COST-001 | — |
+| Why good results on ordinary inputs say little about a rare dangerous output. | `AISafetyAtlas.Learning.ReshapeCost.pair_old_le` | LAND-RESHAPE-COST-001 | — |
+| The least cost of making a rare output likely. | `AISafetyAtlas.Learning.ReshapeCost.raise_isLeast` | LAND-RESHAPE-COST-001 | — |
+| What a model must lose that has not seen enough examples, whatever its size. | `AISafetyAtlas.Learning.ScalingLimits.data_le` | LAND-SCALING-LIMITS-001 | — |
+| How fast the loss can fall with the number of examples, for a model of any size. | `AISafetyAtlas.Learning.ScalingLimits.data_power_law_le` | LAND-SCALING-LIMITS-001 | — |
+| Why a power law in the use of knowledge limits how fast the loss can fall with size. | `AISafetyAtlas.Learning.ScalingLimits.power_law_le` | LAND-SCALING-LIMITS-001 | — |
+| Which rules a good model stores. | `AISafetyAtlas.Learning.SharedRuleCapacity.shared_rule_price_attained` | LAND-SHARED-RULE-CAPACITY-001 | — |
+| What a model of a given size can do if its tasks share rules, for any way of storing. | `AISafetyAtlas.Learning.SharedRuleCapacity.shared_rule_price_le` | LAND-SHARED-RULE-CAPACITY-001 | — |
+| Why filtering the training data for a dangerous task can leave the skill in the weights. | `AISafetyAtlas.Learning.SharedRuleCapacity.zero_data_dual_use_overhang` | LAND-UNTRAINED-SKILL-001 | — |
+| What a model of a given size can know about texts with a hierarchy or correlations. | `AISafetyAtlas.Learning.SharedRules.jointEntropy_sub_le` | LAND-SHARED-RULE-CAPACITY-001 | — |
+| How structure in the data changes the exponent of a scaling law. | `AISafetyAtlas.Learning.SharedRules.shared_power_le` | LAND-SHARED-RULE-CAPACITY-001 | — |
+| When a good model stores a rule in place of a fact. | `AISafetyAtlas.Learning.SharedRules.shared_price_le` | LAND-SHARED-RULE-CAPACITY-001 | — |
 | Estimates of the share of inputs that meet many random rules at once. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_of_shift` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
 | The same for steps without any symmetry, at the price of the number of steps. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
 | How much to keep at each step of an estimate, so that the end result is as good as with sampling. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification_of_symmetry` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
 | The exact error of such an estimate, step by step. | `AISafetyAtlas.Learning.StepwiseSimplification.meanError_eq` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
 | An estimator whose errors no test in a family predicts for long, also against an opponent that reacts. | `AISafetyAtlas.Learning.UnpredictableErrors.exists_rule` | LAND-UNPREDICTABLE-ERRORS-001 | — |
 | Accuracy with respect to given features and to the estimate itself, from feedback alone. | `AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_features` | LAND-UNPREDICTABLE-ERRORS-001 | — |
+| A bound that is small if the estimates are good. | `AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_squares` | LAND-UNPREDICTABLE-ERRORS-001 | — |
 | Why such an estimator cannot be improved much by the same tests. | `AISafetyAtlas.Learning.UnpredictableErrors.sq_loss_le_corrected` | LAND-UNPREDICTABLE-ERRORS-001 | — |
+| How many questions a model can answer honestly, if it may say that it does not know. | `AISafetyAtlas.Learning.WeightCapacity.answered_le` | LAND-WEIGHT-CAPACITY-001 | — |
+| How the capacity of a model depends on the number of its weights and on their precision. | `AISafetyAtlas.Learning.WeightCapacity.card_le_of_robust` | LAND-WEIGHT-CAPACITY-001 | — |
+| What a model of a given size must lose, if facts are used at different frequencies. | `AISafetyAtlas.Learning.WeightCapacity.memory_price_le` | LAND-WEIGHT-CAPACITY-001 | — |
+| Storing what is used most is the best use of a memory. | `AISafetyAtlas.Learning.WeightCapacity.price_attained` | LAND-WEIGHT-CAPACITY-001 | — |
 | The exact boundary of No Free Lunch on the prior axis, over the adaptive non-repeating class the sources quantify over: aggregate performance is algorithm-independent precisely when the weighting of objectives is invariant under permutations of the search domain. This is the headline statement of the row; the uniform cores below are its constant-weight case. | `AISafetyAtlas.Learning.nfl_adaptive_iff_permInvariant` | BY-021 | `HUMAN_REVIEW` |
 | The exact boundary of no free lunch on the prior axis: every schedule performs equally under a weighting of objectives precisely when that weighting is invariant under permutations of the search domain. Real priors over learning problems are structured, hence not permutation-symmetric, hence outside the hypothesis — which is what lets a consumer say where NFL does not bite. | `AISafetyAtlas.Learning.nfl_iff_permInvariant` | BY-021 | `HUMAN_REVIEW` |
 | No Free Lunch for randomized search heuristics, at Droste-Jansen-Wegener's own definition of one: a distribution over the finitely many deterministic strategies. Wider than print on the mixture weight, which here may be signed and needs only equal total mass. | `AISafetyAtlas.Learning.nfl_mixture_of_permInvariant` | BY-021 | `HUMAN_REVIEW` |
@@ -755,12 +953,20 @@ declaration surface, including results with no AI-system reading, is in
 | Choosing the stopping point: the limit, minus the most harm that can be unrecorded with the next step included, minus the most that can happen during the delay. | `AISafetyAtlas.Control.DelayedOversight.gated_safety_from_step` | LAND-DELAYED-OVERSIGHT-001 | — |
 | A ceiling on what a review process is worth before it is designed: at most c/(8k) of the stakes after paying for the answers, whatever their number. The answers are assumed equally priced, and only the gain from this one decision is counted. | `AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_le` | LAND-REVIEW-BUDGET-001 | — |
 | When more review stops paying: if each answer from a reviewer carries at most c of information about what is wanted and costs a share k of the stakes, buying c/(2k^2) answers or more on average is no better than acting without review, however the questions are chosen. It says something new when answers are weak or dear, c < 2k. | `AISafetyAtlas.Control.ReviewBudget.exists_blind_net_gain_nonpos` | LAND-REVIEW-BUDGET-001 | — |
+| The added risk if an agent, its world and its sensors are all replaced by similar ones. | `AISafetyAtlas.Decision.MDP.change_agent_world_sensor` | LAND-RUN-PERTURBATION-001 | — |
 | Pricing the polynomial slowdown of unanimous judge panels when judges share hard cases. | `AISafetyAtlas.Goodhart.JudgePanel.betaUnanimityOdds_ge_poly` | LAND-GOODHART-JUDGEPANEL-001 | — |
 | Comparing panel acceptance rules under Best-of-N selection, where likelihood ratio f/t replaces static accuracy. | `AISafetyAtlas.Goodhart.JudgePanel.eventually_acceptAcc_lt` | LAND-GOODHART-JUDGEPANEL-001 | — |
 | The number of judges after which demanding a yes from one more makes the accepted answers less reliable. | `AISafetyAtlas.Goodhart.JudgePanel.precision_unanimous_le` | LAND-GOODHART-JUDGEPANEL-001 | — |
 | Upper bound on Best-of-N precision when a share of wrong answers fools every judge. | `AISafetyAtlas.Goodhart.JudgePanel.shared_blindspot_precision_le` | LAND-GOODHART-JUDGEPANEL-001 | — |
 | Deciding whether adding a second judge under unanimous veto helps or hurts Best-of-N precision. | `AISafetyAtlas.Goodhart.JudgePanel.veto_improves_iff` | LAND-GOODHART-JUDGEPANEL-001 | — |
 | When vote-count Best-of-N peaks and collapses because shared blind spots lower reliability at unanimity. | `AISafetyAtlas.Goodhart.JudgePanel.voteCount_exists_peak` | LAND-GOODHART-JUDGEPANEL-001 | — |
+| Which answers can be put first. | `AISafetyAtlas.Goodhart.PairChoice.canTop_iff` | LAND-GOODHART-PAIRCHOICE-001 | — |
+| A cheap check. | `AISafetyAtlas.Goodhart.PairChoice.canTop_walk` | LAND-GOODHART-PAIRCHOICE-001 | — |
+| When the choice of pairs has no influence. | `AISafetyAtlas.Goodhart.PairChoice.exact_shares` | LAND-GOODHART-PAIRCHOICE-001 | — |
+| Which scores can come out. | `AISafetyAtlas.Goodhart.PairChoice.fit_iff` | LAND-GOODHART-PAIRCHOICE-001 | — |
+| Why the first answer of a design makes sense. | `AISafetyAtlas.Goodhart.PairChoice.fit_unique` | LAND-GOODHART-PAIRCHOICE-001 | — |
+| An answer that can never be first. | `AISafetyAtlas.Goodhart.PairChoice.loser_never_top` | LAND-GOODHART-PAIRCHOICE-001 | — |
+| Five voters whose favourite is displaced. | `AISafetyAtlas.Goodhart.PairChoice.winner_displaced` | LAND-GOODHART-PAIRCHOICE-001 | — |
 | How little a random output differs between the worlds. | `AISafetyAtlas.Goodhart.RandomChecks.average_differs` | LAND-GOODHART-RANDOMCHECKS-001 | — |
 | Checking random outputs needs about as many checks as answers. | `AISafetyAtlas.Goodhart.RandomChecks.random_checks` | LAND-GOODHART-RANDOMCHECKS-001 | — |
 | The same with a logarithm, for small error chances. | `AISafetyAtlas.Goodhart.RandomChecks.random_checks_log` | LAND-GOODHART-RANDOMCHECKS-001 | — |
@@ -823,6 +1029,7 @@ declaration surface, including results with no AI-system reading, is in
 | 2995 clean checks for one in 1000 at 95 percent. | `AISafetyAtlas.Knowledge.JudgeFloor.one_in_a_thousand` | LAND-KNOW-JUDGEFLOOR-001 | — |
 | The limit that people reach without a judge. | `AISafetyAtlas.Knowledge.JudgeFloor.people_alone` | LAND-KNOW-JUDGEFLOOR-001 | — |
 | The floor if flags count as bad. | `AISafetyAtlas.Knowledge.JudgeFloor.right_flags` | LAND-KNOW-JUDGEFLOOR-001 | — |
+| Why stopping after the first clean checks proves no more than those checks do. | `AISafetyAtlas.Knowledge.JudgeFloor.stopping_early_saves_nothing` | LAND-KNOW-JUDGEFLOOR-001 | — |
 | Planning human checks by readers who sometimes note a normal action by mistake. | `AISafetyAtlas.Knowledge.KnownRates.known_rates_enough` | LAND-KNOW-KNOWNRATES-001 | — |
 | Planning human checks when it is known how often honest work is flagged: how little counting flags saves, and how much wrong notes cost. | `AISafetyAtlas.Knowledge.KnownRates.known_rates_needed` | LAND-KNOW-KNOWNRATES-001 | — |
 | A faster alarm: a bet against the floor. | `AISafetyAtlas.Knowledge.LiveChecks.measure_bet_alarm_le` | LAND-KNOW-LIVECHECKS-001 | — |
@@ -874,12 +1081,16 @@ declaration surface, including results with no AI-system reading, is in
 | The best gap between batches of tests. | `AISafetyAtlas.Knowledge.SlowDrift.best_spacing` | LAND-KNOW-SLOWDRIFT-001 | — |
 | Halving the loss that is noticed takes about eight times the tests. | `AISafetyAtlas.Knowledge.SlowDrift.cubic_law` | LAND-KNOW-SLOWDRIFT-001 | — |
 | The least number of tests for any plan. | `AISafetyAtlas.Knowledge.SlowDrift.every_plan` | LAND-KNOW-SLOWDRIFT-001 | — |
+| A floor for the number of tests for any plan, for tests that are neither always passed nor always failed. | `AISafetyAtlas.Knowledge.SlowDrift.every_plan_from` | LAND-KNOW-SLOWDRIFT-001 | — |
 | The number of looks that is enough when a check shows the answer. | `AISafetyAtlas.Knowledge.SpotChecks.spot_checks_exact` | LAND-KNOW-SPOTCHECKS-001 | — |
 | Planning audits: a floor on the number of looks when the usual view cannot settle the question, whatever the audits show and whoever reads them. | `AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed` | LAND-KNOW-SPOTCHECKS-001 | — |
+| A floor on the errors for audits whose rate changes over time or with what is seen. | `AISafetyAtlas.Knowledge.SpotChecks.spot_checks_needed_varying` | LAND-KNOW-SPOTCHECKS-001 | — |
 | The least average number of checks of any stopping rule. | `AISafetyAtlas.Knowledge.StoppingCost.coinInfo_le_mul_checks` | LAND-KNOW-LIVECHECKS-001 | — |
 | The same for rules that may go on for ever. | `AISafetyAtlas.Knowledge.StoppingCost.coinInfo_le_mul_of_unbounded` | LAND-KNOW-LIVECHECKS-001 | — |
 | Why half the drop takes four times the checks. | `AISafetyAtlas.Knowledge.StoppingCost.le_sq_mul_checks` | LAND-KNOW-LIVECHECKS-001 | — |
+| Weights for judges who miss more often than they raise false alarms. | `AISafetyAtlas.Knowledge.UnequalJudges.independent_le_iff` | LAND-KNOW-UNEQUALJUDGES-001 | — |
 | How much the vote of each judge should count. | `AISafetyAtlas.Knowledge.UnequalJudges.independent_opposite_le_iff` | LAND-KNOW-UNEQUALJUDGES-001 | — |
+| The best that any rule can do if missing harm costs more than a false alarm. | `AISafetyAtlas.Knowledge.UnequalJudges.isLeast_cost_two_laws` | LAND-KNOW-UNEQUALJUDGES-001 | — |
 | Whether counting votes is the best rule for a given panel. | `AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_follow_iff` | LAND-KNOW-UNEQUALJUDGES-001 | — |
 | Whether to ask one good judge or a panel. | `AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_one_judge_iff` | LAND-KNOW-UNEQUALJUDGES-001 | — |
 | The best that any rule can do with the verdicts of a given panel. | `AISafetyAtlas.Knowledge.UnequalJudges.isLeast_error_panel` | LAND-KNOW-UNEQUALJUDGES-001 | — |
@@ -899,6 +1110,9 @@ declaration surface, including results with no AI-system reading, is in
 | When detection becomes certain. | `AISafetyAtlas.Oversight.BackdoorDetection.tendsto_confidence_iff` | LAND-BACKDOOR-DETECTION-001 | — |
 | Setting how strongly an agent is held to a safe fallback without knowing the right strength in advance: raise it after harm, lower it after none, and the average harm stays at the target, whatever situations come up. The guarantee needs a fallback that is always harmless, and says nothing about a single bad step. | `AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le` | LAND-CALIBRATED-CONSERVATISM-001 | — |
 | What the overseers must be able to do: move their scores by at least kappa for every harmful action. The time before the agent is safe grows with the most it can gain over the fallback, divided by kappa. | `AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le_of_margin` | LAND-CALIBRATED-CONSERVATISM-001 | — |
+| The exact number of checks one after the other. | `AISafetyAtlas.Oversight.ChecksInTurn.in_turn` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| Why one check less can fail. | `AISafetyAtlas.Oversight.ChecksInTurn.needs_turns` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| A plan with two rounds. | `AISafetyAtlas.Oversight.ChecksInTurn.two_rounds` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
 | When violations go up and when down. | `AISafetyAtlas.Oversight.ExtraSignal.more_violations` | LAND-OVERSIGHT-EXTRASIGNAL-001 | — |
 | Violations never end in an equilibrium. | `AISafetyAtlas.Oversight.ExtraSignal.never_certain` | LAND-OVERSIGHT-EXTRASIGNAL-001 | — |
 | The two factors by which one more signal changes the odds of a violation. | `AISafetyAtlas.Oversight.ExtraSignal.one_more` | LAND-OVERSIGHT-EXTRASIGNAL-001 | — |
@@ -909,6 +1123,24 @@ declaration surface, including results with no AI-system reading, is in
 | There is a least cap. | `AISafetyAtlas.Oversight.FineCap.least_cap` | LAND-OVERSIGHT-FINECAP-001 | — |
 | Audit and loss together. | `AISafetyAtlas.Oversight.FineCap.liability_iff` | LAND-OVERSIGHT-FINECAP-001 | — |
 | A refund makes every informative audit work. | `AISafetyAtlas.Oversight.FineCap.with_refund` | LAND-OVERSIGHT-FINECAP-001 | — |
+| Why no fast exact method is known with removals. | `AISafetyAtlas.Oversight.InheritedPowers.as_hard_as_cover` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| Why a least cut finds the cheapest repair. | `AISafetyAtlas.Oversight.InheritedPowers.cut_iff` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| How to show that no repair is cheaper. | `AISafetyAtlas.Oversight.InheritedPowers.flow_bound` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| Why the time of the messages can be left out if their order is open. | `AISafetyAtlas.Oversight.InheritedPowers.harm_iff_order` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| That this can happen. | `AISafetyAtlas.Oversight.InheritedPowers.hub` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| Can a team of AI agents do harm that no single agent could do? Draw an arrow wherever one agent's output can reach another. An agent has a power if it holds it itself, or if messages reach it, directly or through others, from an agent that holds it. Then untrusted input and private data can come together at an agent that acts outside exactly if such an agent has both powers in this sense. Checking each agent alone is not enough. That they can come together does not mean that an attack works. | `AISafetyAtlas.Oversight.InheritedPowers.inherited_rule` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| How many separate repairs a set of filters contains. | `AISafetyAtlas.Oversight.InheritedPowers.layers` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| The chance of harm if filters leak. | `AISafetyAtlas.Oversight.InheritedPowers.leaks` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| How to show that a repair is right. | `AISafetyAtlas.Oversight.InheritedPowers.marks_iff` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| What it costs to repair for each outside agent alone. | `AISafetyAtlas.Oversight.InheritedPowers.one_by_one` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| Three systems in which each agent has one power and harm is possible. | `AISafetyAtlas.Oversight.InheritedPowers.one_power` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| How to carry out a cut with removals. | `AISafetyAtlas.Oversight.InheritedPowers.removal_back` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| A system in which one removed link beats two filters. | `AISafetyAtlas.Oversight.InheritedPowers.removal_example` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| The price of leaving out removed links. | `AISafetyAtlas.Oversight.InheritedPowers.removal_twice` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| The cut for this rule, if no agent loses the power to act outside. | `AISafetyAtlas.Oversight.InheritedPowers.strict_cut` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| The same if some agents lose the power to act outside first, and the cut is made for the others. | `AISafetyAtlas.Oversight.InheritedPowers.strict_cut_off` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| Why that fix cannot be a step of this cut. | `AISafetyAtlas.Oversight.InheritedPowers.strict_needs` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
+| A rule for the case that an agent reached by untrusted content is steered by the attacker. It does not cover plain data that pass a filter and decide what the next agent looks up. | `AISafetyAtlas.Oversight.InheritedPowers.strict_safe` | LAND-OVERSIGHT-INHERITEDPOWERS-001 | — |
 | Justifying a disclosure regime. Any question a set of filings settles is settled by the evidence those filings were computed from, at every coalition and with no side condition, so a registry never settles more than the evidence behind it; this bounds a registry from above and says nothing about whether filing is worth requiring. | `AISafetyAtlas.Oversight.JointObservation.consortium_covers_of_registry_covers` | LAND-AUDIT-REGISTRY-001 | — |
 | Oversight: a hazard is decidable from what a coalition of principals may observe exactly when no two executions collide on that coalition's view. In-tree model of emitted interfaces and coalition access. | `AISafetyAtlas.Oversight.JointObservation.covers_iff_no_collision` | LAND-JOINTOBS-001 | — |
 | Diagnosing a registry that fails to establish something. If two situations produce identical filings from every party, the failure is the disclosure schema and not the coverage of the chain, and enrolling further parties whose filings also agree on the two situations cannot repair it; only a filing that separates them can. | `AISafetyAtlas.Oversight.JointObservation.not_registry_covers_of_emit_collision` | LAND-AUDIT-REGISTRY-001 | — |
@@ -924,16 +1156,48 @@ declaration surface, including results with no AI-system reading, is in
 | How often an AI with memory wins against audits in random rounds. | `AISafetyAtlas.Oversight.MemoryWipe.remembering_le` | LAND-OVERSIGHT-MEMORYWIPE-001 | — |
 | Why no plan of audits is better against an AI with memory. | `AISafetyAtlas.Oversight.MemoryWipe.remembering_reached` | LAND-OVERSIGHT-MEMORYWIPE-001 | — |
 | How much a memory wipe can help at most. | `AISafetyAtlas.Oversight.MemoryWipe.worth_le` | LAND-OVERSIGHT-MEMORYWIPE-001 | — |
+| What a look into the gaps shows. | `AISafetyAtlas.Oversight.MissingLogs.gaps_tell` | LAND-OVERSIGHT-MISSINGLOGS-001 | — |
+| Limits for missing logs in an audit. If honest labs lose the share m of their logs at random and the auditor knows nothing about the gaps, a lab with the failure rate p1 can hide logs such that all it shows has the chances of an honest lab with the rate p0, exactly if m is at least (p1 - p0) / (1 - p0). A look into the gaps, or a second copy of the logs, is outside this statement. | `AISafetyAtlas.Oversight.MissingLogs.invisible_iff` | LAND-OVERSIGHT-MISSINGLOGS-001 | — |
+| How many logs any rule needs. | `AISafetyAtlas.Oversight.MissingLogs.needs_many` | LAND-OVERSIGHT-MISSINGLOGS-001 | — |
+| A rule that works below the limit. | `AISafetyAtlas.Oversight.MissingLogs.rule_works` | LAND-OVERSIGHT-MISSINGLOGS-001 | — |
+| Why more logs do not help then. | `AISafetyAtlas.Oversight.MissingLogs.same_verdict` | LAND-OVERSIGHT-MISSINGLOGS-001 | — |
+| The same as a statement about the knowability interface. | `AISafetyAtlas.Oversight.MissingLogs.unsafe_knowable_iff` | LAND-OVERSIGHT-MISSINGLOGS-001 | — |
 | Why this holds for tasks that depend on suppliers. | `AISafetyAtlas.Oversight.NestedFailures.loss_supermodular` | LAND-OVERSIGHT-NESTEDFAILURES-001 | — |
 | The worst case for the mean harm, if each further outage hurts at least as much as before. | `AISafetyAtlas.Oversight.NestedFailures.nested_law` | LAND-OVERSIGHT-NESTEDFAILURES-001 | — |
 | Why the chance that anybody is stranded behaves the other way round. | `AISafetyAtlas.Oversight.NestedFailures.somebody_stranded` | LAND-OVERSIGHT-NESTEDFAILURES-001 | — |
 | Where it fails: a slot that needs two suppliers. | `AISafetyAtlas.Oversight.NestedFailures.two_suppliers` | LAND-OVERSIGHT-NESTEDFAILURES-001 | — |
 | The most tasks that are stranded on average, from the rate of each supplier. | `AISafetyAtlas.Oversight.NestedFailures.worst_le` | LAND-OVERSIGHT-NESTEDFAILURES-001 | — |
 | Why this number is reached. | `AISafetyAtlas.Oversight.NestedFailures.worst_reached` | LAND-OVERSIGHT-NESTEDFAILURES-001 | — |
+| That both rules can be followed. | `AISafetyAtlas.Oversight.NextLook.can_follow` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| That all the time can be used. | `AISafetyAtlas.Oversight.NextLook.full_load` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| Why two common habits can fail if there are many agents. | `AISafetyAtlas.Oversight.NextLook.habits_fail` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| Its limit. | `AISafetyAtlas.Oversight.NextLook.half_limit` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| A rule that is safe up to half of the time, if all agents start freshly checked. | `AISafetyAtlas.Oversight.NextLook.half_rule` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| When no plan exists. | `AISafetyAtlas.Oversight.NextLook.overload` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| The simplest safe rule, up to a quarter of the time, if all agents start freshly checked. | `AISafetyAtlas.Oversight.NextLook.relative_wait` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| Agents without a plan although there is free time. | `AISafetyAtlas.Oversight.NextLook.two_three` | LAND-OVERSIGHT-NEXTLOOK-001 | — |
+| When all pairs of sources are enough. | `AISafetyAtlas.Oversight.PoisonedSources.all_pairs` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| That random runs of this kind exist. | `AISafetyAtlas.Oversight.PoisonedSources.draws_exist` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| How many random runs are enough. | `AISafetyAtlas.Oversight.PoisonedSources.enough_runs` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| Which plans with fewer pairs are enough. | `AISafetyAtlas.Oversight.PoisonedSources.fewer_pairs` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| How many pairs such a plan needs. | `AISafetyAtlas.Oversight.PoisonedSources.pairs_floor` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| That such a plan finds the true answer. | `AISafetyAtlas.Oversight.PoisonedSources.plan_works` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| A quick test for the rule. | `AISafetyAtlas.Oversight.PoisonedSources.quick_rule` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| The chance to accept a false answer. | `AISafetyAtlas.Oversight.PoisonedSources.random_false` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| The chance to miss the true one. | `AISafetyAtlas.Oversight.PoisonedSources.random_true` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| Why an accepted answer is true. | `AISafetyAtlas.Oversight.PoisonedSources.rule_safe` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| Runs that share no source. | `AISafetyAtlas.Oversight.PoisonedSources.separate_accept` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
+| Why votes are not safe. | `AISafetyAtlas.Oversight.PoisonedSources.votes_fail` | LAND-OVERSIGHT-POISONEDSOURCES-001 | — |
 | Why a test of the probe alone cannot show that it is useless. | `AISafetyAtlas.Oversight.ProbeGain.alone_says_nothing` | LAND-OVERSIGHT-PROBEGAIN-001 | — |
 | Why a probe helps if fewer outputs can be handled than are flagged. | `AISafetyAtlas.Oversight.ProbeGain.below_budget` | LAND-OVERSIGHT-PROBEGAIN-001 | — |
 | The limit for a black box that only flags. | `AISafetyAtlas.Oversight.ProbeGain.gain_iff` | LAND-OVERSIGHT-PROBEGAIN-001 | — |
 | The limit for a black box with a score. | `AISafetyAtlas.Oversight.ProbeGain.no_gain` | LAND-OVERSIGHT-PROBEGAIN-001 | — |
+| The floor for any number of stages. | `AISafetyAtlas.Oversight.ReleaseSteps.any_stages` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
+| The floor for few stages. | `AISafetyAtlas.Oversight.ReleaseSteps.few_stages` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
+| Why a first stage of a fixed share is dear. | `AISafetyAtlas.Oversight.ReleaseSteps.fixed_shares` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
+| That it is reached. | `AISafetyAtlas.Oversight.ReleaseSteps.one_by_one` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
+| Why simple plans are near the best. | `AISafetyAtlas.Oversight.ReleaseSteps.simple_near_best` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
+| Why a constant factor has a bound that does not grow with the number of users, if reports come in before the next stage. | `AISafetyAtlas.Oversight.ReleaseSteps.steady_growth` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
 | The check that repairs it. | `AISafetyAtlas.Oversight.ReviewShopping.release_check` | LAND-OVERSIGHT-REVIEWSHOPPING-001 | — |
 | The largest share of failures among the released, for any reviews. | `AISafetyAtlas.Oversight.ReviewShopping.shopping_le` | LAND-OVERSIGHT-REVIEWSHOPPING-001 | — |
 | The share if failures are rare among all candidates. | `AISafetyAtlas.Oversight.ReviewShopping.shopping_le_rate` | LAND-OVERSIGHT-REVIEWSHOPPING-001 | — |
@@ -946,6 +1210,36 @@ declaration surface, including results with no AI-system reading, is in
 | The condition for this cannot be dropped. | `AISafetyAtlas.Oversight.StopOrder.some_law_needed` | LAND-OVERSIGHT-STOPORDER-001 | — |
 | Audits that react to what a population of agents reports as a whole can rule out every bad outcome but one chosen in advance, with no more audits than the best outcome needs. Truth-telling by everyone need not be the best outcome: it can be cheaper to let low types report the lowest honest one (Examples: pooling_beats_truth). | `AISafetyAtlas.Oversight.StrategicAudits.AuditGame.exists_adaptive_unique` | LAND-STRATEGIC-AUDITS-001 | — |
 | How small an audit budget is too small: if the audits, spread over everyone, do not make the highest claim worse than the truth, then everyone making the highest claim is an equilibrium of every plan that keeps to the budget, even when truth-telling itself would need fewer audits. | `AISafetyAtlas.Oversight.StrategicAudits.AuditGame.pooling_top_isAdaptiveEquilibrium` | LAND-STRATEGIC-AUDITS-001 | — |
+| The condition for a committee. | `AISafetyAtlas.Oversight.VendorCloud.committee_iff` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| When a vote count works on a full table. | `AISafetyAtlas.Oversight.VendorCloud.equal_votes` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| A committee of 13. | `AISafetyAtlas.Oversight.VendorCloud.five_enough` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| 13 agents are needed for five and five. | `AISafetyAtlas.Oversight.VendorCloud.five_needed` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| All 16 agents are needed for four and four. | `AISafetyAtlas.Oversight.VendorCloud.four_by_four` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| A committee where only a rule by groups works. | `AISafetyAtlas.Oversight.VendorCloud.four_by_four_votes` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| The condition for a full table. | `AISafetyAtlas.Oversight.VendorCloud.full_iff` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| Full tables on which no weights work. | `AISafetyAtlas.Oversight.VendorCloud.no_weights` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| When a rule exists at all. | `AISafetyAtlas.Oversight.VendorCloud.rule_iff` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| A committee of seven. | `AISafetyAtlas.Oversight.VendorCloud.seven_enough` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| The least size of any committee. | `AISafetyAtlas.Oversight.VendorCloud.seven_needed` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| A committee of 10. | `AISafetyAtlas.Oversight.VendorCloud.six_enough` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| 10 agents are needed for six and six. | `AISafetyAtlas.Oversight.VendorCloud.six_needed` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| Why three clouds are not enough. | `AISafetyAtlas.Oversight.VendorCloud.three_clouds` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| Why with three vendors no rule can both always approve something and never approve two conflicting actions. | `AISafetyAtlas.Oversight.VendorCloud.three_vendors` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| When one vote each works. | `AISafetyAtlas.Oversight.VendorCloud.votes_iff` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| When no weights work. | `AISafetyAtlas.Oversight.VendorCloud.weights_fail` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
+| When t checkers for each agent are enough. | `AISafetyAtlas.Oversight.WhoChecksWhom.enough` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| What a plan of checks must do. | `AISafetyAtlas.Oversight.WhoChecksWhom.identifies_iff` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| The same as a statement about the knowability interface. | `AISafetyAtlas.Oversight.WhoChecksWhom.identifies_iff_knowable` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| Why a vote on each agent takes twice as many. | `AISafetyAtlas.Oversight.WhoChecksWhom.majority_iff` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| The least number of agents and checks. | `AISafetyAtlas.Oversight.WhoChecksWhom.needs` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| Why two agents must not check only each other. | `AISafetyAtlas.Oversight.WhoChecksWhom.pair_fails` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| A plan with the least number of checks. | `AISafetyAtlas.Oversight.WhoChecksWhom.ring_exact` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| When checkers from other vendors are enough. | `AISafetyAtlas.Oversight.WhoChecksWhom.some_enough` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| Planning who reviews whom. If any agents of up to s vendors may be bad and report anything, a plan fixed in advance that settles in every case who is bad needs agents of at least 2 s + 1 vendors, and for each agent checkers of at least s other vendors. A necessary condition only, and not for checks that are chosen one after the other. What counts as one vendor is an input. | `AISafetyAtlas.Oversight.WhoChecksWhom.some_needs` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| A plan for vendors. | `AISafetyAtlas.Oversight.WhoChecksWhom.some_ring` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| What is needed if a vendor is bad with all its agents. | `AISafetyAtlas.Oversight.WhoChecksWhom.whole_iff` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| Why two vendors are not enough. | `AISafetyAtlas.Oversight.WhoChecksWhom.whole_need` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
+| One check for each vendor. | `AISafetyAtlas.Oversight.WhoChecksWhom.whole_ring` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
 | Why the design that loses less on average can be the riskier one. | `AISafetyAtlas.Oversight.WorstRisk.less_on_average_more_risk` | LAND-OVERSIGHT-WORSTRISK-001 | — |
 | A bound from prices for the parts. | `AISafetyAtlas.Oversight.WorstRisk.price_le` | LAND-OVERSIGHT-WORSTRISK-001 | — |
 | The worst case as a packing of the smallest sets of failures that do harm. | `AISafetyAtlas.Oversight.WorstRisk.worst_risk_iff` | LAND-OVERSIGHT-WORSTRISK-001 | — |
@@ -960,9 +1254,19 @@ declaration surface, including results with no AI-system reading, is in
 | Rejecting output-based monitoring of dependence. If a capability is observed only through the sum of that capability and borrowed assistance, no score computed from the observation recovers it -- so, for a single assisted result with nothing known about the borrowed part, no better metric fixes it; designs that vary tasks, assistance or people, or that bound or measure the borrowed part, are not modelled and may estimate unaided capability. Applies to a self-report only if the report is a function of assisted output, which is a layer-4 premise and is not established. | `AISafetyAtlas.Sovereignty.CapabilityAssessment.no_procedure_on_output_recovers_fallback` | LAND-SOV-ASSESSMENT-001 | — |
 | Pricing a withdrawal-based assessment. Where one assisted result is observed and the borrowed part is unconstrained, neither protocol determines the other exactly, so within the model withdrawal testing is not redundant with observing that result; richer designs are not modelled and may recover partial or statistical information. | `AISafetyAtlas.Sovereignty.CapabilityAssessment.protocols_are_incomparable` | LAND-SOV-ASSESSMENT-001 | — |
 | Justifying the measurement design. The expensive protocol settles the question (by definition: it measures the fallback capability itself) and no procedure on ordinary observed work does, so within the model some evidence beyond a single assisted result is needed; withdrawal testing is one such, and experimental designs that vary tasks, assistance or people are others the model does not cover. | `AISafetyAtlas.Sovereignty.CapabilityAssessment.withdrawal_settles_and_no_output_procedure_does` | LAND-SOV-ASSESSMENT-001 | — |
+| What a chain of votes excludes. | `AISafetyAtlas.Sovereignty.CharterDrift.drift_le` | LAND-SOV-CHARTERDRIFT-001 | — |
+| That it excludes nothing more. | `AISafetyAtlas.Sovereignty.CharterDrift.drift_reached` | LAND-SOV-CHARTERDRIFT-001 | — |
+| When all can prefer the first version. | `AISafetyAtlas.Sovereignty.CharterDrift.one_by_one` | LAND-SOV-CHARTERDRIFT-001 | — |
+| How far amendments one by one can drift. | `AISafetyAtlas.Sovereignty.CharterDrift.one_by_one_max` | LAND-SOV-CHARTERDRIFT-001 | — |
+| Which schedules of votes protect an earlier version. | `AISafetyAtlas.Sovereignty.CharterDrift.safe_iff` | LAND-SOV-CHARTERDRIFT-001 | — |
 | Auditing an assurance chain. A deployer relies on a vendor, the vendor on a model provider; the step to check is whether what the upstream party controls is the matter in question. Power is relative to a matter: a coalition that settles one coordinate of what happens settles nothing about a coordinate left free of it, whatever it holds elsewhere. The repair is a single commitment that reaches the matter -- and two separate powers are not enough, since they may be witnessed by commitments that cannot be played at once, which is the same shared-witness distinction the conformity reading draws from the other side. | `AISafetyAtlas.Sovereignty.DelegationChain.power_over_a_matter_does_not_compose` | LAND-SOV-AUTH-001 | — |
 | Cognitive sovereignty: if a robust, non-moralized reading of freedom is taken over sheer possibility, a universally available threat makes nobody free to do anything. Carter and Shnayderman (2018), both displayed theses, over List and Valentini's (2016) case 3 and case 4. | `AISafetyAtlas.Sovereignty.Setting.not_independenceFree_of_universal_threat` | LAND-SOV-INDEPENDENCE-001 | — |
 | Cognitive sovereignty: the moralization and robustness questions are independent parameters, and the resulting four conceptions are ordered - moralizing only adds freedom, robustness only removes it, so freedom as independence implies both liberal and republican freedom and is the strongest of the four. List and Valentini (2016), sections II and III. | `AISafetyAtlas.Sovereignty.Setting.republicanFree_of_independenceFree` | LAND-SOV-INDEPENDENCE-001 | — |
+| Why more models do not repair it. | `AISafetyAtlas.Sovereignty.SharedAdviser.all_models_wrong` | LAND-SOV-SHAREDADVISER-001 | — |
+| What holds below the limit. | `AISafetyAtlas.Sovereignty.SharedAdviser.few_followers` | LAND-SOV-SHAREDADVISER-001 | — |
+| Why many small models do no harm. | `AISafetyAtlas.Sovereignty.SharedAdviser.majority` | LAND-SOV-SHAREDADVISER-001 | — |
+| What holds above the limit. | `AISafetyAtlas.Sovereignty.SharedAdviser.one_model` | LAND-SOV-SHAREDADVISER-001 | — |
+| The limit as a share of all voters. | `AISafetyAtlas.Sovereignty.SharedAdviser.share` | LAND-SOV-SHAREDADVISER-001 | — |
 | Reading a human-oversight requirement. The check that is performed for 'the operator can halt the system' is behavioural -- issue the instruction, observe that it stops -- and where the instruction reaches its target through a party that may decline delivery, total obedience on delivered episodes is compatible with the principal having, in one shot, no advance guarantee that any command other than idling takes effect; the principal may observe the outcome and retry, which the model does not cover. Both halves are asserted together because either alone misleads: the first is what the test measures, the second is what it was taken to establish. The power is not diffused but transferred, since the relay guarantees the idle outcome unilaterally. Assuming delivery away is proved equivalent to every command doing nothing, so the repair is not available inside the model: an arrangement that guarantees delivery does so with retries, a penalty for withholding, or an observation of whether delivery occurred, and naming which is the design question. | `AISafetyAtlas.Sovereignty.ShutdownChannel.obedience_does_not_give_authority` | LAND-SOV-AUTH-001 | — |
 | Why a good record of past tests is not a certificate for now. | `AISafetyAtlas.Sovereignty.SkillWatch.exists_certified_skill_gone` | LAND-SOV-SKILLWATCH-001 | — |
 | Watching several skills of people who work with an AI. | `AISafetyAtlas.Sovereignty.SkillWatch.measure_false_skill_alarm_le` | LAND-SOV-SKILLWATCH-001 | — |
@@ -1029,6 +1333,8 @@ declaration surface, including results with no AI-system reading, is in
 | Letting a person who recognizes bad answers choose among the ten answers a metric ranks highest, instead of using the highest: if one answer in 1,000 fools the metric, 3,600 tries leave at most a 10% chance that all ten do, where the highest alone is fooled more than 97% of the time. Flaws that the person overlooks are not reduced. | `AISafetyAtlas.Goodhart.CorrectionLoop.shortlist_pick_le` | LAND-GOODHART-CORRECTION-001 | — |
 | The same for M pairwise comparisons, with the divergence budget: gain at most √(2 v min(K, log(1 + 2pM))). | `AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_comparisons` | LAND-GOODHART-FEEDBACK-001 | — |
 | If ratings of some answers say nothing about others: once the pressure on a metric learned from human feedback passes about the logarithm of the number of answers people looked at, more pressure cannot raise the ceiling on the gain any further, whether the feedback was collected at once or along the way. The set of candidates is fixed. A reward model that generalizes across answers is outside the statement. | `AISafetyAtlas.Goodhart.FeedbackLimit.gain_le_of_feedback` | LAND-GOODHART-FEEDBACK-001 | — |
+| The known upper limit has the right form: with all pairs of about √(2M) answers compared, and a start that draws from these answers, the best use of the labels gains in proportion to √K until K reaches about the logarithm of p √(2M). For a fixed p, and for answers whose ratings say nothing about others. The two bounds are too far apart to say how many comparisons a given pressure needs. | `AISafetyAtlas.Goodhart.FeedbackReached.reached_by_comparisons` | LAND-GOODHART-TIGHTLIMIT-001 | — |
+| The same when people err on close calls: independent mistakes change the constant and not the form of the law. The constant of the proof is tiny, so this is no advice on how often to label a pair. | `AISafetyAtlas.Goodhart.FeedbackReachedNoisy.reached_by_noisy_comparisons` | LAND-GOODHART-TIGHTLIMIT-001 | — |
 | Checking the outputs before the filter: the filter then never raises the chance of reaching an unsafe level. | `AISafetyAtlas.Goodhart.FilteredPromotion.all_shadow_risk_le` | LAND-GOODHART-FILTERED-001 | — |
 | Changing the filter between two levels: how much newly admitted bad output the checks can carry. | `AISafetyAtlas.Goodhart.FilteredPromotion.changing_filter_sampling_risk` | LAND-GOODHART-FILTERED-001 | — |
 | Checking the outputs after the filter: if the filter only makes the earlier levels look better, the chance of reaching the unsafe level goes up. | `AISafetyAtlas.Goodhart.FilteredPromotion.shadow_strict_at_shared_crossing` | LAND-GOODHART-FILTERED-001 | — |
@@ -1124,7 +1430,6 @@ it — which is what the entries above are.
 | Self-measurement failure for an embedded observation | `AISafetyAtlas.Knowledge.knowable_id_iff_injective`<br>`AISafetyAtlas.Knowledge.not_knowable_state_of_nontrivial_remainder` | LAND-SELFMEAS-001 |
 | Transports between the knowability kernel and inference devices | `AISafetyAtlas.Knowledge.Devices.BlockwiseCollision.not_physicallyKnows`<br>`AISafetyAtlas.Knowledge.Devices.BlockwiseCollision.not_weaklyInfers`<br>`AISafetyAtlas.Knowledge.Devices.knowable_probe_of_forall_blockAnswers`<br>`AISafetyAtlas.Knowledge.Devices.not_blockAnswers_of_witness` | LAND-KNOW-DEVICE-001 |
 | True return does not factor through the observed history | `AISafetyAtlas.Wireheading.ObservationLimits.not_knowable_trueReturn`<br>`AISafetyAtlas.Wireheading.ObservationLimits.not_knowable_trueReturn_of_complement_mem`<br>`AISafetyAtlas.Wireheading.ObservationLimits.returnOver_zeroEnv_complement` | LAND-CRMDP-KNOW-001 |
-| Changing an agent and its world in a finite run | `AISafetyAtlas.Decision.MDP.change_agent_world`<br>`AISafetyAtlas.Decision.MDP.change_agent_world_reference`<br>`AISafetyAtlas.Decision.MDP.change_agent_world_uniform`<br>`AISafetyAtlas.Decision.lexp_le_add_excess` | LAND-RUN-PERTURBATION-001 |
 
 Every `BRIDGE` declaration must record what it applies and where; the
 validator rejects one that does not. Other declarations may carry a proposed

@@ -33,8 +33,8 @@ The paper bounds, for each time, the chance that a wrong hypothesis still looks 
 the two apart, and it multiplies the average weight by a factor `ρ < 1`. So the sum over all mistakes of the weight at that
 time is at most `1 / (1 - ρ)`, and at a mistake the weight is at least `1`.
 
-That greedy learners can have bounded regret is known in other settings: Atan, Tekin and van der Schaar, *Global Bandits
-with Hölder Continuity* (arXiv:1410.7890), of which the abstract was read. No claim is made that the bound here is new.
+That greedy learners can have bounded regret is known in other settings: Atan, Tekin and van der Schaar, *Global
+Multi-armed Bandits with Hölder Continuity* (AISTATS 2015), of which the abstract and the introduction were read. No claim is made that the bound here is new.
 
 ## The gap in Theorem 3(b)
 

@@ -46,10 +46,11 @@ each time. What it cannot choose is how well it tells them apart.
 
 ## Provenance
 
-Honeypots against a colluding monitor come from R. Greenblatt, B. Shlegeris, K. Sachan and F. Roger, *AI Control* (2023), and the
+Honeypots against a colluding monitor come from R. Greenblatt, B. Shlegeris, K. Sachan and F. Roger, *AI Control* (2023,
+section 3.4, where they are called synthetic inputs), and the
 curve `R` and the allowed misses from N. Gardner-Challis and others, *When can we trust untrusted monitoring?* (2026), who compute the
 chance of a success numerically, for a monitor with one fixed threshold and an AI that attacks at a fixed rate. The bounds here
-hold for every plan. The proofs are elementary, and no novelty is claimed.
+hold for every plan.
 -/
 
 namespace AISafetyAtlas.Knowledge.Honeypots

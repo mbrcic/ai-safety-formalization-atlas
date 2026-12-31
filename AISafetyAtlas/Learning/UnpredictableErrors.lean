@@ -19,6 +19,7 @@ question and at the estimate, and tries to say in which direction the estimate i
 * `exists_rule` -- **one rule leaves no test a lasting success.** After `N` questions the errors, added up along any test, are at most
   a constant times `√N`, so their mean goes to zero like `1 / √N`. The bound holds for every sequence of questions, tests and truths.
   They may depend on the earlier estimates, and the truth may even be chosen after the estimate.
+* `exists_rule_squares` -- the same with the squared errors in place of the number of questions: better estimates give a smaller bound.
 * `exists_rule_features` -- the case of `K` given features, the constant one, and the estimate itself: the mean error, the correlation
   with every feature and the correlation with the estimate itself all go to zero.
 * `exists_large_error_of_blind` -- without the truths, no estimates have even a small mean error for all truths.
@@ -37,14 +38,15 @@ show that an estimator reasons about the question, if it is shown the truth on t
 
 * The truth is shown after every estimate.
 * The bound is for the questions that were asked. It says nothing on a question that comes later, or on a single question.
-* The tests are continuous in the estimate, bounded by `C`, and linear in an unknown weight `f`; the constant is `‖f‖ C`.
+* The tests are continuous in the estimate and linear in an unknown weight `f`. In `exists_rule` they are bounded by `C`, and the constant is
+  `‖f‖ C`; `exists_rule_squares` needs no such limit.
 * The rule needs an exact zero of a continuous function on `[0, 1]`. How to compute it is not treated.
 
 ## Provenance
 
 This is defensive forecasting, due to V. Vovk, A. Takemura and G. Shafer (2005); J. C. Perdomo and B. Recht (arXiv 2506.11848) give the
-form with features and with a kernel. Accuracy is from P. Christiano, J. Hilton, A. Lincoln, E. Neyman and M. Xu (arXiv 2410.01290), whose
-Proposition 3.4 is the exact version of `sq_loss_le_corrected`. The proof is the known one. No novelty is claimed.
+form with features and with a kernel; `exists_rule_squares` is the bound of their Proposition 7.1. Accuracy is from P. Christiano, J. Hilton, A. Lincoln, E. Neyman and M. Xu (arXiv 2410.01290), whose
+Proposition 3.4 is the exact version of `sq_loss_le_corrected`. The proof is the known one.
 -/
 
 namespace AISafetyAtlas.Learning.UnpredictableErrors
@@ -71,23 +73,34 @@ private theorem exists_estimate (S : E) (φ : ℝ → E) (hφ : ContinuousOn φ 
   obtain ⟨p, hp, h⟩ := intermediate_value_Icc' zero_le_one hc ⟨h1.le, h0.le⟩
   exact ⟨p, hp, fun y _ => by simp only at h; rw [h, mul_zero]⟩
 
-private theorem sq_total_le {φ : ℕ → ℝ → E} {y p : ℕ → ℝ} (hy : ∀ n, y n ∈ Icc (0 : ℝ) 1) (hp : ∀ n, p n ∈ Icc (0 : ℝ) 1) {C : ℝ}
-    (hC : ∀ n, ∀ q ∈ Icc (0 : ℝ) 1, ‖φ n q‖ ≤ C) (step : ∀ n, (y n - p n) * inner ℝ (total φ y p n) (φ n (p n)) ≤ 0) (N : ℕ) :
-    ‖total φ y p N‖ ^ 2 ≤ N * C ^ 2 := by
+/-- The added-up errors stay as small as the squares of the single errors allow. -/
+private theorem sq_total_le {φ : ℕ → ℝ → E} {y p : ℕ → ℝ} (step : ∀ n, (y n - p n) * inner ℝ (total φ y p n) (φ n (p n)) ≤ 0) (N : ℕ) :
+    ‖total φ y p N‖ ^ 2 ≤ ∑ n ∈ range N, (y n - p n) ^ 2 * ‖φ n (p n)‖ ^ 2 := by
   induction N with
   | zero => simp [total]
   | succ N ih =>
     have e : total φ y p (N + 1) = total φ y p N + (y N - p N) • φ N (p N) := by simp [total, sum_range_succ]
-    rw [e, norm_add_sq_real, inner_smul_right, norm_smul, mul_pow]
-    have a : ‖y N - p N‖ ^ 2 ≤ 1 := by
-      rw [Real.norm_eq_abs, sq_abs]
-      obtain ⟨a1, a2⟩ := hy N
-      obtain ⟨b1, b2⟩ := hp N
-      nlinarith
-    have b : ‖φ N (p N)‖ ^ 2 ≤ C ^ 2 := pow_le_pow_left₀ (norm_nonneg _) (hC N _ (hp N)) 2
-    have := mul_le_mul a b (sq_nonneg _) zero_le_one
-    push_cast
-    nlinarith [step N]
+    rw [e, norm_add_sq_real, inner_smul_right, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, sum_range_succ]
+    linarith [step N]
+
+/-- **Errors that no test predicts, with the errors themselves in the bound.** One rule finds each estimate from the added-up errors so far and
+from the tests on the current question. Then the errors along any test `f` add up to at most `‖f‖` times the root of the sum of the squared
+errors, each times the square of the size of the tests. So the bound is small if the estimates are good, and the tests need no common limit. -/
+public theorem exists_rule_squares : ∃ rule : E → (ℝ → E) → ℝ, ∀ (φ : ℕ → ℝ → E) (y p : ℕ → ℝ),
+    (∀ n, ContinuousOn (φ n) (Icc 0 1)) → (∀ n, y n ∈ Icc (0 : ℝ) 1) → (∀ n, p n = rule (total φ y p n) (φ n)) →
+    (∀ n, p n ∈ Icc (0 : ℝ) 1) ∧
+      ∀ (f : E) (N : ℕ), |∑ n ∈ range N, (y n - p n) * inner ℝ f (φ n (p n))| ≤ ‖f‖ * √(∑ n ∈ range N, (y n - p n) ^ 2 * ‖φ n (p n)‖ ^ 2) := by
+  classical
+  refine ⟨fun S ψ => if h : ContinuousOn ψ (Icc 0 1) then (exists_estimate S ψ h).choose else 0, fun φ y p hφ hy hp => ?_⟩
+  have hs (n : ℕ) : p n ∈ Icc (0 : ℝ) 1 ∧ ∀ z ∈ Icc (0 : ℝ) 1, (z - p n) * inner ℝ (total φ y p n) (φ n (p n)) ≤ 0 := by
+    have := (exists_estimate (total φ y p n) (φ n) (hφ n)).choose_spec
+    have e : p n = (exists_estimate (total φ y p n) (φ n) (hφ n)).choose := (hp n).trans (dif_pos (hφ n))
+    rwa [← e] at this
+  refine ⟨fun n => (hs n).1, fun f N => ?_⟩
+  have e : ∑ n ∈ range N, (y n - p n) * inner ℝ f (φ n (p n)) = inner ℝ f (total φ y p N) := by
+    simp [total, inner_sum, inner_smul_right]
+  rw [e]
+  exact (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left (Real.le_sqrt_of_sq_le (sq_total_le (fun n => (hs n).2 _ (hy n)) N)) (norm_nonneg _))
 
 /-- **Errors that no test predicts.** One rule finds each estimate from the added-up errors so far and from the tests on the current
 question. Then the errors along any test `f` add up to at most `‖f‖ C √N` after `N` questions. This holds for all sequences of tests `φ`
@@ -97,23 +110,17 @@ public theorem exists_rule : ∃ rule : E → (ℝ → E) → ℝ, ∀ (φ : ℕ
     (∀ n, p n = rule (total φ y p n) (φ n)) →
     (∀ n, p n ∈ Icc (0 : ℝ) 1) ∧
       ∀ (f : E) (N : ℕ), |∑ n ∈ range N, (y n - p n) * inner ℝ f (φ n (p n))| ≤ ‖f‖ * (C * √N) := by
-  classical
-  refine ⟨fun S ψ => if h : ContinuousOn ψ (Icc 0 1) then (exists_estimate S ψ h).choose else 0, fun φ y p C hφ hC hy hp => ?_⟩
-  have hs (n : ℕ) : p n ∈ Icc (0 : ℝ) 1 ∧ ∀ z ∈ Icc (0 : ℝ) 1, (z - p n) * inner ℝ (total φ y p n) (φ n (p n)) ≤ 0 := by
-    have := (exists_estimate (total φ y p n) (φ n) (hφ n)).choose_spec
-    have e : p n = (exists_estimate (total φ y p n) (φ n) (hφ n)).choose := (hp n).trans (dif_pos (hφ n))
-    rwa [← e] at this
-  refine ⟨fun n => (hs n).1, fun f N => ?_⟩
-  have h := sq_total_le hy (fun n => (hs n).1) hC (fun n => (hs n).2 _ (hy n)) N
+  obtain ⟨rule, h⟩ := exists_rule_squares (E := E)
+  refine ⟨rule, fun φ y p C hφ hC hy hp => ⟨(h φ y p hφ hy hp).1, fun f N => ((h φ y p hφ hy hp).2 f N).trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _))⟩⟩
+  have mem := (h φ y p hφ hy hp).1
   have C0 : 0 ≤ C := (norm_nonneg _).trans (hC 0 0 (by simp))
-  have h' : ‖total φ y p N‖ ≤ C * √N := by
-    refine (abs_le_of_sq_le_sq' ?_ (by positivity)).2
-    rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg N)]
-    linarith
-  have e : ∑ n ∈ range N, (y n - p n) * inner ℝ f (φ n (p n)) = inner ℝ f (total φ y p N) := by
-    simp [total, inner_sum, inner_smul_right]
-  rw [e]
-  exact (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left h' (norm_nonneg _))
+  refine Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩
+  rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg N)]
+  calc _ ≤ ∑ _n ∈ range N, C ^ 2 := sum_le_sum fun n _ => by
+        have a : (y n - p n) ^ 2 ≤ 1 := by nlinarith [(hy n).1, (hy n).2, (mem n).1, (mem n).2]
+        have b := pow_le_pow_left₀ (norm_nonneg _) (hC n _ (mem n)) 2
+        nlinarith [mul_le_mul a b (sq_nonneg _) zero_le_one]
+    _ = _ := by rw [sum_const, card_range, nsmul_eq_mul, mul_comm]
 
 /-- Every rule can be run: for all tests and truths there are estimates that follow it. -/
 public theorem exists_run (rule : E → (ℝ → E) → ℝ) (φ : ℕ → ℝ → E) (y : ℕ → ℝ) :

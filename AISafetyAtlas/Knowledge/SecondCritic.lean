@@ -36,8 +36,8 @@ So two accuracy numbers do not show that a pair is better than its better member
 
 ## Provenance
 
-The proof is the comparison of experiments of D. Blackwell. For two states and two actions, H. de Oliveira, Y. Ishii and X. Lin (*Robust aggregation of correlated information*,
-arXiv:2106.00088) prove that to use only the best source is best in the worst case, for any sources. No novelty is claimed.
+The proof is the comparison of experiments of D. Blackwell (*Equivalent comparisons of experiments*, 1953, Theorems 8 and 10). For two states and two actions, H. de Oliveira, Y. Ishii and X. Lin (*Robust aggregation of correlated information*,
+arXiv:2106.00088) prove that to use only the best source is best in the worst case, for any sources.
 -/
 
 namespace AISafetyAtlas.Knowledge.SecondCritic

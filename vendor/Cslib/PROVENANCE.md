@@ -47,7 +47,8 @@ No statement changed. The proofs use only `propext`, `Classical.choice` and `Quo
 
 The definitions that `BackdoorDetection` uses were read: `SetShatters`, `vcDim` and `HasFiniteVCDim` are the usual ones. `vcDim` is `0` if the
 shattered sets have no largest size, so every statement of the atlas on `vcDim` also asks for `HasFiniteVCDim`. Upstream marks its
-references into the paper of Haussler, Littlestone and Warmuth as unverified, and they were not checked here.
+references into the paper of Haussler, Littlestone and Warmuth (1994) as unverified. They were checked here: Lemma 2.4 and Theorem 2.3 are
+the right places.
 
 ## Why vendored rather than required
 

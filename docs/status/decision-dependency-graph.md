@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`211` authored declarations in `AISafetyAtlas.Decision.*` (150 theorems). Compiler-generated companions and projections are dropped.
+`216` authored declarations in `AISafetyAtlas.Decision.*` (154 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -18,19 +18,19 @@ Named in the statements of eight or more others. A change to one of these is a c
 
 | Declaration | Named by |
 |---|---|
-| `MDP` | 263 |
-| `History` | 230 |
-| `Policy` | 167 |
-| `lexp` | 59 |
+| `MDP` | 266 |
+| `History` | 232 |
+| `Policy` | 169 |
+| `lexp` | 64 |
 | `DetPolicy` | 54 |
 | `expect` | 51 |
+| `MDP.run` | 38 |
 | `vPi` | 36 |
-| `MDP.run` | 36 |
 | `J` | 32 |
 | `vPiBdd` | 26 |
+| `MDP.transition` | 26 |
 | `MDP.ofDet` | 26 |
 | `overlap` | 25 |
-| `MDP.transition` | 24 |
 | `detHistoryUpTo` | 23 |
 | `vPiEpisodic` | 21 |
 | `Policy.ofDet` | 19 |
@@ -38,13 +38,14 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `scriptedTests` | 15 |
 | `MDP.stateAt` | 15 |
 | `vPiTerm` | 13 |
+| `sharedAll` | 13 |
 | `bellmanPolicyOp` | 13 |
 | `BoundsAndBudgets.regret` | 12 |
 | `vStar` | 11 |
 | `vPiStopped` | 11 |
 | `stateOcc` | 11 |
-| `sharedAll` | 11 |
 | `BoundsAndBudgets.Run` | 11 |
+| `pmfExcess` | 9 |
 | `detStateAt` | 9 |
 | `visitCount` | 8 |
 | `bellmanOptOp` | 8 |
@@ -100,6 +101,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `MDP` | definition | — |
 | `MDP.change_agent_world` | theorem | `History`, `MDP`, `MDP.run`, `MDP.transition`, `Policy`, `lexp`, `pmfExcess` |
 | `MDP.change_agent_world_reference` | theorem | `History`, `MDP`, `MDP.run`, `MDP.transition`, `Policy`, `lexp`, `pmfExcess` |
+| `MDP.change_agent_world_sensor` | theorem | `History`, `MDP`, `MDP.run`, `MDP.transition`, `MDP.withSensor`, `Policy`, `lexp`, `pmfExcess` |
 | `MDP.change_agent_world_uniform` | theorem | `History`, `MDP`, `MDP.run`, `MDP.transition`, `Policy`, `lexp`, `pmfExcess` |
 | `MDP.historyUpTo` | definition | `History`, `MDP`, `MDP.run`, `Policy` |
 | `MDP.historyUpTo_congr_obs` | theorem | `History`, `MDP`, `MDP.historyUpTo`, `Policy` |
@@ -120,6 +122,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `MDP.stateAt_mapObs` | theorem | `History`, `History.mapObs`, `MDP`, `MDP.stateAt`, `Policy` |
 | `MDP.stateAt_ofDet` | theorem | `DetPolicy`, `MDP.ofDet`, `MDP.stateAt`, `Policy.ofDet`, `detStateAt` |
 | `MDP.stateAt_update_decomp` | theorem | `History`, `MDP`, `MDP.stateAt`, `Policy` |
+| `MDP.withSensor` | definition | `MDP`, `MDP.transition` |
 | `Policy` | definition | `History` |
 | `Policy.ofDet` | definition | `DetPolicy`, `History`, `Policy` |
 | `Policy.ofStationary` | definition | `History`, `History.lastObs`, `Policy` |
@@ -207,6 +210,8 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `overlap_sq_mul_le_lexp_add` | theorem | `lexp`, `overlap` |
 | `pairLaw` | definition | `History`, `MDP`, `MDP.run`, `Policy` |
 | `pmfExcess` | definition | — |
+| `pmfExcess_bind_le` | theorem | `lexp`, `pmfExcess` |
+| `pmfExcess_map_le` | theorem | `pmfExcess` |
 | `qStar` | definition | `MDP`, `qVal`, `vStar` |
 | `qVal` | definition | `MDP`, `MDP.transition`, `expect` |
 | `rpow_half_mul_eq` | theorem | — |
@@ -215,6 +220,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `shared` | definition | — |
 | `sharedAll` | definition | — |
 | `sharedAll_bind_ge` | theorem | `sharedAll` |
+| `sharedAll_bind_ge_of_support` | theorem | `sharedAll` |
 | `sharedAll_const` | theorem | `sharedAll` |
 | `sharedAll_pair` | theorem | `shared`, `sharedAll` |
 | `shared_bind_ge` | theorem | `shared` |

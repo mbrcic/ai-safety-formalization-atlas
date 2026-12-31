@@ -64,7 +64,8 @@ directions.
 
 Precision as the large-`N` limit of Best-of-`N` with a binary verifier is the two-level case of
 `Goodhart.TestTimeScaling.FiniteLevels` (`levelAcc_tendsto`). The beta-binomial moment ratio uses
-`Knowledge.HardCases.betaMeasure_moment`. No literature novelty is claimed.
+`Knowledge.HardCases.betaMeasure_moment`. The case of finitely many levels follows M. A. Alladin, S. D. Bharata and N. Rajput, *When does more sampling hurt?* (2026).
+That judges share mistakes is measured in E. Hossain, N. Yousefi and S.-N. Lim, *Agreement overstates evidence* (arXiv:2609.22512).
 -/
 
 open Filter MeasureTheory ProbabilityTheory Real

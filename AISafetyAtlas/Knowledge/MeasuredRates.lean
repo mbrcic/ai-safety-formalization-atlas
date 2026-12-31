@@ -41,8 +41,8 @@ The bounds in `Oversight.LayerFailures`, `Oversight.WorstRisk`, `Knowledge.Human
 
 ## Provenance
 
-This is the duality of linear programs, here from the separation of a point and a convex set. For chances of events the question is G. Boole's, the duality
-is used by T. Hailperin (1965), and B. de Finetti's fundamental theorem of probability is the same statement for bets. No novelty is claimed.
+This is the duality of linear programs, here from the separation of a point and a convex set. For chances of events the question is G. Boole's, T. Hailperin
+(1965) writes it as a linear program, and B. de Finetti's fundamental theorem of probability is the same statement for bets.
 -/
 
 namespace AISafetyAtlas.Knowledge.MeasuredRates
