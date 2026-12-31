@@ -35,7 +35,7 @@ So a study that asks who is harmed needs enough tasks per worker first, and then
 ## Provenance
 
 The proof is a finite difference: the alternating binomial sum of a polynomial of low degree is 0. That mixtures of binomial laws are only known up to some moments is a
-known fact. No novelty is claimed.
+known fact; see K. Tian, W. Kong and G. Valiant, *Learning populations of parameters*, NeurIPS 2017, section 1 and Proposition 1.
 -/
 
 namespace AISafetyAtlas.Knowledge.FewTasks

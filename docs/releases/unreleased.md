@@ -7,8 +7,8 @@ The release note for `v0.10.1` is [`v0.10.1.md`](v0.10.1.md).
 ## How much checking is enough
 
 These additions answer one question: how much must people check before an AI system can be relied on? All need checks that can show the
-problem, so an agent that behaves well only while it is checked is outside them. The methods are known ones in new places, and no
-novelty is claimed. What each result assumes is in its module and in the registry.
+problem, so an agent that behaves well only while it is checked is outside them. The methods are known ones in new
+places. What each result assumes, and what it adds to its sources, is in its module and in the registry.
 
 **A calculator** (`scripts/how_many_checks.py`) turns measured rates into numbers, with the theorem behind each and what it assumes. It
 answers eleven questions, from the number of flags to check to what a set of measured rates can show. Lean does not check the
@@ -34,7 +34,8 @@ arithmetic; tests compare it with exact calculations. See the [guide](../guide/h
   tests that the person passes about half of the time, and which part of
   such a loss stays hidden if people may skip the test.
 - `LAND-KNOW-SPOTCHECKS-001`, `LAND-KNOW-CHECKDETAIL-001`, `LAND-KNOW-AUDITFACTOR-001`: what random audits are worth. If a check shows the
-  answer and comes with the chance `q`, then `n` looks multiply the best possible loss by exactly `(1 - q) ^ n`.
+  answer and comes with the chance `q`, then `n` looks multiply the best possible loss by exactly `(1 - q) ^ n`. If the chance of an audit
+  changes over time, the errors that must remain are at least as large as a product.
 - `LAND-KNOW-AUDITMISTAKES-001`, `LAND-KNOW-HARDCASES-001`: the same if checks can be wrong. Mistakes that repeat leave an error that no
   number of checks removes.
 
@@ -76,12 +77,47 @@ arithmetic; tests compare it with exact calculations. See the [guide](../guide/h
 - `LAND-OVERSIGHT-STOPORDER-001`: logs of neighbouring links give no assurance that grows with the depth of a chain of subcontractors: all
   links can be slow together as often as two are.
 
+**Teams of agents**
+
+- `LAND-OVERSIGHT-INHERITEDPOWERS-001`: the Rule of Two for agents that write to each other. Agents with one dangerous power each can do harm
+  together; let every agent inherit the powers of those who write to it, and find the cheapest filters by a least cut. This is about private data that leave.
+  In a [test](../provenance/inherited-powers-on-a-real-team.md) on Magentic-One a web page got made-up private data out of the team in 19 of 20 runs, also with the terminal cut off, and in none with the repair by the rule.
+- `LAND-OVERSIGHT-WHOCHECKS-001`: who should check whom if some agents lie. For any 10 bad agents among 100 a fixed plan takes 1000 checks, a
+  vote on each agent 2000, and checks one after the other 109. If a whole vendor can go bad, a plan that is
+  fixed in advance needs checkers from other vendors.
+- `LAND-OVERSIGHT-VENDORCLOUD-001`: how many agents a committee needs if a whole model vendor and a whole cloud can fail together. With three vendors
+  no rule can both always let the other agents approve something and never approve two conflicting actions.
+- `LAND-OVERSIGHT-POISONEDSOURCES-001`: when to accept an answer of an AI that reads sources of which a few are poisoned. Equal answers can all come
+  from one bad page.
+- `LAND-OVERSIGHT-NEXTLOOK-001`: which agent a person should look at next. Sorting many agents by deadline or by waiting time can fail although
+  there is plenty of time.
+
+**Keeping control: votes, logs, advice and releases**
+
+- `LAND-SOV-CHARTERDRIFT-001`: with 51 of 100 votes each time, three amendments can lead to a charter that nobody prefers to the first one. If each
+  new version also has to win a vote against the first one, this cannot happen to the first one.
+- `LAND-SOV-SHAREDADVISER-001`: how many voters may follow the same AI model before a large vote is only as good as the model. The limit is
+  known for an opinion leader (Spiekermann and Goodin, 2012); the bound above the limit and the bounds for several models are added.
+- `LAND-OVERSIGHT-MISSINGLOGS-001`: from how many missing logs on the logs alone are worthless, whatever their number: about 4 percent, to tell 1 percent
+  failures from 5. Then only a look into the gaps helps.
+- `LAND-GOODHART-PAIRCHOICE-001`: which answers can be put first by choosing the pairs that people compare, without a false vote.
+- `LAND-OVERSIGHT-RELEASESTEPS-001`: in what steps a release should grow. A first stage of a fixed share is dear; a constant factor has a bound that
+  does not grow with the number of users, if failures are reported, and before the next stage.
+
+These two groups have their own calculator, `scripts/keep_control.py`, with ten questions. See the [guide](../guide/keeping-control.md).
+
 **What an agent has to know**
 
 - `BY-003`: the good regulator theorem of Conant and Ashby (1970), at print's scope and beyond it. It shows no model inside a regulator.
   `LAND-CONTROL-MEMORYMODEL-001`: a memory that is good in every task holds the chances of the states; `LAND-CONTROL-NEARLYMODEL-001` has it with numbers.
 - `LAND-CONTROL-FORGETTING-001`: the price of keeping only a summary, for each task. It is zero for a full model, can be zero for much less, and adds
   up along a chain. `LAND-CONTROL-JITMODEL-001` and `LAND-CONTROL-DELEGATED-001`: the least memory for a few tasks, and a model that a helper holds.
+- `LAND-CONTROL-UNKNOWNDECODER-001`: steering a model you do not know. What you know about it, its replies and your checked tries are paid in one
+  currency: some way to steer works on every model of a class exactly if their product covers a set of prompts that serves the class.
+- `LAND-CONTROL-BOOTSTRAP-001`: using a model's knowledge that you lack, by asking. A goal is reachable exactly if a chain of questions you can ask
+  leads there; your choices add at most `(b k)^n`, and small steps get through long chains, also when the steps differ in difficulty.
+- `LAND-CONTROL-CLIMB-001`: how many steps of asking a check lets you trust. The depth is about the odds that a reply that passed is right, also
+  for steps that each have their own chance and check; a check at each step multiplies it, one at the end adds a little.
 
 **Teams, decoys and stopping rules**
 
@@ -110,6 +146,11 @@ arithmetic; tests compare it with exact calculations. See the [guide](../guide/h
   that the reward of one answer says nothing about another, which a reward model that generalizes does not satisfy.
   The bound of Aouad, El Gadarri and Farias (preprint, 2026) for pairs fixed in advance extends to questions
   chosen as the replies come in, and to any kind of feedback.
+- **That limit is reached, up to a constant factor** (`LAND-GOODHART-TIGHTLIMIT-001`), also after Aouad, El Gadarri and Farias. If all pairs of about `√(2 M)`
+  answers are compared, the metric is the mean reward in view of the labels, and the starting policy draws from the admissible ones among these answers, every best policy
+  against it within the budget `K` gains at least
+  `√(v min(K, log(p √(2 M)))) / 140` if `p √(2 M) ≥ 4`. The same metric serves every budget. With noisy labels after Bradley and
+  Terry the constant depends on the width of the noise only, and is tiny. This shows that the limit has the right form, and not how many comparisons to collect.
 
 ## Corrections to a published bound
 
@@ -127,6 +168,12 @@ arithmetic; tests compare it with exact calculations. See the [guide](../guide/h
 
 ## Other changes since v0.10.1
 
+- The registry records which of the new results build on another one: 63 more typed links. The note of each link says which theorems the proofs use, or
+  that only definitions are shared.
+- Most of the new results that use a known method now name its source in the registry: 123 more works. The entry says what the result takes from the
+  work, and for many of them which part was read, or that a later work was read in its place.
+- Three new results have a proposed reading for AI systems, each with a review file: `inherited_rule`, `some_needs` and `invisible_iff`. All three are
+  reviewed.
 - **Text I/O names its encoding and newline** (#86, closes #85, fixes the
   encoding failures of #84). Every text-mode file call in `scripts/` and `tests/`
   passes `encoding="utf-8"`, every write also passes `newline="\n"`, and every
@@ -227,7 +274,7 @@ arithmetic; tests compare it with exact calculations. See the [guide](../guide/h
 - **What replacing an agent or its world can cost** (`LAND-RUN-PERTURBATION-001`). If policy and world change only a little at each step, the
   added risk over a finite run is at most the sum of the changes, averaged along a run. Such bounds are known for policies that read the
   state (Janner et al., NeurIPS 2019); here a policy may read its history. The part on the world is a simulation lemma, as in Lee et al.
-  (ICML 2023), Lemma E.1.
+  (ICML 2023), Lemma E.1. If the sensors of the agent change too, their largest change counts once for each reading.
 - **What others claim about the MAIS problems is on every MAIS row** (`upstream` in `conjectures.yaml`), so `OPEN` no longer reads as
   "nobody has an answer". [State of the 92 MAIS problems](../provenance/mais-problem-states.md) lists all of them. These claims are
   not checked here.
@@ -255,6 +302,25 @@ arithmetic; tests compare it with exact calculations. See the [guide](../guide/h
   computation is projected on `m` directions after each step. With symmetry the mean squared error of the end result is at most `1 / (m + 1)` of the scale,
   for any number of steps, which is about what `m` random inputs give. For any independent steps it is at most `k / (m + 1)`. The theorems say that such
   projections exist, not how much work it takes to find them.
+- **How much a model can hold** (`LAND-WEIGHT-CAPACITY-001`). A model with `k` bits of memory leaves at least `n - k` of `n` random bits, however it is trained. If
+  facts are used at different frequencies, the best model keeps those used most, and the least loss is given exactly when a whole number of facts fits the memory. For a model that may say "I do not know",
+  the share of tables of facts on which it can answer many questions with few mistakes is bounded by the size of its memory. Capacity is linear in the number of weights and logarithmic in their precision. A long text gets a short address only by sharp predictions or a short program,
+  and a fixed model that runs other models needs a different context for each.
+- **Power laws of use give power-law limits in size and data** (`LAND-SCALING-LIMITS-001`). If use falls by a power law, the loss of every model falls at best by a power law in its memory, with an
+  exponent given by the data. Too few examples set a second limit, and the two add up, except for the use below the price of memory. Dębowski (2026) proves the same exponents for sequences of tokens. Both are for independent facts.
+- **The price of memory** (`LAND-MEMORY-PRICE-001`). One more bit of memory lowers the loss by at most the frequency of the rarest fact worth storing, and this price falls as models grow. Raising the use of a fact
+  changes what the best model stores only when it crosses the price; then the fact used least is dropped. The same holds, with an explicit error, for every model near the best. A planted text is stored once its copies cross the price, so the number needed grows with the data
+  at a fixed size; experiments by Souly and others (2025) find a near-constant number, which memory alone does not explain.
+- **From free energy to power laws** (`LAND-FREE-ENERGY-SCALING-001`). A fixed model has a free energy of at most the order `log N`. With many independent parts used by a power law it is of the order `N ^ (1 / α)`,
+  because more parts come into use as the data grows. The same sum over the frequencies bounds what a model with a small memory can do.
+- **The price of shared rules** (`LAND-SHARED-RULE-CAPACITY-001`). Tasks can need overlapping sets of rules. A rule is priced by the use of all tasks that need it, for any way of storing, and no mixture of rules beats storing those in highest demand. For texts with any dependence, what they share is stored once, and if the first `m` texts hold about `m ^ β` nats together,
+  the loss falls at best like `k ^ (1 - α / β)` in the memory `k`, for `α > β`.
+- **Skills that nobody trained** (`LAND-UNTRAINED-SKILL-001`). If harmless tasks need the same rules as a dangerous one, every model that is nearly best for the harmless ones holds the high-demand rules together up to a single `g / d` error, while low-demand rules remain open against every reader. That the model itself answers is not claimed.
+- **The cost of reshaping a model** (`LAND-RESHAPE-COST-001`). To make a very rare output common costs at most one bit on the old outputs. A limit on the new outputs stops that, but not the growth of a tiny chance to a small one; a limit on each output stops
+  both. Tilting is the cheapest way to move means, and a mean moves at the speed of a covariance. These are classical facts, stated for finitely many outputs.
+- **What a short context costs an agent** (`LAND-CONTEXT-PRICE-001`). The limit on what weights can hold is also a limit on a summary or scratchpad, in wrong decisions. For decisions it is not always best to keep the most used answers.
+- **Dual use of safety monitors** (`LAND-DUAL-USE-MONITOR-001`). A memory that answers the questions "is the state `s`?" for every `s` with a mean price of at most `ε s` has a price of at most `½ √(2 |S| Σ ε)` in every task, attack included; the factor `|S|` makes this weak for large state spaces. One bit can be perfect for an alarm and no more useful for attack than knowing that an exploit exists.
+- **Safety without capability** (`LAND-NEUTRAL-SAFETY-001`). If the mean of a capability score must stay the same, the most that a safety score can gain shrinks with the correlation of the two scores.
 - **An estimator that is never worse than sampling, at any budget** (`LAND-ERROR-OVER-BUDGETS-001`), after Theorem 5.1 of Basu and others (Alignment
   Research Center, 2026). For random formulas, and for more general products of random functions, the errors of an estimate without samples,
   added up over all budgets, stay below the error of one sample. A budget counts what is kept, not the time.

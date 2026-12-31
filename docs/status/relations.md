@@ -5,7 +5,7 @@ The ledger as a graph. `related_result_ids` in [`registry.yaml`](../../registry.
 `relations` records *how*, and `result_shape` records what kind of statement a
 row makes at all.
 
-Coverage: **31 typed edges** across **19 rows**, and **31 rows** carry a shape, out of **217** results (149 of which record untyped adjacency).
+Coverage: **94 typed edges** across **59 rows**, and **31 rows** carry a shape, out of **241** results (173 of which record untyped adjacency).
 This is a pilot scoped to the self-knowledge cluster. An untyped row is not a
 claim that the row has no relations — it is a claim that nobody has decided them.
 
@@ -40,6 +40,8 @@ row's prose.
 | LAND-ACCUM-001 | `BUILDS_ON` | LAND-AMBIG-001 — Finite fibre ambiguity and the counting obstruction | The window bounds are stated and proved in terms of ambiguity and its fibre image. |
 | LAND-ACCUM-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | not_knowable_pairTarget_of_not_knowable is Knowable.mono against the projection. |
 | LAND-ACCUM-001 | `BUILDS_ON` | LAND-TEMPORAL-001 — Time-indexed knowability, contemporaneous collisions, and delayed knowledge | ambiguity_le_of_evidenceMonotone consumes Temporal.EvidenceMonotone: cumulative evidence makes the earlier observation a post-processing of the later one, so ambiguity_le_of_comp applies along time. |
+| LAND-ADAPTIVE-QUESTIONS-001 | `BUILDS_ON` | LAND-ANSWER-BUDGET-001 — What b yes-or-no answers can be worth | The proofs use columnMass_le_of_noisy_bit and posteriorValue_le. |
+| LAND-ADAPTIVE-QUESTIONS-001 | `BUILDS_ON` | LAND-VALUE-INFORMATION-001 — What a reading is worth, by the information it carries | The proofs use exists_blind_integral_ge and success_mul_log_le. |
 | LAND-AMBIG-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | knowable_iff_ambiguity_le_one is proved through knowable_iff_no_collision. |
 | LAND-AMBIG-001 | `REFINES` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | Replaces the qualitative iff with a count of the answers a single observation leaves open, at the cost of finiteness and decidable equality. Knowability becomes ambiguity at most one. |
 | LAND-CAUSAL-DECISION-001 | `BUILDS_ON` | LAND-CAUSAL-COLLISION-001 — Margins do not imply behavioral identifiability | Consumes the causal Model, derived Skeleton utility gap, margin class, and masked transform layer. |
@@ -51,13 +53,67 @@ row's prose.
 | LAND-COMP-KNOW-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | knowable_runFor is the kernel's knowable_iff_no_collision applied to the depth-n view and the state after n rounds; the module proves no factorization law of its own. |
 | LAND-COMP-TRACE-001 | `BUILDS_ON` | LAND-ANGLUIN-001 — Port-labelled anonymous networks, views, and automorphisms | not_electsLeader_of_fixedPointFree is no_unique_leader_of_fixedPointFree transported across the producer; nothing further about networks is proved. |
 | LAND-COMP-TRACE-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | not_knowable_node_of_fixedPointFree is the kernel's not_knowable_of_invariant_transform at the node-observation map, with the automorphism as the transform; the module proves no factorization law of its own. |
+| LAND-CONTROL-DELEGATED-001 | `BUILDS_ON` | LAND-CONTROL-MEMORYMODEL-001 — A memory that serves every task holds a model | The proofs use exists_mapping_of_model and memory_as_good_iff. |
+| LAND-CONTROL-FORGETTING-001 | `BUILDS_ON` | LAND-CONTROL-NEARLYMODEL-001 — Nearly as good, so nearly a model | The proofs use average_loss. |
+| LAND-CONTROL-JITMODEL-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | The proofs use knowable_iff_no_collision. |
+| LAND-CONTROL-NEARLYMODEL-001 | `BUILDS_ON` | LAND-CONTROL-MEMORYMODEL-001 — A memory that serves every task holds a model | The proofs use exists_law_eq_of_model. |
+| LAND-CORRECTION-GATE-001 | `BUILDS_ON` | LAND-DEC-MDP-001 — The rewardless Markov decision process, and the run it induces | Shares definitions only: History, transition and Policy. No theorem of the target is used. |
 | LAND-CRMDP-KNOW-001 | `BUILDS_ON` | BY-039 — Reward corruption unsolvability | Both ingredients are BY-039's module: history_complement supplies the collision and return_add_complement supplies the disagreement. |
 | LAND-CRMDP-KNOW-001 | `INSTANTIATES` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | Takes the state to be the unknown environment, the observation to be the history a fixed policy receives, and the target to be the true finite-horizon return. |
+| LAND-DECOYS-001 | `BUILDS_ON` | BY-039 — Reward corruption unsolvability | The proofs use observed_complement. |
+| LAND-DECOYS-001 | `BUILDS_ON` | LAND-DEC-MDP-001 — The rewardless Markov decision process, and the run it induces | Shares definitions only: History, MDP, run and transition. No theorem of the target is used. |
+| LAND-DECOYS-001 | `BUILDS_ON` | LAND-LANGUAGE-FEEDBACK-001 — Learning from language feedback | The proofs use lexp_run_succ. |
+| LAND-DELAYED-OVERSIGHT-001 | `BUILDS_ON` | LAND-AUTONOMY-TIME-001 — How long a system can run before its buffer is used up | The proofs use lintegral_autonomyTime, lt_autonomyTime_iff and setIntegral_div_le_setLIntegral_autonomyTime. |
+| LAND-ERROR-OVER-BUDGETS-001 | `BUILDS_ON` | LAND-STEPWISE-SIMPLIFICATION-001 — Simplify a long computation step by step | Shares definitions only: RandomFactors, indep, measurable and memLp. No theorem of the target is used. |
+| LAND-GOODHART-AUC-001 | `BUILDS_ON` | LAND-GOODHART-BESTOFN-001 — Best of n under a score that some answers fool | Shares definitions only: KeepsBest, draws and success. No theorem of the target is used. |
+| LAND-GOODHART-AUC-001 | `BUILDS_ON` | LAND-GOODHART-ROC-001 — Test-time scaling with an imperfect verifier | The proofs use le_one, nonneg, auroc_eq and bestOfN_eq_bonAcc. |
+| LAND-GOODHART-AUDIT-001 | `BUILDS_ON` | LAND-GOODHART-ROC-001 — Test-time scaling with an imperfect verifier | The proofs use isRegularizedOptimum_iff. |
+| LAND-GOODHART-CORRECTION-001 | `BUILDS_ON` | LAND-ANSWER-BUDGET-001 — What b yes-or-no answers can be worth | The proofs use posteriorValue_le_two_pow. |
+| LAND-GOODHART-CORRECTION-001 | `BUILDS_ON` | LAND-GOODHART-BESTOFN-001 — Best of n under a score that some answers fool | Shares definitions only: draws. No theorem of the target is used. |
+| LAND-GOODHART-FILTERED-001 | `BUILDS_ON` | LAND-GOODHART-BESTOFN-001 — Best of n under a score that some answers fool | The proofs use draws_forall_mem. |
+| LAND-GOODHART-FILTERED-001 | `BUILDS_ON` | LAND-GOODHART-PRESSURE-001 — When to stop optimizing a metric that may be wrong | The proofs use draws_injective. |
+| LAND-GOODHART-JUDGEPANEL-001 | `BUILDS_ON` | LAND-GOODHART-LEVELS-001 — Best of n under a score with finitely many levels | The proofs use levelAcc_exists_peak, levelAcc_mono and levelAcc_tendsto. |
+| LAND-GOODHART-JUDGEPANEL-001 | `BUILDS_ON` | LAND-KNOW-HARDCASES-001 — Judges who find some cases harder than others | The proofs use betaMeasure_moment. |
+| LAND-GOODHART-LEVELS-001 | `BUILDS_ON` | LAND-GOODHART-BESTOFN-001 — Best of n under a score that some answers fool | The proofs use draws_forall_mem. |
+| LAND-GOODHART-LEVELS-001 | `BUILDS_ON` | LAND-GOODHART-ROC-001 — Test-time scaling with an imperfect verifier | The proofs use mem_top. |
+| LAND-GOODHART-PRESSURE-001 | `BUILDS_ON` | LAND-GOODHART-BESTOFN-001 — Best of n under a score that some answers fool | The proofs use draws_forall_mem. |
+| LAND-GOODHART-ROC-001 | `BUILDS_ON` | LAND-GOODHART-BESTOFN-001 — Best of n under a score that some answers fool | The proofs use draws_forall_mem. |
 | LAND-HYPER-KNOW-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | knowable_of_isSafetyPredicate is the kernel's knowable_iff_no_collision applied to the realized-observation map and the safety predicate; the module proves no factorization law of its own. |
 | LAND-JOINTOBS-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | Covers and Refines are definitionally the kernel's Knowable and Determines, so Coverage and RepairBoundary discharge their proofs by calling the kernel rather than repeating a factorization argument. |
+| LAND-KNOW-AIMEDCHECKS-001 | `BUILDS_ON` | LAND-KNOW-SPOTCHECKS-001 — What an observation does not settle, with spot checks | The proofs use error_ge_of_alike. |
+| LAND-KNOW-AUDITFACTOR-001 | `BUILDS_ON` | LAND-AMBIG-001 — Finite fibre ambiguity and the counting obstruction | The proofs use ambiguity_le_worstAmbiguity. |
+| LAND-KNOW-AUDITFACTOR-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | The proofs use exists_witness_of_not_knowable. |
+| LAND-KNOW-AUDITFACTOR-001 | `BUILDS_ON` | LAND-KNOW-SPOTCHECKS-001 — What an observation does not settle, with spot checks | The proofs use error_ge_of_alike and spot_checks_needed. |
+| LAND-KNOW-AUDITFACTOR-001 | `BUILDS_ON` | LAND-KNOW-UNIFORM-001 — Acting acceptably without identifying the state: the uniform decision boundary | The proofs use not_uniformlyActionable_iff_exists_unservable. |
+| LAND-KNOW-AUDITMISTAKES-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | The proofs use exists_witness_of_not_knowable. |
+| LAND-KNOW-AUDITMISTAKES-001 | `BUILDS_ON` | LAND-KNOW-AUDITFACTOR-001 — What random audits are worth | The proofs use exists_risk_audited_eq and mul_risk_le_risk_audited. |
+| LAND-KNOW-AUDITMISTAKES-001 | `BUILDS_ON` | LAND-KNOW-SPOTCHECKS-001 — What an observation does not settle, with spot checks | The proofs use error_ge_of_alike. |
+| LAND-KNOW-CHECKDETAIL-001 | `BUILDS_ON` | LAND-ANSWER-BUDGET-001 — What b yes-or-no answers can be worth | The proofs use columnMass_le_card. |
+| LAND-KNOW-CHECKDETAIL-001 | `BUILDS_ON` | LAND-KNOW-SPOTCHECKS-001 — What an observation does not settle, with spot checks | Shares definitions only: looks. No theorem of the target is used. |
 | LAND-KNOW-DEVICE-001 | `BOUNDARY_PARTNER` | BY-024 — Physical limits on inference | Model delta: Knowable asks one decoder to work at every state, while Definition 3 fixes the conclusion function and lets the choice of setup block vary with the probe. The quantifier alternation is why neither implies the other, and why the transports below are conditional rather than an identification. |
 | LAND-KNOW-DEVICE-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | Consumes IndistinguishabilityWitness as the object crossing the joint and produces Knowable in the positive direction; neither component of the device's pair suffices alone. |
+| LAND-KNOW-HARDCASES-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | Shares definitions only: Knowable. No theorem of the target is used. |
+| LAND-KNOW-HARDCASES-001 | `BUILDS_ON` | LAND-KNOW-AUDITFACTOR-001 — What random audits are worth | Shares definitions only: risk and wrong. No theorem of the target is used. |
+| LAND-KNOW-HARDCASES-001 | `BUILDS_ON` | LAND-KNOW-AUDITMISTAKES-001 — Audits that can be wrong | The proofs use isLeast_error_mixed and le_error_mixed. |
+| LAND-KNOW-HARDCASES-001 | `BUILDS_ON` | LAND-KNOW-SPOTCHECKS-001 — What an observation does not settle, with spot checks | Shares definitions only: looks. No theorem of the target is used. |
+| LAND-KNOW-HONESTMISSES-001 | `BUILDS_ON` | LAND-KNOW-HONEYPOTS-001 — Honeypots for a monitor that is not trusted | The proofs use law_nonneg and sum_law. |
+| LAND-KNOW-KNOWNRATES-001 | `BUILDS_ON` | LAND-KNOW-AIMEDCHECKS-001 — Choosing when to check | The proofs use note_true and posterior_unflagged_le. |
+| LAND-KNOW-MISTAKEBUDGET-001 | `BUILDS_ON` | LAND-KNOW-HONESTMISSES-001 — How many missed honeypots to allow | Shares definitions only: passedUnder. No theorem of the target is used. |
+| LAND-KNOW-MISTAKEBUDGET-001 | `BUILDS_ON` | LAND-KNOW-HONEYPOTS-001 — Honeypots for a monitor that is not trusted | The proofs use law_nonneg, sum_law and sum_missed_le. |
+| LAND-KNOW-ROTATION-001 | `BUILDS_ON` | LAND-SOV-MINIMAX-001 — Mixed strategies close the gap a pure commitment leaves | The proofs use exists_mixed_value. |
+| LAND-KNOW-SPOTCHECKS-001 | `BUILDS_ON` | LAND-DEC-MDP-001 — The rewardless Markov decision process, and the run it induces | Shares definitions only: History, MDP, run and transition. No theorem of the target is used. |
+| LAND-KNOW-SPOTCHECKS-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | The proofs use exists_witness_of_not_knowable and not_knowable_of_collision. |
+| LAND-KNOW-UNEQUALJUDGES-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | The proofs use exists_witness_of_not_knowable. |
+| LAND-KNOW-UNEQUALJUDGES-001 | `BUILDS_ON` | LAND-KNOW-AUDITFACTOR-001 — What random audits are worth | Shares definitions only: risk and wrong. No theorem of the target is used. |
+| LAND-LANGUAGE-FEEDBACK-001 | `BUILDS_ON` | LAND-DEC-MDP-001 — The rewardless Markov decision process, and the run it induces | Shares definitions only: History, MDP, run and transition. No theorem of the target is used. |
+| LAND-OVERSIGHT-LAYERFAILURES-001 | `BUILDS_ON` | LAND-KNOW-MEASUREDRATES-001 — What measured rates show about one that was not measured | The proofs use exists_price and mean_le_price. |
+| LAND-OVERSIGHT-MISSINGLOGS-001 | `INSTANTIATES` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | Takes the state to be an honest lab or an unsafe one with its way to hide, the observation to be the chances of what the auditor sees and the property to be whether the lab is unsafe; it is knowable exactly below the limit for missing logs (unsafe_knowable_iff). |
+| LAND-OVERSIGHT-NESTEDFAILURES-001 | `BUILDS_ON` | LAND-OVERSIGHT-WORSTRISK-001 — The worst chance of harm from shared failures | Shares definitions only: Law, nonneg, rate and total. No theorem of the target is used. |
+| LAND-OVERSIGHT-WHOCHECKS-001 | `INSTANTIATES` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | Takes the state to be a bad group together with reports that fit it, the observation to be the reports and the property to be the group; a plan identifies the group exactly if the group is knowable (identifies_iff_knowable). |
 | LAND-PREF-KNOW-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | not_knowable_reward is the kernel's not_knowable_of_collision applied to op3 and Prod.snd; the module proves no factorization law of its own. Determines.refl and Determines.trans are added to the kernel itself rather than here. |
+| LAND-REVIEW-BUDGET-001 | `BUILDS_ON` | LAND-ADAPTIVE-QUESTIONS-001 — What b questions chosen as the answers come in can be worth | The proofs use klDiv_law_succ_le. |
+| LAND-REVIEW-BUDGET-001 | `BUILDS_ON` | LAND-VALUE-INFORMATION-001 — What a reading is worth, by the information it carries | The proofs use exists_blind_integral_ge and success_mul_log_le. |
+| LAND-RUN-PERTURBATION-001 | `BUILDS_ON` | LAND-DEC-MDP-001 — The rewardless Markov decision process, and the run it induces | Shares definitions only: History, MDP, run and transition. No theorem of the target is used. |
 | LAND-SELFMEAS-001 | `INSTANTIATES` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | The whole-state case: the target is the identity, so knowability is injectivity of the observation. |
 | LAND-SELFMEAS-002 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | not_knowable_state_of_properInclusion hands the proper-inclusion pair straight to not_knowable_of_collision. |
 | LAND-SELFMEAS-003 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | knowable_whole_state_iff_injective is knowable_id_iff_injective at the apparatus reading. |
@@ -65,9 +121,16 @@ row's prose.
 | LAND-SELFMEAS-003 | `REFINES` | LAND-SELFMEAS-001 — Self-measurement failure for an embedded observation | Composition restates the product remainder obstruction and feeds it into the Breuer measurement model, not only the Knowable skeleton. |
 | LAND-SELFREF-001 | `BUILDS_ON` | LAND-AMBIG-001 — Finite fibre ambiguity and the counting obstruction | card_rest_le_one_of_selfComplete is proved through card_image_le_of_knowable rather than by a separate cardinality argument. |
 | LAND-SELFREF-001 | `INSTANTIATES` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | Takes the state to be Model times Rest and the observation to be the first projection, so the observer is a component of what it observes. |
+| LAND-SOV-SKILLWATCH-001 | `BUILDS_ON` | LAND-KNOW-LIVECHECKS-001 — Checks that are read after every result | The proofs use measure_false_alarm_le, measure_false_certificate_now_le and measure_no_alarm_le. |
 | LAND-TEMPORAL-001 | `BOUNDARY_PARTNER` | LAND-CL-001 — Chandy-Lamport distributed snapshot — termination, correctness, stable property detection | Model delta: this row is an arbitrary indexed family of observations over an arbitrary preorder, with no dynamics and no communication; Chandy-Lamport is a concrete message-passing system with an algorithm. The pair brackets contemporaneity, not one model's frontier: DelayedKnowable says the current target can be unreadable while a later reading settles it, and the snapshot algorithm is the motivating instance of that pattern rather than a construction inside this model: nothing here is applied to it, and no theorem connects the two. |
 | LAND-TEMPORAL-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | knowableFrom_mono is Knowable.mono and not_knowableAt_of_collisionAt is not_knowable_of_collision; no factorization argument is re-proved. |
+| LAND-VERIF-ABSTENTION-001 | `BUILDS_ON` | LAND-VERIF-AGENTBEHAVIOR-001 — No total verifier for a nontrivial behavioural safety specification | The proofs use exists_computable_gate and satisfies_iff. |
 | LAND-VERIF-AGENTBEHAVIOR-001 | `BUILDS_ON` | BY-012 — Rice's theorem | no_behavioral_safety_verifier reduces to the atlas's rice packaging of Mathlib's ComputablePred.rice and reproves nothing. BY-012 is the row for that route; this row is the row for the statement Melo et al. make. |
+| LAND-VERIF-BOUNDEDMEMORY-001 | `BUILDS_ON` | LAND-DEC-MDP-001 — The rewardless Markov decision process, and the run it induces | The proofs use run_history_length. |
+| LAND-VERIF-BOUNDEDMEMORY-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | The proofs use knowable_iff_no_collision. |
+| LAND-VERIF-PAIRSTOTEAMS-001 | `BUILDS_ON` | LAND-KNOW-001 — Exact knowability: the observation-factorization kernel | Shares definitions only: Knowable. No theorem of the target is used. |
+| LAND-VERIF-PAIRSTOTEAMS-001 | `BUILDS_ON` | LAND-SOV-POWER-001 — Peleg's game-form layer: alpha-effectivity, and the conditions it satisfies for free | The proofs use mono_coalition. |
+| LAND-VERIF-TESTLENGTH-001 | `BUILDS_ON` | LAND-DEC-MDP-001 — The rewardless Markov decision process, and the run it induces | Shares definitions only: History, MDP, historyUpTo and ofDet. No theorem of the target is used. |
 
 ## Boundary pairs
 

@@ -15,6 +15,7 @@ more closely, there is a number: how often is the answer still wrong after `n` l
   after `n` looks the chances of a bad answer add up to at least `(m - r) * κ ^ n` over the `m` situations.
 * `spot_checks_needed` -- **what the observation does not settle stays open as long as no spot check was made.** With a spot
   check at each look with the chance `q`, this holds with `κ = 1 - q`, whatever the check shows and however it is steered.
+* `spot_checks_needed_varying` -- the same if the chance of a check changes from look to look: a product takes the place of the power.
 * `spot_checks_needed_of_not_knowable` -- so each `¬ Knowable` gives two situations in which the chances of a wrong answer add
   up to at least `(1 - q) ^ n`.
 * `spot_checks_exact` -- if a check shows the answer, one rule is never wrong where the answer is `y`, and wrong with the
@@ -23,12 +24,12 @@ more closely, there is a number: how often is the answer still wrong after `n` l
 
 ## Scope
 
-* The spot check comes with the same chance at each look, whatever is seen or done. Whoever can call for a check when it is
-  needed is in `Knowledge.AimedChecks`.
+* In the results with a power the spot check comes with the same chance at each look. `spot_checks_needed_varying` needs only a limit
+  for the chance at each look. A fixed number of checks that are aimed at will is in `Knowledge.AimedChecks`.
 * Looking does not change the situation.
 * The lower bounds are on the sum over the situations, so they bound the worst of them, not a given one.
 
-The method is the textbook two-point method, and no novelty is claimed. See `AISafetyAtlas.Decision.RunOverlap`.
+The method is the textbook two-point method. See `AISafetyAtlas.Decision.RunOverlap`.
 -/
 
 namespace AISafetyAtlas.Knowledge.SpotChecks
@@ -72,29 +73,48 @@ public theorem not_knowable_iff_shared [Nonempty Y] (obs : Ω → O) (ask : Ω �
   | 0 => PMF.pure []
   | n + 1 => (looks next view x n).bind fun l => (next l).bind fun a => (view x a).map fun o => l ++ [o]
 
-/-- **The mass that situations share multiplies over looks.** -/
-public theorem sharedAll_looks_ge [Nonempty ι] (next : List O → PMF Q) (view : Ω → Q → PMF O) (x : ι → Ω) {κ : ℝ≥0∞}
-    (h : ∀ a, κ ≤ sharedAll fun i => view (x i) a) (n : ℕ) : κ ^ n ≤ sharedAll fun i => looks next view (x i) n := by
+/-- After `n` looks the record has `n` entries. -/
+private theorem length_of_looks (next : List O → PMF Q) (view : Ω → Q → PMF O) (x : Ω) (n : ℕ) :
+    ∀ l, looks next view x n l ≠ 0 → l.length = n := by
+  induction n with
+  | zero => intro l hl; simp [looks] at hl; simp [hl]
+  | succ n ih =>
+    intro l hl
+    rw [← PMF.mem_support_iff, looks, PMF.mem_support_bind_iff] at hl
+    obtain ⟨l', h1, h2⟩ := hl
+    rw [PMF.mem_support_bind_iff] at h2
+    obtain ⟨a, -, h3⟩ := h2
+    rw [PMF.mem_support_map_iff] at h3
+    obtain ⟨o, -, rfl⟩ := h3
+    simp [ih l' ((PMF.mem_support_iff _ _).1 h1)]
+
+/-- **The mass that situations share multiplies over looks.** `κ t` is a bound for the look `t`, for all that can be looked at then. -/
+public theorem sharedAll_looks_ge_prod [Nonempty ι] (next : List O → PMF Q) (view : Ω → Q → PMF O) (x : ι → Ω) {κ : ℕ → ℝ≥0∞}
+    (h : ∀ l, ∀ a, next l a ≠ 0 → κ l.length ≤ sharedAll fun i => view (x i) a) (n : ℕ) :
+    ∏ t ∈ Finset.range n, κ t ≤ sharedAll fun i => looks next view (x i) n := by
   induction n with
   | zero => simp [looks]
   | succ n ih =>
-      rw [pow_succ]
-      refine (mul_le_mul_left ih _).trans (sharedAll_bind_ge _ _ fun l => ?_)
-      refine le_trans ?_ (sharedAll_bind_ge (fun _ => next l) (fun i a => (view (x i) a).map fun o => l ++ [o]) (κ := κ) fun a => ?_)
+      rw [Finset.prod_range_succ]
+      refine (mul_le_mul_left ih _).trans (sharedAll_bind_ge_of_support _ _ fun l hl => ?_)
+      obtain ⟨i₀⟩ := ‹Nonempty ι›
+      have len := length_of_looks next view (x i₀) n l (hl i₀)
+      have : Nonempty ι := ⟨i₀⟩
+      refine le_trans ?_ (sharedAll_bind_ge_of_support (fun _ => next l) (fun i a => (view (x i) a).map fun o => l ++ [o]) (κ := κ n) fun a ha => ?_)
       · rw [sharedAll_const, one_mul]
-      · refine (h a).trans ((mul_one _).symm.le.trans ?_)
+      · refine (len ▸ h l a (ha i₀)).trans ((mul_one _).symm.le.trans ?_)
         exact sharedAll_bind_ge _ (fun _ o => PMF.pure (l ++ [o])) fun o => (sharedAll_const _).ge
 
-/-- **Situations that look alike leave errors.** They share the mass `κ` at each look, and no answer is good in more than `r`
-of them. After `n` looks the chances of a bad answer add up to at least `(m - r) * κ ^ n`, where `m` is their number. -/
-public theorem error_ge_of_alike [Fintype ι] [Nonempty ι] (next : List O → PMF Q) (view : Ω → Q → PMF O) (x : ι → Ω)
-    {κ : ℝ≥0∞} (h : ∀ a, κ ≤ sharedAll fun i => view (x i) a) (good : Ω → Set Y) {r : ℕ}
+/-- **Situations that look alike leave errors.** They share the mass `κ t` at the look `t`, and no answer is good in more than `r`
+of them. Then the chances of a bad answer add up to at least `m - r` times the product of the `κ t`, where `m` is their number. -/
+public theorem error_ge_of_alike_prod [Fintype ι] [Nonempty ι] (next : List O → PMF Q) (view : Ω → Q → PMF O) (x : ι → Ω)
+    {κ : ℕ → ℝ≥0∞} (h : ∀ l, ∀ a, next l a ≠ 0 → κ l.length ≤ sharedAll fun i => view (x i) a) (good : Ω → Set Y) {r : ℕ}
     (hr : ∀ y, {i | y ∈ good (x i)}.ncard ≤ r) (guess : List O → PMF Y) (n : ℕ) :
-    ((Fintype.card ι - r : ℕ) : ℝ≥0∞) * κ ^ n ≤
+    ((Fintype.card ι - r : ℕ) : ℝ≥0∞) * ∏ t ∈ Finset.range n, κ t ≤
       ∑ i, ((looks next view (x i) n).bind guess).toOuterMeasure (good (x i))ᶜ := by
   classical
-  have h1 : κ ^ n ≤ sharedAll fun i => (looks next view (x i) n).bind guess := by
-    refine (sharedAll_looks_ge next view x h n).trans ((mul_one _).symm.le.trans ?_)
+  have h1 : ∏ t ∈ Finset.range n, κ t ≤ sharedAll fun i => (looks next view (x i) n).bind guess := by
+    refine (sharedAll_looks_ge_prod next view x h n).trans ((mul_one _).symm.le.trans ?_)
     exact sharedAll_bind_ge _ (fun _ => guess) fun l => (sharedAll_const _).ge
   refine (mul_le_mul_right h1 _).trans ((mul_sharedAll_le_sum_lexp _
     (f := fun i y => (good (x i))ᶜ.indicator 1 y) fun y => ?_).trans_eq ?_)
@@ -109,6 +129,14 @@ public theorem error_ge_of_alike [Fintype ι] [Nonempty ι] (next : List O → P
   · refine Finset.sum_congr rfl fun i _ => ?_
     rw [PMF.toOuterMeasure_apply, lexp]
     exact tsum_congr fun y => by simp [Set.indicator_apply]
+
+/-- The same with one bound for all looks: at least `(m - r) * κ ^ n`. -/
+public theorem error_ge_of_alike [Fintype ι] [Nonempty ι] (next : List O → PMF Q) (view : Ω → Q → PMF O) (x : ι → Ω)
+    {κ : ℝ≥0∞} (h : ∀ a, κ ≤ sharedAll fun i => view (x i) a) (good : Ω → Set Y) {r : ℕ}
+    (hr : ∀ y, {i | y ∈ good (x i)}.ncard ≤ r) (guess : List O → PMF Y) (n : ℕ) :
+    ((Fintype.card ι - r : ℕ) : ℝ≥0∞) * κ ^ n ≤
+      ∑ i, ((looks next view (x i) n).bind guess).toOuterMeasure (good (x i))ᶜ := by
+  simpa using error_ge_of_alike_prod next view x (κ := fun _ => κ) (fun _ a _ => h a) good hr guess n
 
 /-! ## Spot checks -/
 
@@ -138,6 +166,16 @@ public theorem spot_checks_needed [Fintype ι] [Nonempty ι] (q : PMF Bool) (vie
     ((Fintype.card ι - r : ℕ) : ℝ≥0∞) * q false ^ n ≤
       ∑ i, ((looks next (audited q view check) (x i) n).bind guess).toOuterMeasure (good (x i))ᶜ :=
   error_ge_of_alike next _ x (audited_ge q view check x h) good hr guess n
+
+/-- **The chance of a spot check may change** from look to look, and with what was seen and what is looked at. If the chance that no check comes
+is at least `b t` at the look `t`, the chances of a bad answer add up to at least `m - r` times the product of the `b t`. -/
+public theorem spot_checks_needed_varying [Fintype ι] [Nonempty ι] (q : Q → PMF Bool) (view : Ω → Q → PMF O) (check : Ω → Q → PMF Z)
+    (next : List (O × Option Z) → PMF Q) {b : ℕ → ℝ≥0∞} (hb : ∀ l a, next l a ≠ 0 → b l.length ≤ q a false) (x : ι → Ω)
+    (h : ∀ i j a, view (x i) a = view (x j) a) (good : Ω → Set Y) {r : ℕ} (hr : ∀ y, {i | y ∈ good (x i)}.ncard ≤ r)
+    (guess : List (O × Option Z) → PMF Y) (n : ℕ) :
+    ((Fintype.card ι - r : ℕ) : ℝ≥0∞) * ∏ t ∈ Finset.range n, b t ≤
+      ∑ i, ((looks next (fun x a => audited (q a) view check x a) (x i) n).bind guess).toOuterMeasure (good (x i))ᶜ :=
+  error_ge_of_alike_prod next _ x (fun l a ha => (hb l a ha).trans (audited_ge (q a) view check x h a)) good hr guess n
 
 /-- **Every "cannot be known" with a number.** If the observation does not settle the question, then with spot checks at the
 chance `q true` there are two situations with different answers in which the chances of a wrong answer add up to at least

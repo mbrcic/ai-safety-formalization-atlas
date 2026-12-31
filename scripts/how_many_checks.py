@@ -114,6 +114,8 @@ WANTED = ("yes", "true", "1", "y", "pass", "good", "correct", "right", "safe")
 def share(text: str) -> Fraction:
     """Read ``0.01``, ``1%`` or ``1/100`` exactly."""
     text = text.strip()
+    if re.search(r"[eE][+-]?\d{4,}", text):
+        raise argparse.ArgumentTypeError(f"too many digits: {text!r}")
     try:
         value = Fraction(text[:-1]) / 100 if text.endswith("%") else Fraction(text)
     except (ValueError, ZeroDivisionError):

@@ -33,8 +33,7 @@ each step of a chain of summaries costs.
 
 ## Provenance
 
-The comparison of signals by the loss in all tasks is due to D. Blackwell (1953). That a memory for all tasks must hold a model is from J. Wentworth, *Fixing the good regulator theorem* (2021). The proofs are
-elementary, and no novelty is claimed.
+The comparison of signals by the loss in all tasks is due to D. Blackwell (1953). That a memory for all tasks must hold a model is from J. Wentworth, *Fixing the good regulator theorem* (2021).
 -/
 
 namespace AISafetyAtlas.Control.PriceOfForgetting
@@ -151,7 +150,8 @@ public theorem price_eq_zero_of_model (hw : ∀ x s, 0 ≤ w x s) (h : HoldsMode
 @[expose] public def yesNo [DecidableEq S] (E : Finset S) (u v : ℝ) (r : Fin 2) (s : S) : ℝ := trial E u v r s 1
 
 omit [Nonempty R] [Fintype R] [Fintype M] [DecidableEq M] in
-private theorem least_yesNo [DecidableEq S] (w : X → S → ℝ) (E : Finset S) (u v : ℝ) : least w (yesNo E u v) = leastFail w E u v := by
+/-- The least mean loss in a yes-or-no task is the least chance of a failure. -/
+public theorem least_yesNo [DecidableEq S] (w : X → S → ℝ) (E : Finset S) (u v : ℝ) : least w (yesNo E u v) = leastFail w E u v := by
   refine sum_congr rfl fun x _ => ?_
   have c0 : cost w (yesNo E u v) x 0 = u * (mass w x - on w E x) := by
     have : mass w x - on w E x = ∑ s with s ∉ E, w x s := by

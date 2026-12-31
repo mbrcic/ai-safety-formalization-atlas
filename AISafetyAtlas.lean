@@ -41,11 +41,21 @@ public import AISafetyAtlas.Control.JustInTimeModel
 public import AISafetyAtlas.Examples.Control.JustInTimeModel
 public import AISafetyAtlas.Control.PriceOfForgetting
 public import AISafetyAtlas.Examples.Control.PriceOfForgetting
+public import AISafetyAtlas.Control.ContextPrice
+public import AISafetyAtlas.Examples.Control.ContextPrice
+public import AISafetyAtlas.Control.DualUseLimits
+public import AISafetyAtlas.Examples.Control.DualUseLimits
 public import AISafetyAtlas.Control.ReviewBudget
 public import AISafetyAtlas.Examples.Control.ReviewBudget
 public import AISafetyAtlas.Control.OversightBudget
 public import AISafetyAtlas.Examples.Control.OversightBudget
 public import AISafetyAtlas.Examples.Control.RegulationCheck
+public import AISafetyAtlas.Control.UnknownDecoder
+public import AISafetyAtlas.Examples.Control.UnknownDecoder
+public import AISafetyAtlas.Control.Bootstrapping
+public import AISafetyAtlas.Examples.Control.Bootstrapping
+public import AISafetyAtlas.Control.ClimbDepth
+public import AISafetyAtlas.Examples.Control.ClimbDepth
 public import AISafetyAtlas.Decision.MDP
 public import AISafetyAtlas.Decision.Expect
 public import AISafetyAtlas.Decision.ExpectENNReal
@@ -90,6 +100,10 @@ public import AISafetyAtlas.Goodhart.BestOfN
 public import AISafetyAtlas.Examples.Goodhart.BestOfN
 public import AISafetyAtlas.Goodhart.FeedbackLimit
 public import AISafetyAtlas.Examples.Goodhart.FeedbackLimit
+public import AISafetyAtlas.Goodhart.InformedPolicy
+public import AISafetyAtlas.Goodhart.FeedbackReached
+public import AISafetyAtlas.Goodhart.FeedbackReachedNoisy
+public import AISafetyAtlas.Examples.Goodhart.FeedbackReached
 public import AISafetyAtlas.Goodhart.PressurePolicy
 public import AISafetyAtlas.Examples.Goodhart.PressurePolicy
 public import AISafetyAtlas.Goodhart.AuditBlindness
@@ -263,6 +277,28 @@ public import AISafetyAtlas.Oversight.FineCap
 public import AISafetyAtlas.Examples.Oversight.FineCap
 public import AISafetyAtlas.Oversight.StopOrder
 public import AISafetyAtlas.Examples.Oversight.StopOrder
+public import AISafetyAtlas.Oversight.InheritedPowers
+public import AISafetyAtlas.Examples.Oversight.InheritedPowers
+public import AISafetyAtlas.Oversight.WhoChecksWhom
+public import AISafetyAtlas.Examples.Oversight.WhoChecksWhom
+public import AISafetyAtlas.Oversight.ChecksInTurn
+public import AISafetyAtlas.Examples.Oversight.ChecksInTurn
+public import AISafetyAtlas.Oversight.PoisonedSources
+public import AISafetyAtlas.Examples.Oversight.PoisonedSources
+public import AISafetyAtlas.Oversight.VendorCloud
+public import AISafetyAtlas.Examples.Oversight.VendorCloud
+public import AISafetyAtlas.Oversight.NextLook
+public import AISafetyAtlas.Examples.Oversight.NextLook
+public import AISafetyAtlas.Oversight.MissingLogs
+public import AISafetyAtlas.Examples.Oversight.MissingLogs
+public import AISafetyAtlas.Oversight.ReleaseSteps
+public import AISafetyAtlas.Examples.Oversight.ReleaseSteps
+public import AISafetyAtlas.Goodhart.PairChoice
+public import AISafetyAtlas.Examples.Goodhart.PairChoice
+public import AISafetyAtlas.Sovereignty.CharterDrift
+public import AISafetyAtlas.Examples.Sovereignty.CharterDrift
+public import AISafetyAtlas.Sovereignty.SharedAdviser
+public import AISafetyAtlas.Examples.Sovereignty.SharedAdviser
 public import AISafetyAtlas.Oversight.ProbeGain
 public import AISafetyAtlas.Examples.Oversight.ProbeGain
 public import AISafetyAtlas.Oversight.ReviewShopping
@@ -281,6 +317,26 @@ public import AISafetyAtlas.Learning.StepwiseSimplification
 public import AISafetyAtlas.Examples.Learning.StepwiseSimplification
 public import AISafetyAtlas.Learning.ErrorOverAllBudgets
 public import AISafetyAtlas.Examples.Learning.ErrorOverAllBudgets
+public import AISafetyAtlas.Learning.WeightCapacity
+public import AISafetyAtlas.Examples.Learning.WeightCapacity
+public import AISafetyAtlas.Learning.ScalingLimits
+public import AISafetyAtlas.Examples.Learning.ScalingLimits
+public import AISafetyAtlas.Learning.AddressLimits
+public import AISafetyAtlas.Examples.Learning.AddressLimits
+public import AISafetyAtlas.Learning.MemoryPrice
+public import AISafetyAtlas.Examples.Learning.MemoryPrice
+public import AISafetyAtlas.Learning.FreeEnergyScaling
+public import AISafetyAtlas.Examples.Learning.FreeEnergyScaling
+public import AISafetyAtlas.Learning.JointLimits
+public import AISafetyAtlas.Examples.Learning.JointLimits
+public import AISafetyAtlas.Learning.SharedRules
+public import AISafetyAtlas.Examples.Learning.SharedRules
+public import AISafetyAtlas.Learning.SharedRuleCapacity
+public import AISafetyAtlas.Examples.Learning.SharedRuleCapacity
+public import AISafetyAtlas.Learning.ReshapeCost
+public import AISafetyAtlas.Examples.Learning.ReshapeCost
+public import AISafetyAtlas.Learning.PoisonCount
+public import AISafetyAtlas.Examples.Learning.PoisonCount
 public import AISafetyAtlas.Knowledge.LiveChecks
 public import AISafetyAtlas.Examples.Knowledge.LiveChecks
 public import AISafetyAtlas.Knowledge.StoppingCost
@@ -512,6 +568,10 @@ of them; import one directly when only its result is wanted.
 | `AISafetyAtlas.Control.DelegatedModel` | The good regulator theorem when somebody else holds the model: you and a helper must hold it together, and one reply that names an action is enough for each task |
 | `AISafetyAtlas.Control.JustInTimeModel` | What a memory must hold to be good at a few given tasks: the table of best actions and nothing more |
 | `AISafetyAtlas.Control.PriceOfForgetting` | What an agent loses if it keeps only a memory of its signal: when it is nothing, how it adds up along a chain, and why all tasks need a model |
+| `AISafetyAtlas.Control.ContextPrice` | What a short context costs an agent in wrong answers, and when it is free |
+| `AISafetyAtlas.Examples.Control.ContextPrice` | Three questions and one bit: keeping the majority is better than keeping an answer |
+| `AISafetyAtlas.Control.DualUseLimits` | When the memory of a safety monitor is also useful for attack, and how far a safety score can rise if capability stays the same |
+| `AISafetyAtlas.Examples.Control.DualUseLimits` | A tripwire with 2 and 5 exploits, and three outputs with a correlation of one half |
 | `AISafetyAtlas.Control.ReviewBudget` | How much review can pay for itself: when each answer carries at most `c` and costs `k`, an overseer that chooses its questions and when to stop as it goes gains at most `c / (8 * k)` after paying, and nothing once it buys `c / (2 * k ^ 2)` answers on average |
 | `AISafetyAtlas.Examples.Control.ReviewBudget` | Noisy answers about one bit: both constants are best possible, and asking again only after a "no" buys `3 / 2` answers on average |
 | `AISafetyAtlas.Decision.BoundsAndBudgets` | What a proved limit settles about paying for more work: work that costs at least the gap cannot pay; below that, a plain yes or no can be wrong by `min a⁻ b⁺`; no rule that reads only values and limits can time the exit; and no test before a yes-or-no choice is worth more than `d * u / (d + u)` |
@@ -527,6 +587,9 @@ of them; import one directly when only its result is wanted.
 | `AISafetyAtlas.Control.OpenLoopAttainment` | Touchette–Lloyd eq. (48): the maximum over input distributions is attained, by simplex compactness |
 | `AISafetyAtlas.Control.PolicyKernel` | Touchette–Lloyd eq. (28) as a minimum over kernels, attained by deterministic state feedback |
 | `AISafetyAtlas.Control.Purification` | Touchette–Lloyd eq. (7): every actuation kernel is a deterministic map of an exogenous seed, so Theorems 9 and 10 hold at printed scope |
+| `AISafetyAtlas.Control.UnknownDecoder` | How much you must know about a language model to steer it, what asking it is worth if it may lie, and how far training can move a prompt that worked |
+| `AISafetyAtlas.Control.Bootstrapping` | How far a person who lacks expert knowledge can get by asking a model for it and using its replies as context: what must be known at the start, and what the person's choices are worth |
+| `AISafetyAtlas.Control.ClimbDepth` | How many steps of asking you can take when some replies are wrong: the depth is about the odds that a reply that passed your check is right |
 
 ## Single-surface domains
 
@@ -566,6 +629,10 @@ the result is not proved here.
 | `AISafetyAtlas.Examples.Goodhart.BestOfN` | One answer in 100 is right and one in 1,000 fools the score: success is 1% at one draw, above 71% at its peak of 239 draws and below 37% at 1,000 |
 | `AISafetyAtlas.Goodhart.FeedbackLimit` | What a metric learned from feedback can gain: at most `√(2 v K)` at divergence `K` from a policy that knows nothing, and at most `√(2 v log (1 + k))` when `k` admissible answers were looked at, even if they were chosen in view of earlier replies. After Aouad, El Gadarri and Farias, 2026 |
 | `AISafetyAtlas.Examples.Goodhart.FeedbackLimit` | Three answers of normal quality: two comparisons, the second chosen by the first reply, and one pair fixed in advance |
+| `AISafetyAtlas.Goodhart.InformedPolicy` | Policies that are optimized against a metric within a divergence budget: a best one exists, and what best of `s`, mixed in with a small chance, gains and costs |
+| `AISafetyAtlas.Goodhart.FeedbackReached` | The limit for `M` comparisons is reached up to a constant: a metric for which every best policy gains at least `√(v min(K, log(p √(2M)))) / 140`, if `p √(2M) ≥ 4` and the start draws from the compared answers. After Aouad, El Gadarri and Farias, 2026 |
+| `AISafetyAtlas.Goodhart.FeedbackReachedNoisy` | The same with labels after Bradley and Terry; the constant depends on the width of the noise only |
+| `AISafetyAtlas.Examples.Goodhart.FeedbackReached` | Eight answers and at most 32 comparisons, with true and with noisy labels: both limits for the same best policy |
 | `AISafetyAtlas.Goodhart.PressurePolicy` | When to stop optimizing a metric that may be wrong: double the pressure only after `c` checked winners were accepted, and the chance of ever using a bad level is at most `(1 - a / 2) ^ c`, for any number of doublings. Rating winners at each doubling gives a regret bound against every number of tries |
 | `AISafetyAtlas.Examples.Goodhart.PressurePolicy` | One answer in 1,000 fools the score: 59 checks per doubling keep the share of fooled winners at 10% or below with probability above 95%, where 4,096 unchecked tries are fooled 98% of the time |
 | `AISafetyAtlas.Goodhart.AuditBlindness` | One audit, five outcomes: in an example with eight answers, no measurement under the audit law tells, for every untrained model, whether removing a bias from a proxy reward helps the model trained on it. After Lamparth et al., 2026, Theorem 3.9 |
@@ -610,6 +677,26 @@ the result is not proved here.
 | `AISafetyAtlas.Examples.Learning.StepwiseSimplification` | The share of inputs that meet a formula with random signs |
 | `AISafetyAtlas.Learning.ErrorOverAllBudgets` | An estimator without samples whose errors over all budgets together stay below that of one sample, after Basu and others (Alignment Research Center, 2026) |
 | `AISafetyAtlas.Examples.Learning.ErrorOverAllBudgets` | Random formulas |
+| `AISafetyAtlas.Learning.WeightCapacity` | How much a model of a given size can hold: beyond its memory each random bit costs one bit, the best model keeps what is used most, and capacity grows with the number of weights and the logarithm of their precision |
+| `AISafetyAtlas.Examples.Learning.WeightCapacity` | Two facts and one bit of memory: 0.3 bits are lost at best |
+| `AISafetyAtlas.Learning.ScalingLimits` | Power laws of use give power-law limits in size and data: what does not fit in memory, and what was not seen, is lost |
+| `AISafetyAtlas.Examples.Learning.ScalingLimits` | Three facts and one bit of memory, and a model that keeps what it was shown |
+| `AISafetyAtlas.Learning.AddressLimits` | What a short address needs: sharp predictions, a program, or a host with a context for each guest |
+| `AISafetyAtlas.Examples.Learning.AddressLimits` | A thousand tokens recited or computed, and two contexts that are not enough for three guests |
+| `AISafetyAtlas.Learning.MemoryPrice` | The price of memory: what one more bit is worth at best, and when more use of a fact changes what a good model stores |
+| `AISafetyAtlas.Examples.Learning.MemoryPrice` | Three facts used 0.5, 0.3 and 0.2: the second bit is worth 0.3 |
+| `AISafetyAtlas.Learning.FreeEnergyScaling` | How the free energy turns from a logarithm into a power law when many parts are used by a power law, and how this limits a small memory |
+| `AISafetyAtlas.Examples.Learning.FreeEnergyScaling` | Parts with one parameter: at most `1 + 4 * √N` for any number of parts, and a logarithm for two |
+| `AISafetyAtlas.Learning.JointLimits` | A small memory and too few examples at once: the two limits add up |
+| `AISafetyAtlas.Examples.Learning.JointLimits` | Three facts, one bit of memory and three examples |
+| `AISafetyAtlas.Learning.SharedRules` | Rules that serve many texts: priced by all their texts together, stored once, and how they change the exponent |
+| `AISafetyAtlas.Examples.Learning.SharedRules` | A rule that is worth more than the most used fact, and rules that grow like a square root |
+| `AISafetyAtlas.Learning.SharedRuleCapacity` | Rules that serve many tasks: priced by their demand, for any way of storing, and what data filtering protects or cannot prevent |
+| `AISafetyAtlas.Examples.Learning.SharedRuleCapacity` | Three rules in a triangle and one bit: 4 bits of loss, the sum of the rules is worth nothing, and an untrained task held within 0.2 bits |
+| `AISafetyAtlas.Learning.ReshapeCost` | What it costs to change a model: which limits stop a rare output, the cheapest way to move means, and what cannot be moved |
+| `AISafetyAtlas.Examples.Learning.ReshapeCost` | From one in `2 ^ 100` to one half for one bit, and from `10 ^ (-30)` to `10 ^ (-3)` for almost nothing |
+| `AISafetyAtlas.Learning.PoisonCount` | How many copies of a planted text a model with a limited memory needs to see |
+| `AISafetyAtlas.Examples.Learning.PoisonCount` | A planted text among a thousand examples is stored from 500 copies on |
 | `AISafetyAtlas.Learning.Decoys.Greedy` | A learner that trusts what fits best and never explores, after Slivkins, Xu and Zuo (NeurIPS 2025). Without a decoy its mistakes are bounded for ever; with one, the chance that it is stuck for ever is read off the data |
 | `AISafetyAtlas.Learning.Decoys.Likelihood` | Their Theorem 3, fitting by likelihood, with a bound that does not grow with time and constants for the chance of being stuck. The regret is bounded or linear, with nothing in between |
 | `AISafetyAtlas.Learning.Decoys.LeastSquares` | The same with least squares and rewards in `[0, 1]` |
@@ -760,6 +847,17 @@ Import the specialization needed; the parent does not supply it.
 | `AISafetyAtlas.Oversight.AllShortcuts` | When one schedule of charges can stop every shortcut of a provider: no mixture of shortcuts may look like compliance |
 | `AISafetyAtlas.Oversight.FineCap` | The least cap on liability that deters a reckless release, and what a refund changes |
 | `AISafetyAtlas.Oversight.StopOrder` | Whether a stop order reaches a tree of subcontractors in time, from logs of neighbours |
+| `AISafetyAtlas.Oversight.InheritedPowers` | The Rule of Two for AI agents that write to each other: powers are inherited along links, and the cheapest repair is a least cut |
+| `AISafetyAtlas.Oversight.WhoChecksWhom` | Who should check whom if some agents lie: the least number of checks for a fixed plan, for single agents and for vendors |
+| `AISafetyAtlas.Oversight.ChecksInTurn` | The same if each check may depend on the reports so far: exactly `n + s - 1` checks, and a plan with two rounds |
+| `AISafetyAtlas.Oversight.PoisonedSources` | When to accept an answer of an AI whose sources may be poisoned, and how many random runs are enough |
+| `AISafetyAtlas.Oversight.VendorCloud` | How many agents a committee needs if a whole model vendor and a whole cloud can fail together |
+| `AISafetyAtlas.Oversight.NextLook` | Which agent a person should look at next: two habits that can fail with many agents, and two rules that are safe up to a half and a quarter of the time |
+| `AISafetyAtlas.Oversight.MissingLogs` | From how many missing logs on the logs of an audit are worthless alone, and a rule that works below that limit |
+| `AISafetyAtlas.Oversight.ReleaseSteps` | In what steps an AI release should grow if the failure rate is unknown |
+| `AISafetyAtlas.Goodhart.PairChoice` | Which answers can be put first by choosing which pairs people compare |
+| `AISafetyAtlas.Sovereignty.CharterDrift` | How far a series of lawful votes can lead away from what the voters want, and which votes protect an earlier version |
+| `AISafetyAtlas.Sovereignty.SharedAdviser` | How many voters may follow the same AI model before a large vote is only as good as the model |
 | `AISafetyAtlas.Knowledge.HumanVote` | How often one human vote among AI delegates decides, from how often the delegates disagree, and why this cannot show that the human has influence |
 | `AISafetyAtlas.Knowledge.LiveChecks` | Checks that may be read after every result: alarms and certificates that stay right however often they are read and however the expected score drifts |
 | `AISafetyAtlas.Knowledge.StoppingCost` | How many checks any stopping rule needs, on average, to tell two worlds apart |

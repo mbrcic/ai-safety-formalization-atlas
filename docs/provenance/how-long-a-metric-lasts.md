@@ -1,6 +1,7 @@
 # How far a metric can be optimized before it must be corrected
 
 Rows `LAND-GOODHART-FEEDBACK-001` (`AISafetyAtlas.Goodhart.FeedbackLimit`),
+`LAND-GOODHART-TIGHTLIMIT-001` (`AISafetyAtlas.Goodhart.FeedbackReached` and `FeedbackReachedNoisy`),
 `LAND-GOODHART-PRESSURE-001` (`AISafetyAtlas.Goodhart.PressurePolicy`),
 `LAND-CORRECTION-GATE-001` (`AISafetyAtlas.Worlds.Gate`) and
 `LAND-GOODHART-AUDIT-001` (`AISafetyAtlas.Goodhart.AuditBlindness`). All are `RELATED` and do not count toward
@@ -22,7 +23,14 @@ headline coverage. No novelty is claimed.
 | Upper bound of Theorem 2, exact labels | `gain_le_of_comparisons`; exact labels are the case where the replies use no noise |
 | Upper bound of Theorem 3, noisy labels | `gain_le_of_comparisons`, for any noise that is independent of the rewards |
 | Divergence budget as a mean over the state | the same: `∫⁻ klDiv (π p) (π₀ p)` |
-| Lower bounds of Theorems 2 and 3, Corollary 4 | not here |
+| Lower bound of Theorem 2: for every `K` there are pairs, a base policy and a proxy such that every optimizer gains at least `c σ √min{K, log(p √(2M))}` | `reached_by_comparisons`, with `c = 1/140`. The pairs, the base policy and the metric are the same for all `K`, and a best policy is shown to exist |
+| Lower bound of Theorem 3, constant `c(β/σ)` | `reached_by_noisy_comparisons`, also with one metric for all `K`. The constant is not computed |
+| Each answer is admissible independently with the chance `p` (lower bounds) | with the chance `p`, and two answers together with a chance of at most `p²` |
+| Corollary 4: the sharp constant in the limit | not here |
+
+The bounds for the same best policy are side by side in `AISafetyAtlas.Examples.Goodhart.FeedbackReached`, with eight answers and at most 32 pairs.
+The metric that reaches the limit is the mean reward of each answer in view of the labels. So the lower bounds are about the best use of the labels. They do not
+say that a trained reward model gets there.
 
 Rewards are independent across answers, in print and here. So the limit does not apply where ratings of some answers
 say something about others, which is what a reward model is trained for.

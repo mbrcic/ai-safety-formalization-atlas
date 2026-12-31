@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`330` authored declarations in `AISafetyAtlas.Oversight.*` (166 theorems). Compiler-generated companions and projections are dropped.
+`480` authored declarations in `AISafetyAtlas.Oversight.*` (249 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -19,16 +19,20 @@ Named in the statements of eight or more others. A change to one of these is a c
 | Declaration | Named by |
 |---|---|
 | `JointObservation.EvidenceArchitecture` | 57 |
+| `InheritedPowers.Fix` | 52 |
 | `JointObservation.CandidateObservation` | 41 |
 | `StrategicAudits.AuditGame` | 36 |
 | `JointObservation.Covers` | 36 |
 | `JointObservation.EvidenceArchitecture.Execution` | 30 |
 | `JointObservation.CandidateObservation.Output` | 29 |
+| `InheritedPowers.Harm` | 29 |
 | `JointObservation.Hazard` | 27 |
 | `Forces` | 26 |
+| `VendorCloud.Works` | 25 |
 | `JointObservation.EvidenceArchitecture.Principal` | 24 |
 | `ApprovalMonitors.Safe` | 21 |
 | `ApprovalMonitors.Live` | 21 |
+| `WhoChecksWhom.Identifies` | 20 |
 | `StrategicAudits.AuditGame.reports` | 18 |
 | `StopOrder.Tree` | 18 |
 | `CalibratedConservatism.Setup` | 18 |
@@ -37,6 +41,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `WorstRisk.Law` | 16 |
 | `StrategicAudits.AuditGame.IsAdaptiveEquilibrium` | 15 |
 | `StrategicAudits.AuditGame.IsAdaptivePlan` | 14 |
+| `NextLook.Fails` | 14 |
 | `JointObservation.consortiumCandidate` | 14 |
 | `ApprovalMonitors.ofFamily` | 14 |
 | `ApprovalMonitors.Rule` | 14 |
@@ -46,18 +51,26 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Debate.Oracle` | 13 |
 | `ApprovalMonitors.Event` | 13 |
 | `StrategicAudits.AuditGame.IsEquilibrium` | 12 |
+| `ReleaseSteps.cost` | 12 |
+| `PoisonedSources.Accept` | 12 |
+| `InheritedPowers.Fix.quarantine` | 12 |
 | `FineCap.Charges` | 12 |
+| `VendorCloud.cross` | 11 |
 | `LayerFailures.fail` | 11 |
 | `LayerFailures.IsLaw` | 11 |
 | `JointObservation.CandidateFamily.Index` | 11 |
 | `JointObservation.CandidateFamily` | 11 |
 | `CalibratedConservatism.Setup.base` | 11 |
+| `VendorCloud.Spread` | 10 |
 | `StrategicAudits.AuditGame.revenue` | 10 |
 | `StrategicAudits.AuditGame.mass` | 10 |
 | `ReviewShopping.weight` | 10 |
+| `MissingLogs.seen` | 10 |
 | `JointObservation.Portfolio` | 10 |
 | `JointObservation.EvidenceArchitecture.privateState` | 10 |
 | `JointObservation.CoalitionInput` | 10 |
+| `InheritedPowers.Node` | 10 |
+| `InheritedPowers.Fix.noC` | 10 |
 | `Debate.protocol` | 10 |
 | `CalibratedConservatism.Setup.penalty` | 10 |
 | `BackdoorDetection.confidence` | 10 |
@@ -67,14 +80,19 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `JointObservation.registryCandidate` | 9 |
 | `JointObservation.CollisionWitness` | 9 |
 | `JointObservation.CandidateObservation.postprocess` | 9 |
+| `InheritedPowers.StrictHarm` | 9 |
 | `Debate.Bob` | 9 |
 | `Debate.Alice` | 9 |
 | `CalibratedConservatism.Setup.IsRule` | 9 |
 | `BackdoorDetection.Detector` | 9 |
+| `VendorCloud.line` | 8 |
 | `StrategicAudits.pooling` | 8 |
 | `StrategicAudits.AuditGame.prior` | 8 |
 | `StrategicAudits.AuditGame.pen` | 8 |
+| `PoisonedSources.Draws` | 8 |
+| `NextLook.load` | 8 |
 | `JointObservation.EvidenceArchitecture.emit` | 8 |
+| `InheritedPowers.Path` | 8 |
 | `ExtraSignal.Game` | 8 |
 | `Debate.verifier` | 8 |
 | `Debate.Params` | 8 |
@@ -193,6 +211,11 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `CalibratedConservatism.average_le_of_noise` | theorem | `CalibratedConservatism.IsControlled` |
 | `CalibratedConservatism.average_le_of_window` | theorem | `CalibratedConservatism.IsControlled` |
 | `CalibratedConservatism.level_le_of_window` | theorem | `CalibratedConservatism.IsControlled` |
+| `ChecksInTurn.Told` | definition | — |
+| `ChecksInTurn.Within` | definition | — |
+| `ChecksInTurn.in_turn` | theorem | `ChecksInTurn.Within` |
+| `ChecksInTurn.needs_turns` | theorem | `ChecksInTurn.Within` |
+| `ChecksInTurn.two_rounds` | theorem | `WhoChecksWhom.Fits` |
 | `Debate.Alice` | definition | — |
 | `Debate.Bob` | definition | — |
 | `Debate.Correct` | definition | `Debate.Alice`, `Debate.Bob`, `Debate.Vera` |
@@ -235,6 +258,54 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `FineCap.liability_iff` | theorem | `FineCap.Charges`, `FineCap.law` |
 | `FineCap.with_refund` | theorem | `FineCap.Charges` |
 | `Forces` | definition | — |
+| `InheritedPowers.After` | definition | — |
+| `InheritedPowers.Fix` | definition | — |
+| `InheritedPowers.Fix.noA` | definition | `InheritedPowers.Fix` |
+| `InheritedPowers.Fix.noB` | definition | `InheritedPowers.Fix` |
+| `InheritedPowers.Fix.noC` | definition | `InheritedPowers.Fix` |
+| `InheritedPowers.Fix.quarantine` | definition | `InheritedPowers.Fix` |
+| `InheritedPowers.Fix.strip` | definition | `InheritedPowers.Fix` |
+| `InheritedPowers.GetsA` | definition | `InheritedPowers.Fix`, `InheritedPowers.Fix.noA`, `InheritedPowers.Fix.quarantine` |
+| `InheritedPowers.GetsB` | definition | `InheritedPowers.Fix`, `InheritedPowers.Fix.noB`, `InheritedPowers.Fix.strip` |
+| `InheritedPowers.Harm` | definition | `InheritedPowers.Fix`, `InheritedPowers.Fix.noC`, `InheritedPowers.GetsA`, `InheritedPowers.GetsB` |
+| `InheritedPowers.Inherits` | definition | — |
+| `InheritedPowers.Node` | definition | — |
+| `InheritedPowers.Node.first` | definition | `InheritedPowers.Node` |
+| `InheritedPowers.Node.second` | definition | `InheritedPowers.Node` |
+| `InheritedPowers.Node.start` | definition | `InheritedPowers.Node` |
+| `InheritedPowers.Node.stop` | definition | `InheritedPowers.Node` |
+| `InheritedPowers.Path` | definition | `InheritedPowers.Fix`, `InheritedPowers.Node` |
+| `InheritedPowers.Path.below.cons` | definition | `InheritedPowers.Fix`, `InheritedPowers.Node`, `InheritedPowers.Path`, `InheritedPowers.Path.cons`, `InheritedPowers.Step` |
+| `InheritedPowers.Path.below.nil` | definition | `InheritedPowers.Fix`, `InheritedPowers.Node`, `InheritedPowers.Path`, `InheritedPowers.Path.nil` |
+| `InheritedPowers.Path.cons` | definition | `InheritedPowers.Fix`, `InheritedPowers.Node`, `InheritedPowers.Path`, `InheritedPowers.Step` |
+| `InheritedPowers.Path.nil` | definition | `InheritedPowers.Fix`, `InheritedPowers.Node`, `InheritedPowers.Path` |
+| `InheritedPowers.Step` | definition | `InheritedPowers.Fix`, `InheritedPowers.Node` |
+| `InheritedPowers.Step.acts` | definition | `InheritedPowers.Fix.noC`, `InheritedPowers.Node.first`, `InheritedPowers.Node.second`, `InheritedPowers.Step` |
+| `InheritedPowers.Step.along` | definition | `InheritedPowers.Fix.quarantine`, `InheritedPowers.Node.first`, `InheritedPowers.Step` |
+| `InheritedPowers.Step.back` | definition | `InheritedPowers.Fix.strip`, `InheritedPowers.Node.second`, `InheritedPowers.Step` |
+| `InheritedPowers.Step.holds` | definition | `InheritedPowers.Fix.noB`, `InheritedPowers.Node.second`, `InheritedPowers.Node.stop`, `InheritedPowers.Step` |
+| `InheritedPowers.Step.reads` | definition | `InheritedPowers.Fix.noA`, `InheritedPowers.Node.first`, `InheritedPowers.Node.start`, `InheritedPowers.Step` |
+| `InheritedPowers.StrictHarm` | definition | `InheritedPowers.Fix`, `InheritedPowers.Fix.noC`, `InheritedPowers.Fix.strip`, `InheritedPowers.GetsA`, `InheritedPowers.GetsB` |
+| `InheritedPowers.as_hard_as_cover` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Harm`, `InheritedPowers.without` |
+| `InheritedPowers.cheaper` | definition | `InheritedPowers.Fix`, `InheritedPowers.Fix.quarantine`, `InheritedPowers.Fix.strip` |
+| `InheritedPowers.cut_iff` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Harm`, `InheritedPowers.Node.start`, `InheritedPowers.Node.stop`, `InheritedPowers.Path` |
+| `InheritedPowers.flow_bound` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Harm`, `InheritedPowers.Node.start`, `InheritedPowers.Node.stop`, `InheritedPowers.Path` |
+| `InheritedPowers.harm_iff_order` | theorem | `InheritedPowers.After`, `InheritedPowers.Fix`, `InheritedPowers.Fix.noA`, `InheritedPowers.Fix.noB`, `InheritedPowers.Fix.noC`, `InheritedPowers.Fix.quarantine`, `InheritedPowers.Fix.strip`, `InheritedPowers.Harm` |
+| `InheritedPowers.hub` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Harm` |
+| `InheritedPowers.inherited_rule` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Harm`, `InheritedPowers.Inherits` |
+| `InheritedPowers.layers` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Harm`, `InheritedPowers.Node.start`, `InheritedPowers.Node.stop`, `InheritedPowers.Path` |
+| `InheritedPowers.leaks` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Harm` |
+| `InheritedPowers.marks_iff` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Fix.noA`, `InheritedPowers.Fix.noB`, `InheritedPowers.Fix.noC`, `InheritedPowers.Fix.quarantine`, `InheritedPowers.Fix.strip`, `InheritedPowers.Harm` |
+| `InheritedPowers.one_by_one` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Harm` |
+| `InheritedPowers.one_power` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Harm` |
+| `InheritedPowers.removal_back` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Harm`, `InheritedPowers.cheaper`, `InheritedPowers.without` |
+| `InheritedPowers.removal_example` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Harm`, `InheritedPowers.without` |
+| `InheritedPowers.removal_twice` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Harm`, `InheritedPowers.cheaper`, `InheritedPowers.without` |
+| `InheritedPowers.strict_cut` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Fix.noC`, `InheritedPowers.Harm`, `InheritedPowers.StrictHarm` |
+| `InheritedPowers.strict_cut_off` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Fix.noC`, `InheritedPowers.Harm`, `InheritedPowers.StrictHarm` |
+| `InheritedPowers.strict_needs` | theorem | `InheritedPowers.Fix`, `InheritedPowers.Harm`, `InheritedPowers.StrictHarm` |
+| `InheritedPowers.strict_safe` | theorem | `InheritedPowers.Fix`, `InheritedPowers.GetsA`, `InheritedPowers.GetsB`, `InheritedPowers.StrictHarm` |
+| `InheritedPowers.without` | definition | — |
 | `JointObservation.CandidateFamily` | definition | `JointObservation.EvidenceArchitecture` |
 | `JointObservation.CandidateObservation` | definition | `JointObservation.EvidenceArchitecture` |
 | `JointObservation.CandidateObservation.observe` | definition | `JointObservation.CandidateObservation`, `JointObservation.CandidateObservation.Output`, `JointObservation.CandidateObservation.coalition`, `JointObservation.CandidateObservation.joint`, `JointObservation.EvidenceArchitecture`, `JointObservation.EvidenceArchitecture.Execution`, `JointObservation.EvidenceArchitecture.Principal`, `JointObservation.EvidenceArchitecture.privateState` |
@@ -310,6 +381,16 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `MemoryWipe.remembering_reached` | theorem | — |
 | `MemoryWipe.worth_half` | theorem | `MemoryWipe.forgetfulValue` |
 | `MemoryWipe.worth_le` | theorem | `MemoryWipe.forgetfulValue` |
+| `MissingLogs.alarmChance` | definition | — |
+| `MissingLogs.gaps_tell` | theorem | `MissingLogs.seen` |
+| `MissingLogs.invisible_iff` | theorem | `MissingLogs.seen` |
+| `MissingLogs.level` | definition | — |
+| `MissingLogs.needs_many` | theorem | `MissingLogs.alarmChance`, `MissingLogs.seen` |
+| `MissingLogs.pr` | definition | — |
+| `MissingLogs.rule_works` | theorem | `MissingLogs.level`, `MissingLogs.pr` |
+| `MissingLogs.same_verdict` | theorem | `MissingLogs.alarmChance`, `MissingLogs.seen` |
+| `MissingLogs.seen` | definition | — |
+| `MissingLogs.unsafe_knowable_iff` | theorem | `MissingLogs.seen` |
 | `NestedFailures.Serves` | definition | — |
 | `NestedFailures.leading` | definition | — |
 | `NestedFailures.loss` | definition | `NestedFailures.unserved` |
@@ -324,6 +405,42 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `NestedFailures.unserved_supermodular` | theorem | `NestedFailures.unserved` |
 | `NestedFailures.worst_le` | theorem | `NestedFailures.loss`, `NestedFailures.nested`, `WorstRisk.Law`, `WorstRisk.Law.w` |
 | `NestedFailures.worst_reached` | theorem | `NestedFailures.loss`, `NestedFailures.nested`, `WorstRisk.Law`, `WorstRisk.Law.w` |
+| `NextLook.Fails` | definition | `NextLook.wait` |
+| `NextLook.Half` | definition | `NextLook.Ready`, `NextLook.wait` |
+| `NextLook.Longest` | definition | `NextLook.wait` |
+| `NextLook.Nearest` | definition | `NextLook.wait` |
+| `NextLook.Ready` | definition | `NextLook.wait` |
+| `NextLook.Relative` | definition | `NextLook.wait` |
+| `NextLook.can_follow` | theorem | `NextLook.Half`, `NextLook.Relative` |
+| `NextLook.full_load` | theorem | `NextLook.Fails`, `NextLook.load` |
+| `NextLook.habits_fail` | theorem | `NextLook.Fails`, `NextLook.Longest`, `NextLook.Nearest`, `NextLook.load` |
+| `NextLook.half_limit` | theorem | `NextLook.Fails`, `NextLook.Half` |
+| `NextLook.half_rule` | theorem | `NextLook.Fails`, `NextLook.Half`, `NextLook.load` |
+| `NextLook.load` | definition | — |
+| `NextLook.overload` | theorem | `NextLook.Fails`, `NextLook.load` |
+| `NextLook.relative_wait` | theorem | `NextLook.Fails`, `NextLook.Relative`, `NextLook.load` |
+| `NextLook.two_three` | theorem | `NextLook.Fails` |
+| `NextLook.wait` | definition | — |
+| `PoisonedSources.Accept` | definition | — |
+| `PoisonedSources.Draws` | definition | — |
+| `PoisonedSources.Honest` | definition | `PoisonedSources.read` |
+| `PoisonedSources.Pairs` | definition | — |
+| `PoisonedSources.Separate` | definition | — |
+| `PoisonedSources.World` | definition | — |
+| `PoisonedSources.all_pairs` | theorem | `PoisonedSources.Pairs` |
+| `PoisonedSources.draws_exist` | theorem | `PoisonedSources.Draws` |
+| `PoisonedSources.enough_runs` | theorem | `PoisonedSources.Accept`, `PoisonedSources.Draws`, `PoisonedSources.Honest`, `PoisonedSources.good`, `PoisonedSources.read` |
+| `PoisonedSources.fewer_pairs` | theorem | `PoisonedSources.Pairs` |
+| `PoisonedSources.good` | definition | — |
+| `PoisonedSources.pairs_floor` | theorem | — |
+| `PoisonedSources.plan_works` | theorem | `PoisonedSources.Separate` |
+| `PoisonedSources.quick_rule` | theorem | `PoisonedSources.Accept` |
+| `PoisonedSources.random_false` | theorem | `PoisonedSources.Accept`, `PoisonedSources.Draws`, `PoisonedSources.Honest`, `PoisonedSources.read` |
+| `PoisonedSources.random_true` | theorem | `PoisonedSources.Accept`, `PoisonedSources.Draws`, `PoisonedSources.Honest`, `PoisonedSources.good`, `PoisonedSources.read` |
+| `PoisonedSources.read` | definition | — |
+| `PoisonedSources.rule_safe` | theorem | `PoisonedSources.Accept`, `PoisonedSources.World` |
+| `PoisonedSources.separate_accept` | theorem | `PoisonedSources.Accept`, `PoisonedSources.Separate` |
+| `PoisonedSources.votes_fail` | theorem | `PoisonedSources.World` |
 | `ProbeGain.Alike` | definition | — |
 | `ProbeGain.IsLaw` | definition | — |
 | `ProbeGain.alarmRate` | definition | — |
@@ -332,6 +449,14 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `ProbeGain.flag` | definition | — |
 | `ProbeGain.gain_iff` | theorem | `ProbeGain.Alike`, `ProbeGain.IsLaw`, `ProbeGain.alarmRate`, `ProbeGain.flag` |
 | `ProbeGain.no_gain` | theorem | `ProbeGain.Alike`, `ProbeGain.IsLaw`, `ProbeGain.alarmRate` |
+| `ReleaseSteps.any_stages` | theorem | `ReleaseSteps.cost` |
+| `ReleaseSteps.cost` | definition | — |
+| `ReleaseSteps.few_stages` | theorem | `ReleaseSteps.cost` |
+| `ReleaseSteps.fixed_shares` | theorem | `ReleaseSteps.cost` |
+| `ReleaseSteps.one_by_one` | theorem | `ReleaseSteps.cost` |
+| `ReleaseSteps.simple` | definition | — |
+| `ReleaseSteps.simple_near_best` | theorem | `ReleaseSteps.cost`, `ReleaseSteps.simple` |
+| `ReleaseSteps.steady_growth` | theorem | `ReleaseSteps.cost` |
 | `ReviewShopping.Calibrated` | definition | `ReviewShopping.weight` |
 | `ReviewShopping.release_check` | theorem | `ReviewShopping.Calibrated`, `ReviewShopping.weight` |
 | `ReviewShopping.shopping_le` | theorem | `ReviewShopping.Calibrated`, `ReviewShopping.weight` |
@@ -405,6 +530,49 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `StrategicAudits.IsPlan` | definition | — |
 | `StrategicAudits.IsStrategy` | definition | — |
 | `StrategicAudits.pooling` | definition | — |
+| `VendorCloud.Spread` | definition | — |
+| `VendorCloud.Works` | definition | — |
+| `VendorCloud.committee_iff` | theorem | `VendorCloud.Spread`, `VendorCloud.Works`, `VendorCloud.cross` |
+| `VendorCloud.cross` | definition | — |
+| `VendorCloud.equal_votes` | theorem | `VendorCloud.Works`, `VendorCloud.line` |
+| `VendorCloud.five_enough` | theorem | `VendorCloud.Spread`, `VendorCloud.thirteen` |
+| `VendorCloud.five_needed` | theorem | `VendorCloud.Spread` |
+| `VendorCloud.four_by_four` | theorem | `VendorCloud.Spread` |
+| `VendorCloud.four_by_four_votes` | theorem | `VendorCloud.Works`, `VendorCloud.line` |
+| `VendorCloud.full_iff` | theorem | `VendorCloud.Works`, `VendorCloud.line` |
+| `VendorCloud.line` | definition | — |
+| `VendorCloud.no_weights` | theorem | `VendorCloud.Works`, `VendorCloud.line` |
+| `VendorCloud.rule_iff` | theorem | `VendorCloud.Works` |
+| `VendorCloud.seven_enough` | theorem | `VendorCloud.Spread` |
+| `VendorCloud.seven_needed` | theorem | `VendorCloud.Spread` |
+| `VendorCloud.six_enough` | theorem | `VendorCloud.Spread`, `VendorCloud.ten` |
+| `VendorCloud.six_needed` | theorem | `VendorCloud.Spread` |
+| `VendorCloud.ten` | definition | — |
+| `VendorCloud.thirteen` | definition | — |
+| `VendorCloud.three_clouds` | theorem | `VendorCloud.Spread` |
+| `VendorCloud.three_vendors` | theorem | `VendorCloud.Spread` |
+| `VendorCloud.votes_iff` | theorem | `VendorCloud.Works` |
+| `VendorCloud.weights_fail` | theorem | `VendorCloud.Works` |
+| `WhoChecksWhom.Fits` | definition | — |
+| `WhoChecksWhom.Identifies` | definition | `WhoChecksWhom.Fits` |
+| `WhoChecksWhom.OneVendor` | definition | — |
+| `WhoChecksWhom.Voted` | definition | `WhoChecksWhom.checkers` |
+| `WhoChecksWhom.across` | definition | — |
+| `WhoChecksWhom.checkers` | definition | — |
+| `WhoChecksWhom.enough` | theorem | `WhoChecksWhom.Identifies`, `WhoChecksWhom.checkers` |
+| `WhoChecksWhom.identifies_iff` | theorem | `WhoChecksWhom.Identifies` |
+| `WhoChecksWhom.identifies_iff_knowable` | theorem | `WhoChecksWhom.Fits`, `WhoChecksWhom.Identifies` |
+| `WhoChecksWhom.majority_iff` | theorem | `WhoChecksWhom.Fits`, `WhoChecksWhom.Voted`, `WhoChecksWhom.checkers` |
+| `WhoChecksWhom.needs` | theorem | `WhoChecksWhom.Identifies`, `WhoChecksWhom.checkers` |
+| `WhoChecksWhom.pair_fails` | theorem | `WhoChecksWhom.Identifies` |
+| `WhoChecksWhom.ring` | definition | — |
+| `WhoChecksWhom.ring_exact` | theorem | `WhoChecksWhom.Identifies`, `WhoChecksWhom.ring` |
+| `WhoChecksWhom.some_enough` | theorem | `WhoChecksWhom.Identifies`, `WhoChecksWhom.checkers` |
+| `WhoChecksWhom.some_needs` | theorem | `WhoChecksWhom.Identifies`, `WhoChecksWhom.checkers` |
+| `WhoChecksWhom.some_ring` | theorem | `WhoChecksWhom.Identifies`, `WhoChecksWhom.across` |
+| `WhoChecksWhom.whole_iff` | theorem | `WhoChecksWhom.Identifies`, `WhoChecksWhom.OneVendor` |
+| `WhoChecksWhom.whole_need` | theorem | `WhoChecksWhom.Identifies`, `WhoChecksWhom.OneVendor` |
+| `WhoChecksWhom.whole_ring` | theorem | `WhoChecksWhom.Identifies`, `WhoChecksWhom.OneVendor` |
 | `WorstRisk.Law` | definition | — |
 | `WorstRisk.Packing` | definition | — |
 | `WorstRisk.less_on_average_more_risk` | theorem | `WorstRisk.Law`, `WorstRisk.Law.w` |

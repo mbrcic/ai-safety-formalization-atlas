@@ -49,8 +49,9 @@ A. Aouad, A. El Gadarri and V. F. Farias, *Revisiting scaling laws for reward op
 arXiv:2609.38526v1, 2026. `gain_le_of_comparisons` contains the upper bounds of their Theorems 2 and 3,
 which fix the pairs without knowledge of the rewards and take normal rewards. The proof is theirs, with
 one change: whether an answer is looked at does not depend on its own reward, which is what lets the
-pairs be chosen along the way. Print names adaptive collection as future work. Their lower bounds are not here. The pressure
-half is the argument of Russo and Zou for selection bias. No novelty is claimed.
+pairs be chosen along the way. Print names adaptive collection as future work. Their lower bounds are in
+`AISafetyAtlas.Goodhart.FeedbackReached` and `FeedbackReachedNoisy`. The pressure
+half is the argument of Russo and Zou for selection bias.
 -/
 
 open MeasureTheory ProbabilityTheory InformationTheory Set

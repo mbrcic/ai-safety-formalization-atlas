@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`365` authored declarations in `AISafetyAtlas.Control.*` (260 theorems). Compiler-generated companions and projections are dropped.
+`435` authored declarations in `AISafetyAtlas.Control.*` (305 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -20,14 +20,15 @@ Named in the statements of eight or more others. A change to one of these is a c
 |---|---|
 | `plantOutcome` | 45 |
 | `AdaptiveQuestions.Answers` | 30 |
+| `PriceOfForgetting.price` | 28 |
 | `AdaptiveQuestions.instMeasurableSpaceAnswers` | 28 |
 | `GoodRegulator.Policies` | 26 |
+| `GoodRegulator.Joint` | 25 |
 | `GoodRegulator.Effects` | 25 |
 | `entropyReduction` | 23 |
 | `GoodRegulator.IsBest` | 22 |
 | `AutonomyTime.autonomyTime` | 22 |
 | `controlLoss` | 21 |
-| `GoodRegulator.Joint` | 21 |
 | `GoodRegulator.law` | 20 |
 | `AdaptiveQuestions.fairCoin` | 20 |
 | `admittedOutcomes` | 19 |
@@ -42,15 +43,16 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `AnswerBudget.posteriorValue` | 15 |
 | `Purified` | 14 |
 | `AdaptiveQuestions.Protocol` | 14 |
-| `PriceOfForgetting.price` | 13 |
 | `AnswerBudget.priorValue` | 13 |
 | `traj` | 12 |
 | `ReviewBudget.expectedAsked` | 12 |
+| `Bootstrapping.reach` | 12 |
 | `ofWeights` | 11 |
 | `kernelOpenLoopReductionAt` | 11 |
 | `OversightBudget.Oversight.reading` | 11 |
 | `OversightBudget.Oversight.outcome` | 11 |
 | `GoodRegulator.seen` | 11 |
+| `ClimbDepth.soundStep` | 11 |
 | `purifySeed` | 10 |
 | `purifiedState` | 10 |
 | `atomLoss` | 10 |
@@ -62,11 +64,14 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `JustInTimeModel.ServesTasks` | 9 |
 | `GoodRegulator.trial` | 9 |
 | `GoodRegulator.forget` | 9 |
+| `DualUseLimits.avg` | 9 |
 | `purifiedSeed` | 8 |
 | `purifiedAction` | 8 |
 | `achievedVariety` | 8 |
+| `UnknownDecoder.Steers` | 8 |
 | `IsInputPolicy` | 8 |
 | `GoodRegulator.table` | 8 |
+| `DualUseLimits.covar` | 8 |
 
 ## Definitions no statement and no example mentions
 
@@ -132,6 +137,36 @@ None.
 | `AutonomyTime.nonpos_of_autonomyTime_eq` | theorem | `AutonomyTime.autonomyTime` |
 | `AutonomyTime.setIntegral_div_le_setLIntegral_autonomyTime` | theorem | `AutonomyTime.autonomyTime` |
 | `AutonomyTime.setLIntegral_autonomyTime_le` | theorem | `AutonomyTime.autonomyTime` |
+| `Bootstrapping.le_pick` | theorem | `Bootstrapping.pick` |
+| `Bootstrapping.le_reach` | theorem | `Bootstrapping.reach` |
+| `Bootstrapping.le_reach_prod` | theorem | `Bootstrapping.reach` |
+| `Bootstrapping.one_sub_le_reach` | theorem | `Bootstrapping.reach` |
+| `Bootstrapping.pick` | definition | — |
+| `Bootstrapping.pick_le` | theorem | `Bootstrapping.pick` |
+| `Bootstrapping.reach` | definition | — |
+| `Bootstrapping.reach_le` | theorem | `Bootstrapping.reach`, `Bootstrapping.unguided` |
+| `Bootstrapping.reach_nonneg` | theorem | `Bootstrapping.reach` |
+| `Bootstrapping.reach_pos_iff` | theorem | `Bootstrapping.reach` |
+| `Bootstrapping.unguided` | definition | — |
+| `Bootstrapping.unguided_nonneg` | theorem | `Bootstrapping.unguided` |
+| `ClimbDepth.kept` | definition | `ClimbDepth.pass` |
+| `ClimbDepth.kept_div` | theorem | `ClimbDepth.kept`, `ClimbDepth.soundStep` |
+| `ClimbDepth.le_of_prod_soundStep` | theorem | `ClimbDepth.odds`, `ClimbDepth.soundStep` |
+| `ClimbDepth.le_of_soundStep_pow` | theorem | `ClimbDepth.odds`, `ClimbDepth.soundStep` |
+| `ClimbDepth.le_prod_soundStep` | theorem | `ClimbDepth.odds`, `ClimbDepth.soundStep` |
+| `ClimbDepth.le_soundEnd_iff` | theorem | `ClimbDepth.soundEnd` |
+| `ClimbDepth.le_soundStep_pow` | theorem | `ClimbDepth.odds`, `ClimbDepth.soundStep` |
+| `ClimbDepth.odds` | definition | — |
+| `ClimbDepth.odds_pow` | theorem | `ClimbDepth.odds` |
+| `ClimbDepth.pass` | definition | — |
+| `ClimbDepth.pass_pos` | theorem | `ClimbDepth.pass` |
+| `ClimbDepth.soundEnd` | definition | `ClimbDepth.soundStep` |
+| `ClimbDepth.soundStep` | definition | `ClimbDepth.pass` |
+| `ContextPrice.contexts` | definition | — |
+| `ContextPrice.price_eq_zero_iff_answers` | theorem | `ContextPrice.contexts`, `ContextPrice.wrong`, `PriceOfForgetting.price` |
+| `ContextPrice.price_ge` | theorem | `ContextPrice.contexts`, `ContextPrice.wrong`, `PriceOfForgetting.price` |
+| `ContextPrice.price_keep_le` | theorem | `ContextPrice.contexts`, `ContextPrice.wrong`, `PriceOfForgetting.price` |
+| `ContextPrice.wrong` | definition | — |
 | `DelayedOversight.Burst` | definition | — |
 | `DelayedOversight.Hidden` | definition | — |
 | `DelayedOversight.Hidden.delay` | theorem | `DelayedOversight.Burst`, `DelayedOversight.Hidden` |
@@ -148,6 +183,25 @@ None.
 | `DelegatedModel.exists_context_and_reply` | theorem | `GoodRegulator.Effects`, `GoodRegulator.HoldsModel`, `GoodRegulator.IsBest`, `GoodRegulator.Joint`, `GoodRegulator.act` |
 | `DelegatedModel.exists_reply` | theorem | `GoodRegulator.Effects`, `GoodRegulator.HoldsModel`, `GoodRegulator.IsBest`, `GoodRegulator.Joint`, `GoodRegulator.act` |
 | `DelegatedModel.helper_as_good_iff` | theorem | `GoodRegulator.Effects`, `GoodRegulator.HoldsModel`, `GoodRegulator.IsBest`, `GoodRegulator.Joint`, `GoodRegulator.act` |
+| `DualUseLimits.alarmLoss` | definition | `DualUseLimits.tripwire` |
+| `DualUseLimits.avg` | definition | — |
+| `DualUseLimits.capability_neutral_safety_attained` | theorem | `DualUseLimits.avg`, `DualUseLimits.chiSq`, `DualUseLimits.corr`, `DualUseLimits.covar`, `DualUseLimits.residual` |
+| `DualUseLimits.capability_neutral_safety_le` | theorem | `DualUseLimits.avg`, `DualUseLimits.chiSq`, `DualUseLimits.corr`, `DualUseLimits.covar` |
+| `DualUseLimits.chiSq` | definition | — |
+| `DualUseLimits.coarse_tripwire_separation` | theorem | `DualUseLimits.alarmLoss`, `DualUseLimits.exploits`, `DualUseLimits.nameLoss`, `DualUseLimits.tripwire`, `PriceOfForgetting.price` |
+| `DualUseLimits.corr` | definition | `DualUseLimits.covar` |
+| `DualUseLimits.covar` | definition | `DualUseLimits.avg` |
+| `DualUseLimits.entangled_safety_collapse` | theorem | `DualUseLimits.avg`, `DualUseLimits.corr`, `DualUseLimits.covar` |
+| `DualUseLimits.exploits` | definition | — |
+| `DualUseLimits.joint_exploits` | theorem | `DualUseLimits.exploits`, `GoodRegulator.Joint` |
+| `DualUseLimits.l1_error_le_sqrt_sum_modelError` | theorem | `GoodRegulator.Joint`, `GoodRegulator.modelError`, `PriceOfForgetting.recalled` |
+| `DualUseLimits.nameLoss` | definition | — |
+| `DualUseLimits.non_dual_use_iff` | theorem | `PriceOfForgetting.cost`, `PriceOfForgetting.price` |
+| `DualUseLimits.price_le_of_singleton_prices` | theorem | `GoodRegulator.Joint`, `PriceOfForgetting.price`, `PriceOfForgetting.yesNo` |
+| `DualUseLimits.residual` | definition | `DualUseLimits.avg`, `DualUseLimits.covar` |
+| `DualUseLimits.residual_variance` | theorem | `DualUseLimits.corr`, `DualUseLimits.covar`, `DualUseLimits.residual` |
+| `DualUseLimits.tripwire` | definition | — |
+| `DualUseLimits.zero_safety_price_implies_zero_capability_price` | theorem | `PriceOfForgetting.price`, `PriceOfForgetting.yesNo` |
 | `FactorsThrough` | definition | — |
 | `GoodRegulator.Effects` | definition | — |
 | `GoodRegulator.HoldsModel` | definition | — |
@@ -223,6 +277,7 @@ None.
 | `PerfectlyObservable` | definition | — |
 | `PriceOfForgetting.cost` | definition | — |
 | `PriceOfForgetting.least` | definition | `PriceOfForgetting.cost` |
+| `PriceOfForgetting.least_yesNo` | theorem | `GoodRegulator.leastFail`, `PriceOfForgetting.least`, `PriceOfForgetting.yesNo` |
 | `PriceOfForgetting.price` | definition | `GoodRegulator.forget`, `PriceOfForgetting.least` |
 | `PriceOfForgetting.price_all_tasks_iff` | theorem | `GoodRegulator.HoldsModel`, `PriceOfForgetting.price` |
 | `PriceOfForgetting.price_comp` | theorem | `GoodRegulator.forget`, `PriceOfForgetting.price` |
@@ -244,6 +299,26 @@ None.
 | `ReviewBudget.expectedAsked_univ` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `ReviewBudget.expectedAsked` |
 | `ReviewBudget.klDiv_law_le_expectedAsked` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.blindLaw`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law`, `ReviewBudget.expectedAsked` |
 | `ReviewBudget.success_mul_log_le_of_asked` | theorem | `AdaptiveQuestions.Answers`, `AdaptiveQuestions.instMeasurableSpaceAnswers`, `AdaptiveQuestions.law`, `ReviewBudget.expectedAsked` |
+| `UnknownDecoder.ServesAll` | definition | — |
+| `UnknownDecoder.Steers` | definition | — |
+| `UnknownDecoder.drift_le_of_average` | theorem | — |
+| `UnknownDecoder.exists_menu_of_free_replies` | theorem | `UnknownDecoder.ServesAll`, `UnknownDecoder.Steers` |
+| `UnknownDecoder.exists_menu_of_same_answers` | theorem | `UnknownDecoder.talk` |
+| `UnknownDecoder.fail_le_of_rounds` | theorem | — |
+| `UnknownDecoder.honest` | definition | — |
+| `UnknownDecoder.interleave` | definition | — |
+| `UnknownDecoder.interleave_advice` | theorem | `UnknownDecoder.interleave` |
+| `UnknownDecoder.interleave_own` | theorem | `UnknownDecoder.interleave` |
+| `UnknownDecoder.steerable_iff_budget` | theorem | `UnknownDecoder.ServesAll`, `UnknownDecoder.Steers` |
+| `UnknownDecoder.steerable_iff_servesAll` | theorem | `UnknownDecoder.ServesAll`, `UnknownDecoder.Steers` |
+| `UnknownDecoder.steers_recode_iff` | theorem | `UnknownDecoder.Steers` |
+| `UnknownDecoder.talk` | definition | — |
+| `UnknownDecoder.talk_eq` | theorem | `UnknownDecoder.talk` |
+| `UnknownDecoder.tilt` | definition | — |
+| `UnknownDecoder.tilt_le` | theorem | `UnknownDecoder.tilt` |
+| `UnknownDecoder.tilt_odds_le` | theorem | `UnknownDecoder.tilt` |
+| `UnknownDecoder.won_le` | theorem | — |
+| `UnknownDecoder.won_le_of_honest` | theorem | `UnknownDecoder.honest` |
 | `achievedVariety` | definition | `admittedOutcomes` |
 | `admittedOutcomes` | definition | — |
 | `admittedOutcomes_of_isPerfectRegulator` | theorem | `IsPerfectRegulator`, `admittedOutcomes` |
