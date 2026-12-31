@@ -1,0 +1,17 @@
+Causalean
+Copyright 2026 Jiyuan Tan
+
+This product includes software developed as part of the Causalean project
+(https://github.com/Jiyuan-Tan/CausalSmith), a Lean 4 library laying foundations
+for the formalization of causal inference, together with the CausalSmith
+theorem-generation pipeline.
+
+This software is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party dependencies retain their own licenses, including:
+  - Mathlib (Apache-2.0), leanprover-community
+
+The upstream NOTICE, at the revision recorded in PROVENANCE.md, also names
+CLT, lean-rademacher, optlib and an agent skill. None of the files copied
+here contains or uses them, so those notices are left out, as section 4(d)
+of the Apache License allows.

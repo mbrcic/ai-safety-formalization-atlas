@@ -46,7 +46,7 @@ show that an estimator reasons about the question, if it is shown the truth on t
 
 This is defensive forecasting, due to V. Vovk, A. Takemura and G. Shafer (2005); J. C. Perdomo and B. Recht (arXiv 2506.11848) give the
 form with features and with a kernel; `exists_rule_squares` is the bound of their Proposition 7.1. Accuracy is from P. Christiano, J. Hilton, A. Lincoln, E. Neyman and M. Xu (arXiv 2410.01290), whose
-Proposition 3.4 is the exact version of `sq_loss_le_corrected`. The proof is the known one.
+Proposition 3.4 is the exact version of `sq_loss_le_corrected`, and is in `AISafetyAtlas.Learning.AccurateEstimates`. The proof is the known one.
 -/
 
 namespace AISafetyAtlas.Learning.UnpredictableErrors

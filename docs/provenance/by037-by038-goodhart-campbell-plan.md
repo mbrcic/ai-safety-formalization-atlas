@@ -900,9 +900,10 @@ restating it.**
   argument needs is `dim aff F(Π̂) ≥ 2` — three policies whose occupancy measures
   are **affinely independent**. Three policies with pairwise distinct occupancy
   measures that happen to be collinear still leave a hyperplane, and the path
-  still has to cross it. `|Π̂| ≥ 3` is the right correction for Corollary 3,
-  where the obstruction really is cardinality; it is not the right correction
-  here.
+  still has to cross it. **The same holds for Corollary 3**, and `|Π̂| ≥ 3` does
+  not repair it: on a line, a reward that ties two different points ties them all.
+  All three statements are proved with the right condition in
+  `AISafetyAtlas.Goodhart.FiniteHackability`.
 * **Theorem 3's own criterion contradicts Definition 2 at the same instance, so
   the reading question cannot be localized to Theorem 2.** At `Π̂ = {π, π'}` with
   `J` distinct, both cells of Theorem 3's partition are singletons, so

@@ -207,6 +207,33 @@ public theorem sum_stateOcc_eq [Fintype State] (M : MDP State Action)
     exact tsum_prob _
   rw [← Finset.mul_sum, hmass, mul_one]
 
+/--
+**The flow equation of the occupancies**: the discounted time spent at a state is the
+chance to start there plus the discounted time that flows in from every state.
+
+On a finite environment these are `|S|` linear equations, and they are how print's
+appendix (Proposition 2 of the arXiv version) places the visit counts in an affine
+subspace. They compute the occupancies of a concrete policy without a series.
+-/
+public theorem stateOcc_eq_add_sum [Fintype State] (M : MDP State Action)
+    (π : State → PMF Action) (I : PMF State) {γ : ℝ≥0} (hγ : γ < 1) (s' : State) :
+    stateOcc M π I γ s'
+      = (I s').toReal + γ * ∑ s, stateOcc M π I γ s * (stepKernel M π s s').toReal := by
+  have hstep : ∀ n, (stateDist M π I (n + 1) s').toReal
+      = ∑ s, (stateDist M π I n s).toReal * (stepKernel M π s s').toReal := fun n => by
+    rw [stateDist_succ, PMF.bind_apply, tsum_fintype, ENNReal.toReal_sum fun s _ =>
+      ENNReal.mul_ne_top (PMF.apply_ne_top _ _) (PMF.apply_ne_top _ _)]
+    exact Finset.sum_congr rfl fun s _ => ENNReal.toReal_mul
+  rw [stateOcc, (summable_stateOcc M π I hγ s').tsum_eq_zero_add, pow_zero, one_mul,
+    stateDist_zero]
+  congr 1
+  simp only [stateOcc, ← tsum_mul_right]
+  rw [← Summable.tsum_finsetSum fun s _ => (summable_stateOcc M π I hγ s).mul_right _,
+    ← tsum_mul_left]
+  refine tsum_congr fun n => ?_
+  rw [hstep, pow_succ, Finset.mul_sum, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun s _ => by ring
+
 /-! ## Value as a linear functional of the reward -/
 
 /--

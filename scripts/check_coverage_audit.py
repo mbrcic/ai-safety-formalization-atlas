@@ -44,9 +44,11 @@ EXTERNAL_ROOTS = {
     "MeasureTheory", "ProbabilityTheory", "PFR", "GaloisField", "IsUniform",
     "CondIndepFun", "IndepFun", "SimpleGraph", "FiniteRange",
     "IsProbabilityMeasure", "IsZeroOrProbabilityMeasure", "LinearOrder",
-    # d-separation is taken from the `Causalean` dependency; see
-    # docs/provenance/d-separation-build-or-depend.md.
+    # d-separation and Ville's inequality are vendored from Causalean under its
+    # own module names; see vendor/Causalean/PROVENANCE.md.
     "Causalean",
+    # Isserlis' theorem, vendored from ELU; see vendor/ELU/PROVENANCE.md.
+    "ELU",
 }
 # Mathlib names that are lowercase-initial, so the "looks like an atlas
 # declaration" heuristic below would otherwise flag them.

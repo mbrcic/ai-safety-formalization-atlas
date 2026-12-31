@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`487` authored declarations in `AISafetyAtlas.Goodhart.*` (330 theorems). Compiler-generated companions and projections are dropped.
+`513` authored declarations in `AISafetyAtlas.Goodhart.*` (351 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -20,6 +20,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 |---|---|
 | `BestOfN.draws` | 52 |
 | `TestTimeScaling.IsRocCurve` | 50 |
+| `Trivial` | 35 |
 | `TestTimeScaling.bonAcc` | 31 |
 | `BestOfN.success` | 29 |
 | `BestOfN.KeepsBest` | 27 |
@@ -29,7 +30,9 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `TestTimeScaling.roc` | 18 |
 | `Extremal.FitsOn` | 18 |
 | `gap` | 17 |
+| `Unhackable` | 17 |
 | `TestTimeScaling.cost` | 17 |
+| `Simplifies` | 17 |
 | `feasibleStates` | 16 |
 | `restrictAttrs` | 15 |
 | `TestTimeScaling.rsAcc` | 15 |
@@ -42,8 +45,8 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `JudgePanel.betaUnanimityTPR` | 14 |
 | `AuditBlindness.Cube` | 14 |
 | `goal` | 13 |
-| `Unhackable` | 13 |
 | `RegulatoryTarget.RegulatoryScheme.indicator` | 13 |
+| `visitVector` | 12 |
 | `selectedGe` | 12 |
 | `TestTimeScaling.reject` | 12 |
 | `TestTimeScaling.bestCase` | 12 |
@@ -62,12 +65,12 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `InformedPolicy.informed` | 9 |
 | `FilteredPromotion.FilterSystem.share` | 9 |
 | `FilteredPromotion.FilterSystem.Checks` | 9 |
+| `Equivalent` | 9 |
 | `AuditBlindness.audit` | 9 |
-| `Trivial` | 8 |
 | `TestTimeScaling.smooth` | 8 |
 | `TestTimeScaling.noise` | 8 |
 | `TestTimeScaling.auc` | 8 |
-| `Simplifies` | 8 |
+| `SimplifiesRewards` | 8 |
 | `RandomChecks.winner` | 8 |
 | `JudgePanel.asymOdds` | 8 |
 
@@ -241,6 +244,8 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `InformedPolicy.learned` | definition | — |
 | `InformedPolicy.promised` | definition | `FeedbackLimit.world`, `FeedbackLimit.worth`, `InformedPolicy.informed` |
 | `InformedPolicy.promised_learned` | theorem | `FeedbackLimit.gain`, `InformedPolicy.informed`, `InformedPolicy.learned`, `InformedPolicy.promised` |
+| `IsClassChoice` | definition | — |
+| `J_eq_rewardFunctional` | theorem | `rewardFunctional`, `visitVector` |
 | `JudgePanel.acceptAcc` | definition | `JudgePanel.acceptRate`, `JudgePanel.precision` |
 | `JudgePanel.acceptAcc_eq_levelAcc` | theorem | `JudgePanel.acceptAcc`, `JudgePanel.acceptCDF`, `JudgePanel.acceptRate`, `JudgePanel.acceptReliability`, `TestTimeScaling.levelAcc` |
 | `JudgePanel.acceptAcc_mono` | theorem | `JudgePanel.acceptAcc`, `JudgePanel.acceptRate` |
@@ -341,6 +346,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `RegulatoryTarget.risk_unconstrained_at_every_higher_bar` | theorem | `Extremal.FitsOn`, `Extremal.selectedAt`, `RegulatoryTarget.RegulatoryScheme`, `RegulatoryTarget.RegulatoryScheme.evidenceBase`, `RegulatoryTarget.RegulatoryScheme.indicator`, `RegulatoryTarget.RegulatoryScheme.threshold` |
 | `RegulatoryTarget.risk_unconstrained_on_certified` | theorem | `Extremal.FitsOn`, `RegulatoryTarget.RegulatoryScheme`, `RegulatoryTarget.RegulatoryScheme.evidenceBase`, `RegulatoryTarget.RegulatoryScheme.indicator`, `RegulatoryTarget.certified` |
 | `Simplifies` | definition | — |
+| `Simplifies.finrank_tieSpan_add_two_le` | theorem | `Simplifies`, `Trivial`, `tieSpan` |
 | `SimplifiesRewards` | definition | `Simplifies` |
 | `StrictMonoCoord` | definition | — |
 | `StrongCompleteOptimization` | definition | `feasibleStates`, `restrictAttrs` |
@@ -521,7 +527,22 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Unhackable.symm` | theorem | `Unhackable` |
 | `UnhackableRewards` | definition | `Unhackable` |
 | `continuous_restrictAttrs` | theorem | `restrictAttrs` |
+| `exists_eq_mul_of_finrank_le` | theorem | `Trivial` |
+| `exists_isClassChoice` | theorem | `IsClassChoice` |
+| `exists_nontrivial_simplifiesRewards_iff` | theorem | `IsClassChoice`, `SimplifiesRewards`, `Trivial`, `visitVector` |
+| `exists_nontrivial_simplifiesRewards_iff_of_injOn` | theorem | `SimplifiesRewards`, `Trivial`, `visitVector` |
+| `exists_nontrivial_simplifies_hist_iff` | theorem | `IsClassChoice`, `Simplifies`, `Trivial`, `histVisitVector` |
+| `exists_nontrivial_simplifies_hist_iff_of_injOn` | theorem | `Simplifies`, `Trivial`, `histVisitVector` |
+| `exists_nontrivial_simplifies_iff` | theorem | `Simplifies`, `Trivial`, `tieSpan` |
+| `exists_nontrivial_simplifies_iff_of_injOn` | theorem | `Simplifies`, `Trivial` |
+| `exists_rewardFunctional_eq` | theorem | `rewardFunctional` |
+| `exists_tilt` | theorem | `Trivial` |
+| `exists_unhackableRewards_not_equivalent_iff` | theorem | `Equivalent`, `Trivial`, `UnhackableRewards`, `visitVector` |
+| `exists_unhackable_hist_not_equivalent_iff` | theorem | `Equivalent`, `Trivial`, `Unhackable`, `histVisitVector` |
+| `exists_unhackable_not_equivalent_iff` | theorem | `Equivalent`, `Trivial`, `Unhackable` |
 | `feasibleStates` | definition | — |
+| `finrank_span_eq_finrank_vectorSpan_add_one` | theorem | — |
+| `finrank_span_visitVector` | theorem | `visitVector` |
 | `gap` | definition | — |
 | `gap_le_of_unmentioned_eq_lowerBound` | theorem | `feasibleStates`, `restrictAttrs` |
 | `gap_le_of_unmentioned_eq_lowerBound_of_strictMonoCoord` | theorem | `StrictMonoCoord`, `feasibleStates`, `restrictAttrs` |
@@ -539,6 +560,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `goal_selection_gaussianReal_gt` | theorem | `goal`, `selected` |
 | `goal_selection_ge` | theorem | `goal`, `selected` |
 | `goal_selection_gt` | theorem | `goal`, `selected` |
+| `histVisitVector` | definition | — |
 | `integral_gap_selected` | theorem | `gap`, `selected` |
 | `integral_gap_selectedGe` | theorem | `gap`, `selectedGe` |
 | `isClosed_feasibleStates` | theorem | `feasibleStates` |
@@ -554,19 +576,26 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `proxyMax_unmentioned_eq_lowerBound` | theorem | `StrictMonoCoord`, `feasibleStates`, `restrictAttrs` |
 | `proxyObjective` | definition | `restrictAttrs` |
 | `restrictAttrs` | definition | — |
+| `rewardFunctional` | definition | — |
 | `selected` | definition | `proxy` |
 | `selectedGe` | definition | `proxy` |
 | `simplifies_of_trivial` | theorem | `Simplifies`, `Trivial` |
+| `span_image_sub_eq_tieSpan` | theorem | `IsClassChoice`, `tieSpan` |
 | `tail_integral_ge` | theorem | — |
 | `tail_integral_ge_Ici` | theorem | — |
 | `tail_integral_gt` | theorem | — |
 | `tail_integral_gt_Ici` | theorem | — |
+| `tieSpan` | definition | — |
+| `tieSpan_le_ker_iff` | theorem | `tieSpan` |
+| `tieSpan_le_vectorSpan` | theorem | `tieSpan` |
+| `trivial_iff_vectorSpan_le_ker` | theorem | `Trivial` |
 | `trivial_of_const` | theorem | `Trivial` |
 | `unhackable_not_transitive` | theorem | `Hackable`, `Trivial`, `Unhackable` |
 | `unhackable_of_equivalent` | theorem | `Equivalent`, `Unhackable` |
 | `unhackable_of_simplifies_common` | theorem | `Simplifies`, `Unhackable` |
 | `unhackable_of_trivial_left` | theorem | `Trivial`, `Unhackable` |
 | `unhackable_of_trivial_right` | theorem | `Trivial`, `Unhackable` |
+| `visitVector` | definition | — |
 | `zhuang_hadfield_menell_theorem_one` | theorem | `StrictMonoCoord`, `feasibleStates`, `restrictAttrs` |
 | `zhuang_hadfield_menell_theorem_one_ereal` | theorem | `CompleteOptimization`, `StrictMonoCoord`, `feasibleStates` |
 | `zhuang_hadfield_menell_theorem_one_of_optimizationSequence` | theorem | `OptimizationSequence`, `StrictMonoCoord`, `feasibleStates`, `restrictAttrs` |

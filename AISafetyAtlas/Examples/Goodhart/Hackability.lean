@@ -26,15 +26,15 @@ the pair above.
 
 `unhackable_of_simplifies_common` asks for two value functions that both simplify
 a common third. On this environment `J` is **affine** in the probability of
-taking `true`, so on any three policies the three values are in arithmetic
-progression — and an affine function that identifies two of three equally spaced
-points is constant. So no non-trivial simplification of a non-trivial reward
-exists here at all, and the witness runs on the abstract form of the definitions
-instead, at three policies and values read off directly.
+taking `true`, so the policies lie on one line, and an affine function that gives
+two different points of a line the same value is constant. So no non-trivial
+simplification of a non-trivial reward exists here at all, and the witness runs on
+the abstract form of the definitions instead, at three policies and values read off
+directly.
 
-That is not a defect of the model. It is a small instance of what print's
-Theorem 3 measures, and it is the reason the definitions in the library are
-stated on the induced value rather than on the reward.
+That is not a defect of the model. It is what the corrected Theorem 3 of print
+measures (`AISafetyAtlas.Goodhart.FiniteHackability`): a simplification needs policies
+that differ in at least two dimensions.
 -/
 
 namespace AISafetyAtlas.Examples.Goodhart

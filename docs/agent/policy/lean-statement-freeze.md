@@ -92,7 +92,7 @@ ordinary pull request. A migration is decided by `lean-toolchain`,
 still fires on the pull request that bumps the toolchain, before the merge. A
 moved package this repository requires directly is a *scoped* migration: the
 dump covers only the modules whose imports reach it
-(`check_elaboration_drift.py --dump out.json --raw --only-reaching Causalean`),
+(`check_elaboration_drift.py --dump out.json --raw --only-reaching PFR`),
 and the comparison holds the baseline to the same modules. Mathlib, the
 toolchain, Lean options and inherited packages stay whole
 (`docs/provenance/verification-scheduling.md`). The

@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`409` authored declarations in `AISafetyAtlas.Learning.*` (275 theorems). Compiler-generated companions and projections are dropped.
+`953` authored declarations in `AISafetyAtlas.Learning.*` (636 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -20,51 +20,94 @@ Named in the statements of eight or more others. A change to one of these is a c
 |---|---|
 | `LanguageFeedback.Problem` | 82 |
 | `Decoys.audited` | 52 |
+| `MultiplicityFree.moves` | 46 |
+| `MultiplicityFree.IsMultiplicityFree` | 43 |
 | `LanguageFeedback.Problem.regret` | 41 |
 | `AdaptiveRule` | 40 |
+| `AccurateEstimates.Accurate` | 37 |
+| `CovariancePropagation.Wire` | 35 |
+| `HarmonicPolynomials.harmonic` | 33 |
 | `ruleVisit` | 31 |
 | `WeightCapacity.loss` | 31 |
+| `StepwiseSimplification.mean` | 31 |
+| `CommutingKernels.projectedState` | 30 |
 | `LanguageFeedback.steps` | 29 |
+| `JointCumulants.jointCumulant` | 29 |
+| `GelfandPairs.quotientMeasure` | 24 |
+| `AccurateEstimates.permanent` | 24 |
 | `observed` | 23 |
 | `LanguageFeedback.Problem.reward` | 22 |
 | `LanguageFeedback.Problem.Best` | 21 |
+| `GelfandPairs.SymmetricElements` | 20 |
+| `SphericalHarmonics.turn` | 19 |
 | `LanguageFeedback.Problem.IsGreedy` | 19 |
 | `Decoys.likelihood` | 19 |
+| `StepwiseSimplification.productEstimate` | 18 |
 | `SharedRuleCapacity.openGiven` | 18 |
+| `RandomHalfspaces.directionLaw` | 18 |
 | `LanguageFeedback.Problem.feedback` | 18 |
+| `AccurateEstimates.matrixSum` | 18 |
+| `AccurateEstimates.LeastSquares` | 18 |
 | `SharedRuleCapacity.taskLoss` | 17 |
 | `ObjectiveWeight` | 17 |
 | `LanguageFeedback.Problem.Unbiased` | 17 |
 | `LanguageFeedback.Problem.world` | 16 |
 | `SupervisedLearner` | 15 |
 | `LanguageFeedback.contradicts` | 15 |
+| `JointCumulants.partitionsOf` | 15 |
+| `AccurateEstimates.rowSum` | 15 |
+| `SphericalHarmonics.sphericalHarmonics` | 14 |
 | `PermInvariant` | 14 |
 | `CostPerformance` | 14 |
 | `SharedRuleCapacity.demand` | 13 |
 | `LanguageFeedback.firstWrong` | 13 |
 | `LanguageFeedback.Problem.dimAt` | 13 |
+| `JointCumulants.cumulant` | 13 |
+| `HarmonicPolynomials.value` | 13 |
 | `ReshapeCost.pair` | 12 |
+| `MatrixSumEstimate.StandardNormal` | 12 |
 | `LanguageFeedback.correction` | 12 |
 | `LanguageFeedback.Problem.dim` | 12 |
 | `FreeEnergyScaling.factEnergy` | 12 |
+| `CommutingKernels.applyKernel` | 12 |
+| `AccurateEstimates.colSum` | 12 |
 | `induced` | 11 |
 | `MemoryPrice.Reach` | 11 |
+| `GelfandPairs.IsGelfandDecomposition` | 11 |
 | `FreeEnergyScaling.freeEnergy` | 11 |
+| `ErrorOverAllBudgets.coefficients` | 11 |
+| `AccurateEstimates.pairings` | 11 |
 | `weightedTrace` | 10 |
 | `weightedPerformance` | 10 |
 | `scheduleRule` | 10 |
+| `SphereGelfandPair.rotations` | 10 |
 | `ReshapeCost.reshape` | 10 |
+| `MultiplicityFree.InvariantFactors` | 10 |
 | `LanguageFeedback.Problem.gap` | 10 |
 | `LanguageFeedback.Problem.Bounded` | 10 |
+| `GelfandPairs.turn` | 10 |
+| `ErrorOverAllBudgets.parityCoefficient` | 10 |
+| `DiagramSummation.IsConnected` | 10 |
+| `CommutingKernels.secondMoment` | 10 |
+| `CommutingKernels.IndependentFactors` | 10 |
+| `AccurateEstimates.partialSum` | 10 |
+| `AccurateEstimates.Standard` | 10 |
 | `traceRun` | 9 |
+| `StepwiseSimplification.RandomFactors` | 9 |
 | `ReshapeCost.tilt` | 9 |
 | `LanguageFeedback.trap` | 9 |
 | `LanguageFeedback.Problem.blur` | 9 |
+| `GelfandPairs.measurePreserving_turn` | 9 |
+| `DiagramSummation.diagramBlock` | 9 |
 | `permRule` | 8 |
+| `StepwiseSimplification.RandomSteps` | 8 |
 | `LanguageFeedback.Problem.edge` | 8 |
 | `LanguageFeedback.Problem.dimFor` | 8 |
 | `LanguageFeedback.Problem.IsHELiX` | 8 |
+| `IntegrableKernels.integralOperator` | 8 |
 | `HomogeneousLoss` | 8 |
+| `HarmonicPolynomials.rotate` | 8 |
+| `CommutingKernels.BoundedSecondMoment` | 8 |
 
 ## Definitions no statement and no example mentions
 
@@ -72,12 +115,56 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 
 **Instances always appear here.** Typeclass resolution names nothing, so an instance has no textual user even when every consumer depends on it. Deleting one because it is listed here is how a checker stops compiling.
 
-None.
+- `ClauseSteps.scatter`
+- `CovariancePropagation.colRun`
+- `SphereGelfandPair.toCLM`
 
 ## Direct dependencies
 
 | Declaration | Kind | Names |
 |---|---|---|
+| `AccurateEstimates.Accurate` | definition | — |
+| `AccurateEstimates.LeastSquares` | definition | `AccurateEstimates.gram` |
+| `AccurateEstimates.LeastSquares.accurate` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.LeastSquares` |
+| `AccurateEstimates.LeastSquares.eq_of_accurate` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.LeastSquares` |
+| `AccurateEstimates.LeastSquares.memLp` | theorem | `AccurateEstimates.LeastSquares` |
+| `AccurateEstimates.LeastSquares.of_accurate` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.LeastSquares` |
+| `AccurateEstimates.NearlyAccurate` | definition | — |
+| `AccurateEstimates.NearlyMultiaccurate` | definition | `AccurateEstimates.NearlyAccurate` |
+| `AccurateEstimates.Standard` | definition | — |
+| `AccurateEstimates.Standard.precomp` | theorem | `AccurateEstimates.Standard` |
+| `AccurateEstimates.accurate_combination_unique` | theorem | `AccurateEstimates.Accurate` |
+| `AccurateEstimates.accurate_of_average` | theorem | `AccurateEstimates.Accurate` |
+| `AccurateEstimates.best_correction` | theorem | — |
+| `AccurateEstimates.colSum` | definition | — |
+| `AccurateEstimates.colSum_accurate` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.colSum`, `AccurateEstimates.permanent` |
+| `AccurateEstimates.colSum_shuffle` | theorem | `AccurateEstimates.colSum`, `AccurateEstimates.matrixSum` |
+| `AccurateEstimates.error_eq_add` | theorem | `AccurateEstimates.Accurate` |
+| `AccurateEstimates.exists_leastSquares` | theorem | `AccurateEstimates.LeastSquares` |
+| `AccurateEstimates.gain_le_iff` | theorem | — |
+| `AccurateEstimates.gram` | definition | — |
+| `AccurateEstimates.hafnian` | definition | `AccurateEstimates.pairings`, `AccurateEstimates.partialSum` |
+| `AccurateEstimates.hafnian_accurate` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.Standard`, `AccurateEstimates.hafnian`, `AccurateEstimates.pairings`, `AccurateEstimates.partialSum` |
+| `AccurateEstimates.integral_partialSum_mul` | theorem | `AccurateEstimates.Standard`, `AccurateEstimates.partialSum` |
+| `AccurateEstimates.matrixSum` | definition | — |
+| `AccurateEstimates.memLp_partialSum` | theorem | `AccurateEstimates.Standard`, `AccurateEstimates.partialSum` |
+| `AccurateEstimates.mem_pairings` | theorem | `AccurateEstimates.pairings` |
+| `AccurateEstimates.merge_accurate` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.LeastSquares` |
+| `AccurateEstimates.merge_selfAccurate` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.LeastSquares` |
+| `AccurateEstimates.merged_estimates_lose` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.LeastSquares` |
+| `AccurateEstimates.multiaccurate_tfae` | theorem | `AccurateEstimates.Accurate` |
+| `AccurateEstimates.nearlyMultiaccurate_iff` | theorem | `AccurateEstimates.NearlyMultiaccurate` |
+| `AccurateEstimates.nearly_accurate_iff` | theorem | — |
+| `AccurateEstimates.pairings` | definition | — |
+| `AccurateEstimates.partialSum` | definition | — |
+| `AccurateEstimates.partialSum_accurate` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.Standard`, `AccurateEstimates.partialSum` |
+| `AccurateEstimates.partialSum_accurate_one` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.Standard`, `AccurateEstimates.partialSum` |
+| `AccurateEstimates.partialSum_error` | theorem | `AccurateEstimates.Standard`, `AccurateEstimates.partialSum` |
+| `AccurateEstimates.permanent` | definition | — |
+| `AccurateEstimates.rowSum` | definition | — |
+| `AccurateEstimates.rowSum_accurate` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.permanent`, `AccurateEstimates.rowSum` |
+| `AccurateEstimates.rowSum_eq` | theorem | `AccurateEstimates.permanent`, `AccurateEstimates.rowSum` |
+| `AccurateEstimates.rowSum_shuffle` | theorem | `AccurateEstimates.matrixSum`, `AccurateEstimates.rowSum` |
 | `AdaptiveRule` | definition | — |
 | `AddressLimits.card_computed_le` | theorem | `AddressLimits.runProb` |
 | `AddressLimits.guests_le` | theorem | — |
@@ -89,7 +176,113 @@ None.
 | `AddressLimits.softmax_le` | theorem | — |
 | `AddressLimits.spread_ge` | theorem | — |
 | `AddressLimits.sum_runProb_le` | theorem | `AddressLimits.runProb` |
+| `BudgetLevels.exists_product_estimates` | theorem | `StepwiseSimplification.mean`, `StepwiseSimplification.productEstimate` |
+| `BudgetLevels.exists_product_estimates_of_bound` | theorem | `StepwiseSimplification.RandomFactors`, `StepwiseSimplification.mean`, `StepwiseSimplification.productEstimate` |
+| `BudgetLevels.exists_simplifications` | theorem | `StepwiseSimplification.RandomSteps`, `StepwiseSimplification.meanError` |
+| `ClauseSteps.chi` | definition | — |
+| `ClauseSteps.clauseValue` | definition | — |
+| `ClauseSteps.estimate` | definition | — |
+| `ClauseSteps.estimateFormula` | definition | — |
+| `ClauseSteps.estimateFormula_ret` | theorem | `ClauseSteps.clauseValue`, `ClauseSteps.estimateFormula`, `ErrorOverAllBudgets.coefficients`, `ErrorOverAllBudgets.parityCoefficient` |
+| `ClauseSteps.estimateFormula_time_le` | theorem | `ClauseSteps.estimateFormula` |
+| `ClauseSteps.estimate_ret` | theorem | `ClauseSteps.estimate`, `ErrorOverAllBudgets.coefficients`, `ErrorOverAllBudgets.parityCoefficient` |
+| `ClauseSteps.estimate_time` | theorem | `ClauseSteps.estimate` |
+| `ClauseSteps.estimate_time_le` | theorem | `ClauseSteps.estimate` |
+| `ClauseSteps.gather` | definition | — |
+| `ClauseSteps.inside` | definition | — |
+| `ClauseSteps.outside` | definition | — |
+| `ClauseSteps.parityCoefficient_clause` | theorem | `ClauseSteps.chi`, `ClauseSteps.inside`, `ClauseSteps.outside`, `ErrorOverAllBudgets.parityCoefficient` |
+| `ClauseSteps.scatter` | definition | — |
+| `ClauseSteps.table_sizes` | theorem | `ClauseSteps.estimateFormula`, `ClauseSteps.gather` |
+| `CommutingKernels.BoundedOrthonormal` | definition | — |
+| `CommutingKernels.BoundedOrthonormal.memLp` | theorem | `CommutingKernels.BoundedOrthonormal` |
+| `CommutingKernels.BoundedSecondMoment` | definition | — |
+| `CommutingKernels.BoundedSecondMoment.integral_applyKernel` | theorem | `CommutingKernels.BoundedSecondMoment`, `CommutingKernels.applyKernel`, `CommutingKernels.secondMoment` |
+| `CommutingKernels.BoundedSecondMoment.integral_sq_le` | theorem | `CommutingKernels.BoundedSecondMoment` |
+| `CommutingKernels.BoundedSecondMoment.measurable_secondMoment` | theorem | `CommutingKernels.BoundedSecondMoment`, `CommutingKernels.secondMoment` |
+| `CommutingKernels.BoundedSecondMoment.memLp_mean` | theorem | `CommutingKernels.BoundedSecondMoment` |
+| `CommutingKernels.BoundedSecondMoment.memLp_uncurry` | theorem | `CommutingKernels.BoundedSecondMoment` |
+| `CommutingKernels.BoundedSecondMoment.norm_secondMoment_le` | theorem | `CommutingKernels.BoundedSecondMoment`, `CommutingKernels.secondMoment` |
+| `CommutingKernels.Compatible` | definition | `CommutingKernels.secondMoment` |
+| `CommutingKernels.IndependentFactors` | definition | — |
+| `CommutingKernels.IndependentFactors.bounded_one` | theorem | `CommutingKernels.BoundedSecondMoment`, `CommutingKernels.IndependentFactors` |
+| `CommutingKernels.IndependentFactors.bounded_prod` | theorem | `CommutingKernels.BoundedSecondMoment`, `CommutingKernels.IndependentFactors` |
+| `CommutingKernels.IndependentFactors.drop` | theorem | `CommutingKernels.IndependentFactors` |
+| `CommutingKernels.IndependentFactors.secondMoment_prod` | theorem | `CommutingKernels.IndependentFactors`, `CommutingKernels.secondMoment` |
+| `CommutingKernels.KernelAlgebra` | definition | — |
+| `CommutingKernels.applyKernel` | definition | — |
+| `CommutingKernels.integral_mul_sub_sum` | theorem | — |
+| `CommutingKernels.integral_mul_sum` | theorem | — |
+| `CommutingKernels.kernelOperator` | definition | `CommutingKernels.applyKernel` |
+| `CommutingKernels.kernelOperator_apply` | theorem | `CommutingKernels.applyKernel`, `CommutingKernels.kernelOperator` |
+| `CommutingKernels.mean_error_eq_sum` | theorem | `CommutingKernels.BoundedOrthonormal`, `CommutingKernels.Compatible`, `CommutingKernels.IndependentFactors`, `CommutingKernels.KernelAlgebra`, `CommutingKernels.projectedState`, `CommutingKernels.projection`, `CommutingKernels.stepError` |
+| `CommutingKernels.mean_error_le_of_algebra` | theorem | `CommutingKernels.BoundedOrthonormal`, `CommutingKernels.Compatible`, `CommutingKernels.IndependentFactors`, `CommutingKernels.KernelAlgebra`, `CommutingKernels.projectedState`, `CommutingKernels.projection` |
+| `CommutingKernels.measurable_applyKernel` | theorem | `CommutingKernels.applyKernel` |
+| `CommutingKernels.memLp_of_bdd` | theorem | — |
+| `CommutingKernels.norm_applyKernel_le` | theorem | `CommutingKernels.applyKernel` |
+| `CommutingKernels.partialEstimate` | definition | `CommutingKernels.projectedState` |
+| `CommutingKernels.partialEstimate_self` | theorem | `CommutingKernels.partialEstimate`, `CommutingKernels.projectedState` |
+| `CommutingKernels.partialEstimate_zero` | theorem | `CommutingKernels.partialEstimate` |
+| `CommutingKernels.projectOn` | definition | — |
+| `CommutingKernels.projectOn_congr` | theorem | `CommutingKernels.projectOn` |
+| `CommutingKernels.projectedState` | definition | — |
+| `CommutingKernels.projectedState_congr` | theorem | `CommutingKernels.projectedState` |
+| `CommutingKernels.projection` | definition | — |
+| `CommutingKernels.secondMoment` | definition | — |
+| `CommutingKernels.secondMoment_prod_mem` | theorem | `CommutingKernels.Compatible`, `CommutingKernels.IndependentFactors`, `CommutingKernels.KernelAlgebra`, `CommutingKernels.secondMoment` |
+| `CommutingKernels.secondMoment_prod_of_iIndepFun` | theorem | `CommutingKernels.secondMoment` |
+| `CommutingKernels.stepError` | definition | `CommutingKernels.partialEstimate` |
+| `CommutingKernels.stepError_congr` | theorem | `CommutingKernels.stepError` |
+| `CommutingKernels.stepError_uncorrelated` | theorem | `CommutingKernels.BoundedOrthonormal`, `CommutingKernels.Compatible`, `CommutingKernels.IndependentFactors`, `CommutingKernels.KernelAlgebra`, `CommutingKernels.projection`, `CommutingKernels.stepError` |
 | `CostPerformance` | definition | — |
+| `CovariancePropagation.Wire` | definition | — |
+| `CovariancePropagation.Wire.add` | definition | `CovariancePropagation.Wire` |
+| `CovariancePropagation.Wire.at` | definition | `CovariancePropagation.Wire`, `CovariancePropagation.Wire.const` |
+| `CovariancePropagation.Wire.const` | definition | `CovariancePropagation.Wire` |
+| `CovariancePropagation.Wire.covC` | definition | `CovariancePropagation.Wire`, `CovariancePropagation.cov` |
+| `CovariancePropagation.Wire.eval` | definition | `CovariancePropagation.Wire` |
+| `CovariancePropagation.Wire.input` | definition | `CovariancePropagation.Wire` |
+| `CovariancePropagation.Wire.mean` | definition | `CovariancePropagation.Wire` |
+| `CovariancePropagation.Wire.meanC` | definition | `CovariancePropagation.Wire`, `CovariancePropagation.cov` |
+| `CovariancePropagation.Wire.mul` | definition | `CovariancePropagation.Wire` |
+| `CovariancePropagation.allPairs` | definition | — |
+| `CovariancePropagation.colRun` | definition | — |
+| `CovariancePropagation.cov` | definition | — |
+| `CovariancePropagation.estimate` | definition | `CovariancePropagation.Wire`, `CovariancePropagation.state` |
+| `CovariancePropagation.estimate_congr` | theorem | `CovariancePropagation.Wire`, `CovariancePropagation.estimate`, `CovariancePropagation.kept` |
+| `CovariancePropagation.estimate_empty` | theorem | `CovariancePropagation.Wire`, `CovariancePropagation.estimate`, `CovariancePropagation.means` |
+| `CovariancePropagation.estimate_eq_full` | theorem | `CovariancePropagation.Wire`, `CovariancePropagation.estimate`, `CovariancePropagation.fullEstimate` |
+| `CovariancePropagation.fullEstimate` | definition | `CovariancePropagation.Wire`, `CovariancePropagation.allPairs`, `CovariancePropagation.estimate` |
+| `CovariancePropagation.kept` | definition | — |
+| `CovariancePropagation.mean_add` | theorem | `CovariancePropagation.Wire`, `CovariancePropagation.Wire.add`, `CovariancePropagation.Wire.at`, `CovariancePropagation.means`, `CovariancePropagation.value` |
+| `CovariancePropagation.means` | definition | `CovariancePropagation.Wire` |
+| `CovariancePropagation.means_exact` | theorem | `CovariancePropagation.Wire`, `CovariancePropagation.Wire.add`, `CovariancePropagation.Wire.at`, `CovariancePropagation.Wire.mul`, `CovariancePropagation.means`, `CovariancePropagation.value` |
+| `CovariancePropagation.output` | definition | `CovariancePropagation.Wire`, `CovariancePropagation.value` |
+| `CovariancePropagation.run` | definition | `CovariancePropagation.Wire` |
+| `CovariancePropagation.run_eq` | theorem | `CovariancePropagation.Wire`, `CovariancePropagation.kept`, `CovariancePropagation.run`, `CovariancePropagation.state` |
+| `CovariancePropagation.run_time_le` | theorem | `CovariancePropagation.Wire`, `CovariancePropagation.run`, `CovariancePropagation.state` |
+| `CovariancePropagation.state` | definition | `CovariancePropagation.Wire` |
+| `CovariancePropagation.state_congr` | theorem | `CovariancePropagation.Wire`, `CovariancePropagation.kept`, `CovariancePropagation.state` |
+| `CovariancePropagation.state_empty` | theorem | `CovariancePropagation.Wire`, `CovariancePropagation.means`, `CovariancePropagation.state` |
+| `CovariancePropagation.step` | definition | `CovariancePropagation.Wire`, `CovariancePropagation.Wire.covC`, `CovariancePropagation.Wire.meanC`, `CovariancePropagation.kept` |
+| `CovariancePropagation.value` | definition | `CovariancePropagation.Wire` |
+| `CovariancePropagation.value_stable` | theorem | `CovariancePropagation.Wire`, `CovariancePropagation.value` |
+| `CovarianceSketch.exists_messages` | theorem | `CovarianceSketch.pairError` |
+| `CovarianceSketch.pairError` | definition | — |
+| `CovarianceSketch.sum_tails_le` | theorem | — |
+| `CumulantIndependence.copies` | definition | — |
+| `CumulantIndependence.indepFun_iff_jointCumulant_eq_zero` | theorem | `CumulantIndependence.copies`, `JointCumulants.jointCumulant` |
+| `CumulantIndependence.indepFun_of_jointCumulant_eq_zero` | theorem | `CumulantIndependence.copies`, `JointCumulants.jointCumulant` |
+| `CumulantIndependence.integral_prod_mul_prod` | theorem | `CumulantIndependence.copies`, `JointCumulants.jointCumulant` |
+| `CumulantPropagation.estimate` | definition | `CovariancePropagation.Wire`, `CovariancePropagation.Wire.at`, `CovariancePropagation.Wire.input`, `CumulantPropagation.fresh`, `CumulantPropagation.top`, `CumulantPropagation.topPos`, `CumulantPropagation.weight`, `CumulantPropagation.wires` |
+| `CumulantPropagation.estimate_eq` | theorem | `CovariancePropagation.Wire`, `CovariancePropagation.Wire.add`, `CovariancePropagation.Wire.at`, `CovariancePropagation.Wire.input`, `CovariancePropagation.Wire.mul`, `CumulantPropagation.estimate`, `CumulantPropagation.wireValue`, `CumulantPropagation.wires`, `JointCumulants.jointCumulant` |
+| `CumulantPropagation.estimate_univ` | theorem | `CovariancePropagation.Wire`, `CovariancePropagation.Wire.add`, `CovariancePropagation.Wire.at`, `CovariancePropagation.Wire.input`, `CovariancePropagation.Wire.mul`, `CovariancePropagation.value`, `CumulantPropagation.estimate` |
+| `CumulantPropagation.fresh` | definition | — |
+| `CumulantPropagation.top` | definition | — |
+| `CumulantPropagation.topPos` | definition | `CumulantPropagation.top` |
+| `CumulantPropagation.weight` | definition | — |
+| `CumulantPropagation.wireValue` | definition | `CovariancePropagation.Wire`, `CovariancePropagation.value` |
+| `CumulantPropagation.wires` | definition | — |
 | `Decoys.GapGE` | definition | `Decoys.kl` |
 | `Decoys.IsMostLikely` | definition | `Decoys.likelihood`, `Decoys.likelihoodOf`, `LanguageFeedback.Problem.Best` |
 | `Decoys.RatioLE` | definition | — |
@@ -133,14 +326,44 @@ None.
 | `Decoys.stuck_of_decoy` | theorem | `Decoys.GapGE`, `Decoys.RatioLE`, `Decoys.Scheduled`, `Decoys.likelihood`, `LanguageFeedback.Problem.Best`, `LanguageFeedback.Problem.IsGreedy`, `LanguageFeedback.Problem.Stuck`, `LanguageFeedback.Problem.world` |
 | `Decoys.total_eq_neg_log` | theorem | `Decoys.likelihood`, `Decoys.likelihoodOf`, `LanguageFeedback.Problem.total` |
 | `Decoys.total_le_total_iff` | theorem | `Decoys.likelihood`, `Decoys.likelihoodOf`, `LanguageFeedback.Problem.total` |
+| `DiagramSummation.IsConnected` | definition | — |
+| `DiagramSummation.IsCutConnected` | definition | — |
+| `DiagramSummation.IsMixed` | definition | — |
+| `DiagramSummation.box` | definition | — |
+| `DiagramSummation.cumulant_biUnion` | theorem | `DiagramSummation.IsConnected`, `JointCumulants.cumulant`, `JointCumulants.partitionsOf` |
+| `DiagramSummation.cumulant_multilinear` | theorem | `DiagramSummation.box`, `JointCumulants.cumulant` |
+| `DiagramSummation.diagramBlock` | definition | — |
+| `DiagramSummation.diagramBlock_disjoint` | theorem | `DiagramSummation.diagramBlock` |
+| `DiagramSummation.isConnected_iff_isCutConnected` | theorem | `DiagramSummation.IsConnected`, `DiagramSummation.IsCutConnected`, `JointCumulants.partitionsOf` |
+| `DiagramSummation.jointCumulant_eval` | theorem | `DiagramSummation.IsConnected`, `DiagramSummation.diagramBlock`, `JointCumulants.jointCumulant`, `JointCumulants.partitionsOf` |
+| `DiagramSummation.jointCumulant_eval_deriv` | theorem | `DiagramSummation.IsConnected`, `DiagramSummation.diagramBlock`, `JointCumulants.jointCumulant`, `JointCumulants.partitionsOf` |
+| `DiagramSummation.jointCumulant_prod` | theorem | `DiagramSummation.IsConnected`, `JointCumulants.jointCumulant`, `JointCumulants.partitionsOf` |
+| `DiagramSummation.restrict` | definition | — |
 | `ErrorOverAllBudgets.RandomCoefficients` | definition | — |
+| `ErrorOverAllBudgets.card_degree` | theorem | `ErrorOverAllBudgets.degree` |
+| `ErrorOverAllBudgets.card_topLabels_le` | theorem | `ErrorOverAllBudgets.topLabels` |
 | `ErrorOverAllBudgets.coefficientError` | definition | `ErrorOverAllBudgets.coefficients` |
+| `ErrorOverAllBudgets.coefficientError_le_of_share` | theorem | `ErrorOverAllBudgets.RandomCoefficients`, `ErrorOverAllBudgets.coefficientError`, `ErrorOverAllBudgets.remaining` |
+| `ErrorOverAllBudgets.coefficientError_le_of_symmetry` | theorem | `ErrorOverAllBudgets.RandomCoefficients`, `ErrorOverAllBudgets.coefficientError` |
 | `ErrorOverAllBudgets.coefficients` | definition | — |
+| `ErrorOverAllBudgets.coefficients_eq_mean` | theorem | `ErrorOverAllBudgets.coefficients`, `ErrorOverAllBudgets.parityCoefficient`, `StepwiseSimplification.mean` |
+| `ErrorOverAllBudgets.degree` | definition | — |
+| `ErrorOverAllBudgets.error_degrees` | theorem | `ErrorOverAllBudgets.coefficients`, `ErrorOverAllBudgets.degree`, `ErrorOverAllBudgets.parityCoefficient`, `StepwiseSimplification.RandomFactors`, `StepwiseSimplification.mean` |
+| `ErrorOverAllBudgets.error_topLabels` | theorem | `ErrorOverAllBudgets.RandomCoefficients`, `ErrorOverAllBudgets.coefficientError`, `ErrorOverAllBudgets.coefficients`, `ErrorOverAllBudgets.remaining`, `ErrorOverAllBudgets.topLabels` |
+| `ErrorOverAllBudgets.error_topParities` | theorem | `ErrorOverAllBudgets.coefficients`, `ErrorOverAllBudgets.parityCoefficient`, `ErrorOverAllBudgets.remaining`, `ErrorOverAllBudgets.sampleError`, `ErrorOverAllBudgets.topLabels`, `StepwiseSimplification.RandomFactors`, `StepwiseSimplification.mean` |
 | `ErrorOverAllBudgets.exists_estimates` | theorem | `ErrorOverAllBudgets.productError`, `ErrorOverAllBudgets.sampleError`, `StepwiseSimplification.RandomFactors` |
 | `ErrorOverAllBudgets.exists_labels` | theorem | `ErrorOverAllBudgets.RandomCoefficients`, `ErrorOverAllBudgets.coefficientError`, `ErrorOverAllBudgets.coefficients` |
+| `ErrorOverAllBudgets.parityCoefficient` | definition | `StepwiseSimplification.mean` |
 | `ErrorOverAllBudgets.productError` | definition | `StepwiseSimplification.mean`, `StepwiseSimplification.productEstimate` |
+| `ErrorOverAllBudgets.remaining` | definition | `ErrorOverAllBudgets.coefficients` |
 | `ErrorOverAllBudgets.sampleError` | definition | `StepwiseSimplification.mean` |
 | `ErrorOverAllBudgets.sampleError_le` | theorem | `ErrorOverAllBudgets.sampleError`, `StepwiseSimplification.RandomFactors` |
+| `ErrorOverAllBudgets.topLabels` | definition | — |
+| `ExtremeDegrees.Extreme` | definition | `ExtremeDegrees.depth` |
+| `ExtremeDegrees.card_le_of_extreme` | theorem | `ErrorOverAllBudgets.degree`, `ExtremeDegrees.Extreme` |
+| `ExtremeDegrees.depth` | definition | `ErrorOverAllBudgets.degree` |
+| `ExtremeDegrees.error_extreme` | theorem | `ErrorOverAllBudgets.coefficients`, `ErrorOverAllBudgets.parityCoefficient`, `ExtremeDegrees.Extreme`, `StepwiseSimplification.RandomFactors`, `StepwiseSimplification.mean` |
+| `ExtremeDegrees.exists_extreme` | theorem | `ExtremeDegrees.Extreme` |
 | `FreeEnergyScaling.evidence` | definition | — |
 | `FreeEnergyScaling.factEnergy` | definition | — |
 | `FreeEnergyScaling.factEnergy_le` | theorem | `FreeEnergyScaling.factEnergy` |
@@ -161,7 +384,209 @@ None.
 | `FreeEnergyScaling.le_freeEnergy_power` | theorem | `FreeEnergyScaling.freeEnergy` |
 | `FreeEnergyScaling.mean_neg_log_evidence` | theorem | `FreeEnergyScaling.evidence`, `FreeEnergyScaling.factEnergy` |
 | `FreeEnergyScaling.neg_log_evidence` | theorem | `FreeEnergyScaling.evidence` |
+| `GelfandPairs.IsGelfandDecomposition` | definition | `GelfandPairs.measurePreserving_turn`, `GelfandPairs.quotientMeasure`, `GelfandPairs.turn`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `GelfandPairs.SymmetricElements` | definition | — |
+| `GelfandPairs.SymmetricElements.exists_weight` | theorem | `GelfandPairs.SymmetricElements`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `GelfandPairs.SymmetricElements.hasSum_weight` | theorem | `GelfandPairs.SymmetricElements`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `GelfandPairs.SymmetricElements.integral_sq_prod` | theorem | `GelfandPairs.SymmetricElements`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `GelfandPairs.SymmetricElements.integral_sq_prod_mul` | theorem | `GelfandPairs.SymmetricElements`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `GelfandPairs.SymmetricElements.sampling_error` | theorem | `GelfandPairs.SymmetricElements`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `GelfandPairs.SymmetricElements.sampling_error_bounds` | theorem | `GelfandPairs.SymmetricElements`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `GelfandPairs.SymmetricElements.share_le` | theorem | `GelfandPairs.SymmetricElements`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `GelfandPairs.SymmetricElements.share_le_of_decreasing` | theorem | `GelfandPairs.SymmetricElements`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `GelfandPairs.character` | definition | `GelfandPairs.quotientMeasure` |
+| `GelfandPairs.character_ae` | theorem | `GelfandPairs.character`, `GelfandPairs.quotientMeasure` |
+| `GelfandPairs.exists_version` | theorem | — |
+| `GelfandPairs.finiteDimensional_of_irreducible` | theorem | — |
+| `GelfandPairs.finiteDimensional_part` | theorem | `GelfandPairs.IsGelfandDecomposition`, `GelfandPairs.quotientMeasure` |
+| `GelfandPairs.gelfand_pair_error` | theorem | `CommutingKernels.projectedState`, `GelfandPairs.IsGelfandDecomposition`, `GelfandPairs.SymmetricElements`, `GelfandPairs.measurePreserving_turn`, `GelfandPairs.quotientMeasure`, `GelfandPairs.turn` |
+| `GelfandPairs.gelfand_pair_error_of_large_parts` | theorem | `CommutingKernels.projectedState`, `GelfandPairs.IsGelfandDecomposition`, `GelfandPairs.SymmetricElements`, `GelfandPairs.measurePreserving_turn`, `GelfandPairs.quotientMeasure`, `GelfandPairs.turn` |
+| `GelfandPairs.isGelfandDecomposition_characters` | theorem | `GelfandPairs.IsGelfandDecomposition`, `GelfandPairs.character`, `GelfandPairs.quotientMeasure` |
+| `GelfandPairs.isGelfandDecomposition_of_irreducible` | theorem | `GelfandPairs.IsGelfandDecomposition`, `GelfandPairs.measurePreserving_turn`, `GelfandPairs.quotientMeasure`, `GelfandPairs.turn`, `MultiplicityFree.moves` |
+| `GelfandPairs.mean_error_le_of_decreasing` | theorem | `CommutingKernels.projectedState`, `GelfandPairs.SymmetricElements`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `GelfandPairs.mean_error_le_of_growth` | theorem | `CommutingKernels.projectedState`, `GelfandPairs.SymmetricElements`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `GelfandPairs.mean_error_le_of_large_parts` | theorem | `CommutingKernels.projectedState`, `GelfandPairs.SymmetricElements`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `GelfandPairs.mean_error_le_of_symmetricElements` | theorem | `CommutingKernels.projectedState`, `GelfandPairs.SymmetricElements`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `GelfandPairs.measurePreserving_turn` | theorem | `GelfandPairs.quotientMeasure`, `GelfandPairs.turn` |
+| `GelfandPairs.quotientMeasure` | definition | — |
+| `GelfandPairs.step_errors_of_symmetricElements` | theorem | `CommutingKernels.projectedState`, `CommutingKernels.stepError`, `GelfandPairs.SymmetricElements`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `GelfandPairs.turn` | definition | — |
+| `HarmonicPolynomials.IsHomogeneous.laplacian` | theorem | `HarmonicPolynomials.laplacian` |
+| `HarmonicPolynomials.IsHomogeneous.rotate` | theorem | `HarmonicPolynomials.rotate` |
+| `HarmonicPolynomials.eq_of_value` | theorem | `HarmonicPolynomials.value` |
+| `HarmonicPolynomials.eq_zero_of_fixed` | theorem | `HarmonicPolynomials.harmonic`, `HarmonicPolynomials.rotate`, `HarmonicPolynomials.value` |
+| `HarmonicPolynomials.eq_zero_of_value_unit` | theorem | `HarmonicPolynomials.value` |
+| `HarmonicPolynomials.eq_zero_of_value_unit_eq` | theorem | `HarmonicPolynomials.harmonic`, `HarmonicPolynomials.value` |
+| `HarmonicPolynomials.finiteDimensional_harmonic` | theorem | `HarmonicPolynomials.harmonic` |
+| `HarmonicPolynomials.finiteDimensional_homogeneous` | theorem | — |
+| `HarmonicPolynomials.finrank_harmonic_le_of_lt` | theorem | `HarmonicPolynomials.harmonic` |
+| `HarmonicPolynomials.finrank_harmonic_mono` | theorem | `HarmonicPolynomials.harmonic` |
+| `HarmonicPolynomials.finrank_harmonic_one_le` | theorem | `HarmonicPolynomials.harmonic` |
+| `HarmonicPolynomials.finrank_harmonic_pos` | theorem | `HarmonicPolynomials.harmonic` |
+| `HarmonicPolynomials.finrank_harmonic_pos_of_two_le` | theorem | `HarmonicPolynomials.harmonic` |
+| `HarmonicPolynomials.finrank_harmonic_succ` | theorem | `HarmonicPolynomials.harmonic` |
+| `HarmonicPolynomials.finrank_harmonic_zero` | theorem | `HarmonicPolynomials.harmonic` |
+| `HarmonicPolynomials.finrank_homogeneous` | theorem | — |
+| `HarmonicPolynomials.harmonic` | definition | `HarmonicPolynomials.laplacian` |
+| `HarmonicPolynomials.harmonic_eq_of_le_one` | theorem | `HarmonicPolynomials.harmonic` |
+| `HarmonicPolynomials.harmonic_sup_multiples` | theorem | `HarmonicPolynomials.harmonic`, `HarmonicPolynomials.sqLength` |
+| `HarmonicPolynomials.laplacian` | definition | — |
+| `HarmonicPolynomials.laplacian_apply` | theorem | `HarmonicPolynomials.laplacian` |
+| `HarmonicPolynomials.laplacian_rotate` | theorem | `HarmonicPolynomials.laplacian`, `HarmonicPolynomials.rotate` |
+| `HarmonicPolynomials.mem_harmonic` | theorem | `HarmonicPolynomials.harmonic`, `HarmonicPolynomials.laplacian` |
+| `HarmonicPolynomials.rotate` | definition | — |
+| `HarmonicPolynomials.rotate_mem_harmonic` | theorem | `HarmonicPolynomials.harmonic`, `HarmonicPolynomials.rotate` |
+| `HarmonicPolynomials.smul_eq_of_fixed` | theorem | `HarmonicPolynomials.harmonic`, `HarmonicPolynomials.rotate`, `HarmonicPolynomials.value` |
+| `HarmonicPolynomials.sqLength` | definition | — |
+| `HarmonicPolynomials.sum_finrank_harmonic` | theorem | `HarmonicPolynomials.harmonic` |
+| `HarmonicPolynomials.sum_finrank_harmonic_le` | theorem | `HarmonicPolynomials.harmonic` |
+| `HarmonicPolynomials.value` | definition | — |
+| `HarmonicPolynomials.value_rotate` | theorem | `HarmonicPolynomials.rotate`, `HarmonicPolynomials.value` |
+| `HarmonicPolynomials.value_smul` | theorem | `HarmonicPolynomials.value` |
+| `HarmonicPolynomials.value_sqLength` | theorem | `HarmonicPolynomials.sqLength`, `HarmonicPolynomials.value` |
+| `HeavyQueries.IsGraph` | definition | — |
+| `HeavyQueries.IsLaw` | definition | — |
+| `HeavyQueries.average` | definition | — |
+| `HeavyQueries.card_queried_le` | theorem | `HeavyQueries.queried` |
+| `HeavyQueries.chance_over_le` | theorem | `HeavyQueries.IsLaw`, `HeavyQueries.expect`, `HeavyQueries.queried`, `HeavyQueries.questions` |
+| `HeavyQueries.count` | definition | — |
+| `HeavyQueries.error` | definition | `HeavyQueries.average`, `HeavyQueries.expect`, `HeavyQueries.follow`, `HeavyQueries.mix` |
+| `HeavyQueries.error_le` | theorem | `HeavyQueries.IsLaw`, `HeavyQueries.error` |
+| `HeavyQueries.exists_capped` | theorem | `HeavyQueries.IsLaw`, `HeavyQueries.average`, `HeavyQueries.expect`, `HeavyQueries.follow` |
+| `HeavyQueries.exists_graph_estimates` | theorem | `HeavyQueries.IsGraph`, `HeavyQueries.average`, `HeavyQueries.mapMean` |
+| `HeavyQueries.exists_thresholds` | theorem | `HeavyQueries.IsLaw`, `HeavyQueries.error`, `HeavyQueries.questions` |
+| `HeavyQueries.expect` | definition | — |
+| `HeavyQueries.follow` | definition | — |
+| `HeavyQueries.mapMean` | definition | — |
+| `HeavyQueries.mix` | definition | — |
+| `HeavyQueries.mix_congr` | theorem | `HeavyQueries.mix`, `HeavyQueries.queried` |
+| `HeavyQueries.queried` | definition | — |
+| `HeavyQueries.questions` | definition | `HeavyQueries.expect`, `HeavyQueries.queried` |
+| `HeavyQueries.stage_error_le` | theorem | `HeavyQueries.IsLaw`, `HeavyQueries.average`, `HeavyQueries.error`, `HeavyQueries.expect`, `HeavyQueries.follow`, `HeavyQueries.mix`, `HeavyQueries.queried`, `HeavyQueries.questions` |
+| `HeavyQueries.step` | definition | `HeavyQueries.count` |
+| `HeuristicArguments.abs_sub_sum_eq` | theorem | — |
+| `HeuristicArguments.abs_sub_sum_eq_card` | theorem | — |
+| `HeuristicArguments.abs_sum_lt` | theorem | — |
+| `HeuristicArguments.ae_exists_tendsto_sum` | theorem | — |
+| `HeuristicArguments.ae_tendsto_nth` | theorem | — |
+| `HeuristicArguments.debateValue` | definition | — |
+| `HeuristicArguments.debateValue_eq` | theorem | `HeuristicArguments.debateValue` |
+| `HeuristicArguments.debate_tendsto_atTop` | theorem | — |
+| `HeuristicArguments.exists_oscillating` | theorem | — |
+| `HeuristicArguments.exists_sum_mean_square` | theorem | — |
+| `HeuristicArguments.exists_superset_sum_lt` | theorem | — |
+| `HeuristicArguments.infSup` | definition | — |
+| `HeuristicArguments.infSup_add_supInf_neg` | theorem | `HeuristicArguments.infSup`, `HeuristicArguments.supInf` |
+| `HeuristicArguments.midrange` | definition | — |
+| `HeuristicArguments.midrange_add_iff` | theorem | `HeuristicArguments.midrange` |
+| `HeuristicArguments.not_all_infSup_eq_one` | theorem | `HeuristicArguments.infSup`, `HeuristicArguments.supInf` |
+| `HeuristicArguments.not_all_supInf_eq_one` | theorem | `HeuristicArguments.infSup`, `HeuristicArguments.supInf` |
+| `HeuristicArguments.not_complete` | theorem | — |
+| `HeuristicArguments.not_complete_of_compl` | theorem | — |
+| `HeuristicArguments.products_midrange` | theorem | `HeuristicArguments.midrange` |
+| `HeuristicArguments.random_debate` | theorem | `HeuristicArguments.debateValue` |
+| `HeuristicArguments.supInf` | definition | — |
+| `HeuristicArguments.swings_of_all_infSup_eq_one` | theorem | `HeuristicArguments.infSup`, `HeuristicArguments.supInf` |
 | `HomogeneousLoss` | definition | — |
+| `ImputedMoments.band` | definition | — |
+| `ImputedMoments.chainCov` | definition | — |
+| `ImputedMoments.chainCov_posSemidef` | theorem | `ImputedMoments.chainCov` |
+| `ImputedMoments.chainCov_succ` | theorem | `ImputedMoments.chainCov` |
+| `ImputedMoments.chainGuess` | definition | `ImputedMoments.chainProd` |
+| `ImputedMoments.chainGuess_posSemidef` | theorem | `ImputedMoments.chainGuess` |
+| `ImputedMoments.chainProd` | definition | — |
+| `ImputedMoments.chainRun` | definition | — |
+| `ImputedMoments.chainRun_eq` | theorem | `ImputedMoments.chainRun`, `ImputedMoments.chainVariance` |
+| `ImputedMoments.chainVariance` | definition | `ImputedMoments.chainCov` |
+| `ImputedMoments.covariance_ge` | theorem | — |
+| `ImputedMoments.fourthCumulant` | definition | — |
+| `ImputedMoments.integral_sq_sub_cube` | theorem | — |
+| `ImputedMoments.markovGuess` | definition | — |
+| `ImputedMoments.markovGuess_posSemidef` | theorem | `ImputedMoments.markovGuess` |
+| `ImputedMoments.markovGuess_realized` | theorem | `ImputedMoments.markovGuess` |
+| `ImputedMoments.neighbours` | definition | — |
+| `ImputedMoments.sixthCumulant` | definition | — |
+| `ImputedMoments.sixthCumulant_ge` | theorem | `ImputedMoments.fourthCumulant`, `ImputedMoments.sixthCumulant` |
+| `ImputedMoments.sixthCumulant_pos` | theorem | `ImputedMoments.fourthCumulant`, `ImputedMoments.sixthCumulant` |
+| `ImputedMoments.sparseEstimate` | definition | — |
+| `ImputedMoments.sparseEstimate_alternating` | theorem | `ImputedMoments.band`, `ImputedMoments.neighbours`, `ImputedMoments.sparseEstimate` |
+| `ImputedMoments.sparseEstimate_band` | theorem | `ImputedMoments.band`, `ImputedMoments.neighbours`, `ImputedMoments.sparseEstimate` |
+| `ImputedMoments.variance_linear` | theorem | — |
+| `ImputedMoments.zero_fill_impossible` | theorem | — |
+| `IndependentGates.Node` | definition | — |
+| `IndependentGates.Node.gate` | definition | `IndependentGates.Node` |
+| `IndependentGates.Node.input` | definition | `IndependentGates.Node` |
+| `IndependentGates.chance` | definition | — |
+| `IndependentGates.chance_and` | theorem | `IndependentGates.chance` |
+| `IndependentGates.chance_eq_of_indepFun` | theorem | `IndependentGates.chance` |
+| `IndependentGates.chance_or` | theorem | `IndependentGates.chance` |
+| `IndependentGates.chance_xor` | theorem | `IndependentGates.chance` |
+| `IndependentGates.estimate` | definition | `IndependentGates.Node`, `IndependentGates.chance` |
+| `IndependentGates.run` | definition | `IndependentGates.Node` |
+| `IndependentGates.trueChance` | definition | `IndependentGates.Node`, `IndependentGates.run` |
+| `IntegrableKernels.integralOperator` | definition | `CommutingKernels.applyKernel` |
+| `IntegrableKernels.integralOperator_apply` | theorem | `CommutingKernels.applyKernel`, `IntegrableKernels.integralOperator` |
+| `IntegrableKernels.integralOperator_eq_kernelOperator` | theorem | `CommutingKernels.kernelOperator`, `IntegrableKernels.integralOperator` |
+| `IntegrableKernels.integralOperator_moves` | theorem | `IntegrableKernels.integralOperator`, `MultiplicityFree.moves` |
+| `IntegrableKernels.integralOperator_sub` | theorem | `IntegrableKernels.integralOperator` |
+| `IntegrableKernels.lintegral_column_eq` | theorem | — |
+| `IntegrableKernels.lintegral_le_of_bdd` | theorem | — |
+| `IntegrableKernels.lintegral_row_eq` | theorem | — |
+| `IntegrableKernels.norm_integralOperator_le` | theorem | `IntegrableKernels.integralOperator` |
+| `Isserlis.covMatrix` | definition | — |
+| `Isserlis.covMatrix_isSymm` | theorem | `Isserlis.covMatrix` |
+| `Isserlis.covariance_mul_eq` | theorem | — |
+| `Isserlis.hafnian` | definition | `AccurateEstimates.pairings` |
+| `Isserlis.integral_mul_eq` | theorem | — |
+| `Isserlis.integral_mul_mul_eq` | theorem | — |
+| `Isserlis.integral_prod_eq_hafnian` | theorem | `Isserlis.covMatrix`, `Isserlis.covMatrix_isSymm`, `Isserlis.hafnian` |
+| `Isserlis.integral_prod_eq_sum_pairings` | theorem | `AccurateEstimates.pairings`, `Isserlis.pairCov` |
+| `Isserlis.integral_prod_eq_sum_pairings_moments` | theorem | `AccurateEstimates.pairings` |
+| `Isserlis.integral_prod_eq_sum_powerset` | theorem | — |
+| `Isserlis.pairCov` | definition | — |
+| `Isserlis.pairingSum_empty` | theorem | — |
+| `Isserlis.pairingSum_eq_sum_pairingsOn` | theorem | `Isserlis.pairingsOn` |
+| `Isserlis.pairingSum_insert_of_lt` | theorem | — |
+| `Isserlis.pairingSum_singleton` | theorem | — |
+| `Isserlis.pairingsOn` | definition | — |
+| `Isserlis.pairings_eq_pairingsOn` | theorem | `AccurateEstimates.pairings`, `Isserlis.pairingsOn` |
+| `Isserlis.variance_mul_eq` | theorem | — |
+| `IteratedEstimation.Accurate'` | definition | `AccurateEstimates.Accurate` |
+| `IteratedEstimation.HasErrorOrthogonality` | definition | — |
+| `IteratedEstimation.HasIteratedEstimation` | definition | — |
+| `IteratedEstimation.Multiaccurate` | definition | `IteratedEstimation.Accurate'` |
+| `IteratedEstimation.condExp_error_mul_eq_zero` | theorem | — |
+| `IteratedEstimation.condExp_projection_law` | theorem | — |
+| `IteratedEstimation.errorOrthogonality_condExp` | theorem | `IteratedEstimation.HasErrorOrthogonality` |
+| `IteratedEstimation.iteratedEstimation_condExp` | theorem | `IteratedEstimation.HasIteratedEstimation` |
+| `IteratedEstimation.multiaccurate_merge` | theorem | `AccurateEstimates.LeastSquares`, `IteratedEstimation.Multiaccurate` |
+| `JointCumulants.cumulant` | definition | — |
+| `JointCumulants.cumulant_add` | theorem | `JointCumulants.cumulant` |
+| `JointCumulants.cumulant_congr` | theorem | `JointCumulants.cumulant` |
+| `JointCumulants.cumulant_insert_const` | theorem | `JointCumulants.cumulant` |
+| `JointCumulants.cumulant_mul` | theorem | `JointCumulants.cumulant` |
+| `JointCumulants.cumulant_union_eq_zero` | theorem | `JointCumulants.cumulant` |
+| `JointCumulants.cumulant_unique` | theorem | `JointCumulants.cumulant`, `JointCumulants.partitionSum` |
+| `JointCumulants.jointCumulant` | definition | `JointCumulants.cumulant`, `JointCumulants.moment` |
+| `JointCumulants.jointCumulant_congr` | theorem | `JointCumulants.jointCumulant` |
+| `JointCumulants.jointCumulant_gaussian_eq_zero` | theorem | `JointCumulants.jointCumulant` |
+| `JointCumulants.jointCumulant_pair` | theorem | `JointCumulants.jointCumulant` |
+| `JointCumulants.jointCumulant_singleton` | theorem | `JointCumulants.jointCumulant` |
+| `JointCumulants.jointCumulant_triple` | theorem | `JointCumulants.jointCumulant` |
+| `JointCumulants.jointCumulant_union_eq_zero` | theorem | `JointCumulants.jointCumulant` |
+| `JointCumulants.mem_partitionsOf` | theorem | `JointCumulants.partitionsOf` |
+| `JointCumulants.moment` | definition | — |
+| `JointCumulants.moment_empty` | theorem | `JointCumulants.moment` |
+| `JointCumulants.moment_eq_sum_finpartition` | theorem | `JointCumulants.cumulant` |
+| `JointCumulants.moment_eq_sum_partitions` | theorem | `JointCumulants.cumulant`, `JointCumulants.partitionSum` |
+| `JointCumulants.moment_eq_sum_powerset` | theorem | `JointCumulants.cumulant` |
+| `JointCumulants.moment_union_eq_mul` | theorem | `JointCumulants.cumulant` |
+| `JointCumulants.partitionSum` | definition | `JointCumulants.partitionsOf` |
+| `JointCumulants.partitionSum_empty` | theorem | `JointCumulants.partitionSum` |
+| `JointCumulants.partitionSum_eq` | theorem | `JointCumulants.partitionSum` |
+| `JointCumulants.partitionsOf` | definition | — |
+| `JointCumulants.sum_finpartition` | theorem | `JointCumulants.partitionsOf` |
+| `JointCumulants.sum_partitionsOf` | theorem | `JointCumulants.partitionsOf` |
 | `JointLimits.best_price` | theorem | `JointLimits.jointBound`, `JointLimits.seenInfo` |
 | `JointLimits.jointBound` | definition | — |
 | `JointLimits.joint_strictly_dominates` | theorem | — |
@@ -282,6 +707,34 @@ None.
 | `LanguageFeedback.trap_regret_ge` | theorem | `LanguageFeedback.Problem.IsHELiX`, `LanguageFeedback.Problem.regret`, `LanguageFeedback.trap` |
 | `LanguageFeedback.trap_unbiased` | theorem | `LanguageFeedback.Problem.Unbiased`, `LanguageFeedback.trap` |
 | `LanguageFeedback.yesNo` | definition | — |
+| `MatrixSumEstimate.StandardNormal` | definition | — |
+| `MatrixSumEstimate.entrySum` | definition | — |
+| `MatrixSumEstimate.integral_entrySum_pow` | theorem | `MatrixSumEstimate.StandardNormal`, `MatrixSumEstimate.entrySum`, `MatrixSumEstimate.pairCount` |
+| `MatrixSumEstimate.integral_permanent` | theorem | `AccurateEstimates.permanent`, `MatrixSumEstimate.StandardNormal` |
+| `MatrixSumEstimate.integral_permanent_mul_pow` | theorem | `AccurateEstimates.permanent`, `MatrixSumEstimate.StandardNormal`, `MatrixSumEstimate.entrySum` |
+| `MatrixSumEstimate.integral_pow_of_hasGaussianLaw` | theorem | `MatrixSumEstimate.pairCount` |
+| `MatrixSumEstimate.matrixSum_accurate_one_iff` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.matrixSum`, `AccurateEstimates.permanent`, `MatrixSumEstimate.StandardNormal` |
+| `MatrixSumEstimate.matrixSum_nonneg` | theorem | `AccurateEstimates.matrixSum` |
+| `MatrixSumEstimate.matrixSum_selfAccurate_iff` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.matrixSum`, `AccurateEstimates.permanent`, `MatrixSumEstimate.StandardNormal` |
+| `MatrixSumEstimate.msMean` | definition | — |
+| `MatrixSumEstimate.msOLS` | definition | `AccurateEstimates.matrixSum`, `MatrixSumEstimate.msMean`, `MatrixSumEstimate.msSlope` |
+| `MatrixSumEstimate.msOLS_accurate` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.matrixSum`, `AccurateEstimates.permanent`, `MatrixSumEstimate.StandardNormal`, `MatrixSumEstimate.msOLS` |
+| `MatrixSumEstimate.msOLS_leastSquares` | theorem | `AccurateEstimates.LeastSquares`, `AccurateEstimates.matrixSum`, `AccurateEstimates.permanent`, `MatrixSumEstimate.StandardNormal`, `MatrixSumEstimate.msOLS` |
+| `MatrixSumEstimate.msSlope` | definition | — |
+| `MatrixSumEstimate.pairCount` | definition | — |
+| `MatrixSumEstimate.pairCount_even` | theorem | `MatrixSumEstimate.pairCount` |
+| `MatrixSumEstimate.pairCount_odd` | theorem | `MatrixSumEstimate.pairCount` |
+| `MatrixSumEstimate.rowColMs` | definition | `AccurateEstimates.colSum`, `AccurateEstimates.rowSum`, `MatrixSumEstimate.msOLS`, `MatrixSumEstimate.msSlope` |
+| `MatrixSumEstimate.rowColMsOLS` | definition | `AccurateEstimates.colSum`, `AccurateEstimates.rowSum`, `MatrixSumEstimate.msOLS`, `MatrixSumEstimate.msSlope` |
+| `MatrixSumEstimate.rowColMsOLS_accurate` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.colSum`, `AccurateEstimates.matrixSum`, `AccurateEstimates.permanent`, `AccurateEstimates.rowSum`, `MatrixSumEstimate.StandardNormal`, `MatrixSumEstimate.rowColMsOLS` |
+| `MatrixSumEstimate.rowColMsOLS_leastSquares` | theorem | `AccurateEstimates.LeastSquares`, `AccurateEstimates.colSum`, `AccurateEstimates.matrixSum`, `AccurateEstimates.permanent`, `AccurateEstimates.rowSum`, `MatrixSumEstimate.StandardNormal`, `MatrixSumEstimate.rowColMsOLS` |
+| `MatrixSumEstimate.rowColMsOLS_neg` | theorem | `MatrixSumEstimate.rowColMsOLS` |
+| `MatrixSumEstimate.rowColMs_accurate_iff` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.permanent`, `AccurateEstimates.rowSum`, `MatrixSumEstimate.StandardNormal`, `MatrixSumEstimate.rowColMs` |
+| `MatrixSumEstimate.rowColMs_neg` | theorem | `MatrixSumEstimate.rowColMs` |
+| `MatrixSumEstimate.rowColOLS` | definition | `AccurateEstimates.colSum`, `AccurateEstimates.rowSum` |
+| `MatrixSumEstimate.rowColOLS_accurate` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.Standard`, `AccurateEstimates.colSum`, `AccurateEstimates.permanent`, `AccurateEstimates.rowSum`, `MatrixSumEstimate.rowColOLS` |
+| `MatrixSumEstimate.rowColOLS_accurate_matrixSum_iff` | theorem | `AccurateEstimates.Accurate`, `AccurateEstimates.matrixSum`, `AccurateEstimates.permanent`, `MatrixSumEstimate.StandardNormal`, `MatrixSumEstimate.rowColOLS` |
+| `MatrixSumEstimate.rowColOLS_leastSquares` | theorem | `AccurateEstimates.LeastSquares`, `AccurateEstimates.Standard`, `AccurateEstimates.colSum`, `AccurateEstimates.permanent`, `AccurateEstimates.rowSum`, `MatrixSumEstimate.rowColOLS` |
 | `MemoryPrice.Reach` | definition | `WeightCapacity.loss` |
 | `MemoryPrice.above_price_le` | theorem | `WeightCapacity.loss` |
 | `MemoryPrice.below_price_le` | theorem | `WeightCapacity.loss` |
@@ -291,16 +744,64 @@ None.
 | `MemoryPrice.memory_worth_le` | theorem | `MemoryPrice.Reach` |
 | `MemoryPrice.power_law_price` | theorem | `MemoryPrice.Reach` |
 | `MemoryPrice.price_antitone` | theorem | — |
+| `MultiplicityFree.InvariantFactors` | definition | — |
+| `MultiplicityFree.InvariantKernels` | definition | — |
+| `MultiplicityFree.IsMultiplicityFree` | definition | — |
+| `MultiplicityFree.IsMultiplicityFree.comm` | theorem | `MultiplicityFree.IsMultiplicityFree` |
+| `MultiplicityFree.IsMultiplicityFree.comp_equiv` | theorem | `MultiplicityFree.IsMultiplicityFree` |
+| `MultiplicityFree.IsMultiplicityFree.exists_eigenvalues` | theorem | `MultiplicityFree.IsMultiplicityFree` |
+| `MultiplicityFree.IsMultiplicityFree.exists_scalar` | theorem | `MultiplicityFree.IsMultiplicityFree` |
+| `MultiplicityFree.IsMultiplicityFree.exists_scalar_merged` | theorem | `MultiplicityFree.IsMultiplicityFree` |
+| `MultiplicityFree.IsMultiplicityFree.ext_of_parts` | theorem | `MultiplicityFree.IsMultiplicityFree` |
+| `MultiplicityFree.IsMultiplicityFree.fixed_parallel` | theorem | `MultiplicityFree.IsMultiplicityFree` |
+| `MultiplicityFree.IsMultiplicityFree.form_le` | theorem | `MultiplicityFree.IsMultiplicityFree` |
+| `MultiplicityFree.IsMultiplicityFree.isOrtho_of_irreducible` | theorem | — |
+| `MultiplicityFree.IsMultiplicityFree.le_or_orth` | theorem | `MultiplicityFree.IsMultiplicityFree` |
+| `MultiplicityFree.IsMultiplicityFree.merge` | theorem | `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.IsMultiplicityFree.merged` |
+| `MultiplicityFree.IsMultiplicityFree.merged` | definition | — |
+| `MultiplicityFree.IsMultiplicityFree.of_irreducible` | theorem | `MultiplicityFree.IsMultiplicityFree` |
+| `MultiplicityFree.IsMultiplicityFree.transport` | theorem | `MultiplicityFree.IsMultiplicityFree` |
+| `MultiplicityFree.exists_ae_const` | theorem | `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `MultiplicityFree.exists_weight` | theorem | `MultiplicityFree.InvariantFactors`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `MultiplicityFree.hasSum_weight` | theorem | `MultiplicityFree.InvariantFactors`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `MultiplicityFree.integral_sq_prod` | theorem | `MultiplicityFree.InvariantFactors`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `MultiplicityFree.integral_sq_prod_mul` | theorem | `MultiplicityFree.InvariantFactors`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `MultiplicityFree.kernelAlgebra_invariantKernels` | theorem | `CommutingKernels.KernelAlgebra`, `MultiplicityFree.InvariantKernels`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `MultiplicityFree.kernelOperator_moves` | theorem | `CommutingKernels.kernelOperator`, `MultiplicityFree.moves` |
+| `MultiplicityFree.mean_error_le_of_finrank` | theorem | `CommutingKernels.projectedState`, `MultiplicityFree.InvariantFactors`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `MultiplicityFree.mean_error_le_of_multiplicityFree` | theorem | `CommutingKernels.projectedState`, `MultiplicityFree.InvariantFactors`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `MultiplicityFree.moves` | definition | — |
+| `MultiplicityFree.share_le_of_decreasing` | theorem | `MultiplicityFree.InvariantFactors`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `MultiplicityFree.share_le_of_finrank` | theorem | `MultiplicityFree.InvariantFactors`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `MultiplicityFree.step_errors_of_multiplicityFree` | theorem | `CommutingKernels.projectedState`, `CommutingKernels.stepError`, `MultiplicityFree.InvariantFactors`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
+| `MultiplicityFree.sum_weight_le` | theorem | `MultiplicityFree.InvariantFactors`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves` |
 | `NonadaptiveSchedule` | definition | — |
 | `NonadaptiveSchedule.embedding` | definition | `NonadaptiveSchedule`, `NonadaptiveSchedule.injective`, `NonadaptiveSchedule.sample` |
 | `ObjectiveWeight` | definition | — |
 | `PermInvariant` | definition | `ObjectiveWeight` |
+| `PermanentSquares.factorial_smul_permanent` | theorem | — |
+| `PermanentSquares.permanent_nonneg` | theorem | — |
+| `PermanentSteps.state` | definition | — |
+| `PermanentSteps.state_eq` | theorem | `PermanentSteps.state` |
+| `PermanentSteps.state_univ` | theorem | `PermanentSteps.state` |
+| `PermanentSteps.step` | definition | — |
+| `PermanentSteps.step_single` | theorem | `PermanentSteps.step` |
 | `PoisonCount.copies` | definition | — |
 | `PoisonCount.copies_balanced` | theorem | `PoisonCount.copies` |
 | `PoisonCount.copies_le` | theorem | `WeightCapacity.loss` |
 | `PoisonCount.copies_mul` | theorem | `PoisonCount.copies` |
 | `PoisonCount.copies_proportional` | theorem | `PoisonCount.copies` |
 | `PoisonCount.isLeast_of_copies` | theorem | `MemoryPrice.Reach` |
+| `RandomHalfspaces.active` | definition | — |
+| `RandomHalfspaces.commuting_sphere` | theorem | `RandomHalfspaces.sphereMaps`, `SymmetricProducts.Commuting` |
+| `RandomHalfspaces.direction` | definition | — |
+| `RandomHalfspaces.directionLaw` | definition | `RandomHalfspaces.direction` |
+| `RandomHalfspaces.exists_halfspace_directions` | theorem | `CommutingKernels.projectedState`, `RandomHalfspaces.active`, `RandomHalfspaces.directionLaw`, `RandomHalfspaces.sphereMaps`, `SymmetricProducts.Directions` |
+| `RandomHalfspaces.harmonic_halfspace_error` | theorem | `CommutingKernels.projectedState`, `HarmonicPolynomials.harmonic`, `RandomHalfspaces.active`, `RandomHalfspaces.directionLaw`, `SphericalHarmonics.sphericalHarmonics` |
+| `RandomHalfspaces.harmonic_halfspace_error_le_kept` | theorem | `CommutingKernels.projectedState`, `RandomHalfspaces.active`, `RandomHalfspaces.directionLaw`, `SphericalHarmonics.sphericalHarmonics` |
+| `RandomHalfspaces.integral_active` | theorem | `RandomHalfspaces.active`, `RandomHalfspaces.directionLaw` |
+| `RandomHalfspaces.measurePreserving_sphereMaps` | theorem | `RandomHalfspaces.directionLaw`, `RandomHalfspaces.sphereMaps` |
+| `RandomHalfspaces.sphereMaps` | definition | — |
 | `ReshapeCost.cov` | definition | — |
 | `ReshapeCost.dual_isGreatest` | theorem | `ReshapeCost.partition`, `ReshapeCost.reshape`, `ReshapeCost.tilt` |
 | `ReshapeCost.event_le_of_pointwise` | theorem | — |
@@ -327,6 +828,13 @@ None.
 | `ReshapeCost.tilt_isLeast` | theorem | `ReshapeCost.reshape`, `ReshapeCost.tilt` |
 | `ReshapeCost.tilt_pos` | theorem | `ReshapeCost.tilt` |
 | `ReshapeCost.tilt_sum` | theorem | `ReshapeCost.tilt` |
+| `SamplingError.Inputs` | definition | — |
+| `SamplingError.Inputs.of_gaussian` | theorem | `SamplingError.Inputs` |
+| `SamplingError.covariance_sampling_error` | theorem | `SamplingError.Inputs` |
+| `SamplingError.gaussian_covariance_sampling_error` | theorem | — |
+| `SamplingError.mean_sampling_error` | theorem | — |
+| `SamplingError.output_moments` | theorem | `SamplingError.Inputs` |
+| `SamplingError.sampling_error` | theorem | — |
 | `ScalingLimits.chance_unseen` | theorem | — |
 | `ScalingLimits.data_le` | theorem | `WeightCapacity.loss` |
 | `ScalingLimits.data_power_law_le` | theorem | — |
@@ -335,6 +843,25 @@ None.
 | `ScalingLimits.size_le_loss_of_unseen` | theorem | `WeightCapacity.loss` |
 | `ScalingLimits.tail_le` | theorem | `WeightCapacity.loss` |
 | `ScalingLimits.tail_power_le` | theorem | — |
+| `SecondArgmax.Net` | definition | — |
+| `SecondArgmax.Net.IsRight` | definition | `SecondArgmax.Net`, `SecondArgmax.Net.score` |
+| `SecondArgmax.Net.errorRate` | definition | `SecondArgmax.Net`, `SecondArgmax.Net.IsRight` |
+| `SecondArgmax.Net.hidden` | definition | `SecondArgmax.Net`, `SecondArgmax.Net.read`, `SecondArgmax.Net.step` |
+| `SecondArgmax.Net.score` | definition | `SecondArgmax.Net`, `SecondArgmax.Net.hidden`, `SecondArgmax.Net.out` |
+| `SecondArgmax.errorRate_eq` | theorem | `SecondArgmax.Net`, `SecondArgmax.Net.IsRight`, `SecondArgmax.Net.errorRate` |
+| `SecondArgmax.errorRate_handmade` | theorem | `SecondArgmax.Net.errorRate`, `SecondArgmax.handmade` |
+| `SecondArgmax.errorRate_trained` | theorem | `SecondArgmax.Net.errorRate`, `SecondArgmax.slopeLeft`, `SecondArgmax.slopeRight`, `SecondArgmax.trained` |
+| `SecondArgmax.errorRate_trained_mem` | theorem | `SecondArgmax.Net.errorRate`, `SecondArgmax.trained` |
+| `SecondArgmax.handmade` | definition | `SecondArgmax.Net` |
+| `SecondArgmax.handmade_isRight` | theorem | `SecondArgmax.Net.IsRight`, `SecondArgmax.handmade` |
+| `SecondArgmax.normalPair` | definition | — |
+| `SecondArgmax.normalPair_cone` | theorem | `SecondArgmax.normalPair` |
+| `SecondArgmax.normalPair_wedge` | theorem | `SecondArgmax.normalPair` |
+| `SecondArgmax.normalPair_wedge_left` | theorem | `SecondArgmax.normalPair` |
+| `SecondArgmax.slopeLeft` | definition | — |
+| `SecondArgmax.slopeRight` | definition | — |
+| `SecondArgmax.trained` | definition | `SecondArgmax.Net` |
+| `SecondArgmax.trained_not_isRight_iff` | theorem | `SecondArgmax.Net.IsRight`, `SecondArgmax.slopeLeft`, `SecondArgmax.slopeRight`, `SecondArgmax.trained` |
 | `SharedRuleCapacity.agree` | definition | — |
 | `SharedRuleCapacity.condEntropy_le_taskLoss` | theorem | `SharedRuleCapacity.openGiven`, `SharedRuleCapacity.taskLoss` |
 | `SharedRuleCapacity.demand` | definition | — |
@@ -368,18 +895,72 @@ None.
 | `SharedRules.shared_power_le` | theorem | `SharedRules.jointEntropy`, `SharedRules.meanLoss` |
 | `SharedRules.shared_price_le` | theorem | `SharedRules.textLoss` |
 | `SharedRules.textLoss` | definition | — |
+| `SignSeries.ae_tendsto_sum_indicator` | theorem | — |
+| `SignSeries.exists_tendsto_sum` | theorem | — |
+| `SignSeries.integral_sum_sq` | theorem | — |
+| `SignSeries.lintegral_tsum_positive` | theorem | — |
+| `SignSeries.lintegral_tsum_positive_eq_top` | theorem | — |
+| `SignSeries.signs_mean_square` | theorem | — |
+| `SignSeries.signs_parts_not_summable` | theorem | — |
+| `SignSeries.signs_positive_part` | theorem | — |
+| `Sketch.Traced` | definition | — |
+| `Sketch.exists_finite_sketch` | theorem | — |
+| `Sketch.exists_list` | theorem | `Sketch.Traced` |
+| `Sketch.exists_list_sketch` | theorem | — |
+| `Sketch.exists_sketch` | theorem | — |
+| `Sketch.exists_sketch_lt` | theorem | — |
+| `Sketch.exists_top_directions` | theorem | `Sketch.Traced` |
+| `SphereGelfandPair.continuous_point` | theorem | `SphereGelfandPair.fixing`, `SphereGelfandPair.point`, `SphereGelfandPair.rotations` |
+| `SphereGelfandPair.cosetHarmonics` | definition | `GelfandPairs.quotientMeasure`, `HarmonicPolynomials.harmonic`, `SphereGelfandPair.continuous_point`, `SphereGelfandPair.fixing`, `SphereGelfandPair.point`, `SphereGelfandPair.rotations`, `SphericalHarmonics.poly` |
+| `SphereGelfandPair.fixing` | definition | `SphereGelfandPair.rotations` |
+| `SphereGelfandPair.isGelfandDecomposition_sphere` | theorem | `GelfandPairs.IsGelfandDecomposition`, `SphereGelfandPair.cosetHarmonics`, `SphereGelfandPair.fixing`, `SphereGelfandPair.rotations` |
+| `SphereGelfandPair.point` | definition | `SphereGelfandPair.fixing`, `SphereGelfandPair.rotations`, `SphericalHarmonics.turn` |
+| `SphereGelfandPair.point_mk` | theorem | `SphereGelfandPair.fixing`, `SphereGelfandPair.point`, `SphereGelfandPair.rotations`, `SphericalHarmonics.turn` |
+| `SphereGelfandPair.rotations` | definition | — |
+| `SphereGelfandPair.toCLM` | definition | `SphereGelfandPair.rotations` |
+| `SphericalHarmonics.Rotation` | definition | — |
+| `SphericalHarmonics.angle_kernel_eigenfunctions` | theorem | `HarmonicPolynomials.harmonic`, `SphericalHarmonics.inner_kernel_turn`, `SphericalHarmonics.invariantOperator`, `SphericalHarmonics.measurable_angle_kernel`, `SphericalHarmonics.sphericalHarmonics`, `SphericalHarmonics.toL2`, `SphericalHarmonics.turn` |
+| `SphericalHarmonics.continuous_turn` | theorem | `SphericalHarmonics.turn` |
+| `SphericalHarmonics.eigenfunctions_harmonic` | theorem | `CommutingKernels.kernelOperator`, `HarmonicPolynomials.harmonic`, `SphericalHarmonics.sphericalHarmonics`, `SphericalHarmonics.toL2`, `SphericalHarmonics.turn` |
+| `SphericalHarmonics.eigenfunctions_harmonic_of_integrable` | theorem | `HarmonicPolynomials.harmonic`, `SphericalHarmonics.invariantOperator`, `SphericalHarmonics.sphericalHarmonics`, `SphericalHarmonics.toL2`, `SphericalHarmonics.turn` |
+| `SphericalHarmonics.exists_turn` | theorem | `SphericalHarmonics.Rotation`, `SphericalHarmonics.turn` |
+| `SphericalHarmonics.exists_turn_isometry` | theorem | `SphericalHarmonics.turn` |
+| `SphericalHarmonics.finiteDimensional_sphericalHarmonics` | theorem | `SphericalHarmonics.sphericalHarmonics` |
+| `SphericalHarmonics.finrank_sphericalHarmonics_eq` | theorem | `HarmonicPolynomials.harmonic`, `SphericalHarmonics.sphericalHarmonics` |
+| `SphericalHarmonics.inner_kernel_turn` | theorem | `SphericalHarmonics.turn` |
+| `SphericalHarmonics.invariantOperator` | definition | `IntegrableKernels.integralOperator`, `SphericalHarmonics.turn` |
+| `SphericalHarmonics.invariantOperator_apply` | theorem | `CommutingKernels.applyKernel`, `SphericalHarmonics.invariantOperator`, `SphericalHarmonics.turn` |
+| `SphericalHarmonics.isMultiplicityFree` | theorem | `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves`, `SphericalHarmonics.Rotation`, `SphericalHarmonics.sphericalHarmonics`, `SphericalHarmonics.turn` |
+| `SphericalHarmonics.isMultiplicityFree_isometries` | theorem | `HarmonicPolynomials.harmonic`, `MultiplicityFree.IsMultiplicityFree`, `MultiplicityFree.moves`, `SphericalHarmonics.sphericalHarmonics`, `SphericalHarmonics.turn` |
+| `SphericalHarmonics.isOpenPosMeasure_of_isometries` | theorem | `SphericalHarmonics.turn` |
+| `SphericalHarmonics.isOpenPosMeasure_of_rotations` | theorem | `SphericalHarmonics.Rotation`, `SphericalHarmonics.turn` |
+| `SphericalHarmonics.measurable_angle_kernel` | theorem | — |
+| `SphericalHarmonics.poly` | definition | — |
+| `SphericalHarmonics.poly_apply` | theorem | `HarmonicPolynomials.value`, `SphericalHarmonics.poly` |
+| `SphericalHarmonics.sphericalHarmonics` | definition | `HarmonicPolynomials.harmonic`, `SphericalHarmonics.toL2` |
+| `SphericalHarmonics.toL2` | definition | `SphericalHarmonics.poly` |
+| `SphericalHarmonics.turn` | definition | — |
 | `StepwiseSimplification.RandomFactors` | definition | — |
 | `StepwiseSimplification.RandomSteps` | definition | — |
+| `StepwiseSimplification.exists_inputs` | theorem | — |
 | `StepwiseSimplification.exists_keep` | theorem | — |
 | `StepwiseSimplification.exists_product_estimate` | theorem | `StepwiseSimplification.RandomFactors`, `StepwiseSimplification.mean`, `StepwiseSimplification.productEstimate` |
+| `StepwiseSimplification.exists_product_estimate_le_sampling` | theorem | `StepwiseSimplification.mean`, `StepwiseSimplification.productEstimate` |
+| `StepwiseSimplification.exists_product_estimate_of_bounds` | theorem | `StepwiseSimplification.mean`, `StepwiseSimplification.productEstimate` |
+| `StepwiseSimplification.exists_product_estimate_of_inputs` | theorem | `StepwiseSimplification.mean`, `StepwiseSimplification.productEstimate` |
+| `StepwiseSimplification.exists_product_estimate_of_moment` | theorem | `StepwiseSimplification.RandomFactors`, `StepwiseSimplification.mean`, `StepwiseSimplification.productEstimate` |
 | `StepwiseSimplification.exists_product_estimate_of_shift` | theorem | `StepwiseSimplification.RandomFactors`, `StepwiseSimplification.mean`, `StepwiseSimplification.productEstimate` |
 | `StepwiseSimplification.exists_simplification` | theorem | `StepwiseSimplification.RandomSteps`, `StepwiseSimplification.meanError` |
+| `StepwiseSimplification.exists_simplification_of_moment` | theorem | `StepwiseSimplification.RandomSteps`, `StepwiseSimplification.meanError` |
 | `StepwiseSimplification.exists_simplification_of_symmetry` | theorem | `StepwiseSimplification.RandomSteps`, `StepwiseSimplification.meanError`, `StepwiseSimplification.pull` |
+| `StepwiseSimplification.exists_split` | theorem | — |
 | `StepwiseSimplification.loss` | definition | `StepwiseSimplification.simplified` |
 | `StepwiseSimplification.mean` | definition | — |
 | `StepwiseSimplification.meanError` | definition | `StepwiseSimplification.run`, `StepwiseSimplification.simplified` |
 | `StepwiseSimplification.meanError_eq` | theorem | `StepwiseSimplification.RandomSteps`, `StepwiseSimplification.loss`, `StepwiseSimplification.meanError`, `StepwiseSimplification.pull`, `StepwiseSimplification.weight` |
+| `StepwiseSimplification.meanError_eq_of_moment` | theorem | `StepwiseSimplification.RandomSteps`, `StepwiseSimplification.loss`, `StepwiseSimplification.meanError`, `StepwiseSimplification.moment`, `StepwiseSimplification.weight` |
 | `StepwiseSimplification.meanError_le_mul` | theorem | `StepwiseSimplification.RandomSteps`, `StepwiseSimplification.loss`, `StepwiseSimplification.meanError`, `StepwiseSimplification.weight` |
+| `StepwiseSimplification.moment` | definition | `StepwiseSimplification.simplified` |
 | `StepwiseSimplification.productEstimate` | definition | — |
 | `StepwiseSimplification.pull` | definition | — |
 | `StepwiseSimplification.run` | definition | — |
@@ -388,6 +969,14 @@ None.
 | `StepwiseSimplification.weight` | definition | `StepwiseSimplification.pull` |
 | `StochasticRule` | definition | — |
 | `SupervisedLearner` | definition | — |
+| `SymmetricProducts.Commuting` | definition | `CommutingKernels.applyKernel`, `SymmetricProducts.InvariantKernel` |
+| `SymmetricProducts.Directions` | definition | — |
+| `SymmetricProducts.InvariantKernel` | definition | — |
+| `SymmetricProducts.SymmetricFactors` | definition | — |
+| `SymmetricProducts.commuting_of_swap` | theorem | `SymmetricProducts.Commuting` |
+| `SymmetricProducts.commuting_translations` | theorem | `SymmetricProducts.Commuting` |
+| `SymmetricProducts.exists_directions_of_symmetry` | theorem | `CommutingKernels.IndependentFactors`, `CommutingKernels.projectedState`, `SymmetricProducts.Commuting`, `SymmetricProducts.Directions`, `SymmetricProducts.SymmetricFactors` |
+| `SymmetricProducts.mean_error_le` | theorem | `CommutingKernels.IndependentFactors`, `CommutingKernels.projectedState`, `SymmetricProducts.Commuting`, `SymmetricProducts.Directions`, `SymmetricProducts.SymmetricFactors` |
 | `UnpredictableErrors.exists_large_error_of_blind` | theorem | — |
 | `UnpredictableErrors.exists_rule` | theorem | `UnpredictableErrors.total` |
 | `UnpredictableErrors.exists_rule_features` | theorem | — |

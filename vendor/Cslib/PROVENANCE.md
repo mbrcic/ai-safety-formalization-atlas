@@ -18,7 +18,7 @@
 The Vapnik-Chervonenkis dimension of a class of functions into `Bool`, and the predictor of Haussler, Littlestone and Warmuth:
 from `m` examples it predicts the label of a new input with a mean error of at most `d / (m + 1)`, on a countable domain.
 `AISafetyAtlas.Oversight.BackdoorDetection` rests on it. The pinned dependencies do not have it: Mathlib has shattering for families
-of finite sets, and Causalean has packing bounds.
+of finite sets, and Causalean, a dependency at the time, has packing bounds.
 
 | File, under `MachineLearning/PACLearning/` | What was kept |
 |---|---|
@@ -30,6 +30,7 @@ of finite sets, and Causalean has packing bounds.
 | `CslibFrontier/`: `HausslerPacking` | the weighted edge inequality of the hypercube |
 | `CslibFrontier/`: `Realizable`, `RealizableSample` | distributions and samples that some concept labels correctly |
 | `CslibFrontier/`: `OneInclusionGraph` | all but the two results on sample complexity |
+| `Cslib/Algorithms/Lean/TimeM.lean` | all but `isMonadHom_pure_ret`, whose import `Cslib.Foundations.Control.Monad.IsMonadHom` is dropped; `Mathlib.Algebra.Group.Monoid` becomes `Mathlib.Algebra.Group.Defs` |
 
 An excerpt keeps upstream's module name and the text of the declarations it has. Its imports and its module docstring are changed.
 

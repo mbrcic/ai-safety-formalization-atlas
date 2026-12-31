@@ -19,22 +19,22 @@ Named in the statements of eight or more others. A change to one of these is a c
 | Declaration | Named by |
 |---|---|
 | `plantOutcome` | 45 |
-| `AdaptiveQuestions.Answers` | 30 |
+| `AdaptiveQuestions.Answers` | 38 |
+| `AdaptiveQuestions.instMeasurableSpaceAnswers` | 34 |
 | `PriceOfForgetting.price` | 28 |
-| `AdaptiveQuestions.instMeasurableSpaceAnswers` | 28 |
 | `GoodRegulator.Policies` | 26 |
 | `GoodRegulator.Joint` | 25 |
 | `GoodRegulator.Effects` | 25 |
+| `AdaptiveQuestions.law` | 24 |
+| `AdaptiveQuestions.fairCoin` | 24 |
 | `entropyReduction` | 23 |
 | `GoodRegulator.IsBest` | 22 |
 | `AutonomyTime.autonomyTime` | 22 |
 | `controlLoss` | 21 |
 | `GoodRegulator.law` | 20 |
-| `AdaptiveQuestions.fairCoin` | 20 |
 | `admittedOutcomes` | 19 |
 | `GoodRegulator.entropy` | 19 |
 | `GoodRegulator.act` | 19 |
-| `AdaptiveQuestions.law` | 19 |
 | `AnswerBudget.columnMass` | 18 |
 | `IsPerfectRegulator` | 17 |
 | `GoodRegulator.HoldsModel` | 17 |

@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`216` authored declarations in `AISafetyAtlas.Decision.*` (154 theorems). Compiler-generated companions and projections are dropped.
+`217` authored declarations in `AISafetyAtlas.Decision.*` (155 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -18,15 +18,15 @@ Named in the statements of eight or more others. A change to one of these is a c
 
 | Declaration | Named by |
 |---|---|
-| `MDP` | 266 |
+| `MDP` | 279 |
 | `History` | 232 |
-| `Policy` | 169 |
+| `Policy` | 178 |
 | `lexp` | 64 |
 | `DetPolicy` | 54 |
 | `expect` | 51 |
+| `J` | 46 |
 | `MDP.run` | 38 |
 | `vPi` | 36 |
-| `J` | 32 |
 | `vPiBdd` | 26 |
 | `MDP.transition` | 26 |
 | `MDP.ofDet` | 26 |
@@ -39,15 +39,17 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `MDP.stateAt` | 15 |
 | `vPiTerm` | 13 |
 | `sharedAll` | 13 |
+| `histJ` | 13 |
 | `bellmanPolicyOp` | 13 |
+| `stateOcc` | 12 |
 | `BoundsAndBudgets.regret` | 12 |
 | `vStar` | 11 |
 | `vPiStopped` | 11 |
-| `stateOcc` | 11 |
 | `BoundsAndBudgets.Run` | 11 |
+| `visitCount` | 9 |
 | `pmfExcess` | 9 |
 | `detStateAt` | 9 |
-| `visitCount` | 8 |
+| `histVisitCount` | 8 |
 | `bellmanOptOp` | 8 |
 | `History.mapObs` | 8 |
 
@@ -232,6 +234,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `stateDist_succ` | theorem | `MDP`, `stateDist`, `stepKernel` |
 | `stateDist_zero` | theorem | `MDP`, `stateDist` |
 | `stateOcc` | definition | `MDP`, `stateDist` |
+| `stateOcc_eq_add_sum` | theorem | `MDP`, `stateOcc`, `stepKernel` |
 | `stateOcc_le` | theorem | `MDP`, `stateOcc` |
 | `stateOcc_nonneg` | theorem | `MDP`, `stateOcc` |
 | `stepKernel` | definition | `MDP`, `MDP.transition` |

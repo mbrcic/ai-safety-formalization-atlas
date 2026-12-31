@@ -152,6 +152,39 @@ These two groups have their own calculator, `scripts/keep_control.py`, with ten 
   `√(v min(K, log(p √(2 M)))) / 140` if `p √(2 M) ≥ 4`. The same metric serves every budget. With noisy labels after Bradley and
   Terry the constant depends on the width of the noise only, and is tiny. This shows that the limit has the right form, and not how many comparisons to collect.
 
+## When an explanation of a network is right
+
+- `LAND-CAUSAL-INTERVENTIONS-001`, `LAND-CAUSAL-ABSTRACTION-001`: the theory of causal abstraction of Geiger and others (JMLR 2025). A simple
+  model describes a network correctly if every intervention on the network has the effect that the simple model says. Included are
+  how interventions combine, changes of coordinates, and the three steps that every alignment is made of. The last step of print's Example 4
+  is false: no two-valued variable gives a constructive abstraction of the network. Another statement is proved, for interventions that read the inputs of the network. False, too, is the sentence that a model without loops always has one solution if there may be infinitely many variables;
+  for finitely many it is proved. Theorems 20 and 21 are false if an intervention is a function on models, as print defines it, and are proved
+  for interventions as assignments of values. For print's definition the exact conditions are proved.
+- `LAND-CAUSAL-ANYALGORITHM-001`: Theorem 1 of Sutter and others (2025). If the change of coordinates in each layer may be any one-to-one map,
+  every algorithm with the right outputs passes the usual intervention test, under mild conditions on the network. In the example, a network
+  that only copies two bits passes for an algorithm that computes an xor. So a perfect score counts only together with a limit on the maps.
+  This holds for interventions on whole groups of neurons, for continuous networks, and for variables with at most as many values as there are real
+  numbers. Print does not list these three conditions, and the theorem is false if one of them is left out. Print's
+  definition of the test, where any set of neurons and the output may be replaced, is included too.
+- `LAND-CAUSAL-CONSTRUCTIVE-001`, `LAND-CAUSAL-ANYGRAPH-001`: Theorems 1 to 3 of Fan and Zhang (2026), after their Lean proofs. One system
+  in which nothing causes anything is described perfectly by a simple model with any causal graph, if the simple variables may share parts of the
+  system. They share nothing exactly when edits that are done one after another combine as the simple model says.
+- By its README, [LeanInterp](https://github.com/unrulyabstractions/lean-interp) also proves much of Geiger and others and Theorem 1 of
+  Sutter and others, and covers more of the first paper.
+
+## When a reward can be simplified
+
+- `LAND-GOODHART-HACKABILITY-001`: Theorems 2 and 3 and Corollary 3 of Skalse and others (NeurIPS 2022), on finite sets of policies, are
+  false as printed, by one dimension. The atlas refutes them, Theorem 3 on the paper's own example, and proves all three with the number
+  corrected, as equivalences, also for policies with a memory: a reward has a non-trivial simplification exactly when its ties leave at least two dimensions in which the
+  policies differ. The paper's two-state computation is proved too: 12 of 24 orderings, two pairs in each.
+
+## More options, chosen more often
+
+- `LAND-SOV-RETARGETABLE-001`: proposition A.11 of Turner and Tadepalli (2022). If one set of options contains several copies of another, then
+  most utilities favour it, in every orbit. This needs no optimal agent: it holds for seven kinds of choice, among them Boltzmann choice, the
+  best of `k` draws, satisficing and quantilizing, and for any rule with four simple properties. It is about sets of options and not yet about power.
+
 ## Corrections to a published bound
 
 - **Learning from language feedback** (`LAND-LANGUAGE-FEEDBACK-001`), after Xu et al., ICML 2026. The regret bound for their
@@ -278,6 +311,12 @@ These two groups have their own calculator, `scripts/keep_control.py`, with ten 
 - **What others claim about the MAIS problems is on every MAIS row** (`upstream` in `conjectures.yaml`), so `OPEN` no longer reads as
   "nobody has an answer". [State of the 92 MAIS problems](../provenance/mais-problem-states.md) lists all of them. These claims are
   not checked here.
+- **Causalean is vendored, not required** (`vendor/Causalean/`). The atlas used five of its files, unchanged: finite DAGs, the Bayes-Ball
+  search, d-separation and Ville's inequality. They are copied with their licence and notice, and the package is no longer a
+  dependency, so it no longer holds the toolchain. `vendor/shims.json` records, for every copied file, what Mathlib would have to gain
+  to replace it, and `scripts/check_vendor_shims.py` looks that up in the pinned Mathlib in the Lean CI job.
+- **Isserlis' theorem from Econometrics Lean Utilities** (`vendor/ELU/`). Six files by D. Ritzwoller, under Apache-2.0, moved from a newer Mathlib to this one; three proofs
+  changed, every statement kept. `PROVENANCE.md` there lists the changes.
 - **Bounded Löb, and programs that read each other's source** (`vendor/OpenSourceGameTheory/`). Adopted from `ColombanD/open-source-game-theory`, by C. Duclaux,
   R. Formenti, P. Cobben, T. J. Zhang, B. Schölkopf and Z. Jin: the bounded Löb theorem and the cooperation of programs with their copies, moved to the versions
   of this repository. The proofs are theirs, and their repository names no license; see `PROVENANCE.md` there. It is not a part of the main build.
@@ -293,15 +332,39 @@ These two groups have their own calculator, `scripts/keep_control.py`, with ten 
 - **When a hidden backdoor can be detected** (`LAND-BACKDOOR-DETECTION-001`), after Christiano, Hilton, Lecomte and Xu, ITCS 2025. A detector must tell
   the trigger of a backdoor from a normal input. For a class of classifiers of VC dimension `d`, and backdoors on at most a share `ε` of the inputs,
   the best chance to be right is between `1 - 15 d ε` and `1 - (d - 1) ε / 2`, and never below one half. The attack works against every detector, whatever it
-  computes, and the detector comes with its number of samples. If `(d - 1) ε ≥ 1`, no detector beats a coin. It rests on a part of CSLib, copied to
+  computes and however many samples it reads, and the detector comes with its number of samples. If `(d - 1) ε ≥ 1`, no detector beats a coin. It rests on a part of CSLib, copied to
   `vendor/Cslib/`. The remark after the printed theorem needs a VC dimension of at least 2, which it does not say; a counterexample is in Lean.
+  The theorem of Haussler, Littlestone and Warmuth that the detector uses is stated as the paper states it: from `k` samples a label is
+  predicted wrongly with chance at most `d / (k + 1)`.
+  Voting works with any learner, also a random one: mean error `η` gives the chance `1 - 3 η - exp (- r / 200) / 2` (`vote_wins`). So a
+  learner that is probably approximately correct gives a detector with confidence `1 - δ` from fewer than `200 / δ + 1` calls, the part
+  of Corollary 5.2 on chance; its claim about time, and Definition 5.1, need a model of computation that is not here. A detector that
+  draws new samples in each round keeps its guarantee against an attacker who has seen the earlier rounds (`le_integral_winProb`).
+  The voting step and the chance part of Corollary 5.2 also hold on any measurable space of inputs, for example the real line, against
+  measurable attacks (`vote_wins_measurable`, `exists_winsWith_of_pac_measurable`); on a countable space this is the same game.
+- **A detector's secret kept for many rounds** (`LAND-REUSED-KEY-001`). If each round shows the attacker at most `b` bits, keeping the
+  secret for `t` rounds raises the attacker's chance to win by at most `√(t b log 2 / 2)`, whatever the law of the secret and however
+  the feedback depends on it. It also multiplies that chance by at most `2^(t b)`, which is the stronger bound for attacks that rarely win
+  blind (`success_le_pow_mul_of_reused_key`).
+- **Finding a backdoor in a decision tree** (`LAND-TREE-BACKDOORS-001`), after Theorem 6.1 of the same paper. A rare trigger makes the tree look at many bits. A detector that counts them is right with chance at least `1 - s √ε`
+  for a tree with `s` leaves, without any test data and without knowing `s`. The tree of the attacker may have any size. As a program it evaluates the tree
+  once and compares, at most `s` steps in the step-counting cost model of Cslib's `TimeM` (`detect_wins`).
 - **Errors that no test predicts** (`LAND-UNPREDICTABLE-ERRORS-001`). An estimator that is shown the truth after each answer can keep its errors free of
   any pattern that a given family of tests can find, up to `1 / √N` on average, also against an opponent that reacts. This is defensive forecasting of Vovk,
   Takemura and Shafer. The rule sees a question only through the given tests, so errors without a pattern do not show that an estimator understands what it estimates.
-- **Simplify a long computation step by step** (`LAND-STEPWISE-SIMPLIFICATION-001`), after two notes of the Alignment Research Center. The state of a random
-  computation is projected on `m` directions after each step. With symmetry the mean squared error of the end result is at most `1 / (m + 1)` of the scale,
-  for any number of steps, which is about what `m` random inputs give. For any independent steps it is at most `k / (m + 1)`. The theorems say that such
-  projections exist, not how much work it takes to find them.
+- **Simplify a long computation step by step** (`LAND-STEPWISE-SIMPLIFICATION-001`), after three notes of the Alignment Research Center. The state of a random
+  computation is projected on `m` directions after each step. The mean squared error of the end result is at most `1 / (m + 1)` of the scale, for any number of
+  independent steps, which is about what `m` random inputs give. The notes prove this with symmetry. Without symmetry it needs projections that fit the state and are in
+  general not orthogonal; with orthogonal ones the bound proved here is `k / (m + 1)` for `k` steps. Random permanents are an example. The theorems say that
+  such projections exist, not how much work it takes to find them. For the mean of a product, `m` fixed inputs, chosen well, do about as well
+  (`exists_inputs`, on any probability space, so also for random halfspaces), so there the number of directions alone does not show an advantage over sampling.
+- **Products of random functions on infinite sets of inputs, and random halfspaces** (`LAND-SYMMETRIC-PRODUCTS-001`), after two of these notes. With enough symmetry the bound `1 / (m + 1)` holds on any probability space, for any number of factors. It is
+  enough that some symmetry swaps any two inputs, as reflections do on a sphere. So the chance that all `k` neurons of a random layer are active is estimated with a mean squared error of at most `2^(-k) / (m + 1)`, with at most `m` numbers per neuron.
+  With the harmonic polynomials of degree at most `D` as the directions, as in the note, the error is at most `2^(-k) / N`, where `N` is the number of harmonic polynomials of degree `D + 1`, in any dimension (`harmonic_halfspace_error`).
+  One simplification needs no symmetry, and `3 m` bits do nearly as well as `m` numbers (`AISafetyAtlas.Learning.Sketch`). One list of functions serves every length, and the errors of all lengths add up to at most the scale (`exists_list_sketch`, after Section 3.1 of Basu and others, 2026).
+- **The same estimate for every compact Gelfand pair** (`LAND-GELFAND-PAIRS-001`): Theorem 20 of W. Wu's note, with no bound on the random functions beyond a finite mean square. The proof covers any symmetries of a probability space, if no irreducible part of the functions occurs twice. The errors of the steps are uncorrelated, so the mean squared error is exactly their sum. Every compact commutative group with a closed subgroup is such a pair, with its characters as the parts; on the cube these are the monomials, and with the permutations of the coordinates added they are the homogeneous polynomials of each degree (Example 6 and Remark 7, `AISafetyAtlas.Learning.MergedParts`). The sphere is one too, with the harmonic polynomials as the parts, under rotations in dimension at least three and under all linear maps that keep lengths in every dimension (`AISafetyAtlas.Learning.SphericalHarmonics`); in the form of Wu's Definition 1, the rotations and those fixing a point form a Gelfand pair (`AISafetyAtlas.Learning.SphereGelfandPair`). After section 4 of Hilton's note, a bounded kernel that these maps keep, such as a function of the angle, has the harmonic polynomials as its eigenfunctions, with one eigenvalue per degree (`eigenfunctions_harmonic`).
+- **The error of sampling, as a baseline** (`AISafetyAtlas.Learning.SamplingError`): the variance over the number of samples, for vectors and samples that are independent in pairs; its mean for products of
+  random functions with symmetry (Wu, p. 10); and equation (13) of Basu and others (2026) for the covariances of a linear network, with the extra term for inputs that are not normal.
 - **How much a model can hold** (`LAND-WEIGHT-CAPACITY-001`). A model with `k` bits of memory leaves at least `n - k` of `n` random bits, however it is trained. If
   facts are used at different frequencies, the best model keeps those used most, and the least loss is given exactly when a whole number of facts fits the memory. For a model that may say "I do not know",
   the share of tables of facts on which it can answer many questions with few mistakes is bounded by the size of its memory. Capacity is linear in the number of weights and logarithmic in their precision. A long text gets a short address only by sharp predictions or a short program,
@@ -323,7 +386,86 @@ These two groups have their own calculator, `scripts/keep_control.py`, with ten 
 - **Safety without capability** (`LAND-NEUTRAL-SAFETY-001`). If the mean of a capability score must stay the same, the most that a safety score can gain shrinks with the correlation of the two scores.
 - **An estimator that is never worse than sampling, at any budget** (`LAND-ERROR-OVER-BUDGETS-001`), after Theorem 5.1 of Basu and others (Alignment
   Research Center, 2026). For random formulas, and for more general products of random functions, the errors of an estimate without samples,
-  added up over all budgets, stay below the error of one sample. A budget counts what is kept, not the time.
+  added up over all budgets, stay below the error of one sample. For formulas the estimator is also a program whose steps are counted, in Cslib's
+  `TimeM`: at most `10 m k L` steps for `L` clauses of `k` bits with `m` parities kept (Lemma 5.2; `ClauseSteps.estimate_time_le`, `random_formula_steps`).
+  If the clauses treat all bits alike, it is enough to keep the `m` parities of lowest and highest degree: the error is at most `K (1 - 2^(-q))^L / m` for `L` clauses
+  of `q` literals, drawn with or without replacement, with one constant for all `m ≤ 2^((1 - δ) n)` (`AISafetyAtlas.Learning.ExtremeDegrees`, after section 2.5 of Wu's note).
+- **Errors over all budgets add up to a finite sum, without symmetry** (`LAND-BUDGET-LEVELS-001`). For any number of independent random linear steps with any laws, the
+  mean squared errors of the stepwise estimate, added up over all budgets, are at most `4` times the scale. For sampling this sum is infinite. With symmetry the constant is
+  `1`; whether it can be `1` in general is open here. Examples are random rotations, formulas and permanents. A budget counts what is kept, not the time.
+- **Accurate estimates, and how to merge arguments** (`LAND-ACCURATE-ESTIMATES-001`), after Christiano, Hilton, Lincoln, Neyman and Xu (2024): Propositions 3.4 and 3.7 and Claims 4.5,
+  4.6 and 5.1. An estimate is accurate for a predictor if and only if no multiple of the predictor improves it. Not in the paper: merging the estimates of single arguments
+  can lose an argument that only helps together with another one, and merging the predictors does not. The least squares estimate is the only combination of the predictors that is accurate for all of them.
+  Section 37 of the coverage audit grades the earlier *Formalizing the presumption of independence* (Christiano, Neyman and Xu, 2022): 23 claims, and two misprints that change no conclusion.
+- **Isserlis' theorem** (`AISafetyAtlas.Learning.Isserlis`), as print states it: the mean of a product of jointly Gaussian numbers with mean zero is the hafnian of their
+  covariances, a sum over the ways to pair the factors. This is Theorem 4.2 of Christiano, Hilton, Lincoln, Neyman and Xu (2024) and Theorem 5.4 of Basu and others (2026). With any
+  means the mean of the product is a sum over which factors are paired, and from it follow the covariance and variance of `x_i x_j` that covariance propagation uses, Appendix D.3 of the
+  2022 paper. The proof is D. Ritzwoller's, from Econometrics Lean Utilities.
+- **Moments that are filled in can be those of no distribution** (`LAND-IMPUTED-MOMENTS-001`), after Appendix D.7.1 of Christiano, Neyman and Xu (2022). An unknown
+  covariance is bounded by the known ones, so guessing `0` fails once the neighbours are correlated by more than `3/4`; the default guess is the covariance of a
+  Gaussian. For unit variance and no skew the sixth cumulant is at least `κ₄² − 9κ₄ − 6`, so guessing `κ₆ = 0` fails for print's `κ₄ = 100`, where the bound
+  `9094` is reached by a law on three points. Print's value `−8485` should be `−9085`.
+  Appendix D.7.2 joins it: the variance of a linear circuit is a sum of `m³` terms for any uncorrelated inputs of unit variance; keeping only
+  the neighbours' covariances gives Figure 8's `−2.2`, negative from three intermediates on; and the guess along a chain is never negative for any chain,
+  with one pass of one step per intermediate computing it.
+- **The permanent in `n` steps** (`AISafetyAtlas.Learning.PermanentSteps`), eq. (2.1) of Wu's note on the permanent. Adding one row at a time to numbers kept at
+  sets of columns gives the permanent at the set of all columns; after `k` rows the number at a set is the sum over the ways to fill it with the first `k` rows.
+  Any commutative semiring.
+- **Parts that weigh no more than the kept ones** (`LAND-GELFAND-PAIRS-001`), Example 18 and eq. (5)–(7) of Wu's note on random products. If each part that is
+  dropped weighs no more than each of a list of parts with `m` dimensions together, the mean squared error is at most `1/m` of the scale; the parts need not be
+  ordered. The scale is exact: the mean squared size of a product of independent symmetric factors is the product of their sizes. On `n` points under all
+  permutations this gives `1/(n − 1)` for keeping the constants.
+- **The permanent of a positive semidefinite matrix is a sum of squares** (`LAND-PERMANENT-SQUARES-001`), Appendix D.7.3 of Christiano, Neyman and Xu
+  (2022). `n!` times the permanent of `Bᴴ B` is the sum of the squared permanents of the square matrices made of rows of `B`, over any commutative star
+  ring, so the permanent of a real or complex positive semidefinite matrix is not negative. The terms over some permutations can still add up to a
+  negative number: `−1` for the Laplacian of a triangle and one cyclic shift.
+- **Section 4 of Hilton's note for any integrable kernel** (`LAND-GELFAND-PAIRS-001`). On a sphere, an integrable kernel that every
+  linear map keeping lengths leaves unchanged, such as any integrable function of the angle, bounded or not, multiplies the spherical harmonics of
+  each degree by one number, and its eigenfunctions with a nonzero eigenvalue are harmonic polynomials (`angle_kernel_eigenfunctions`). The
+  operator comes from Schur's test, now in the atlas for any kernel whose rows and columns are integrable (`AISafetyAtlas.Learning.IntegrableKernels`).
+- **Joint cumulants** (`LAND-JOINT-CUMULANTS-001`), after Appendix D.5 of Christiano, Neyman and Xu (2022): equation (4) over set
+  partitions and that it fixes the cumulants, `κ(X) = E[X]`, `κ(X, Y) = Cov(X, Y)`, equation (5) whenever its products have a mean, zero across independent groups with no
+  moment assumption, and zero past the second order for any Gaussian vector. The converse for bounded variables: two finite families of
+  bounded variables are independent exactly when every cumulant that takes from both is zero (`indepFun_iff_jointCumulant_eq_zero`).
+- **Estimates that chosen arguments make worse** (`LAND-HEURISTIC-ARGUMENTS-001`), §3.1, §4.1, C.5 and E.1 to E.4 of Christiano, Neyman
+  and Xu (2022). For functions orthonormal in `L²`, a series with square-summable coefficients converges in mean square while its positive terms
+  can have infinite mean; print's `Σ f(x)/x^s` is the case `1/2 < s ≤ 1`. Computing the terms of the wrong sign misses a sum by its size plus
+  theirs. A debate between large and small terms drives the estimate to infinity whenever `v α^s < u β^s`, and terms whose positive and
+  negative parts both diverge let the partial sums swing forever; print's random signs have both parts infinite almost surely. For
+  independent terms with two values and mean zero, the sum converges and the debate still goes to infinity, almost surely (`AISafetyAtlas.Learning.RandomDebate`); its value `max min max …` equals
+  greedy play (`AISafetyAtlas.Learning.DebateValue`). The middle of the bounds is additive only over at most two possible worlds, and
+  no estimator becomes sure of every true sentence and stays sure. Print also claims this for estimators that come close to `1` again and again. That is
+  false in general, and proved for estimators that do not swing between `0` and `1` forever on one sentence.
+- **Cumulant propagation** (`LAND-CUMULANT-PROPAGATION-001`), Algorithm 1 of the same appendix. On the circuits of D.1 with independent
+  standard normal inputs, the algorithm gives every tuple its joint cumulant whenever the cumulants it leaves out are `0`, and with every
+  tuple kept it gives each wire its mean.
+- **Diagram summation for cumulants** (`LAND-DIAGRAM-SUMMATION-001`), Theorem S.2.1 of Wu, Lecomte, Winer, Robinson, Hilton and Christiano
+  (2026). The joint cumulant of polynomials of random variables is a sum over exponents and connected diagrams of products of the variables'
+  own cumulants, with a polynomial for each position and only the moments the formula uses. On the way: the cumulant of products over
+  disjoint blocks is a sum over connected partitions, with no moment assumption.
+- **Mean and covariance propagation on arithmetic circuits** (`LAND-COVARIANCE-PROPAGATION-001`), after Appendix D.1 to D.4 of Christiano, Neyman
+  and Xu (2022). Mean propagation is exact at sum gates for any law of the inputs. Sparse covariance propagation keeps only the covariances an argument
+  names; a program that spends one step on each wire and each kept covariance takes at most `|C| + |π|` steps, and once every pair is kept it gives
+  covariance propagation's estimate. On the circuit of Figures 6 and 7 the estimates are `1` and `2`.
+- **Iterated estimation and the projection law** (`LAND-ACCURATE-ESTIMATES-001`), Definitions 2.1, 2.4 and 3.5 and Proposition 2.3 of
+  Christiano, Hilton, Lincoln, Neyman and Xu (2024). Conditional expectation satisfies both properties, and so does an estimator that takes expressions and gives numbers; the projection law holds for any
+  factor measurable for the finer information whose product with the error is integrable. Equation (16) of §5.2 is negative, for every odd
+  `n ≥ 3`, on every matrix with a zero row, a zero column and a positive sum (`LAND-MATRIX-SUM-ESTIMATE-001`).
+- **The matrix sum estimate of the permanent** (`LAND-MATRIX-SUM-ESTIMATE-001`), after §5.1 of Christiano, Hilton, Lincoln, Neyman and Xu (2024).
+  For a matrix of independent standard normal entries, the guess from the sum of the entries has the right mean only for odd sizes, and its error is
+  uncorrelated with the guess only for sizes `0` and `1`; print says from `3` on, and `2` fails too. Print's rescaled guess, equation (15), is accurate for
+  both. On the way: the moments of a Gaussian, `E[Y²ᵏ] = vᵏ (2k − 1)‼`. The least squares merges with the row sum and column sum estimates are proved too:
+  `nⁿ/(nⁿ + n!)` times the sum of the two, and the merge of all three. Equation (16) of print has a factor at the wrong side of a bracket, and is that merge
+  only for `n = 2`; the corrected formula is `rowColMsOLS`.
+- **Estimating a circuit by assuming that all nodes are independent** (`LAND-INDEPENDENT-GATES-001`), sections 6.1 and 6.2 of the same paper.
+  Boolean circuits as print defines them, and the estimate that gives each gate the chance its operation would have on independent inputs. The rule is
+  exact when the inputs of a gate are independent; on the circuit of Figure 1 it gives `30/64`, while the true chance is `2/8`.
+- **Ask where many paths meet** (`LAND-HEAVY-QUERIES-001`), after Theorem 1.2 of Basu and others (2026). Points walk through a graph by a random map. The estimate asks the true map only where many
+  points are and simulates the rest. The mean squared errors over all budgets add up to at most `17`, for any graph, and one stage has the error `6 α` of the paper's Lemma 4.5. With budget `m` it never asks more questions than `m` walks need, and it asks them level by level.
+- **A short message for all covariances** (`LAND-COVARIANCE-SKETCH-001`), after Theorem 5.18 of the same paper. A linear network with any weights has short summaries that answer each question about two of its outputs. The errors over
+  all lengths have a finite sum, with half the bound of the paper. The time to find the summary is not treated.
+- **A trained network with a proved error rate** (`LAND-SECOND-ARGMAX-001`). The smallest network of ARC's AlgZoo has ten weights and names the position of the second largest of two numbers. From the stored weights follows where it is wrong, and
+  that this happens with a chance between `1 / 12915` and `1 / 12914` for normal inputs. The proof goes through all cases and does not scale to larger networks.
 - **Five papers and their tools as building material** (`vendor/FormalPapers/`), most of it from
   Google DeepMind's `formal-papers`, ported to this toolchain and read against print: the reward
   hypothesis, a misaligned adviser, weak-to-strong generalization, monitoring of a model's

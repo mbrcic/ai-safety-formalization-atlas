@@ -1,6 +1,6 @@
 # An estimator that is never worse than sampling, at any budget
 
-Result: `LAND-ERROR-OVER-BUDGETS-001`, module `AISafetyAtlas.Learning.ErrorOverAllBudgets`.
+Result: `LAND-ERROR-OVER-BUDGETS-001`, modules `AISafetyAtlas.Learning.ErrorOverAllBudgets`, `AISafetyAtlas.Learning.ClauseSteps` and `AISafetyAtlas.Learning.ExtremeDegrees`.
 
 ## Source
 
@@ -17,9 +17,27 @@ statements were read as images of the pages.
 | Exact | For `m ≥ 2^N` | The same |
 | At each budget | Not stated | At most the error of `m` samples, and it does not grow with `m` |
 | Labels | Sets of bits | Elements of any finite commutative group (`exists_labels`) |
-| Time | `O(m k L)` | **Not formalized.** `m` counts the parities that are kept |
+| The sets kept | `C_i^{(m)}` of Lemma 5.3, the `m` sets of largest weight | The same, by `topLabels` (`error_topLabels`, `error_topParities`, and `random_formula_topParities` in the examples) |
+| Time | `O(m k L)` (Lemma 5.2) | At most `10 m k L` steps, in the cost model of Cslib's `TimeM`: a program counts its own steps, a chosen number for each entry of the table, proportional to the bits of its label. The constant depends on this choice. The kept sets are given: finding them is not counted, as in print (*"fixed precomputed sets"*). The program follows the proof of print (`ClauseSteps.estimate_ret`, `ClauseSteps.estimate_time_le`, and `random_formula_steps` in the examples) |
 
-The relation is `RELATED`: wider than print in the functions, and without the bound on the time. In print the estimator is an algorithm that is given; here projections are shown to exist.
+Without the symmetry the sum is still finite, with the constant `4` in place of `1`: `LAND-BUDGET-LEVELS-001`.
+
+The relation is `RELATED`: wider than print in the functions. The time is counted for clauses, as in print. The sets that are kept are those of print.
+
+## Lowest and highest degrees
+
+W. Wu's note *Products of symmetric random functions* (Alignment Research Center, 2026) treats random clauses of three literals in section 2.5. There the kept
+sets of bits are the smallest and the largest ones, so no weight has to be computed.
+
+| Point | Print | Lean |
+|---|---|---|
+| Clauses | Three literals, bits drawn evenly with replacement, each negated with probability one half | The same in `random_3cnf`. In `random_literals` any number of literals, and any law of the bits that treats all bits alike, which may differ from clause to clause |
+| What is kept | The `m` coefficients of lowest and highest degree, in whole degrees | Any `m` of lowest and highest degree, so one degree may be kept in part (`Extreme`) |
+| Error | `O((7/8)^k / m)` for `k` clauses, as long as `log₂ m / n` is bounded away from `1` | At most `K (7/8)^k / m` for all `m ≤ 2^((1 - δ) n)`, where `K` depends on `δ` only |
+| Time and space | `O(km)` and `O(m)` | At most `30 k m` steps, and at most `m` entries that are not `0` in each table (`estimateFormula_time_le`, `table_sizes`) |
+
+Print derives the error from its Theorem 20 for compact Gelfand pairs. The proof here is elementary: if bits can be moved, all sets of one size have the same
+weight, so a set that is dropped has at most one part in `n.choose d` of the whole (`coefficientError_le_of_symmetry`, `error_degrees`).
 
 ## The general conjecture
 
@@ -29,6 +47,6 @@ sign that sampling can always be beaten.
 
 ## What is not shown
 
-- How long the estimate takes, and how to find the parities to keep.
+- How to find the parities of largest weight. If all bits are treated alike, those of lowest and highest degree will do.
 - Anything about one given formula or about a trained network: the errors are means over the draw of the functions.
-- The other theorems of the source, on random oracles, tensor contractions and communication, are not formalized.
+- The theorems of the source on tensor contractions and communication are not formalized. For random oracles see `LAND-HEAVY-QUERIES-001`, and for deep linear networks `LAND-COVARIANCE-SKETCH-001`.

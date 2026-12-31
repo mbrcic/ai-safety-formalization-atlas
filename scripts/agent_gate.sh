@@ -139,6 +139,18 @@ python3 scripts/check_example_coverage.py
 echo "==> check_coverage_audit"
 python3 scripts/check_coverage_audit.py
 
+# Vendored files that wait for a Mathlib replacement: every file of a listed
+# tree is registered with its attribution, and an exact replacement in the
+# pinned Mathlib fails the gate (exit 3). Imports all of Mathlib once. Without a
+# Mathlib checkout only the registry is checked, and the output says so; CI's
+# cheap job has no toolchain, and its Lean job runs the full check.
+echo "==> check_vendor_shims"
+if [ -d .lake/packages/mathlib/Mathlib ]; then
+  python3 scripts/check_vendor_shims.py
+else
+  python3 scripts/check_vendor_shims.py --registry-only
+fi
+
 # Witness debt, pinned so it cannot drift back up. Two numbers, because
 # "grounded" is weaker than "applied": the first counts a registry citation as
 # grounding and a citation instantiates nothing, so the second is the vacuity

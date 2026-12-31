@@ -68,8 +68,10 @@ shows it cannot be dropped.
 
 ## What is not here
 
-Lemma 1 and Theorems 1, 2 and 3 — the geometry. Section 26 of
-`docs/provenance/source-coverage-audit.md` costs each.
+Theorems 2 and 3 and Corollary 3, on finite policy sets, are in
+`AISafetyAtlas.Goodhart.FiniteHackability`, with the dimension count corrected. Lemma 1
+and Theorem 1, on policy sets that contain an open set, are not in the atlas; section 26
+of `docs/provenance/source-coverage-audit.md` says what they need.
 -/
 
 namespace AISafetyAtlas.Goodhart

@@ -405,6 +405,13 @@ def main() -> None:
         # prunes. LICENSE-NOTICE cites both of these by path.
         "vendor/SocialChoiceLean/LICENSE",
         "vendor/SocialChoiceLean/PROVENANCE.md",
+        # Apache-2.0 section 4(d): the NOTICE travels with the copied files.
+        "vendor/Causalean/LICENSE",
+        "vendor/Causalean/NOTICE",
+        "vendor/Causalean/PROVENANCE.md",
+        "vendor/ELU/LICENSE",
+        "vendor/ELU/PROVENANCE.md",
+        "vendor/shims.json",
         "AISafetyAtlas/Explainability.lean",
         "AISafetyAtlas/Upstream/KolmogorovMathlib/README.md",
         ".github/CODEOWNERS",
@@ -429,6 +436,9 @@ def main() -> None:
         ("AISafetyAtlas/Upstream/KolmogorovMathlib/LICENSE", "Apache License"),
         ("AISafetyAtlas/Upstream/Attribution/LICENSE", "Apache License"),
         ("vendor/SocialChoiceLean/LICENSE", "MIT License"),
+        ("vendor/Causalean/LICENSE", "Apache License"),
+        ("vendor/Causalean/NOTICE", "Jiyuan Tan"),
+        ("vendor/ELU/LICENSE", "Apache License"),
     ):
         require(
             marker in (ROOT / relative_path).read_text(encoding="utf-8"),

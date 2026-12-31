@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
-  "generated_at": "2026-12-31T10:55:06Z",
-  "source_fingerprint": "3192912c8d0d901b64bda65e5d500ec0c9b41a5661606c0925bc93bcf1c2f282",
+  "generated_at": "2026-12-31T13:43:53Z",
+  "source_fingerprint": "c108531210d6cd77d6eb30ce0a58b3e024f39d08bc673111f7645f238a978307",
   "records": {
     "abramsky-zvesper-2010-lawvere-bk": {
       "input_fingerprint": "dfa19ffb17522e5ff53096980965c9725b79a002377731944c4a462de5900ec8",
@@ -3345,6 +3345,71 @@
       "status": "NEEDS_HUMAN",
       "notes": "Crossref returned HTTP 404; checked the source locator instead."
     },
+    "christiano-neyman-xu-2022-presumption-of-independence": {
+      "input_fingerprint": "fb44907d847c7a474fe16d9259f6ceebd07ecf558a4d3ad3d036e1d3c6131f0a",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2211.06738",
+      "checked_on": "2026-12-30T22:52:42Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2211.06738",
+          "source_value": "arxiv:2211.06738",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Formalizing the presumption of independence,",
+          "source_value": "Formalizing the presumption of independence",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "P. Christiano, E. Neyman, and M. Xu",
+          "source_value": "Paul Christiano; Eric Neyman; Mark Xu",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2022",
+          "source_value": "2022-11-12T20:28:19Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2211.06738",
+          "source_value": "https://arxiv.org/abs/2211.06738",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "related_dois": [],
+      "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
+    },
     "chung-etal-1986-intersection-theorems": {
       "input_fingerprint": "877234534cb964a182398dfcd87ffbf30807284b9546f8439db181946f32b96f",
       "provider": "crossref",
@@ -4502,6 +4567,71 @@
       "status": "NEEDS_HUMAN",
       "notes": ""
     },
+    "fan-zhang-2026-constructive-abstraction": {
+      "input_fingerprint": "2c48c6830702b9df88973a23a3a82accec531b043516570e8bb9cbb15c7310e7",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2612.29649",
+      "checked_on": "2026-12-31T13:02:33Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2612.29649",
+          "source_value": "arxiv:2612.29649",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Characterizing constructive causal abstraction via intervention composition,",
+          "source_value": "Characterizing Constructive Causal Abstraction via Intervention Composition",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "S. Fan and J. Zhang",
+          "source_value": "Shunxing Fan; Jiji Zhang",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2026-12-17T20:40:47Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2612.29649",
+          "source_value": "https://arxiv.org/abs/2612.29649",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "related_dois": [],
+      "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
+    },
     "feng-etal-2022-sequential-modification": {
       "input_fingerprint": "c2fbb938330e93ab04461bc576895019aeb405233d4ab1a0547ced02950c348a",
       "provider": "arxiv",
@@ -4760,6 +4890,71 @@
       },
       "related_dois": [],
       "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
+    },
+    "geiger-etal-2025-causal-abstraction": {
+      "input_fingerprint": "1b3417fdacae2216cdc6ff3870510e368668107d6be2d12dbac0c613bd52fe3b",
+      "provider": "html",
+      "lookup_status": "OK",
+      "checked_url": "https://www.jmlr.org/papers/volume26/23-0058/23-0058.pdf",
+      "checked_on": "2026-12-31T13:02:33Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Causal abstraction: a theoretical foundation for mechanistic interpretability,",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "A. Geiger, D. Ibeling, A. Zur, M. Chaudhary, S. Chauhan, J. Huang, A. Arora, Z. Wu, N. Goodman, C. Potts and T. Icard",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2025",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "Journal of Machine Learning Research 26, 23-0058, 2025",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://www.jmlr.org/papers/volume26/23-0058/23-0058.pdf",
+          "source_value": "https://www.jmlr.org/papers/volume26/23-0058/23-0058.pdf",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "NO_EXPLICIT_RIGHTS",
+        "details": "No explicit rights or license metadata was found in the source HTML.",
+        "url": "https://www.jmlr.org/papers/volume26/23-0058/23-0058.pdf"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
       "notes": ""
     },
     "gnedin-hansen-pitman-2007-occupancy": {
@@ -6062,6 +6257,71 @@
         "outcome": "NO_EXPLICIT_RIGHTS",
         "details": "No explicit rights or license metadata was found in the source HTML.",
         "url": "https://storage.ghost.io/c/28/54/2854d6f9-e89b-45f1-9aa3-f33676f42daf/content/files/2026/05/deductive_estimation_for_random_halfspace_intersections.pdf"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
+    "hilton-2026-algzoo": {
+      "input_fingerprint": "a70c72418010eab244d18518c473bcd22e41e06cd29615ca1ec4c5b1600223b3",
+      "provider": "html",
+      "lookup_status": "OK",
+      "checked_url": "https://www.alignment.org/blog/algzoo-uninterpreted-models-with-fewer-than-1-500-parameters/",
+      "checked_on": "2026-12-30T17:00:56Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "AlgZoo: uninterpreted models with fewer than 1,500 parameters,",
+          "source_value": "AlgZoo: uninterpreted models with fewer than 1,500 parameters",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "J. Hilton et al.",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2026-01-26T17:24:29.000Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "Alignment Research Center, 26 January 2026",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://www.alignment.org/blog/algzoo-uninterpreted-models-with-fewer-than-1-500-parameters/",
+          "source_value": "https://www.alignment.org/blog/algzoo-uninterpreted-models-with-fewer-than-1-500-parameters/",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "NO_EXPLICIT_RIGHTS",
+        "details": "No explicit rights or license metadata was found in the source HTML.",
+        "url": "https://www.alignment.org/blog/algzoo-uninterpreted-models-with-fewer-than-1-500-parameters/"
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
@@ -17436,6 +17696,71 @@
       "status": "LOOKUP_FAILED",
       "notes": "Crossref returned HTTP 404; checked the source locator instead. HTTP 403"
     },
+    "sutter-etal-2025-representation-dilemma": {
+      "input_fingerprint": "99c2be1572d889880b4855d3f026b41d69f6217621f4f04bdcf8e496bf80d2ab",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2507.08802v2",
+      "checked_on": "2026-12-31T13:02:36Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2507.08802v2",
+          "source_value": "arxiv:2507.08802v2",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "The non-linear representation dilemma: is causal abstraction enough for mechanistic interpretability?,",
+          "source_value": "The Non-Linear Representation Dilemma: Is Causal Abstraction Enough for Mechanistic Interpretability?",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "D. Sutter, J. Minder, T. Hofmann and T. Pimentel",
+          "source_value": "Denis Sutter; Julian Minder; Thomas Hofmann; Tiago Pimentel",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2025",
+          "source_value": "2025-11-12T15:53:01Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2507.08802v2",
+          "source_value": "https://arxiv.org/abs/2507.08802v2",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "related_dois": [],
+      "status": "NO_AUTOMATED_FOLLOWUP",
+      "notes": ""
+    },
     "tian-etal-2017-populations-of-parameters": {
       "input_fingerprint": "b3cdc561b91adfa2529b5798b3fefa228a974a96cefc64f8b6b098a9847bf575",
       "provider": "arxiv",
@@ -18635,6 +18960,71 @@
       "status": "NO_AUTOMATED_FOLLOWUP",
       "notes": ""
     },
+    "wu-2026-permanent": {
+      "input_fingerprint": "fa3aa21c053b8a3629928bc9d423fb6be824a7ef6d2dc82712b46ab7a0306c27",
+      "provider": "html",
+      "lookup_status": "OK",
+      "checked_url": "https://storage.ghost.io/c/28/54/2854d6f9-e89b-45f1-9aa3-f33676f42daf/content/files/2026/05/perm_dedproj.pdf",
+      "checked_on": "2026-12-30T14:50:22Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Deduction-projection for the permanent,",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "W. Wu",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "Alignment Research Center, note, 2026",
+          "source_value": "—",
+          "outcome": "MISSING_IN_SOURCE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://www.alignment.org/content/files/2026/05/perm_dedproj.pdf",
+          "source_value": "https://storage.ghost.io/c/28/54/2854d6f9-e89b-45f1-9aa3-f33676f42daf/content/files/2026/05/perm_dedproj.pdf",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "NO_EXPLICIT_RIGHTS",
+        "details": "No explicit rights or license metadata was found in the source HTML.",
+        "url": "https://storage.ghost.io/c/28/54/2854d6f9-e89b-45f1-9aa3-f33676f42daf/content/files/2026/05/perm_dedproj.pdf"
+      },
+      "related_dois": [],
+      "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
     "wu-2026-symmetric-random-products": {
       "input_fingerprint": "ec6811f6efd1bc954ebf6f1050f10ef92668ae70112462fde2759cf64db14c87",
       "provider": "html",
@@ -18763,6 +19153,71 @@
       },
       "related_dois": [],
       "status": "NEEDS_HUMAN",
+      "notes": ""
+    },
+    "wu-etal-2026-wide-mlps": {
+      "input_fingerprint": "695cd4664c3cb215a262dfdcce0c150c4ad0cdeba7c4b07325b03c35b675ff13",
+      "provider": "arxiv",
+      "lookup_status": "OK",
+      "checked_url": "https://export.arxiv.org/api/query?id_list=2605.05179",
+      "checked_on": "2026-12-31T12:45:30Z",
+      "metadata": [
+        {
+          "field": "identifier",
+          "catalogue_value": "arxiv:2605.05179",
+          "source_value": "arxiv:2605.05179",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "title",
+          "catalogue_value": "Estimating the expected output of wide random MLPs more efficiently than sampling,",
+          "source_value": "Estimating the expected output of wide random MLPs more efficiently than sampling",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "authors",
+          "catalogue_value": "W. Wu, V. Lecomte, M. Winer, G. Robinson, J. Hilton, and P. Christiano",
+          "source_value": "Wilson Wu; Victor Lecomte; Michael Winer; George Robinson; Jacob Hilton; Paul Christiano",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "date",
+          "catalogue_value": "2026",
+          "source_value": "2026-05-06T17:46:12Z",
+          "outcome": "MATCH"
+        },
+        {
+          "field": "venue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "volume_issue",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "pages",
+          "catalogue_value": "—",
+          "source_value": "—",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "field": "locator",
+          "catalogue_value": "https://arxiv.org/abs/2605.05179",
+          "source_value": "https://arxiv.org/abs/2605.05179",
+          "outcome": "MATCH"
+        }
+      ],
+      "rights": {
+        "outcome": "RIGHTS_RECORDED",
+        "details": "Per-paper license link on the arXiv abstract page.",
+        "url": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "related_dois": [],
+      "status": "NO_AUTOMATED_FOLLOWUP",
       "notes": ""
     },
     "xiang-etal-2024-robust-rag": {
