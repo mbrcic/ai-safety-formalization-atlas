@@ -35,9 +35,9 @@ mathematics to AI systems.
 <!-- BEGIN GENERATED REGISTRY SCOPE -->
 | Metric | Current |
 |---|---:|
-| Declarations recorded in the registry | **836** |
+| Declarations recorded in the registry | **965** |
 | Results stating a source claim | **49** |
-| Results recording a formalization only | **192** (183 on root import) |
+| Results recording a formalization only | **215** (206 on root import) |
 | AI-system bridges (`BRIDGE` declarations) | **40**: 33 interpretation-reviewed, 7 statement-reviewed only |
 | Source-claim rows with a reviewed AI interpretation | **3** (+1 statement-reviewed only) |
 | Open conjectures | **3** |
@@ -56,8 +56,8 @@ row's own grade is never in these numbers. Detail:
 per-source reports under [`docs/status/sources/`](docs/status/sources/).
 <!-- END GENERATED REGISTRY SCOPE -->
 
-Statement coverage of the 30 graded sources is **345 `Yes` / 4 `Partial` / 222
-`No` / 46 `Beyond`**, graded against the printed text under
+Statement coverage of the 41 graded sources is **483 `Yes` / 7 `Partial` / 304
+`No` / 56 `Beyond`**, graded against the printed text under
 [SPEC v6](docs/guide/scope-grading.md) in
 [`source-coverage-audit.md`](docs/provenance/source-coverage-audit.md). Builds
 are reproducible against pinned Lean and Mathlib, and CI checks the axioms of
@@ -135,6 +135,24 @@ MAIS-A2 agenda phrases its query problems over — a semialgebraic class, the
 `K(G)` parameter chart, and a rational-weight query layer. Two behaviourally
 identical models with different graphs are exhibited, not assumed.
 
+**If the question is whether an explanation of a network is right**, `AISafetyAtlas.Causal.Abstraction` has
+the theory of causal abstraction of Geiger and others: when every intervention on a detailed model has the
+effect that the simple model says. `Causal.AnyAlgorithm` proves the limit found by Sutter and others: if the
+change of coordinates may be any one-to-one map, then, under mild conditions, every algorithm with the right
+outputs passes the usual test. `Causal.ConstructiveMap` and `Causal.AnyGraph` carry Theorems 1 to 3 of Fan and
+Zhang, on concepts that share neurons and on causal links that are only in the description.
+
+**If the question is what a random computation does on average, without running it on samples**, the
+`AISafetyAtlas.Learning.*` modules follow seven texts of the Alignment Research Center: products of random
+functions, random formulas, halfspaces, permanents, arithmetic circuits, cumulants, and how to merge
+arguments. `Learning.StepwiseSimplification` goes further than its source: without any symmetry, the error of
+simplifying a long computation step by step does not grow with the number of steps.
+
+**If the question is hidden backdoors or proxy rewards**, `AISafetyAtlas.Oversight.BackdoorDetection`,
+`Oversight.TreeBackdoors` and `Oversight.ReusedKey` say when a detector can find a backdoor and what an attacker
+learns when its secret is used again. `AISafetyAtlas.Goodhart.FiniteHackability` says, for a finite set of
+policies, when a reward has a partner that it cannot be hacked against.
+
 **If you want an open question instead of a theorem**,
 [`conjectures.yaml`](conjectures.yaml) tracks precise statements — mostly
 causal-identifiability questions from
@@ -183,8 +201,14 @@ what a monitor gains from a model's reasoning, and oversight on a review budget.
 counterexample is in Lean. Most of it is from Google DeepMind's formal-papers. It is ungraded.
 Three Atlas modules rest on it: the Wishart eigenvalue law in `AISafetyAtlas.SingularLearning.EigenvalueLawProof`,
 `AISafetyAtlas.InformationTheory.ValueOfInformation` and `AISafetyAtlas.Control.AdaptiveQuestions`.
-[`vendor/Cslib/`](vendor/Cslib/PROVENANCE.md) carries the VC dimension and one predictor from CSLib and cslib-frontier;
-`AISafetyAtlas.Oversight.BackdoorDetection` rests on it.
+[`vendor/Cslib/`](vendor/Cslib/PROVENANCE.md) carries the VC dimension, one predictor and a way to count steps from CSLib and
+cslib-frontier; `AISafetyAtlas.Oversight.BackdoorDetection`, `Oversight.TreeBackdoors` and three `Learning` modules rest on it.
+[`vendor/ELU/`](vendor/ELU/PROVENANCE.md) carries six files of D. Ritzwoller's Econometrics Lean Utilities, for Isserlis' theorem in
+`AISafetyAtlas.Learning.Isserlis` and for `Learning.CumulantPropagation`.
+[`vendor/Causalean/`](vendor/Causalean/PROVENANCE.md) carries five files of J. Tan's Causalean, unchanged: finite DAGs, the
+Bayes-Ball search, d-separation and Ville's inequality, for `AISafetyAtlas.Causal.DSep` and `AISafetyAtlas.Knowledge.LiveChecks`.
+[`vendor/shims.json`](vendor/shims.json) records what Mathlib would have to gain to replace each copied file, and CI looks it
+up in the pinned Mathlib.
 [`vendor/OpenSourceGameTheory/`](vendor/OpenSourceGameTheory/PROVENANCE.md) is adopted from the repository
 [`ColombanD/open-source-game-theory`](https://github.com/ColombanD/open-source-game-theory) of C. Duclaux, R. Formenti, P. Cobben,
 T. J. Zhang, B. Schölkopf and Z. Jin: Löb's theorem for proofs of bounded length, and programs that cooperate after reading each
@@ -245,16 +269,16 @@ table above counts registry rows, not the tree: the working tree pins far more
 public names than it records results. Three ratios a reader is entitled to
 before reading further:
 
-- **Statement coverage of the graded sources: 345 `Yes` / 4 `Partial` / 222
-  `No` / 46 `Beyond`,** across 30 sources. A `No` is a printed statement the
+- **Statement coverage of the graded sources: 483 `Yes` / 7 `Partial` / 304
+  `No` / 56 `Beyond`,** across 41 sources. A `No` is a printed statement the
   atlas does not have. The per-statement grading is
   [`source-coverage-audit.md`](docs/provenance/source-coverage-audit.md).
-- **Scope debt: 5 cells**, four `Mixed` and one `None`, are owed a closure, a
-  regrade, an unclosability proof or a cost, and each declares one; 2 more
-  record a closure. The
-  standing rule is scope ≥ print, so each of those is a defect until discharged.
+- **Scope debt: 9 cells**, seven `Mixed`, one `None` and one `Refuted`. Each
+  is owed a closure, a regrade, an unclosability proof or a cost, and each
+  declares one; 2 more record a closure. The standing rule is
+  scope ≥ print, so each cell is a defect until discharged.
   `scripts/check_coverage_audit.py` computes both figures.
-- **Witness debt: 3 theorems of 3,588 are ungrounded and 31 reach no worked
+- **Witness debt: 3 theorems of 5,007 are ungrounded and 31 reach no worked
   application** under `AISafetyAtlas/Examples/`. The second is the number that
   says how much of the library the build actually exercises; the first also
   counts a registry citation, and a citation is not built. Two of the three are
@@ -320,7 +344,9 @@ one to take the other. `Causal.Model` is a causal Bayesian network — a graph w
 conditional probability tables. `Causal.StructuralModel` is Everitt's structural
 causal model, influence diagram and SCIM, where the randomness sits in exogenous
 variables and the endogenous variables are related deterministically. Neither is
-a special case of the other as rendered here. Import contracts per module:
+a special case of the other as rendered here. `Causal.Abstraction` and the modules
+around it have a third: deterministic models that may have loops, and so no
+solution or several. Import contracts per module:
 [`AISafetyAtlas.lean`](AISafetyAtlas.lean).
 
 **Two senses of "control" live in this tree.** `Inference` has Wolpert's, which
@@ -338,6 +364,12 @@ import AISafetyAtlas.Combinatorics.PermInvariance -- relabelling-invariance mach
 import AISafetyAtlas.SingularLearning         -- local pairs for the two-layer linear network (off-root facade)
 import AISafetyAtlas.Learning      -- finite NFL cores
 import AISafetyAtlas.Learning.Sharp -- the permutation-closed characterization, both directions
+import AISafetyAtlas.Learning.StepwiseSimplification -- estimates without sampling: one of many modules, no facade
+import AISafetyAtlas.Learning.HeuristicArguments -- merging arguments, and what goes wrong
+import AISafetyAtlas.Causal.Abstraction   -- when a simple model of a network is right
+import AISafetyAtlas.Causal.AnyAlgorithm  -- with free maps, every algorithm explains every network
+import AISafetyAtlas.Goodhart.FiniteHackability -- reward hacking on finite sets of policies
+import AISafetyAtlas.Oversight.BackdoorDetection -- when a hidden backdoor can be detected
 import AISafetyAtlas.Preference    -- planner/reward unidentifiability (kernel)
 import AISafetyAtlas.Preference.Override -- overriding human reward functions
 import AISafetyAtlas.Preference.Regret   -- half-maximal regret not ruled out

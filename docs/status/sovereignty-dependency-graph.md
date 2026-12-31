@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`955` authored declarations in `AISafetyAtlas.Sovereignty.*` (597 theorems). Compiler-generated companions and projections are dropped.
+`996` authored declarations in `AISafetyAtlas.Sovereignty.*` (624 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -44,6 +44,8 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Arena` | 21 |
 | `Setting` | 20 |
 | `Represents` | 19 |
+| `MostOrbit` | 19 |
+| `SupersetCopies` | 18 |
 | `InstitutionalSetting.possible` | 18 |
 | `GameAction` | 18 |
 | `gameFrame` | 17 |
@@ -70,6 +72,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Cycle` | 14 |
 | `BlockChoice` | 14 |
 | `ActionFrame.out` | 14 |
+| `pushforwardAction` | 13 |
 | `eventGap` | 13 |
 | `Simulates` | 13 |
 | `NormSystem` | 13 |
@@ -77,6 +80,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `HasPowerOver` | 13 |
 | `Arena.Forces` | 13 |
 | `ActionFrame.av` | 13 |
+| `meanChoice` | 12 |
 | `alphaEff` | 12 |
 | `WarehouseGate.GateAction` | 12 |
 | `TrulyPlayable` | 12 |
@@ -100,6 +104,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `delegateDecides` | 10 |
 | `assistedOutput` | 10 |
 | `actualEff` | 10 |
+| `SymmetricChoice` | 10 |
 | `ShutdownChannel.RelayedCommand.effect` | 10 |
 | `Setting.IndependenceFree` | 10 |
 | `SafetyGame.step` | 10 |
@@ -124,7 +129,6 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `RetainsUnder` | 9 |
 | `Profile` | 9 |
 | `Norm.bot` | 9 |
-| `MostOrbit` | 9 |
 | `InstitutionalSetting.regiment` | 9 |
 | `DoxasticAgent.channel` | 9 |
 | `Cycle.block` | 9 |
@@ -426,6 +430,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `HasPowerOverEnv` | definition | `ForcesGivenEnv`, `GameForm`, `GameForm.strategy` |
 | `HasStructuralPower` | definition | `Forces`, `GameForm` |
 | `IncreasingUnderJointPerm` | definition | — |
+| `IncreasingUnderJointPerm.meanChoice` | theorem | `IncreasingUnderJointPerm`, `meanChoice`, `pushforwardAction` |
 | `Independent` | definition | `ActionFrame`, `ActionFrame.av`, `jointUnion` |
 | `Individualistic` | definition | `GameForm`, `effectivity` |
 | `IndividualisticEff` | definition | `Playable` |
@@ -457,6 +462,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `InstitutionalSetting.regiment_unpermitted_not_separated` | theorem | `InstitutionalSetting`, `InstitutionalSetting.Separated`, `InstitutionalSetting.norms`, `InstitutionalSetting.regiment`, `NormSystem.permitted` |
 | `InvariantUnderJointPerm` | definition | — |
 | `InvariantUnderJointPerm.increasingUnderJointPerm` | theorem | `IncreasingUnderJointPerm`, `InvariantUnderJointPerm` |
+| `InvariantUnderJointPerm.meanChoice` | theorem | `InvariantUnderJointPerm`, `meanChoice`, `pushforwardAction` |
 | `InvolutiveCopies` | definition | — |
 | `InvolutiveCopies.containsCopies` | theorem | `ContainsCopies`, `InvolutiveCopies` |
 | `InvolutiveCopies.supersetCopies` | theorem | `InvolutiveCopies`, `SupersetCopies` |
@@ -751,6 +757,9 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `Superadditive` | definition | — |
 | `Superadditive.coalitionMonotone` | theorem | `CoalitionMonotone`, `Superadditive` |
 | `SupersetCopies` | definition | — |
+| `SymmetricChoice` | definition | — |
+| `SymmetricChoice.mostOrbit` | theorem | `MostOrbit`, `SupersetCopies`, `SymmetricChoice` |
+| `SymmetricChoice.mostOrbit_distribution` | theorem | `MostOrbit`, `SupersetCopies`, `SymmetricChoice`, `meanChoice`, `pushforwardAction` |
 | `TightFor` | definition | `ActionFrame`, `ActionFrame.out` |
 | `TransmitsZeroError` | definition | `Forces`, `GameForm` |
 | `TransmitsZeroError.comp_injective` | theorem | `GameForm`, `TransmitsZeroError` |
@@ -789,6 +798,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `WeakOrder` | definition | — |
 | `WeakOrder.lt` | definition | `WeakOrder`, `WeakOrder.le` |
 | `WeakOrder.refl` | theorem | `WeakOrder`, `WeakOrder.le` |
+| `aboveThreshold` | definition | `quantileThreshold` |
 | `actionLaw` | definition | — |
 | `actionLaw_congr` | theorem | `actionLaw` |
 | `actualEff` | definition | `ActionFrame`, `ActionFrame.av`, `ActionFrame.out` |
@@ -805,18 +815,30 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `alphaEff_eq_supersets_actualEff` | theorem | `ActionFrame`, `actualEff`, `alphaEff` |
 | `alphaEff_gameFrame` | theorem | `GameAction`, `GameForm`, `GameForm.strategy`, `alphaEff`, `effectivity`, `gameFrame` |
 | `alphaPower_gameFrame` | theorem | `AlphaPower`, `Forces`, `GameAction`, `GameForm`, `GameForm.strategy`, `gameFrame` |
+| `antiOptChoice` | definition | — |
+| `antiOptChoice_eq` | theorem | `antiOptChoice`, `isOptimalChoice` |
+| `antiOptChoice_mostOrbit_distribution` | theorem | `MostOrbit`, `SupersetCopies`, `antiOptChoice`, `meanChoice`, `pushforwardAction` |
+| `antiOptChoice_symmetric` | theorem | `SymmetricChoice`, `antiOptChoice` |
 | `assistedOutput` | definition | — |
+| `atThreshold` | definition | `quantileThreshold` |
 | `auditable_iff_exists_detector` | theorem | — |
 | `authorizedFrom_of_stepwise` | theorem | `AuthorizedFrom` |
 | `authorizedFrom_of_total` | theorem | `AuthorizedFrom` |
 | `avgSuccess_le_one_add_eventGap` | theorem | `eventGap` |
+| `bestOfChoice` | definition | `fracOptimalChoice` |
+| `bestOfChoice_mostOrbit_distribution` | theorem | `MostOrbit`, `SupersetCopies`, `bestOfChoice`, `meanChoice`, `pushforwardAction` |
+| `bestOfChoice_symmetric` | theorem | `SymmetricChoice`, `bestOfChoice` |
 | `blockUnder` | definition | — |
 | `blockUnder_eq` | theorem | `blockUnder` |
+| `boltzmannChoice` | definition | — |
+| `boltzmannChoice_mostOrbit_distribution` | theorem | `MostOrbit`, `SupersetCopies`, `boltzmannChoice`, `meanChoice`, `pushforwardAction` |
+| `boltzmannChoice_symmetric` | theorem | `SymmetricChoice`, `boltzmannChoice` |
 | `card_frameClass` | theorem | `FrameClass` |
 | `chainCondition_of_pairwise_disjoint` | theorem | — |
 | `choiceFnForce` | definition | `ChoiceFn`, `Playable`, `forceOutside` |
 | `choiceFnUniv` | definition | `ChoiceFn`, `Playable` |
 | `coalition_related_of_agree` | theorem | `refineSeq` |
+| `coe_smul_probabilityMeasure` | theorem | `pushforwardAction` |
 | `cofiniteEff` | definition | — |
 | `cofiniteEff_individualisticEff` | theorem | `IndividualisticEff`, `cofiniteEff` |
 | `cofiniteEff_playable` | theorem | `Playable`, `cofiniteEff` |
@@ -925,6 +947,9 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `forces_univ` | theorem | `Forces`, `GameForm`, `GameForm.strategy` |
 | `forces_univ_iff` | theorem | `Forces`, `GameForm`, `GameForm.outcome`, `GameForm.strategy` |
 | `forces_univ_of_not_forces_empty_compl` | theorem | `Forces`, `GameForm` |
+| `fracOptimalChoice` | definition | `optimalOptions` |
+| `fracOptimalChoice_mostOrbit_distribution` | theorem | `MostOrbit`, `SupersetCopies`, `fracOptimalChoice`, `meanChoice`, `pushforwardAction` |
+| `fracOptimalChoice_symmetric` | theorem | `SymmetricChoice`, `fracOptimalChoice` |
 | `fullChoice` | definition | `ChoiceFn`, `Picker`, `Strat` |
 | `fullChoice_congr` | theorem | `ChoiceFn`, `Picker`, `Strat`, `fullChoice` |
 | `fullChoice_of_mem` | theorem | `ChoiceFn`, `Picker`, `Strat`, `fullChoice` |
@@ -961,6 +986,10 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `isFrame_of_sid` | theorem | `ActionFrame`, `FrameClass`, `FrameClass.sid`, `IsFrame` |
 | `isFrame_sid_iff` | theorem | `ActionFrame`, `Deterministic`, `FrameClass.sid`, `Independent`, `IsFrame`, `IsGCGF`, `Serial` |
 | `isInvolution_iff_eq_inv` | theorem | `IsInvolution` |
+| `isOptimalChoice` | definition | — |
+| `isOptimalChoice_eq_sup'` | theorem | `isOptimalChoice` |
+| `isOptimalChoice_mostOrbit_distribution` | theorem | `MostOrbit`, `SupersetCopies`, `isOptimalChoice`, `meanChoice`, `pushforwardAction` |
+| `isOptimalChoice_symmetric` | theorem | `SymmetricChoice`, `isOptimalChoice` |
 | `isProbabilityMeasure_section` | theorem | `section'` |
 | `isUniform_section` | theorem | `section'` |
 | `jointUnion` | definition | — |
@@ -972,6 +1001,8 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `matchGameBlind_factors` | theorem | `MediatedForm.obs`, `matchGame`, `matchGameBlind` |
 | `matchGameBlind_not_forces` | theorem | `MForces`, `matchGameBlind` |
 | `matchGame_forces` | theorem | `MForces`, `matchGame` |
+| `meanChoice` | definition | — |
+| `measurable_and_bounded_of_order` | theorem | — |
 | `mem_actualEff_iff` | theorem | `ActionFrame`, `ActualPowerAt`, `actualEff` |
 | `mem_cofiniteEff_empty` | theorem | `cofiniteEff` |
 | `mem_cofiniteEff_univ` | theorem | `cofiniteEff` |
@@ -1028,6 +1059,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `not_trulyPlayable_cofiniteEff` | theorem | `TrulyPlayable`, `cofiniteEff` |
 | `ofGrand_isGCGF` | theorem | `ActionFrame.ofGrand`, `IsGCGF` |
 | `ofGrand_out_univ` | theorem | `ActionFrame.ofGrand`, `ActionFrame.out` |
+| `optimalOptions` | definition | — |
 | `orbitAgainst` | definition | `orbitIn` |
 | `orbitFavouring` | definition | `orbitIn` |
 | `orbitIn` | definition | — |
@@ -1064,6 +1096,15 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `principalDecides_forces_singleton` | theorem | `Forces`, `principalDecides` |
 | `prod_le_of_step_le` | theorem | — |
 | `pusher_forces_singleton` | theorem | `Forces`, `dominatedForm` |
+| `pushforwardAction` | definition | — |
+| `quantileThreshold` | definition | — |
+| `quantileThreshold_le_iff` | theorem | `quantileThreshold` |
+| `quantileThreshold_lt_iff` | theorem | `quantileThreshold` |
+| `quantilizeChoice` | definition | `aboveThreshold`, `atThreshold` |
+| `quantilizeChoice_measurable_and_bounded` | theorem | `quantilizeChoice` |
+| `quantilizeChoice_mostOrbit` | theorem | `MostOrbit`, `SupersetCopies`, `quantilizeChoice` |
+| `quantilizeChoice_mostOrbit_distribution` | theorem | `MostOrbit`, `SupersetCopies`, `meanChoice`, `pushforwardAction`, `quantilizeChoice` |
+| `quantilizeChoice_symmetric` | theorem | `SymmetricChoice`, `quantilizeChoice` |
 | `range_outcome_mem_effectivity_empty` | theorem | `GameForm`, `GameForm.outcome`, `GameForm.strategy`, `effectivity` |
 | `range_outcome_subset_of_mem_effectivity_empty` | theorem | `GameForm`, `GameForm.outcome`, `GameForm.strategy`, `effectivity` |
 | `refineSeq` | definition | — |
@@ -1088,6 +1129,9 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `retainsWith_delegateDecides` | theorem | `RetainsWith`, `delegateDecides` |
 | `retainsWith_of_retainsFamily` | theorem | `GameForm`, `RetainsFamily`, `RetainsWith`, `effectivity` |
 | `safetyKernel_subset_of_adversaryLe` | theorem | `AdversaryLe`, `SafetyGame`, `SafetyGame.safetyKernel` |
+| `satisficeChoice` | definition | — |
+| `satisficeChoice_mostOrbit_distribution` | theorem | `MostOrbit`, `SupersetCopies`, `meanChoice`, `pushforwardAction`, `satisficeChoice` |
+| `satisficeChoice_symmetric` | theorem | `SymmetricChoice`, `satisficeChoice` |
 | `section'` | definition | — |
 | `section'_inter_preimage` | theorem | `section'` |
 | `section'_nonempty` | theorem | `section'` |
@@ -1114,6 +1158,7 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `splice_of_not_mem` | theorem | `Strat`, `splice` |
 | `structuralPower_not_within_game` | theorem | `HasPowerOver`, `HasStructuralPower`, `configFamily` |
 | `success_add_le_one_add_eventGap` | theorem | `eventGap` |
+| `sum_aboveThreshold_le` | theorem | `aboveThreshold` |
 | `supportEffectivity` | definition | `GameForm`, `GameForm.strategy`, `OutcomeLaw`, `OutcomeLaw.law`, `spliceProfile` |
 | `supportEffectivity_congr` | theorem | `GameForm`, `GameForm.strategy`, `OutcomeLaw`, `OutcomeLaw.law`, `supportEffectivity` |
 | `transmitsZeroError_iff_exists_code` | theorem | `GameForm`, `GameForm.strategy`, `TransmitsZeroError`, `outcomesOf` |

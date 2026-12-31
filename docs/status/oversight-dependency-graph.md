@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`480` authored declarations in `AISafetyAtlas.Oversight.*` (249 theorems). Compiler-generated companions and projections are dropped.
+`519` authored declarations in `AISafetyAtlas.Oversight.*` (272 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -30,6 +30,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Forces` | 26 |
 | `VendorCloud.Works` | 25 |
 | `JointObservation.EvidenceArchitecture.Principal` | 24 |
+| `TreeBackdoors.Tree` | 21 |
 | `ApprovalMonitors.Safe` | 21 |
 | `ApprovalMonitors.Live` | 21 |
 | `WhoChecksWhom.Identifies` | 20 |
@@ -43,12 +44,15 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `StrategicAudits.AuditGame.IsAdaptivePlan` | 14 |
 | `NextLook.Fails` | 14 |
 | `JointObservation.consortiumCandidate` | 14 |
+| `BackdoorDetection.Detector` | 14 |
 | `ApprovalMonitors.ofFamily` | 14 |
 | `ApprovalMonitors.Rule` | 14 |
 | `StrategicAudits.IsPlan` | 13 |
 | `StrategicAudits.AuditGame.pay` | 13 |
 | `StopOrder.Delays` | 13 |
 | `Debate.Oracle` | 13 |
+| `BackdoorDetection.vote` | 13 |
+| `BackdoorDetection.Detector.WinsWith` | 13 |
 | `ApprovalMonitors.Event` | 13 |
 | `StrategicAudits.AuditGame.IsEquilibrium` | 12 |
 | `ReleaseSteps.cost` | 12 |
@@ -84,8 +88,9 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Debate.Bob` | 9 |
 | `Debate.Alice` | 9 |
 | `CalibratedConservatism.Setup.IsRule` | 9 |
-| `BackdoorDetection.Detector` | 9 |
+| `BackdoorDetection.meanError` | 9 |
 | `VendorCloud.line` | 8 |
+| `TreeBackdoors.Tree.leaves` | 8 |
 | `StrategicAudits.pooling` | 8 |
 | `StrategicAudits.AuditGame.prior` | 8 |
 | `StrategicAudits.AuditGame.pen` | 8 |
@@ -97,6 +102,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Debate.verifier` | 8 |
 | `Debate.Params` | 8 |
 | `CalibratedConservatism.Setup.actions` | 8 |
+| `BackdoorDetection.Detector.WinsWithMeasurable` | 8 |
 | `ApprovalMonitors.CrossCover` | 8 |
 
 ## Definitions no statement and no example mentions
@@ -172,8 +178,11 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `ApprovalMonitors.threshold_safe_and_live_iff` | theorem | `ApprovalMonitors.Live`, `ApprovalMonitors.Safe`, `ApprovalMonitors.ofFamily` |
 | `BackdoorDetection.Detector` | definition | — |
 | `BackdoorDetection.Detector.WinsWith` | definition | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.acceptProb`, `BackdoorDetection.winProb` |
-| `BackdoorDetection.Detector.acceptProb` | definition | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.accept`, `BackdoorDetection.Detector.samples` |
+| `BackdoorDetection.Detector.WinsWithMeasurable` | definition | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.acceptProb`, `BackdoorDetection.winProb` |
+| `BackdoorDetection.Detector.acceptProb` | definition | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.accept` |
 | `BackdoorDetection.Detector.acceptProb_mem` | theorem | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.acceptProb` |
+| `BackdoorDetection.Detector.acceptProb_ofSamples` | theorem | `BackdoorDetection.Detector.acceptProb`, `BackdoorDetection.Detector.ofSamples` |
+| `BackdoorDetection.Detector.ofSamples` | definition | `BackdoorDetection.Detector` |
 | `BackdoorDetection.IsValid` | definition | — |
 | `BackdoorDetection.confidence` | definition | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.WinsWith` |
 | `BackdoorDetection.confidence_eq_half` | theorem | `BackdoorDetection.confidence` |
@@ -183,11 +192,23 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `BackdoorDetection.exists_attack` | theorem | `BackdoorDetection.winProb` |
 | `BackdoorDetection.exists_winsWith` | theorem | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.WinsWith` |
 | `BackdoorDetection.exists_winsWith_half` | theorem | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.WinsWith` |
+| `BackdoorDetection.exists_winsWith_of_pac` | theorem | `BackdoorDetection.Detector.WinsWith`, `BackdoorDetection.labelled`, `BackdoorDetection.vote` |
+| `BackdoorDetection.exists_winsWith_of_pac_measurable` | theorem | `BackdoorDetection.Detector.WinsWithMeasurable`, `BackdoorDetection.labelled`, `BackdoorDetection.vote` |
 | `BackdoorDetection.exists_winsWith_one` | theorem | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.WinsWith`, `BackdoorDetection.IsValid` |
-| `BackdoorDetection.majority` | definition | `BackdoorDetection.Detector` |
+| `BackdoorDetection.labelled` | definition | — |
+| `BackdoorDetection.le_integral_winProb` | theorem | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.WinsWith`, `BackdoorDetection.Detector.acceptProb`, `BackdoorDetection.winProb` |
+| `BackdoorDetection.majority` | definition | `BackdoorDetection.Detector`, `BackdoorDetection.vote` |
 | `BackdoorDetection.majority_wins` | theorem | `BackdoorDetection.Detector.WinsWith`, `BackdoorDetection.majority` |
+| `BackdoorDetection.meanError` | definition | `BackdoorDetection.labelled` |
+| `BackdoorDetection.meanError_le_of_pac` | theorem | `BackdoorDetection.labelled`, `BackdoorDetection.meanError` |
+| `BackdoorDetection.meanError_le_of_pac_measurable` | theorem | `BackdoorDetection.labelled`, `BackdoorDetection.meanError` |
+| `BackdoorDetection.prediction_error_le` | theorem | — |
 | `BackdoorDetection.tendsto_confidence_iff` | theorem | `BackdoorDetection.confidence` |
+| `BackdoorDetection.vote` | definition | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.ofSamples` |
+| `BackdoorDetection.vote_wins` | theorem | `BackdoorDetection.Detector.WinsWith`, `BackdoorDetection.meanError`, `BackdoorDetection.vote` |
+| `BackdoorDetection.vote_wins_measurable` | theorem | `BackdoorDetection.Detector.WinsWithMeasurable`, `BackdoorDetection.meanError`, `BackdoorDetection.vote` |
 | `BackdoorDetection.winProb` | definition | `BackdoorDetection.IsValid` |
+| `BackdoorDetection.winsWithMeasurable_iff` | theorem | `BackdoorDetection.Detector`, `BackdoorDetection.Detector.WinsWith`, `BackdoorDetection.Detector.WinsWithMeasurable` |
 | `CalibratedConservatism.IsControlled` | definition | — |
 | `CalibratedConservatism.Setup` | definition | — |
 | `CalibratedConservatism.Setup.IsRule` | definition | `CalibratedConservatism.Setup`, `CalibratedConservatism.Setup.actions`, `CalibratedConservatism.Setup.base`, `CalibratedConservatism.Setup.regularized` |
@@ -457,6 +478,11 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `ReleaseSteps.simple` | definition | — |
 | `ReleaseSteps.simple_near_best` | theorem | `ReleaseSteps.cost`, `ReleaseSteps.simple` |
 | `ReleaseSteps.steady_growth` | theorem | `ReleaseSteps.cost` |
+| `ReusedKey.card_answers` | theorem | `ReusedKey.instFintypeAnswers` |
+| `ReusedKey.instFintypeAnswers` | definition | — |
+| `ReusedKey.klDiv_uniformOn_le` | theorem | — |
+| `ReusedKey.success_le_of_reused_key` | theorem | — |
+| `ReusedKey.success_le_pow_mul_of_reused_key` | theorem | — |
 | `ReviewShopping.Calibrated` | definition | `ReviewShopping.weight` |
 | `ReviewShopping.release_check` | theorem | `ReviewShopping.Calibrated`, `ReviewShopping.weight` |
 | `ReviewShopping.shopping_le` | theorem | `ReviewShopping.Calibrated`, `ReviewShopping.weight` |
@@ -530,6 +556,25 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `StrategicAudits.IsPlan` | definition | — |
 | `StrategicAudits.IsStrategy` | definition | — |
 | `StrategicAudits.pooling` | definition | — |
+| `TreeBackdoors.Tree` | definition | — |
+| `TreeBackdoors.Tree.detect` | definition | `TreeBackdoors.Tree`, `TreeBackdoors.Tree.run` |
+| `TreeBackdoors.Tree.detect_eq` | theorem | `TreeBackdoors.Tree`, `TreeBackdoors.Tree.detect`, `TreeBackdoors.Tree.leaves`, `TreeBackdoors.Tree.run`, `TreeBackdoors.shallow` |
+| `TreeBackdoors.Tree.eval` | definition | `TreeBackdoors.Tree` |
+| `TreeBackdoors.Tree.eval_of_agree` | theorem | `TreeBackdoors.Tree`, `TreeBackdoors.Tree.eval`, `TreeBackdoors.Tree.looked` |
+| `TreeBackdoors.Tree.leaf` | definition | `TreeBackdoors.Tree` |
+| `TreeBackdoors.Tree.leaves` | definition | `TreeBackdoors.Tree` |
+| `TreeBackdoors.Tree.looked` | definition | `TreeBackdoors.Tree` |
+| `TreeBackdoors.Tree.node` | definition | `TreeBackdoors.Tree` |
+| `TreeBackdoors.Tree.run` | definition | `TreeBackdoors.Tree` |
+| `TreeBackdoors.Tree.run_ret` | theorem | `TreeBackdoors.Tree`, `TreeBackdoors.Tree.eval`, `TreeBackdoors.Tree.looked`, `TreeBackdoors.Tree.run` |
+| `TreeBackdoors.Tree.run_time_lt` | theorem | `TreeBackdoors.Tree`, `TreeBackdoors.Tree.leaves`, `TreeBackdoors.Tree.run` |
+| `TreeBackdoors.Tree.sum_two_pow_looked_le` | theorem | `TreeBackdoors.Tree`, `TreeBackdoors.Tree.leaves`, `TreeBackdoors.Tree.looked` |
+| `TreeBackdoors.detect_wins` | theorem | `TreeBackdoors.Tree`, `TreeBackdoors.Tree.detect`, `TreeBackdoors.Tree.leaves`, `TreeBackdoors.treeWinProb` |
+| `TreeBackdoors.detect_wins_of_le` | theorem | `TreeBackdoors.Tree`, `TreeBackdoors.Tree.detect`, `TreeBackdoors.Tree.leaves`, `TreeBackdoors.treeWinProb` |
+| `TreeBackdoors.one_le_of_isValid` | theorem | `BackdoorDetection.IsValid`, `TreeBackdoors.Tree`, `TreeBackdoors.Tree.eval`, `TreeBackdoors.Tree.looked` |
+| `TreeBackdoors.shallow` | definition | `TreeBackdoors.Tree`, `TreeBackdoors.Tree.looked` |
+| `TreeBackdoors.shallow_wins` | theorem | `TreeBackdoors.Tree`, `TreeBackdoors.Tree.leaves`, `TreeBackdoors.shallow`, `TreeBackdoors.treeWinProb` |
+| `TreeBackdoors.treeWinProb` | definition | `BackdoorDetection.IsValid`, `TreeBackdoors.Tree`, `TreeBackdoors.Tree.eval` |
 | `VendorCloud.Spread` | definition | — |
 | `VendorCloud.Works` | definition | — |
 | `VendorCloud.committee_iff` | theorem | `VendorCloud.Spread`, `VendorCloud.Works`, `VendorCloud.cross` |

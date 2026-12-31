@@ -136,7 +136,7 @@ jobs:
           #             another one (`inherited` in the manifest). These reach
           #             every module, so the drift check elaborates everything.
           #   scoped -- a package this repository requires directly moved
-          #             (Causalean, PFR, Foundation). A module's elaboration
+          #             (PFR, Foundation). A module's elaboration
           #             depends only on its imports, so the drift check elaborates
           #             the modules whose imports reach that package.
           #   none   -- nothing moved. Adding a package is not a move: nothing
@@ -280,6 +280,11 @@ jobs:
       - name: Kernel axiom check for headline declarations
         if: steps.filter.outputs.run_lean == 'true'
         run: python3 scripts/check_print_axioms.py
+      # The cheap gate has no Mathlib and checks only the registry of vendored
+      # files. The lookup in the pinned Mathlib needs the build, so it is here.
+      - name: No vendored copy has a replacement in Mathlib
+        if: steps.filter.outputs.run_lean == 'true'
+        run: python3 scripts/check_vendor_shims.py
       # The intake lane promises "a compiling `Prop`", and the cheap gate cannot
       # check the `Prop` half: the declaration index records name, kind and
       # module and no types. This elaborates each deposited name through the

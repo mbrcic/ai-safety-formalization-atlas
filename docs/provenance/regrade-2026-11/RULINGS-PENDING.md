@@ -73,6 +73,53 @@ Reading questions from the completion pass (`v6-impact/OUTCOME.md`, last section
   of T(I) cannot harm humans"). Same.
 - 240 (Orseau-Ring, footnote 6): "only one environment" means exactly one. Mixed either way.
 
+## Ruled 2026-12-30 (author)
+
+Two readings of the sources graded in sections 33 and 35 of the audit:
+
+- Hilton, Theorem 3.1: "bits" counts the real numbers kept about `g`, its size among them, and the
+  strict inequality is claimed where its right side is positive. Wider (`exists_sketch_lt`).
+- Christiano, Hilton, Lecomte and Xu, the remark after Theorem 4.1: a consequence of the theorem,
+  carrying its condition `VC(F) → ∞`. Wider (`tendsto_confidence_iff`).
+
+## Ruled 2026-12-31 (author)
+
+The author of this atlas accepted repairs for nine rows, each with its Lean refutation of the literal print.
+
+- RP1. Skalse and others, §26 (`skalse-finite-policy-sets-literal.lean`). Theorem 2: `R₁` is trivial on the policies, or
+  `dim F(Π̂) ≥ 3`; print's hypothesis stays. Theorem 3: `dim(Z₁ ∪ … ∪ Z_m) + 3 ≤ dim F(Π̂)`. Corollary 3: `dim F(Π̂) ≥ 3`;
+  print's premise of different values stays. All Wider.
+- RP2. Christiano and others 2024, §32, equation (16) (`christiano-2024-equation-16-literal.lean`): `1 − r b` for `(1 − r) b`, and
+  `n ≥ 2`. Same.
+- RP3. Geiger and others, §39, Definition 8 (`geiger-2025-acyclic-literal.lean`): finitely many variables. Same.
+- RP4. Geiger and others, §39, Theorems 20 and 21 (`geiger-2025-intervention-algebras-literal.lean`): interventions as
+  assignments of values, with the empty one. Same.
+- RP5. Sutter and others, §40, Theorem 1 (`sutter-2025-theorem-1-literal.lean`): whole groups of latent variables only, those that
+  stand for a variable of the algorithm (pp. 20 and 27 of print);
+  continuous layers, output and scores; at most as many values as real numbers. Wider.
+- RP6. Geiger and others, §39, Example 4, last step (`max_not_two_valued`, in the examples): no repair, `Refuted`. No model with a
+  two-valued `y*` is a constructive abstraction of the network. `max_two_valued` is an exact transformation, where to set `y*` means to
+  give `Y₁` and `Y₂` mechanisms that read the inputs. That is another claim than print's, and its row is `Beyond`.
+- RP7. Christiano, Neyman and Xu 2022, §37, Appendix C.5, `inf sup` (`christiano-2022-c5-literal.lean`): the claim holds if
+  `inf sup Ẽ(G) < sup inf Ẽ(G) + 1` for print's sentence `G` (`not_all_infSup_eq_one`). Same.
+
+The two definitions behind RP4 and RP5 are in the library as printed, next to the versions of the repairs: Definition 15 of
+Geiger and others (`IsFunctionInterventionAlgebra`) and Definition 7 of Sutter and others
+(`Network.IsFullInputRestrictedAbstraction`).
+
+Sweep of the other rows that these repairs could decide. No grade rests on a repair except those of the nine rows.
+
+- RP1: the computation of §5.2 in §26 states no dimension bound. Unchanged. Theorem 1 and its corollaries are about open sets of policies.
+- RP2: the row on footnote 26 is proved for the printed formula and for the repaired one. Unchanged.
+- RP3: Theorem 30 and Definitions 25 and 41 compare sets of solutions and need no single one. The algorithms of §40 are finite. Unchanged.
+- RP4: Definitions 24, 25 and 41, Remark 27 and Theorem 30 use intervention algebras. They are stated for the general form of
+  Definition 15, which contains print's (`IsFunctionInterventionAlgebra.isInterventionAlgebra`), so they do not need the repair. Definitions
+  25 and 41 and Remark 27 are Wider for another reason: distinct elements may act in the same way (`press_exact`).
+- RP5: Definition 7 is graded as printed, not as repaired. Footnote 4 and the row on the assumptions do not depend on which groups are
+  replaced. Unchanged.
+- RP6: the first two steps of Example 4 have their own row and are proved as printed. Unchanged.
+- RP7: the claim of C.5 for `sup inf` has its own row and is proved without a condition. Unchanged.
+
 ## Readings of print (open)
 
 | # | Question | Rows | Yes → | No → | Rec. |

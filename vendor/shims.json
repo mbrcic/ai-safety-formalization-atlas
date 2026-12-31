@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "trees": [
+    "vendor/Causalean",
+    "vendor/ELU"
+  ],
+  "entries": [
+    {
+      "sources": [
+        "vendor/Causalean/Causalean/Graph/DAG.lean",
+        "vendor/Causalean/Causalean/Graph/DSep/BayesBall.lean",
+        "vendor/Causalean/Causalean/Graph/DSep/ActivePath.lean",
+        "vendor/Causalean/Causalean/Graph/DSep/Separation.lean"
+      ],
+      "declarations": [
+        "Digraph.DSeparated",
+        "Digraph.dSep"
+      ],
+      "modules": [
+        "Mathlib.Combinatorics.Digraph.DSeparation",
+        "Mathlib.Probability.Graphical.DSeparation"
+      ],
+      "keywords": [
+        "\\bd-separat",
+        "\\bBayes[- ]?[Bb]all\\b"
+      ],
+      "speculative": true,
+      "note": "Finite DAGs, the Bayes-Ball search and d-separation, byte-identical from Causalean (Jiyuan Tan, Apache-2.0), https://github.com/Jiyuan-Tan/CausalSmith at e298f64908520f29348e3f480b72db63d37dd574. Mathlib has no d-separation; the names and paths are guesses. Consumed by AISafetyAtlas.Causal.DSep."
+    },
+    {
+      "sources": [
+        "vendor/Causalean/Causalean/Experimentation/Sequential/Ville.lean"
+      ],
+      "declarations": [
+        "MeasureTheory.Supermartingale.ville",
+        "MeasureTheory.ville_inequality",
+        "ProbabilityTheory.ville_inequality"
+      ],
+      "modules": [
+        "Mathlib.Probability.Martingale.Ville"
+      ],
+      "keywords": [
+        "\\bVille\\b"
+      ],
+      "speculative": true,
+      "note": "Test supermartingales and Ville's inequality, byte-identical from Causalean (Jiyuan Tan, Apache-2.0), https://github.com/Jiyuan-Tan/CausalSmith at e298f64908520f29348e3f480b72db63d37dd574. Mathlib has the maximal inequality for submartingales on a finite horizon, not Ville's inequality; the names and path are guesses. Consumed by AISafetyAtlas.Knowledge.LiveChecks."
+    },
+    {
+      "sources": [
+        "vendor/ELU/ELU/Literature/Isserlis/Statement.lean",
+        "vendor/ELU/ELU/Literature/Isserlis/Recursion.lean",
+        "vendor/ELU/ELU/Literature/Isserlis/Theorem.lean",
+        "vendor/ELU/ELU/Probability/Gaussian/Arrays/GaussianCopies.lean",
+        "vendor/ELU/ELU/Probability/Moments/AffineProductMoment.lean",
+        "vendor/ELU/ELU/Probability/Moments/AllMoments.lean"
+      ],
+      "declarations": [
+        "ProbabilityTheory.isserlis",
+        "ProbabilityTheory.IsGaussian.isserlis",
+        "ProbabilityTheory.HasGaussianLaw.isserlis",
+        "ProbabilityTheory.integral_prod_eq_hafnian"
+      ],
+      "modules": [
+        "Mathlib.Probability.Distributions.Gaussian.Isserlis",
+        "Mathlib.Probability.Distributions.Gaussian.Wick"
+      ],
+      "keywords": [
+        "\\bIsserlis\\b",
+        "\\bhafnian\\b"
+      ],
+      "speculative": true,
+      "note": "Isserlis' theorem, from ELU (David Ritzwoller, Apache-2.0), https://github.com/DavidRitzwoller/EconometricsLeanUtilities at 63309b8c9b7b944137a11bae3ac6cb81d1d1d677, with three proofs adapted to this Mathlib. Mathlib has no Isserlis' theorem; the names and paths are guesses. Consumed by AISafetyAtlas.Learning.Isserlis."
+    }
+  ]
+}

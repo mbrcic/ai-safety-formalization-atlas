@@ -3,7 +3,7 @@
   "generated_by": "scripts/generate_registry_views.py",
   "note": "Compact agent lookup over the single results ledger. Prefer this over registry.yaml; open the full YAML only for one id when notes or candidate-formalization detail is required. A row with an informal claim states something a source asserted; a row without one records a formalization standing on its own account. Each atlas declaration carries the file and line it is defined at, so opening one needs no repository search.",
   "claim_count": 49,
-  "artifact_count": 192,
+  "artifact_count": 215,
   "results_by_id": {
     "BY-001": {
       "id": "BY-001",
@@ -5220,7 +5220,7 @@
     },
     "LAND-SOV-RETARGETABLE-001": {
       "id": "LAND-SOV-RETARGETABLE-001",
-      "name": "Retargetable decision-makers have orbit-level tendencies, up to theorem A.13",
+      "name": "Retargetable decision-makers have orbit-level tendencies, up to proposition A.11",
       "ai_interpretation_status": null,
       "informal_claim": null,
       "formalizations": [
@@ -5271,6 +5271,40 @@
           "module": "AISafetyAtlas.Sovereignty.EUDetermined",
           "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
           "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "pushforwardAction",
+            "meanChoice",
+            "IncreasingUnderJointPerm.meanChoice",
+            "InvariantUnderJointPerm.meanChoice",
+            "SymmetricChoice",
+            "SymmetricChoice.mostOrbit",
+            "SymmetricChoice.mostOrbit_distribution",
+            "isOptimalChoice",
+            "fracOptimalChoice",
+            "antiOptChoice",
+            "boltzmannChoice",
+            "bestOfChoice",
+            "satisficeChoice",
+            "quantileThreshold",
+            "quantilizeChoice",
+            "isOptimalChoice_mostOrbit_distribution",
+            "fracOptimalChoice_mostOrbit_distribution",
+            "antiOptChoice_mostOrbit_distribution",
+            "boltzmannChoice_mostOrbit_distribution",
+            "bestOfChoice_mostOrbit_distribution",
+            "satisficeChoice_mostOrbit_distribution",
+            "quantilizeChoice_mostOrbit",
+            "quantilizeChoice_mostOrbit_distribution",
+            "quantilizeChoice_measurable_and_bounded"
+          ],
+          "module": "AISafetyAtlas.Sovereignty.OrbitRationalities",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
         }
       ],
       "lean_artifact": {
@@ -5286,6 +5320,12 @@
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Sovereignty/EUDetermined.lean",
             "line": 510
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Sovereignty.SymmetricChoice.mostOrbit_distribution",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Sovereignty/OrbitRationalities.lean",
+            "line": 208
           }
         ]
       },
@@ -7731,7 +7771,7 @@
     },
     "LAND-GOODHART-HACKABILITY-001": {
       "id": "LAND-GOODHART-HACKABILITY-001",
-      "name": "Hackability: two reward functions that disagree about which policy is better",
+      "name": "Hackability: when two reward functions disagree about which policy is better, and when a reward can be simplified",
       "ai_interpretation_status": null,
       "informal_claim": null,
       "formalizations": [
@@ -7753,6 +7793,7 @@
             "stateOcc_le",
             "visitCount_nonneg",
             "sum_stateOcc_eq",
+            "stateOcc_eq_add_sum",
             "J",
             "J_add",
             "J_smul",
@@ -7791,6 +7832,41 @@
           "module": "AISafetyAtlas.Goodhart.Hackability",
           "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
           "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "IsClassChoice",
+            "J_eq_rewardFunctional",
+            "Simplifies.finrank_tieSpan_add_two_le",
+            "exists_eq_mul_of_finrank_le",
+            "exists_isClassChoice",
+            "exists_nontrivial_simplifiesRewards_iff",
+            "exists_nontrivial_simplifiesRewards_iff_of_injOn",
+            "exists_nontrivial_simplifies_hist_iff",
+            "exists_nontrivial_simplifies_hist_iff_of_injOn",
+            "exists_nontrivial_simplifies_iff",
+            "exists_nontrivial_simplifies_iff_of_injOn",
+            "exists_rewardFunctional_eq",
+            "exists_tilt",
+            "exists_unhackableRewards_not_equivalent_iff",
+            "exists_unhackable_hist_not_equivalent_iff",
+            "exists_unhackable_not_equivalent_iff",
+            "finrank_span_eq_finrank_vectorSpan_add_one",
+            "finrank_span_visitVector",
+            "rewardFunctional",
+            "span_image_sub_eq_tieSpan",
+            "tieSpan",
+            "tieSpan_le_ker_iff",
+            "tieSpan_le_vectorSpan",
+            "trivial_iff_vectorSpan_le_ker",
+            "visitVector"
+          ],
+          "module": "AISafetyAtlas.Goodhart.FiniteHackability",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
         }
       ],
       "lean_artifact": {
@@ -7799,13 +7875,19 @@
             "atlas_declaration": "AISafetyAtlas.Decision.J_linear",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Decision/Occupancy.lean",
-            "line": 246
+            "line": 273
           },
           {
             "atlas_declaration": "AISafetyAtlas.Goodhart.unhackable_of_simplifies_common",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Goodhart/Hackability.lean",
-            "line": 173
+            "line": 175
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.exists_nontrivial_simplifiesRewards_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/FiniteHackability.lean",
+            "line": 635
           }
         ]
       },
@@ -7909,104 +7991,6 @@
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Goodhart/FeedbackLimit.lean",
             "line": 565
-          }
-        ]
-      },
-      "candidate_count": 0
-    },
-    "LAND-GOODHART-TIGHTLIMIT-001": {
-      "id": "LAND-GOODHART-TIGHTLIMIT-001",
-      "name": "The limit of what a metric learned from comparisons can gain is reached, up to a constant",
-      "ai_interpretation_status": null,
-      "informal_claim": null,
-      "formalizations": [
-        {
-          "framework": "Lean",
-          "relationship": "RELATED",
-          "reproduced": true,
-          "declarations": [
-            "gaussian_tail_ge",
-            "half_le",
-            "best_of_ge",
-            "best_ge_of_pick",
-            "pairsOf",
-            "card_pairsOf_le",
-            "beats",
-            "wins",
-            "champion",
-            "champion_mem",
-            "wins_le_champion",
-            "truthful",
-            "measurable_truthful",
-            "truthful_congr",
-            "champion_truthful",
-            "mean_normal",
-            "integrable_normal",
-            "exists_answers",
-            "gain_informed_le",
-            "reached_by_comparisons"
-          ],
-          "module": "AISafetyAtlas.Goodhart.FeedbackReached",
-          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
-          "version": "IN_TREE"
-        },
-        {
-          "framework": "Lean",
-          "relationship": "RELATED",
-          "reproduced": true,
-          "declarations": [
-            "BradleyTerry",
-            "labelled",
-            "measurable_labelled",
-            "noiseCost",
-            "tendsto_noiseCost",
-            "champion_loss_le",
-            "champion_labelled_ge",
-            "reached_by_noisy_comparisons"
-          ],
-          "module": "AISafetyAtlas.Goodhart.FeedbackReachedNoisy",
-          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
-          "version": "IN_TREE"
-        },
-        {
-          "framework": "Lean",
-          "relationship": "RELATED",
-          "reproduced": true,
-          "declarations": [
-            "klDiv_le_log",
-            "klDiv_le_sq",
-            "blind",
-            "Admissible",
-            "admissible_blind",
-            "integrable_reward",
-            "integral_reward",
-            "informed",
-            "exists_informed",
-            "promised",
-            "IsBest",
-            "learned",
-            "promised_learned",
-            "exists_best_policy",
-            "admissible_ge"
-          ],
-          "module": "AISafetyAtlas.Goodhart.InformedPolicy",
-          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
-          "version": "IN_TREE"
-        }
-      ],
-      "lean_artifact": {
-        "declarations": [
-          {
-            "atlas_declaration": "AISafetyAtlas.Goodhart.FeedbackReached.reached_by_comparisons",
-            "type": "NEW_PROOF",
-            "file": "AISafetyAtlas/Goodhart/FeedbackReached.lean",
-            "line": 504
-          },
-          {
-            "atlas_declaration": "AISafetyAtlas.Goodhart.FeedbackReachedNoisy.reached_by_noisy_comparisons",
-            "type": "NEW_PROOF",
-            "file": "AISafetyAtlas/Goodhart/FeedbackReachedNoisy.lean",
-            "line": 618
           }
         ]
       },
@@ -11069,9 +11053,54 @@
           "declarations": [
             "exists_estimates",
             "exists_labels",
-            "sampleError_le"
+            "sampleError_le",
+            "coefficientError_le_of_share",
+            "coefficientError_le_of_symmetry",
+            "degree",
+            "card_degree",
+            "error_degrees"
           ],
           "module": "AISafetyAtlas.Learning.ErrorOverAllBudgets",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "chi",
+            "outside",
+            "inside",
+            "parityCoefficient_clause",
+            "gather",
+            "scatter",
+            "estimate",
+            "estimate_ret",
+            "estimate_time",
+            "estimate_time_le",
+            "clauseValue",
+            "estimateFormula",
+            "estimateFormula_ret",
+            "table_sizes",
+            "estimateFormula_time_le"
+          ],
+          "module": "AISafetyAtlas.Learning.ClauseSteps",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "depth",
+            "Extreme",
+            "exists_extreme",
+            "card_le_of_extreme",
+            "error_extreme"
+          ],
+          "module": "AISafetyAtlas.Learning.ExtremeDegrees",
           "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
           "version": "IN_TREE"
         }
@@ -11082,19 +11111,1183 @@
             "atlas_declaration": "AISafetyAtlas.Learning.ErrorOverAllBudgets.exists_estimates",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Learning/ErrorOverAllBudgets.lean",
-            "line": 645
+            "line": 826
           },
           {
             "atlas_declaration": "AISafetyAtlas.Learning.ErrorOverAllBudgets.exists_labels",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Learning/ErrorOverAllBudgets.lean",
-            "line": 394
+            "line": 546
           },
           {
             "atlas_declaration": "AISafetyAtlas.Learning.ErrorOverAllBudgets.sampleError_le",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Learning/ErrorOverAllBudgets.lean",
-            "line": 627
+            "line": 761
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.ClauseSteps.parityCoefficient_clause",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/ClauseSteps.lean",
+            "line": 76
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.ClauseSteps.estimate_ret",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/ClauseSteps.lean",
+            "line": 204
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.ClauseSteps.estimate_time_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/ClauseSteps.lean",
+            "line": 223
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.ExtremeDegrees.error_extreme",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/ExtremeDegrees.lean",
+            "line": 203
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-BUDGET-LEVELS-001": {
+      "id": "LAND-BUDGET-LEVELS-001",
+      "name": "Errors over all budgets add up to a finite sum, without symmetry",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "exists_simplifications",
+            "exists_product_estimates_of_bound",
+            "exists_product_estimates"
+          ],
+          "module": "AISafetyAtlas.Learning.BudgetLevels",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.BudgetLevels.exists_simplifications",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/BudgetLevels.lean",
+            "line": 788
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.BudgetLevels.exists_product_estimates_of_bound",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/BudgetLevels.lean",
+            "line": 799
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.BudgetLevels.exists_product_estimates",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/BudgetLevels.lean",
+            "line": 810
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-ACCURATE-ESTIMATES-001": {
+      "id": "LAND-ACCURATE-ESTIMATES-001",
+      "name": "Accurate estimates, and how to merge arguments",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "Accurate",
+            "multiaccurate_tfae",
+            "gain_le_iff",
+            "nearly_accurate_iff",
+            "gram",
+            "LeastSquares",
+            "LeastSquares.of_accurate",
+            "LeastSquares.memLp",
+            "exists_leastSquares",
+            "LeastSquares.accurate",
+            "merge_accurate",
+            "merge_selfAccurate",
+            "error_eq_add",
+            "merged_estimates_lose",
+            "partialSum",
+            "Standard",
+            "memLp_partialSum",
+            "integral_partialSum_mul",
+            "partialSum_accurate",
+            "partialSum_accurate_one",
+            "partialSum_error",
+            "pairings",
+            "mem_pairings",
+            "hafnian",
+            "hafnian_accurate",
+            "accurate_of_average",
+            "permanent",
+            "rowSum",
+            "matrixSum",
+            "rowSum_eq",
+            "rowSum_accurate",
+            "rowSum_shuffle",
+            "colSum",
+            "colSum_accurate",
+            "colSum_shuffle",
+            "best_correction"
+          ],
+          "module": "AISafetyAtlas.Learning.AccurateEstimates",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "EQUIVALENT",
+          "reproduced": true,
+          "declarations": [
+            "ELU.isserlis"
+          ],
+          "module": "ELU.Literature.Isserlis.Theorem",
+          "repository": "https://github.com/DavidRitzwoller/EconometricsLeanUtilities",
+          "version": "63309b8c9b7b944137a11bae3ac6cb81d1d1d677"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "pairingsOn",
+            "pairingSum_eq_sum_pairingsOn",
+            "pairings_eq_pairingsOn",
+            "pairCov",
+            "integral_prod_eq_sum_pairings",
+            "integral_prod_eq_sum_pairings_moments",
+            "hafnian",
+            "covMatrix",
+            "covMatrix_isSymm",
+            "integral_prod_eq_hafnian"
+          ],
+          "module": "AISafetyAtlas.Learning.Isserlis",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "HasIteratedEstimation",
+            "HasErrorOrthogonality",
+            "condExp_error_mul_eq_zero",
+            "condExp_projection_law",
+            "iteratedEstimation_condExp",
+            "errorOrthogonality_condExp",
+            "Accurate'",
+            "Multiaccurate",
+            "multiaccurate_merge"
+          ],
+          "module": "AISafetyAtlas.Learning.IteratedEstimation",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.multiaccurate_tfae",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 92
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.gain_le_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 65
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.nearly_accurate_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 119
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.exists_leastSquares",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 189
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.LeastSquares.accurate",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 206
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.merge_accurate",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 297
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.merge_selfAccurate",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 312
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.error_eq_add",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 317
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.merged_estimates_lose",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 329
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.integral_partialSum_mul",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 466
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.partialSum_accurate",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 474
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.partialSum_accurate_one",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 482
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.partialSum_error",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 492
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.hafnian_accurate",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 509
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.accurate_of_average",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 537
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.rowSum_eq",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 576
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.rowSum_accurate",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 590
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.AccurateEstimates.colSum_accurate",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/AccurateEstimates.lean",
+            "line": 607
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Isserlis.integral_prod_eq_sum_pairings",
+            "type": "WRAPPER",
+            "file": "AISafetyAtlas/Learning/Isserlis.lean",
+            "line": 199
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Isserlis.integral_prod_eq_sum_pairings_moments",
+            "type": "WRAPPER",
+            "file": "AISafetyAtlas/Learning/Isserlis.lean",
+            "line": 204
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Isserlis.integral_prod_eq_hafnian",
+            "type": "WRAPPER",
+            "file": "AISafetyAtlas/Learning/Isserlis.lean",
+            "line": 229
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Isserlis.pairingSum_eq_sum_pairingsOn",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/Isserlis.lean",
+            "line": 171
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.IteratedEstimation.condExp_error_mul_eq_zero",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/IteratedEstimation.lean",
+            "line": 58
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-IMPUTED-MOMENTS-001": {
+      "id": "LAND-IMPUTED-MOMENTS-001",
+      "name": "Moments that are filled in can be those of no distribution",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "covariance_ge",
+            "zero_fill_impossible",
+            "markovGuess",
+            "markovGuess_posSemidef",
+            "markovGuess_realized",
+            "fourthCumulant",
+            "sixthCumulant",
+            "integral_sq_sub_cube",
+            "sixthCumulant_ge",
+            "sixthCumulant_pos",
+            "variance_linear",
+            "sparseEstimate",
+            "band",
+            "neighbours",
+            "sparseEstimate_band",
+            "sparseEstimate_alternating",
+            "chainProd",
+            "chainGuess",
+            "chainGuess_posSemidef",
+            "chainCov",
+            "chainCov_succ",
+            "chainCov_posSemidef",
+            "chainVariance",
+            "chainRun",
+            "chainRun_eq"
+          ],
+          "module": "AISafetyAtlas.Learning.ImputedMoments",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.ImputedMoments.zero_fill_impossible",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/ImputedMoments.lean",
+            "line": 63
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.ImputedMoments.markovGuess_realized",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/ImputedMoments.lean",
+            "line": 83
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.ImputedMoments.sixthCumulant_ge",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/ImputedMoments.lean",
+            "line": 111
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.ImputedMoments.sparseEstimate_alternating",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/ImputedMoments.lean",
+            "line": 173
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.ImputedMoments.chainCov_posSemidef",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/ImputedMoments.lean",
+            "line": 273
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.ImputedMoments.chainRun_eq",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/ImputedMoments.lean",
+            "line": 312
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-PERMANENT-SQUARES-001": {
+      "id": "LAND-PERMANENT-SQUARES-001",
+      "name": "The permanent of a positive semidefinite matrix is a sum of squares",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "factorial_smul_permanent",
+            "permanent_nonneg"
+          ],
+          "module": "AISafetyAtlas.Learning.PermanentSquares",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.PermanentSquares.factorial_smul_permanent",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/PermanentSquares.lean",
+            "line": 42
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.PermanentSquares.permanent_nonneg",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/PermanentSquares.lean",
+            "line": 64
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-INDEPENDENT-GATES-001": {
+      "id": "LAND-INDEPENDENT-GATES-001",
+      "name": "Estimating a circuit by assuming that all nodes are independent",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "chance",
+            "chance_and",
+            "chance_or",
+            "chance_xor",
+            "chance_eq_of_indepFun",
+            "Node",
+            "run",
+            "estimate",
+            "trueChance"
+          ],
+          "module": "AISafetyAtlas.Learning.IndependentGates",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.IndependentGates.chance_eq_of_indepFun",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/IndependentGates.lean",
+            "line": 34
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-COVARIANCE-PROPAGATION-001": {
+      "id": "LAND-COVARIANCE-PROPAGATION-001",
+      "name": "Mean and covariance propagation on arithmetic circuits",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "Wire",
+            "value",
+            "output",
+            "means",
+            "mean_add",
+            "means_exact",
+            "cov",
+            "kept",
+            "step",
+            "state",
+            "estimate",
+            "allPairs",
+            "fullEstimate",
+            "state_congr",
+            "estimate_congr",
+            "estimate_eq_full",
+            "state_empty",
+            "estimate_empty",
+            "colRun",
+            "run",
+            "run_eq",
+            "run_time_le"
+          ],
+          "module": "AISafetyAtlas.Learning.CovariancePropagation",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.CovariancePropagation.means_exact",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/CovariancePropagation.lean",
+            "line": 181
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.CovariancePropagation.estimate_eq_full",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/CovariancePropagation.lean",
+            "line": 130
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.CovariancePropagation.run_time_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/CovariancePropagation.lean",
+            "line": 253
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-JOINT-CUMULANTS-001": {
+      "id": "LAND-JOINT-CUMULANTS-001",
+      "name": "Joint cumulants from moments over set partitions",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "cumulant",
+            "cumulant_congr",
+            "partitionsOf",
+            "mem_partitionsOf",
+            "sum_partitionsOf",
+            "partitionSum",
+            "partitionSum_empty",
+            "partitionSum_eq",
+            "moment_eq_sum_partitions",
+            "moment_eq_sum_powerset",
+            "cumulant_unique",
+            "sum_finpartition",
+            "moment_eq_sum_finpartition",
+            "cumulant_union_eq_zero",
+            "moment_union_eq_mul",
+            "cumulant_insert_const",
+            "cumulant_add",
+            "cumulant_mul",
+            "moment",
+            "jointCumulant",
+            "moment_empty",
+            "jointCumulant_congr",
+            "jointCumulant_singleton",
+            "jointCumulant_pair",
+            "jointCumulant_triple",
+            "jointCumulant_union_eq_zero",
+            "jointCumulant_gaussian_eq_zero"
+          ],
+          "module": "AISafetyAtlas.Learning.JointCumulants",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "copies",
+            "integral_prod_mul_prod",
+            "indepFun_of_jointCumulant_eq_zero",
+            "indepFun_iff_jointCumulant_eq_zero"
+          ],
+          "module": "AISafetyAtlas.Learning.CumulantIndependence",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.JointCumulants.moment_eq_sum_finpartition",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/JointCumulants.lean",
+            "line": 286
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.JointCumulants.jointCumulant_union_eq_zero",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/JointCumulants.lean",
+            "line": 587
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.JointCumulants.jointCumulant_gaussian_eq_zero",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/JointCumulants.lean",
+            "line": 709
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.CumulantIndependence.indepFun_iff_jointCumulant_eq_zero",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/CumulantIndependence.lean",
+            "line": 254
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-HEURISTIC-ARGUMENTS-001": {
+      "id": "LAND-HEURISTIC-ARGUMENTS-001",
+      "name": "Estimates that chosen arguments can make worse",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "integral_sum_sq",
+            "exists_tendsto_sum",
+            "lintegral_tsum_positive",
+            "lintegral_tsum_positive_eq_top",
+            "signs_mean_square",
+            "signs_positive_part",
+            "ae_tendsto_sum_indicator",
+            "signs_parts_not_summable"
+          ],
+          "module": "AISafetyAtlas.Learning.SignSeries",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "midrange",
+            "midrange_add_iff",
+            "products_midrange",
+            "abs_sub_sum_eq",
+            "abs_sum_lt",
+            "abs_sub_sum_eq_card",
+            "debate_tendsto_atTop",
+            "exists_superset_sum_lt",
+            "exists_oscillating",
+            "not_complete",
+            "not_complete_of_compl",
+            "infSup",
+            "supInf",
+            "infSup_add_supInf_neg",
+            "not_all_supInf_eq_one",
+            "swings_of_all_infSup_eq_one",
+            "not_all_infSup_eq_one"
+          ],
+          "module": "AISafetyAtlas.Learning.HeuristicArguments",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "debateValue",
+            "debateValue_eq"
+          ],
+          "module": "AISafetyAtlas.Learning.DebateValue",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "ae_exists_tendsto_sum",
+            "ae_tendsto_nth",
+            "random_debate",
+            "exists_sum_mean_square"
+          ],
+          "module": "AISafetyAtlas.Learning.RandomDebate",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SignSeries.exists_tendsto_sum",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SignSeries.lean",
+            "line": 67
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SignSeries.lintegral_tsum_positive_eq_top",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SignSeries.lean",
+            "line": 122
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.HeuristicArguments.midrange_add_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/HeuristicArguments.lean",
+            "line": 78
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.HeuristicArguments.abs_sub_sum_eq",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/HeuristicArguments.lean",
+            "line": 128
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.HeuristicArguments.debate_tendsto_atTop",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/HeuristicArguments.lean",
+            "line": 167
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.HeuristicArguments.exists_oscillating",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/HeuristicArguments.lean",
+            "line": 243
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.HeuristicArguments.not_complete",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/HeuristicArguments.lean",
+            "line": 345
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.HeuristicArguments.random_debate",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/RandomDebate.lean",
+            "line": 148
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-CUMULANT-PROPAGATION-001": {
+      "id": "LAND-CUMULANT-PROPAGATION-001",
+      "name": "Cumulant propagation on arithmetic circuits",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "weight",
+            "wires",
+            "top",
+            "topPos",
+            "fresh",
+            "estimate",
+            "wireValue",
+            "estimate_eq",
+            "estimate_univ"
+          ],
+          "module": "AISafetyAtlas.Learning.CumulantPropagation",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.CumulantPropagation.estimate_eq",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/CumulantPropagation.lean",
+            "line": 264
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.CumulantPropagation.estimate_univ",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/CumulantPropagation.lean",
+            "line": 373
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-DIAGRAM-SUMMATION-001": {
+      "id": "LAND-DIAGRAM-SUMMATION-001",
+      "name": "Diagram summation formula for cumulants of polynomials",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "IsConnected",
+            "IsCutConnected",
+            "isConnected_iff_isCutConnected",
+            "cumulant_biUnion",
+            "jointCumulant_prod",
+            "box",
+            "restrict",
+            "cumulant_multilinear",
+            "diagramBlock",
+            "diagramBlock_disjoint",
+            "jointCumulant_eval",
+            "jointCumulant_eval_deriv",
+            "IsMixed"
+          ],
+          "module": "AISafetyAtlas.Learning.DiagramSummation",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.DiagramSummation.jointCumulant_eval",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/DiagramSummation.lean",
+            "line": 564
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.DiagramSummation.jointCumulant_eval_deriv",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/DiagramSummation.lean",
+            "line": 615
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.DiagramSummation.jointCumulant_prod",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/DiagramSummation.lean",
+            "line": 379
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-MATRIX-SUM-ESTIMATE-001": {
+      "id": "LAND-MATRIX-SUM-ESTIMATE-001",
+      "name": "The matrix sum estimate of the permanent",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "pairCount",
+            "pairCount_even",
+            "pairCount_odd",
+            "integral_pow_of_hasGaussianLaw",
+            "StandardNormal",
+            "entrySum",
+            "integral_permanent_mul_pow",
+            "integral_permanent",
+            "integral_entrySum_pow",
+            "matrixSum_selfAccurate_iff",
+            "matrixSum_nonneg",
+            "matrixSum_accurate_one_iff",
+            "msMean",
+            "msSlope",
+            "msOLS",
+            "msOLS_accurate",
+            "rowColMs",
+            "rowColMs_neg",
+            "msOLS_leastSquares",
+            "rowColOLS",
+            "rowColOLS_accurate",
+            "rowColOLS_leastSquares",
+            "rowColOLS_accurate_matrixSum_iff",
+            "rowColMsOLS",
+            "rowColMsOLS_accurate",
+            "rowColMsOLS_leastSquares",
+            "rowColMs_accurate_iff",
+            "rowColMsOLS_neg"
+          ],
+          "module": "AISafetyAtlas.Learning.MatrixSumEstimate",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.MatrixSumEstimate.integral_pow_of_hasGaussianLaw",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/MatrixSumEstimate.lean",
+            "line": 83
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.MatrixSumEstimate.matrixSum_selfAccurate_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/MatrixSumEstimate.lean",
+            "line": 345
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.MatrixSumEstimate.msOLS_accurate",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/MatrixSumEstimate.lean",
+            "line": 399
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.MatrixSumEstimate.rowColMsOLS_leastSquares",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/MatrixSumEstimate.lean",
+            "line": 901
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-HEAVY-QUERIES-001": {
+      "id": "LAND-HEAVY-QUERIES-001",
+      "name": "Ask where many paths meet: the errors over all budgets add up to a finite sum",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "expect",
+            "IsLaw",
+            "follow",
+            "count",
+            "step",
+            "mix",
+            "queried",
+            "average",
+            "mix_congr",
+            "error",
+            "questions",
+            "error_le",
+            "card_queried_le",
+            "exists_thresholds",
+            "exists_capped",
+            "IsGraph",
+            "mapMean",
+            "exists_graph_estimates",
+            "chance_over_le"
+          ],
+          "module": "AISafetyAtlas.Learning.HeavyQueries",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.HeavyQueries.mix_congr",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/HeavyQueries.lean",
+            "line": 92
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.HeavyQueries.error_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/HeavyQueries.lean",
+            "line": 577
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.HeavyQueries.card_queried_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/HeavyQueries.lean",
+            "line": 610
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.HeavyQueries.exists_thresholds",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/HeavyQueries.lean",
+            "line": 694
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.HeavyQueries.exists_capped",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/HeavyQueries.lean",
+            "line": 1021
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.HeavyQueries.exists_graph_estimates",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/HeavyQueries.lean",
+            "line": 1151
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-COVARIANCE-SKETCH-001": {
+      "id": "LAND-COVARIANCE-SKETCH-001",
+      "name": "A short message for all covariances",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "sum_tails_le",
+            "pairError",
+            "exists_messages"
+          ],
+          "module": "AISafetyAtlas.Learning.CovarianceSketch",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "sampling_error",
+            "mean_sampling_error",
+            "Inputs",
+            "output_moments",
+            "covariance_sampling_error",
+            "gaussian_covariance_sampling_error"
+          ],
+          "module": "AISafetyAtlas.Learning.SamplingError",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.CovarianceSketch.sum_tails_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/CovarianceSketch.lean",
+            "line": 36
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.CovarianceSketch.exists_messages",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/CovarianceSketch.lean",
+            "line": 70
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SamplingError.covariance_sampling_error",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SamplingError.lean",
+            "line": 227
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-SECOND-ARGMAX-001": {
+      "id": "LAND-SECOND-ARGMAX-001",
+      "name": "A trained network with a proved error rate",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "normalPair",
+            "normalPair_cone",
+            "normalPair_wedge",
+            "normalPair_wedge_left",
+            "Net",
+            "Net.hidden",
+            "Net.score",
+            "Net.IsRight",
+            "Net.errorRate",
+            "trained",
+            "handmade",
+            "handmade_isRight",
+            "slopeRight",
+            "slopeLeft",
+            "trained_not_isRight_iff",
+            "errorRate_eq",
+            "errorRate_trained",
+            "errorRate_trained_mem",
+            "errorRate_handmade"
+          ],
+          "module": "AISafetyAtlas.Learning.SecondArgmax",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SecondArgmax.errorRate_trained",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SecondArgmax.lean",
+            "line": 253
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SecondArgmax.errorRate_trained_mem",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SecondArgmax.lean",
+            "line": 257
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SecondArgmax.trained_not_isRight_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SecondArgmax.lean",
+            "line": 198
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SecondArgmax.errorRate_eq",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SecondArgmax.lean",
+            "line": 228
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SecondArgmax.handmade_isRight",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SecondArgmax.lean",
+            "line": 178
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SecondArgmax.errorRate_handmade",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SecondArgmax.lean",
+            "line": 278
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SecondArgmax.normalPair_cone",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SecondArgmax.lean",
+            "line": 79
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SecondArgmax.normalPair_wedge",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SecondArgmax.lean",
+            "line": 90
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SecondArgmax.normalPair_wedge_left",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SecondArgmax.lean",
+            "line": 118
           }
         ]
       },
@@ -12257,14 +13450,29 @@
             "IsValid",
             "winProb",
             "Detector",
+            "Detector.ofSamples",
             "confidence",
             "exists_attack",
+            "labelled",
+            "meanError",
+            "vote",
+            "vote_wins",
+            "majority",
             "majority_wins",
+            "meanError_le_of_pac",
+            "exists_winsWith_of_pac",
+            "Detector.WinsWithMeasurable",
+            "winsWithMeasurable_iff",
+            "vote_wins_measurable",
+            "meanError_le_of_pac_measurable",
+            "exists_winsWith_of_pac_measurable",
+            "le_integral_winProb",
             "exists_winsWith",
             "confidence_mem_Icc",
             "confidence_eq_half",
             "confidence_eq_half_of_infinite",
-            "tendsto_confidence_iff"
+            "tendsto_confidence_iff",
+            "prediction_error_le"
           ],
           "module": "AISafetyAtlas.Oversight.BackdoorDetection",
           "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
@@ -12277,31 +13485,171 @@
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.exists_attack",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 146
+            "line": 202
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.majority_wins",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 469
+            "line": 712
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.vote_wins",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
+            "line": 699
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.exists_winsWith_of_pac",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
+            "line": 812
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.le_integral_winProb",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
+            "line": 847
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.confidence_mem_Icc",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 622
+            "line": 970
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.confidence_eq_half_of_infinite",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 641
+            "line": 989
           },
           {
             "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.tendsto_confidence_iff",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
-            "line": 673
+            "line": 1021
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.BackdoorDetection.prediction_error_le",
+            "type": "WRAPPER",
+            "file": "AISafetyAtlas/Oversight/BackdoorDetection.lean",
+            "line": 421
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-REUSED-KEY-001": {
+      "id": "LAND-REUSED-KEY-001",
+      "name": "A detector's secret kept for many rounds",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "klDiv_uniformOn_le",
+            "success_le_of_reused_key",
+            "instFintypeAnswers",
+            "card_answers",
+            "success_le_pow_mul_of_reused_key"
+          ],
+          "module": "AISafetyAtlas.Oversight.ReusedKey",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ReusedKey.success_le_of_reused_key",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ReusedKey.lean",
+            "line": 83
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ReusedKey.success_le_pow_mul_of_reused_key",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ReusedKey.lean",
+            "line": 145
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.ReusedKey.klDiv_uniformOn_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/ReusedKey.lean",
+            "line": 51
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-TREE-BACKDOORS-001": {
+      "id": "LAND-TREE-BACKDOORS-001",
+      "name": "Finding a backdoor in a decision tree by the length of the path",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "Tree",
+            "Tree.eval",
+            "Tree.looked",
+            "Tree.leaves",
+            "shallow",
+            "treeWinProb",
+            "Tree.eval_of_agree",
+            "Tree.sum_two_pow_looked_le",
+            "one_le_of_isValid",
+            "shallow_wins",
+            "Tree.run",
+            "Tree.detect",
+            "Tree.run_ret",
+            "Tree.run_time_lt",
+            "Tree.detect_eq",
+            "detect_wins",
+            "detect_wins_of_le"
+          ],
+          "module": "AISafetyAtlas.Oversight.TreeBackdoors",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.TreeBackdoors.shallow_wins",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/TreeBackdoors.lean",
+            "line": 164
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.TreeBackdoors.one_le_of_isValid",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/TreeBackdoors.lean",
+            "line": 139
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.TreeBackdoors.Tree.sum_two_pow_looked_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/TreeBackdoors.lean",
+            "line": 121
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.TreeBackdoors.Tree.eval_of_agree",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/TreeBackdoors.lean",
+            "line": 77
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Oversight.TreeBackdoors.detect_wins",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Oversight/TreeBackdoors.lean",
+            "line": 251
           }
         ]
       },
@@ -12389,9 +13737,33 @@
             "productEstimate",
             "RandomFactors",
             "exists_product_estimate",
-            "exists_product_estimate_of_shift"
+            "exists_product_estimate_of_shift",
+            "exists_split",
+            "moment",
+            "meanError_eq_of_moment",
+            "exists_simplification_of_moment",
+            "exists_product_estimate_of_moment",
+            "exists_product_estimate_of_bounds",
+            "exists_product_estimate_le_sampling",
+            "exists_inputs",
+            "exists_product_estimate_of_inputs"
           ],
           "module": "AISafetyAtlas.Learning.StepwiseSimplification",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "step",
+            "step_single",
+            "state",
+            "state_eq",
+            "state_univ"
+          ],
+          "module": "AISafetyAtlas.Learning.PermanentSteps",
           "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
           "version": "IN_TREE"
         }
@@ -12402,25 +13774,557 @@
             "atlas_declaration": "AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification_of_symmetry",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Learning/StepwiseSimplification.lean",
-            "line": 538
+            "line": 557
           },
           {
             "atlas_declaration": "AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Learning/StepwiseSimplification.lean",
-            "line": 530
+            "line": 549
           },
           {
             "atlas_declaration": "AISafetyAtlas.Learning.StepwiseSimplification.meanError_eq",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Learning/StepwiseSimplification.lean",
-            "line": 362
+            "line": 381
           },
           {
             "atlas_declaration": "AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_of_shift",
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Learning/StepwiseSimplification.lean",
-            "line": 661
+            "line": 680
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification_of_moment",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/StepwiseSimplification.lean",
+            "line": 933
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.StepwiseSimplification.meanError_eq_of_moment",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/StepwiseSimplification.lean",
+            "line": 853
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_le_sampling",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/StepwiseSimplification.lean",
+            "line": 1119
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.StepwiseSimplification.exists_inputs",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/StepwiseSimplification.lean",
+            "line": 1133
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_of_inputs",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/StepwiseSimplification.lean",
+            "line": 1230
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.PermanentSteps.state_univ",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/PermanentSteps.lean",
+            "line": 99
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.PermanentSteps.state_eq",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/PermanentSteps.lean",
+            "line": 62
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-SYMMETRIC-PRODUCTS-001": {
+      "id": "LAND-SYMMETRIC-PRODUCTS-001",
+      "name": "Products of random functions on any space of inputs",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "InvariantKernel",
+            "Commuting",
+            "commuting_of_swap",
+            "commuting_translations",
+            "SymmetricFactors",
+            "Directions",
+            "mean_error_le",
+            "exists_directions_of_symmetry"
+          ],
+          "module": "AISafetyAtlas.Learning.SymmetricProducts",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "sphereMaps",
+            "commuting_sphere",
+            "direction",
+            "directionLaw",
+            "measurePreserving_sphereMaps",
+            "active",
+            "integral_active",
+            "exists_halfspace_directions",
+            "harmonic_halfspace_error",
+            "harmonic_halfspace_error_le_kept"
+          ],
+          "module": "AISafetyAtlas.Learning.RandomHalfspaces",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "Traced",
+            "exists_top_directions",
+            "exists_sketch",
+            "exists_sketch_lt",
+            "exists_finite_sketch",
+            "exists_list",
+            "exists_list_sketch"
+          ],
+          "module": "AISafetyAtlas.Learning.Sketch",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SymmetricProducts.exists_directions_of_symmetry",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SymmetricProducts.lean",
+            "line": 342
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SymmetricProducts.mean_error_le",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SymmetricProducts.lean",
+            "line": 331
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.SymmetricProducts.commuting_of_swap",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/SymmetricProducts.lean",
+            "line": 82
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Sketch.exists_sketch",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/Sketch.lean",
+            "line": 350
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.RandomHalfspaces.exists_halfspace_directions",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/RandomHalfspaces.lean",
+            "line": 180
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Sketch.exists_finite_sketch",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/Sketch.lean",
+            "line": 691
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.Sketch.exists_list_sketch",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/Sketch.lean",
+            "line": 502
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-GELFAND-PAIRS-001": {
+      "id": "LAND-GELFAND-PAIRS-001",
+      "name": "Products of random functions with the symmetry of a compact group",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "exists_version",
+            "SymmetricElements",
+            "mean_error_le_of_symmetricElements",
+            "mean_error_le_of_large_parts",
+            "SymmetricElements.share_le",
+            "finiteDimensional_of_irreducible",
+            "turn",
+            "quotientMeasure",
+            "measurePreserving_turn",
+            "IsGelfandDecomposition",
+            "finiteDimensional_part",
+            "gelfand_pair_error",
+            "gelfand_pair_error_of_large_parts",
+            "SymmetricElements.integral_sq_prod",
+            "SymmetricElements.exists_weight",
+            "SymmetricElements.share_le_of_decreasing",
+            "mean_error_le_of_decreasing",
+            "SymmetricElements.sampling_error",
+            "SymmetricElements.sampling_error_bounds",
+            "isGelfandDecomposition_of_irreducible",
+            "SymmetricElements.hasSum_weight",
+            "SymmetricElements.integral_sq_prod_mul"
+          ],
+          "module": "AISafetyAtlas.Learning.GelfandPairs",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "IsMultiplicityFree",
+            "IsMultiplicityFree.transport",
+            "IsMultiplicityFree.ext_of_parts",
+            "IsMultiplicityFree.exists_scalar",
+            "IsMultiplicityFree.comm",
+            "IsMultiplicityFree.fixed_parallel",
+            "IsMultiplicityFree.form_le",
+            "InvariantKernels",
+            "moves",
+            "kernelAlgebra_invariantKernels",
+            "exists_ae_const",
+            "kernelOperator_moves",
+            "InvariantFactors",
+            "mean_error_le_of_multiplicityFree",
+            "share_le_of_finrank",
+            "mean_error_le_of_finrank",
+            "exists_weight",
+            "integral_sq_prod",
+            "share_le_of_decreasing",
+            "sum_weight_le",
+            "IsMultiplicityFree.isOrtho_of_irreducible",
+            "IsMultiplicityFree.of_irreducible",
+            "hasSum_weight",
+            "integral_sq_prod_mul"
+          ],
+          "module": "AISafetyAtlas.Learning.MultiplicityFree",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "laplacian",
+            "harmonic",
+            "rotate",
+            "rotate_mem_harmonic",
+            "harmonic_sup_multiples",
+            "finrank_harmonic_succ",
+            "finrank_harmonic_le_of_lt",
+            "eq_zero_of_fixed",
+            "smul_eq_of_fixed",
+            "eq_zero_of_value_unit_eq"
+          ],
+          "module": "AISafetyAtlas.Learning.HarmonicPolynomials",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "integralOperator",
+            "integralOperator_apply",
+            "norm_integralOperator_le",
+            "integralOperator_sub",
+            "integralOperator_eq_kernelOperator",
+            "lintegral_le_of_bdd",
+            "integralOperator_moves",
+            "lintegral_row_eq",
+            "lintegral_column_eq"
+          ],
+          "module": "AISafetyAtlas.Learning.IntegrableKernels",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "Rotation",
+            "turn",
+            "isOpenPosMeasure_of_rotations",
+            "isOpenPosMeasure_of_isometries",
+            "poly",
+            "toL2",
+            "sphericalHarmonics",
+            "finrank_sphericalHarmonics_eq",
+            "isMultiplicityFree",
+            "isMultiplicityFree_isometries",
+            "exists_turn",
+            "eigenfunctions_harmonic",
+            "inner_kernel_turn",
+            "exists_turn_isometry",
+            "invariantOperator",
+            "invariantOperator_apply",
+            "eigenfunctions_harmonic_of_integrable",
+            "measurable_angle_kernel",
+            "angle_kernel_eigenfunctions"
+          ],
+          "module": "AISafetyAtlas.Learning.SphericalHarmonics",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "rotations",
+            "toCLM",
+            "fixing",
+            "point",
+            "point_mk",
+            "continuous_point",
+            "cosetHarmonics",
+            "isGelfandDecomposition_sphere"
+          ],
+          "module": "AISafetyAtlas.Learning.SphereGelfandPair",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "applyKernel",
+            "KernelAlgebra",
+            "memLp_of_bdd",
+            "norm_applyKernel_le",
+            "measurable_applyKernel",
+            "kernelOperator",
+            "kernelOperator_apply",
+            "secondMoment",
+            "BoundedSecondMoment",
+            "BoundedSecondMoment.measurable_secondMoment",
+            "BoundedSecondMoment.norm_secondMoment_le",
+            "BoundedSecondMoment.memLp_uncurry",
+            "BoundedSecondMoment.integral_sq_le",
+            "BoundedSecondMoment.memLp_mean",
+            "BoundedSecondMoment.integral_applyKernel",
+            "integral_mul_sum",
+            "integral_mul_sub_sum",
+            "projection",
+            "projectOn",
+            "projectedState",
+            "projectOn_congr",
+            "projectedState_congr",
+            "BoundedOrthonormal",
+            "BoundedOrthonormal.memLp",
+            "IndependentFactors",
+            "IndependentFactors.drop",
+            "IndependentFactors.bounded_one",
+            "IndependentFactors.bounded_prod",
+            "IndependentFactors.secondMoment_prod",
+            "Compatible",
+            "secondMoment_prod_mem",
+            "mean_error_le_of_algebra",
+            "secondMoment_prod_of_iIndepFun"
+          ],
+          "module": "AISafetyAtlas.Learning.CommutingKernels",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "IsMultiplicityFree.le_or_orth",
+            "IsMultiplicityFree.merged",
+            "IsMultiplicityFree.merge",
+            "IsMultiplicityFree.exists_scalar_merged"
+          ],
+          "module": "AISafetyAtlas.Learning.MergedParts",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.GelfandPairs.gelfand_pair_error",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/GelfandPairs.lean",
+            "line": 687
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.GelfandPairs.gelfand_pair_error_of_large_parts",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/GelfandPairs.lean",
+            "line": 698
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.GelfandPairs.mean_error_le_of_symmetricElements",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/GelfandPairs.lean",
+            "line": 260
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.GelfandPairs.finiteDimensional_of_irreducible",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/GelfandPairs.lean",
+            "line": 566
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.MultiplicityFree.mean_error_le_of_multiplicityFree",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/MultiplicityFree.lean",
+            "line": 656
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.MultiplicityFree.IsMultiplicityFree.comm",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/MultiplicityFree.lean",
+            "line": 322
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.CommutingKernels.mean_error_le_of_algebra",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/CommutingKernels.lean",
+            "line": 708
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.GelfandPairs.mean_error_le_of_decreasing",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/GelfandPairs.lean",
+            "line": 444
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.GelfandPairs.SymmetricElements.integral_sq_prod",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/GelfandPairs.lean",
+            "line": 361
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Learning.MultiplicityFree.IsMultiplicityFree.merge",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Learning/MergedParts.lean",
+            "line": 66
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-GOODHART-TIGHTLIMIT-001": {
+      "id": "LAND-GOODHART-TIGHTLIMIT-001",
+      "name": "The limit of what a metric learned from comparisons can gain is reached, up to a constant",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "gaussian_tail_ge",
+            "half_le",
+            "best_of_ge",
+            "best_ge_of_pick",
+            "pairsOf",
+            "card_pairsOf_le",
+            "beats",
+            "wins",
+            "champion",
+            "champion_mem",
+            "wins_le_champion",
+            "truthful",
+            "measurable_truthful",
+            "truthful_congr",
+            "champion_truthful",
+            "mean_normal",
+            "integrable_normal",
+            "exists_answers",
+            "gain_informed_le",
+            "reached_by_comparisons"
+          ],
+          "module": "AISafetyAtlas.Goodhart.FeedbackReached",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "BradleyTerry",
+            "labelled",
+            "measurable_labelled",
+            "noiseCost",
+            "tendsto_noiseCost",
+            "champion_loss_le",
+            "champion_labelled_ge",
+            "reached_by_noisy_comparisons"
+          ],
+          "module": "AISafetyAtlas.Goodhart.FeedbackReachedNoisy",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        },
+        {
+          "framework": "Lean",
+          "relationship": "RELATED",
+          "reproduced": true,
+          "declarations": [
+            "klDiv_le_log",
+            "klDiv_le_sq",
+            "blind",
+            "Admissible",
+            "admissible_blind",
+            "integrable_reward",
+            "integral_reward",
+            "informed",
+            "exists_informed",
+            "promised",
+            "IsBest",
+            "learned",
+            "promised_learned",
+            "exists_best_policy",
+            "admissible_ge"
+          ],
+          "module": "AISafetyAtlas.Goodhart.InformedPolicy",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FeedbackReached.reached_by_comparisons",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/FeedbackReached.lean",
+            "line": 504
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Goodhart.FeedbackReachedNoisy.reached_by_noisy_comparisons",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Goodhart/FeedbackReachedNoisy.lean",
+            "line": 618
           }
         ]
       },
@@ -14165,6 +16069,226 @@
             "type": "NEW_PROOF",
             "file": "AISafetyAtlas/Control/ClimbDepth.lean",
             "line": 154
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-CAUSAL-INTERVENTIONS-001": {
+      "id": "LAND-CAUSAL-INTERVENTIONS-001",
+      "name": "How interventions on a causal model combine",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "existsUnique_solution",
+            "equivalent_iff_effect",
+            "equivalent_iff_normalForm",
+            "words_isInterventionAlgebra",
+            "closure_isInterventionAlgebra",
+            "fill_closure_isInterventionAlgebra",
+            "soft_isInterventionAlgebra",
+            "le_iff"
+          ],
+          "module": "AISafetyAtlas.Causal.InterventionAlgebra",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Causal.Interventions.equivalent_iff_normalForm",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Causal/InterventionAlgebra.lean",
+            "line": 420
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Causal.Interventions.soft_isInterventionAlgebra",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Causal/InterventionAlgebra.lean",
+            "line": 558
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-CAUSAL-ABSTRACTION-001": {
+      "id": "LAND-CAUSAL-ABSTRACTION-001",
+      "name": "When a simple causal model is a true description of a detailed one",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "IsExactTransformation.comp",
+            "IsExactTransformation.score_eq",
+            "translate_isExactTransformation",
+            "translate_hard",
+            "isConstructiveAbstraction_iff",
+            "isConstructiveAbstraction_of_unique",
+            "Alignment.exists_decomposition",
+            "interventionalsOn",
+            "actHom_mem_interventionalsOn",
+            "IsApproximateAbstraction",
+            "IsFunctionInterventionAlgebra",
+            "isFunctionInterventionAlgebra_iff",
+            "words_isFunctionInterventionAlgebra_iff",
+            "soft_isFunctionInterventionAlgebra_iff"
+          ],
+          "module": "AISafetyAtlas.Causal.Abstraction",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Causal.Interventions.isConstructiveAbstraction_iff",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Causal/Abstraction.lean",
+            "line": 513
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Causal.Interventions.translate_isExactTransformation",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Causal/Abstraction.lean",
+            "line": 421
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-CAUSAL-ANYALGORITHM-001": {
+      "id": "LAND-CAUSAL-ANYALGORITHM-001",
+      "name": "With unrestricted maps, every algorithm explains every network",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "Network.isInputRestrictedAbstraction",
+            "Network.isInputRestrictedAbstraction_of_uncountable",
+            "Network.IsInputRestrictedAbstraction.output_eq",
+            "Network.existsUnique_run",
+            "Network.IsInputRestrictedAbstraction.on",
+            "Network.IsInputRestrictedAbstractionOn",
+            "Network.IsFullInputRestrictedAbstraction",
+            "Network.isInputRestrictedAbstraction_iff"
+          ],
+          "module": "AISafetyAtlas.Causal.AnyAlgorithm",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Causal.Interventions.Network.isInputRestrictedAbstraction",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Causal/AnyAlgorithm.lean",
+            "line": 904
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Causal.Interventions.Network.IsInputRestrictedAbstraction.output_eq",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Causal/AnyAlgorithm.lean",
+            "line": 394
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-CAUSAL-CONSTRUCTIVE-001": {
+      "id": "LAND-CAUSAL-CONSTRUCTIVE-001",
+      "name": "When the variables of a simple model rest on separate parts of a detailed one",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "isConstructiveMap_iff_preserves",
+            "isConstructiveMap_iff_preserves_of_finite",
+            "isConstructiveMap_of_preserves",
+            "IsTauAbstraction.isConstructiveMap_iff_preserves",
+            "Implements.unique",
+            "Implements.exists_targeted",
+            "existsUnique_solution_of_acyclic",
+            "isConstructiveMap_iff_alignment"
+          ],
+          "module": "AISafetyAtlas.Causal.ConstructiveMap",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Causal.Interventions.isConstructiveMap_iff_preserves",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Causal/ConstructiveMap.lean",
+            "line": 313
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Causal.Interventions.isConstructiveMap_of_preserves",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Causal/ConstructiveMap.lean",
+            "line": 306
+          }
+        ]
+      },
+      "candidate_count": 0
+    },
+    "LAND-CAUSAL-ANYGRAPH-001": {
+      "id": "LAND-CAUSAL-ANYGRAPH-001",
+      "name": "A model without causal links has every graph as its abstraction",
+      "ai_interpretation_status": null,
+      "informal_claim": null,
+      "formalizations": [
+        {
+          "framework": "Lean",
+          "relationship": null,
+          "reproduced": true,
+          "declarations": [
+            "isStrongAbstraction_dagMap",
+            "graph_dagModel",
+            "graph_edgeless",
+            "not_isConstructiveMap_dagMap",
+            "exists_model_every_graph",
+            "surjective_fderiv_dagMap",
+            "isOpenPosMeasure_dagMap"
+          ],
+          "module": "AISafetyAtlas.Causal.AnyGraph",
+          "repository": "https://github.com/mbrcic/ai-safety-formalization-atlas",
+          "version": "IN_TREE"
+        }
+      ],
+      "lean_artifact": {
+        "declarations": [
+          {
+            "atlas_declaration": "AISafetyAtlas.Causal.Interventions.exists_model_every_graph",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Causal/AnyGraph.lean",
+            "line": 233
+          },
+          {
+            "atlas_declaration": "AISafetyAtlas.Causal.Interventions.not_isConstructiveMap_dagMap",
+            "type": "NEW_PROOF",
+            "file": "AISafetyAtlas/Causal/AnyGraph.lean",
+            "line": 208
           }
         ]
       },

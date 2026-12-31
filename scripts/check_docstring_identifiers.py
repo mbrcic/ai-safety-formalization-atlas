@@ -33,8 +33,10 @@ LOWER_CAMEL = re.compile(r"^[a-z][A-Za-z0-9']*[a-z][A-Z][A-Za-z0-9']*$")
 ALL_LOWER = re.compile(r"^[a-z][a-z0-9']*$")
 # Head components owned by dependencies, not the atlas.
 EXTERNAL_ROOTS = {
-    # d-separation is taken from the `Causalean` dependency.
+    # d-separation and Ville's inequality, vendored from Causalean.
     "Causalean",
+    # Isserlis' theorem, vendored from ELU.
+    "ELU",
     "Set", "Finset", "Nat", "Real", "Function", "Equiv", "PMF", "ZMod", "Measure",
     "Fin", "Prod", "Bool", "Classical", "ENNReal", "Filter", "Fintype", "Mathlib",
     "MeasureTheory", "ProbabilityTheory", "PFR", "GaloisField", "IsUniform",

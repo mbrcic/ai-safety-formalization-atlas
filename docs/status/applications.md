@@ -7,7 +7,7 @@ over which model, and where the statement comes from. A result appears under
 every area its row is tagged with. An application line is not itself a reviewed
 AI-system bridge.
 
-**650** applications across **15** areas; **3** rows carry a maintainer-reviewed AI-system
+**779** applications across **15** areas; **3** rows carry a maintainer-reviewed AI-system
 interpretation, with evidence under [`docs/interpretation-reviews/`](../interpretation-reviews/).
 
 ## Why these matter, and what they do not settle
@@ -134,6 +134,7 @@ declaration surface, including results with no AI-system reading, is in
 | The AUC of a verifier says how far best-of-n sampling against it can be trusted: exactly an interval of success probabilities, whose lower end falls to 0 as n grows unless the AUC is 1. The model assumes independent samples. Print: Li, preprint 2026, Theorem 3.5. | `AISafetyAtlas.Goodhart.TestTimeScaling.range_population_eq` | LAND-GOODHART-AUC-001 | — |
 | Resampling until a verifier accepts has the same ceiling as best of n, however strict the threshold. Print: Proposition 2. | `AISafetyAtlas.Goodhart.TestTimeScaling.rsAcc_tendsto_slope` | LAND-GOODHART-ROC-001 | — |
 | Training a model to be accepted by a verifier, with a divergence penalty that goes to 0, ends at the law that resampling until acceptance has. The model assumes that training reaches the optimum. Print: Proposition 8. | `AISafetyAtlas.Goodhart.TestTimeScaling.tendsto_regularizedOptimum` | LAND-GOODHART-ROC-001 | — |
+| Reward specification: a test by linear algebra for whether some distinctions of a reward function can be dropped without reversing any preference, on a finite set of policies. Skalse et al. 2022, section 5.2, with the dimension count corrected. | `AISafetyAtlas.Goodhart.exists_nontrivial_simplifiesRewards_iff` | LAND-GOODHART-HACKABILITY-001 | — |
 | Specification gaming: selecting states by a proxy raises the expected proxy-goal gap, so an inexact metric diverges from the goal precisely where it is optimized. The model is Manheim and Garrabrant, arXiv:1803.04585v4, equation (1); the theorem is atlas-original, since that paper asserts the consequence in prose and proves nothing. | `AISafetyAtlas.Goodhart.gap_selection_ge` | LAND-GOODHART-SELECTION-001 | — |
 | Reward specification: whether a proxy can disagree with the true objective about which of two policies is better, and what survives composing such comparisons. Skalse et al. 2022, Definitions 1 and 2 and footnotes 4 and 5. | `AISafetyAtlas.Goodhart.unhackable_of_simplifies_common` | LAND-GOODHART-HACKABILITY-001 | — |
 | Specification gaming: when an agent optimizes a proxy defined over only some of the attributes a principal cares about, the attributes it omits are driven to their lower bounds. Zhuang and Hadfield-Menell, NeurIPS 2020, Theorem 1, with the nonemptiness hypothesis print omits and its own Proposition 2 supplies. | `AISafetyAtlas.Goodhart.zhuang_hadfield_menell_theorem_one` | LAND-GOODHART-OVEROPT-001 | — |
@@ -361,6 +362,7 @@ declaration surface, including results with no AI-system reading, is in
 | Reading a compliance threshold. Because the bar is assumed (a field of the scheme) to sit above what the evidence base exhibits, no certified system lies inside that evidence base -- so the population a rule certifies and the population its justification was built on are disjoint by construction. | `AISafetyAtlas.Goodhart.RegulatoryTarget.certified_systems_were_never_examined` | LAND-GOODHART-REGTARGET-001 | — |
 | Rejecting the obvious remedy. Tightening a threshold moves the certified set further from the evidence base rather than closer, and the underdetermination holds at every higher bar, so demanding a higher score does not repair a rule whose evidence does not reach the systems it certifies. A repair would need evidence reaching the certified systems; in this model the bar is assumed to sit above the evidence base, so that repair is not modelled here. | `AISafetyAtlas.Goodhart.RegulatoryTarget.raising_the_bar_does_not_help` | LAND-GOODHART-REGTARGET-001 | — |
 | Bounding what a certification licenses. Whatever the true risk is, the evidence behind the indicator permits it to be off by any amount named, uniformly across every certified system -- so a certification carries no inference about risk at the systems it certifies, however good the fit was where it was taken. | `AISafetyAtlas.Goodhart.RegulatoryTarget.risk_unconstrained_on_certified` | LAND-GOODHART-REGTARGET-001 | — |
+| Reward specification: a test by linear algebra for whether some distinctions of a reward function can be dropped without reversing any preference, on a finite set of policies. Skalse et al. 2022, section 5.2, with the dimension count corrected. | `AISafetyAtlas.Goodhart.exists_nontrivial_simplifiesRewards_iff` | LAND-GOODHART-HACKABILITY-001 | — |
 | Specification gaming: selecting states by a proxy raises the expected proxy-goal gap, so an inexact metric diverges from the goal precisely where it is optimized. The model is Manheim and Garrabrant, arXiv:1803.04585v4, equation (1); the theorem is atlas-original, since that paper asserts the consequence in prose and proves nothing. | `AISafetyAtlas.Goodhart.gap_selection_ge` | LAND-GOODHART-SELECTION-001 | — |
 | Reward specification: whether a proxy can disagree with the true objective about which of two policies is better, and what survives composing such comparisons. Skalse et al. 2022, Definitions 1 and 2 and footnotes 4 and 5. | `AISafetyAtlas.Goodhart.unhackable_of_simplifies_common` | LAND-GOODHART-HACKABILITY-001 | — |
 | Specification gaming: when an agent optimizes a proxy defined over only some of the attributes a principal cares about, the attributes it omits are driven to their lower bounds. Zhuang and Hadfield-Menell, NeurIPS 2020, Theorem 1, with the nonemptiness hypothesis print omits and its own Proposition 2 supplies. | `AISafetyAtlas.Goodhart.zhuang_hadfield_menell_theorem_one` | LAND-GOODHART-OVEROPT-001 | — |
@@ -568,6 +570,7 @@ declaration surface, including results with no AI-system reading, is in
 | The limit as a share of all voters. | `AISafetyAtlas.Sovereignty.SharedAdviser.share` | LAND-SOV-SHAREDADVISER-001 | — |
 | Reading a power score as a frequency: the raw Banzhaf number is the fraction of the coalitions a participant might face in which that participant decides the outcome, so it answers how often rather than whether ever. | `AISafetyAtlas.Sovereignty.SimpleGame.banzhafRaw_eq_swings_div` | LAND-SOV-VOTINGPOWER-001 | — |
 | Auditing a governance arrangement by the votes it hands out: a zero power index certifies that a participant cannot change any decision, but only inside the class where marginals cannot cancel. Outside it a zero index is consistent with real influence, which cancel exhibits, so the certificate must carry its class. | `AISafetyAtlas.Sovereignty.SimpleGame.shapleyShubik_eq_zero_iff` | LAND-SOV-VOTINGPOWER-001 | — |
+| Cognitive sovereignty: agents that choose the best option, a random best one, the worst, by Boltzmann weights, the best of k draws, a good enough one, or by quantilizing all favour the option set that contains more copies, in most of every orbit of distributions over utilities. Turner and Tadepalli, arXiv:2206.13477v2, proposition A.11. | `AISafetyAtlas.Sovereignty.SymmetricChoice.mostOrbit_distribution` | LAND-SOV-RETARGETABLE-001 | — |
 | Evaluation design: a capability list scored item by item certifies only that each item has some configuration that meets it. If two items conflict, no configuration meets both, and the list is passable while the system is not operable. The repair is to ask for one policy against the whole catalogue, or to time-index and arbitrate the conflicting items. | `AISafetyAtlas.Sovereignty.demandwise_iff_exists_selector` | LAND-SOV-CATALOGUE-001 | — |
 | Cognitive sovereignty: decision-makers determined by expected utility select the option set containing more copies at proportionally more parameters. Turner and Tadepalli, arXiv:2206.13477v2, theorem A.13, via the corrected form of lemma B.7. | `AISafetyAtlas.Sovereignty.eu_determined_mostOrbit` | LAND-SOV-RETARGETABLE-001 | — |
 | Adversarial evaluation with a finite action set on both sides: a defender that commits to a single deterministic response can be answered, and the guarantee it can actually hold is the mixed one. The theorem says a randomized commitment achieving the value always exists, so a security level computed over deterministic policies understates what is achievable, and the simultaneous-bit example is the smallest case where it understates it by the whole gap. | `AISafetyAtlas.Sovereignty.exists_mixed_value` | LAND-SOV-MINIMAX-001 | — |
@@ -729,6 +732,9 @@ declaration surface, including results with no AI-system reading, is in
 | Storing what is used most is the best use of a memory. | `AISafetyAtlas.Learning.WeightCapacity.price_attained` | LAND-WEIGHT-CAPACITY-001 | — |
 | Justifying a disclosure regime. Any question a set of filings settles is settled by the evidence those filings were computed from, at every coalition and with no side condition, so a registry never settles more than the evidence behind it; this bounds a registry from above and says nothing about whether filing is worth requiring. | `AISafetyAtlas.Oversight.JointObservation.consortium_covers_of_registry_covers` | LAND-AUDIT-REGISTRY-001 | — |
 | Diagnosing a registry that fails to establish something. If two situations produce identical filings from every party, the failure is the disclosure schema and not the coverage of the chain, and enrolling further parties whose filings also agree on the two situations cannot repair it; only a filing that separates them can. | `AISafetyAtlas.Oversight.JointObservation.not_registry_covers_of_emit_collision` | LAND-AUDIT-REGISTRY-001 | — |
+| A message with at most M values carries at most log M. | `AISafetyAtlas.Oversight.ReusedKey.klDiv_uniformOn_le` | LAND-REUSED-KEY-001 | — |
+| How much a detector loses by keeping its secret for many rounds while the attacker sees a few bits of feedback each round. | `AISafetyAtlas.Oversight.ReusedKey.success_le_of_reused_key` | LAND-REUSED-KEY-001 | — |
+| For an attack that rarely wins blind, keeping the secret multiplies its chance by at most 2^(t b). | `AISafetyAtlas.Oversight.ReusedKey.success_le_pow_mul_of_reused_key` | LAND-REUSED-KEY-001 | — |
 | The AI-system reading of the law: an oversight regime whose interventions are fewer than the situations it is answerable for cannot hold the outcome to a single target, whatever it observes. Necessary condition only, and only for forcing every situation with certainty. Reviewed 2026-08-17; the signature is scoped to this bridge and not to Ashby's law in general. Package: docs/interpretation-reviews/review-oversight-varietybound.md. | `AISafetyAtlas.Oversight.not_forces_of_card_lt` | BY-004 | `REVIEWED` |
 | Rejecting output-based monitoring of dependence. If a capability is observed only through the sum of that capability and borrowed assistance, no score computed from the observation recovers it -- so, for a single assisted result with nothing known about the borrowed part, no better metric fixes it; designs that vary tasks, assistance or people, or that bound or measure the borrowed part, are not modelled and may estimate unaided capability. Applies to a self-report only if the report is a function of assisted output, which is a layer-4 premise and is not established. | `AISafetyAtlas.Sovereignty.CapabilityAssessment.no_procedure_on_output_recovers_fallback` | LAND-SOV-ASSESSMENT-001 | — |
 | Pricing a withdrawal-based assessment. Where one assisted result is observed and the borrowed part is unconstrained, neither protocol determines the other exactly, so within the model withdrawal testing is not redundant with observing that result; richer designs are not modelled and may recover partial or statistical information. | `AISafetyAtlas.Sovereignty.CapabilityAssessment.protocols_are_incomparable` | LAND-SOV-ASSESSMENT-001 | — |
@@ -746,6 +752,16 @@ declaration surface, including results with no AI-system reading, is in
 | What it says | Declaration | Row | Bridge |
 |---|---|---|---|
 | The graph half of RE24 Appendix A.1 Lemma 1(iii). Print compresses it to one clause -- D in Anc_U which with Desc_D and Anc_U disjoint implies D in Pa_U -- and the proof is the expansion: if the decision reached the utility through any intermediate vertex, that vertex would be a proper descendant of the decision and a proper ancestor of the utility at once, which Assumption 1 forbids. Formally the ancestor closure of the utility, minus the decision and its proper descendants, is parent-closed and contains the utility, so it contains the whole closure - and therefore the decision, which it does not. | `AISafetyAtlas.Causal.DecisionNetwork.mem_parents_utility_of_isUnmediated` | LAND-CAUSAL-DECISIONNET-001 | — |
+| What such a test does show: the network and the algorithm agree on every input. | `AISafetyAtlas.Causal.Interventions.Network.IsInputRestrictedAbstraction.output_eq` | LAND-CAUSAL-ANYALGORITHM-001 | — |
+| Why a perfect score of an interchange intervention test with arbitrary maps does not show that a network runs an algorithm. | `AISafetyAtlas.Causal.Interventions.Network.isInputRestrictedAbstraction` | LAND-CAUSAL-ANYALGORITHM-001 | — |
+| When two sequences of edits to the inner states of a network are the same edit. | `AISafetyAtlas.Causal.Interventions.equivalent_iff_normalForm` | LAND-CAUSAL-INTERVENTIONS-001 | — |
+| Why a causal graph that passes every intervention test need not be found anywhere in the network. | `AISafetyAtlas.Causal.Interventions.exists_model_every_graph` | LAND-CAUSAL-ANYGRAPH-001 | — |
+| What has to be tested before an explanation of a network may be called correct. | `AISafetyAtlas.Causal.Interventions.isConstructiveAbstraction_iff` | LAND-CAUSAL-ABSTRACTION-001 | — |
+| A test for whether two concepts found in a network share neurons: set one, then the other, and see whether the first is still in place. | `AISafetyAtlas.Causal.Interventions.isConstructiveMap_iff_preserves` | LAND-CAUSAL-CONSTRUCTIVE-001 | — |
+| If edits of concepts always combine as the simple model says, the concepts sit on separate parts. | `AISafetyAtlas.Causal.Interventions.isConstructiveMap_of_preserves` | LAND-CAUSAL-CONSTRUCTIVE-001 | — |
+| What to ask for in addition: concepts that rest on separate parts. | `AISafetyAtlas.Causal.Interventions.not_isConstructiveMap_dagMap` | LAND-CAUSAL-ANYGRAPH-001 | — |
+| Edits that replace a part of a network by another function combine like edits that fix values. | `AISafetyAtlas.Causal.Interventions.soft_isInterventionAlgebra` | LAND-CAUSAL-INTERVENTIONS-001 | — |
+| Features may be directions in a layer and not single neurons. | `AISafetyAtlas.Causal.Interventions.translate_isExactTransformation` | LAND-CAUSAL-ABSTRACTION-001 | — |
 | Faithfulness bridge: certifies that the elimination form of (M5) used throughout is the source's Anc(U) = C, over an ancestor set defined as the least parent-closed superset. The counterexample's own (M5) proof discharges the elimination form directly and does not route through this lemma; what the lemma buys is the right to call that form (M5). | `AISafetyAtlas.Causal.Model.ancestors_eq_univ_iff` | LAND-CAUSAL-COLLISION-001 | — |
 | Hard-intervention fidelity: on any selected set of chance variables, intervened factors become consistency indicators and unselected factors remain, exactly the constructive finite specialization of Pearl's truncated factorization (1.37), over any ordered value field. | `AISafetyAtlas.Causal.Model.jointProb_hardInterventionProfile` | LAND-CAUSAL-COLLISION-001 | — |
 | The converse formerly embedded in the regret definition: zero regret exactly means that every decision with positive policy mass is fibrewise maximizing; ties remain unconstrained. | `AISafetyAtlas.Causal.Model.regret_eq_zero_iff` | LAND-CAUSAL-DECISION-001 | — |
@@ -800,13 +816,118 @@ declaration surface, including results with no AI-system reading, is in
 | How badly unknowability bites: a floor on the error rate of every decoder built from the observation, uniform over decoders. | `AISafetyAtlas.Knowledge.le_errorProb_of_decoder` | LAND-KNOWENTROPY-001 | — |
 | A positive conditional entropy certifies that no decoder exists, without exhibiting the pair the observation confuses. | `AISafetyAtlas.Knowledge.not_knowable_of_condEntropy_ne_zero` | LAND-KNOWENTROPY-001 | — |
 | The packaged form of not_knowable_of_collision for the case where the colliding pair is produced by an observation-preserving map rather than found. Both Wireheading.ObservationLimits, with the environment complement, and Preference.Knowability, with the anti-rational negation, were building that pair by hand. | `AISafetyAtlas.Knowledge.not_knowable_of_invariant_transform` | LAND-KNOW-001 | — |
+| The least squares estimate is accurate for each predictor used. | `AISafetyAtlas.Learning.AccurateEstimates.LeastSquares.accurate` | LAND-ACCURATE-ESTIMATES-001 | — |
+| An average over a symmetry of the law is accurate for all that the symmetry keeps. | `AISafetyAtlas.Learning.AccurateEstimates.accurate_of_average` | LAND-ACCURATE-ESTIMATES-001 | — |
+| The column sum estimate of the permanent, for any law that shuffles of a column do not change. | `AISafetyAtlas.Learning.AccurateEstimates.colSum_accurate` | LAND-ACCURATE-ESTIMATES-001 | — |
+| More arguments never raise the mean squared error, and by how much they lower it. | `AISafetyAtlas.Learning.AccurateEstimates.error_eq_add` | LAND-ACCURATE-ESTIMATES-001 | — |
+| A least squares estimate exists for any finite list of predictors. | `AISafetyAtlas.Learning.AccurateEstimates.exists_leastSquares` | LAND-ACCURATE-ESTIMATES-001 | — |
+| How much a correction by one predictor can gain. | `AISafetyAtlas.Learning.AccurateEstimates.gain_le_iff` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Claims 4.5 and 4.6 on sums over some pairings. | `AISafetyAtlas.Learning.AccurateEstimates.hafnian_accurate` | LAND-ACCURATE-ESTIMATES-001 | — |
+| The mean product of two partial sums is the number of shared products. | `AISafetyAtlas.Learning.AccurateEstimates.integral_partialSum_mul` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Merging arguments through their predictors, so that none is lost. | `AISafetyAtlas.Learning.AccurateEstimates.merge_accurate` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Merging single estimates gives a self-accurate estimator. | `AISafetyAtlas.Learning.AccurateEstimates.merge_selfAccurate` | LAND-ACCURATE-ESTIMATES-001 | — |
+| A warning: merging single estimates can drop an argument that is needed. | `AISafetyAtlas.Learning.AccurateEstimates.merged_estimates_lose` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Checking an estimate by asking whether a multiple of a known predictor improves it. | `AISafetyAtlas.Learning.AccurateEstimates.multiaccurate_tfae` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Reading approximate accuracy as a bound on what a correction can gain. | `AISafetyAtlas.Learning.AccurateEstimates.nearly_accurate_iff` | LAND-ACCURATE-ESTIMATES-001 | — |
+| A partial sum is accurate for each of its parts. | `AISafetyAtlas.Learning.AccurateEstimates.partialSum_accurate` | LAND-ACCURATE-ESTIMATES-001 | — |
+| A partial sum has the right mean. | `AISafetyAtlas.Learning.AccurateEstimates.partialSum_accurate_one` | LAND-ACCURATE-ESTIMATES-001 | — |
+| The error of a partial sum counts the products left out. | `AISafetyAtlas.Learning.AccurateEstimates.partialSum_error` | LAND-ACCURATE-ESTIMATES-001 | — |
+| The row sum estimate of the permanent, for any law that shuffles of a row do not change. | `AISafetyAtlas.Learning.AccurateEstimates.rowSum_accurate` | LAND-ACCURATE-ESTIMATES-001 | — |
+| The row sum estimate is the mean of the permanent over shuffles of the rows. | `AISafetyAtlas.Learning.AccurateEstimates.rowSum_eq` | LAND-ACCURATE-ESTIMATES-001 | — |
+| The same, measured against the mean of the squared product. | `AISafetyAtlas.Learning.BudgetLevels.exists_product_estimates` | LAND-BUDGET-LEVELS-001 | — |
+| The same for the mean of a product of random functions with bounded mean squares. | `AISafetyAtlas.Learning.BudgetLevels.exists_product_estimates_of_bound` | LAND-BUDGET-LEVELS-001 | — |
+| Knowing that the errors of a stepwise estimate have a finite sum over all budgets, for any independent linear steps. | `AISafetyAtlas.Learning.BudgetLevels.exists_simplifications` | LAND-BUDGET-LEVELS-001 | — |
+| The program of Lemma 5.2 computes the estimator. | `AISafetyAtlas.Learning.ClauseSteps.estimate_ret` | LAND-ERROR-OVER-BUDGETS-001 | — |
+| Lemma 5.2: at most 10 m k L steps. | `AISafetyAtlas.Learning.ClauseSteps.estimate_time_le` | LAND-ERROR-OVER-BUDGETS-001 | — |
+| The parities of a clause, the step 1 - 2^(-k) prod (1 - eps x) of the proof of Lemma 5.2. | `AISafetyAtlas.Learning.ClauseSteps.parityCoefficient_clause` | LAND-ERROR-OVER-BUDGETS-001 | — |
+| The general reason why the errors of the steps do not add up. | `AISafetyAtlas.Learning.CommutingKernels.mean_error_le_of_algebra` | LAND-GELFAND-PAIRS-001 | — |
+| Sparse covariance propagation reaches covariance propagation. | `AISafetyAtlas.Learning.CovariancePropagation.estimate_eq_full` | LAND-COVARIANCE-PROPAGATION-001 | — |
+| Where mean propagation is exact. | `AISafetyAtlas.Learning.CovariancePropagation.means_exact` | LAND-COVARIANCE-PROPAGATION-001 | — |
+| The time of sparse covariance propagation. | `AISafetyAtlas.Learning.CovariancePropagation.run_time_le` | LAND-COVARIANCE-PROPAGATION-001 | — |
+| Summing up a linear network so that each covariance of two outputs can be read off later. | `AISafetyAtlas.Learning.CovarianceSketch.exists_messages` | LAND-COVARIANCE-SKETCH-001 | — |
+| A bound on what is lost, over all budgets, if only the largest parts are kept. | `AISafetyAtlas.Learning.CovarianceSketch.sum_tails_le` | LAND-COVARIANCE-SKETCH-001 | — |
+| For bounded families, independence is the absence of mixed cumulants. | `AISafetyAtlas.Learning.CumulantIndependence.indepFun_iff_jointCumulant_eq_zero` | LAND-JOINT-CUMULANTS-001 | — |
+| The rules of cumulant propagation are those of the true cumulants. | `AISafetyAtlas.Learning.CumulantPropagation.estimate_eq` | LAND-CUMULANT-PROPAGATION-001 | — |
+| With every tuple kept, cumulant propagation is exact. | `AISafetyAtlas.Learning.CumulantPropagation.estimate_univ` | LAND-CUMULANT-PROPAGATION-001 | — |
+| Theorem S.2.1 with coefficients. | `AISafetyAtlas.Learning.DiagramSummation.jointCumulant_eval` | LAND-DIAGRAM-SUMMATION-001 | — |
+| Theorem S.2.1 as printed. | `AISafetyAtlas.Learning.DiagramSummation.jointCumulant_eval_deriv` | LAND-DIAGRAM-SUMMATION-001 | — |
+| Lemma S.7.1: cumulants of products over connected partitions. | `AISafetyAtlas.Learning.DiagramSummation.jointCumulant_prod` | LAND-DIAGRAM-SUMMATION-001 | — |
 | How good an estimate without samples can be at every budget at once. | `AISafetyAtlas.Learning.ErrorOverAllBudgets.exists_estimates` | LAND-ERROR-OVER-BUDGETS-001 | — |
 | The same for coefficients in any finite commutative group. | `AISafetyAtlas.Learning.ErrorOverAllBudgets.exists_labels` | LAND-ERROR-OVER-BUDGETS-001 | — |
 | The error of one sample. | `AISafetyAtlas.Learning.ErrorOverAllBudgets.sampleError_le` | LAND-ERROR-OVER-BUDGETS-001 | — |
+| Which parities to keep without computing any weight, if all bits are treated alike. | `AISafetyAtlas.Learning.ExtremeDegrees.error_extreme` | LAND-ERROR-OVER-BUDGETS-001 | — |
+| The scale of the error: the mean squared size of a product is the product of the sizes. | `AISafetyAtlas.Learning.GelfandPairs.SymmetricElements.integral_sq_prod` | LAND-GELFAND-PAIRS-001 | — |
+| Irreducible parts under a compact group have a finite dimension. | `AISafetyAtlas.Learning.GelfandPairs.finiteDimensional_of_irreducible` | LAND-GELFAND-PAIRS-001 | — |
+| How large the error of a step by step estimate is, from the parts that are left out. | `AISafetyAtlas.Learning.GelfandPairs.gelfand_pair_error` | LAND-GELFAND-PAIRS-001 | — |
+| The same without a computed spectrum: keep all small parts. | `AISafetyAtlas.Learning.GelfandPairs.gelfand_pair_error_of_large_parts` | LAND-GELFAND-PAIRS-001 | — |
+| The error is one over the dimension of the listed parts when the dropped parts weigh no more than these. | `AISafetyAtlas.Learning.GelfandPairs.mean_error_le_of_decreasing` | LAND-GELFAND-PAIRS-001 | — |
+| The same for any symmetries of any probability space. | `AISafetyAtlas.Learning.GelfandPairs.mean_error_le_of_symmetricElements` | LAND-GELFAND-PAIRS-001 | — |
+| How many questions a threshold can cost in each layer. | `AISafetyAtlas.Learning.HeavyQueries.card_queried_le` | LAND-HEAVY-QUERIES-001 | — |
+| How accurate an estimate is that asks only where more than a given share of the points are. | `AISafetyAtlas.Learning.HeavyQueries.error_le` | LAND-HEAVY-QUERIES-001 | — |
+| The same with a limit on the questions that holds in every run. | `AISafetyAtlas.Learning.HeavyQueries.exists_capped` | LAND-HEAVY-QUERIES-001 | — |
+| The same for one random map on any graph without cycles. | `AISafetyAtlas.Learning.HeavyQueries.exists_graph_estimates` | LAND-HEAVY-QUERIES-001 | — |
+| Knowing that the errors have a finite sum over all budgets, for layers of random maps. | `AISafetyAtlas.Learning.HeavyQueries.exists_thresholds` | LAND-HEAVY-QUERIES-001 | — |
+| The estimate uses nothing of the true map but the answers to its questions. | `AISafetyAtlas.Learning.HeavyQueries.mix_congr` | LAND-HEAVY-QUERIES-001 | — |
+| 4.1 and E.1: terms of the wrong sign. | `AISafetyAtlas.Learning.HeuristicArguments.abs_sub_sum_eq` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| E.3: a debate. | `AISafetyAtlas.Learning.HeuristicArguments.debate_tendsto_atTop` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| E.4: an estimate that swings forever. | `AISafetyAtlas.Learning.HeuristicArguments.exists_oscillating` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| 3.1: the middle of the bounds is not linear. | `AISafetyAtlas.Learning.HeuristicArguments.midrange_add_iff` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| C.5: diagonalization. | `AISafetyAtlas.Learning.HeuristicArguments.not_complete` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| E.3: the random sum is finite and the debate goes to infinity, almost surely. | `AISafetyAtlas.Learning.HeuristicArguments.random_debate` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| The guess along a chain never gives a negative variance. | `AISafetyAtlas.Learning.ImputedMoments.chainCov_posSemidef` | LAND-IMPUTED-MOMENTS-001 | — |
+| The guess along a chain costs one step per intermediate. | `AISafetyAtlas.Learning.ImputedMoments.chainRun_eq` | LAND-IMPUTED-MOMENTS-001 | — |
+| The default guess for a covariance is realized by a Gaussian. | `AISafetyAtlas.Learning.ImputedMoments.markovGuess_realized` | LAND-IMPUTED-MOMENTS-001 | — |
+| Why an unknown sixth cumulant cannot be guessed as 0. | `AISafetyAtlas.Learning.ImputedMoments.sixthCumulant_ge` | LAND-IMPUTED-MOMENTS-001 | — |
+| Why dropping far covariances can give a negative variance. | `AISafetyAtlas.Learning.ImputedMoments.sparseEstimate_alternating` | LAND-IMPUTED-MOMENTS-001 | — |
+| Why an unknown covariance cannot be guessed as 0. | `AISafetyAtlas.Learning.ImputedMoments.zero_fill_impossible` | LAND-IMPUTED-MOMENTS-001 | — |
+| When the baseline estimate of a gate is exact: its inputs are independent. | `AISafetyAtlas.Learning.IndependentGates.chance_eq_of_indepFun` | LAND-INDEPENDENT-GATES-001 | — |
+| The mean of the product is the hafnian of the covariance matrix. | `AISafetyAtlas.Learning.Isserlis.integral_prod_eq_hafnian` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Isserlis' theorem as print states it: the mean of a product of Gaussian variables with mean zero is a sum over pairings of products of covariances. | `AISafetyAtlas.Learning.Isserlis.integral_prod_eq_sum_pairings` | LAND-ACCURATE-ESTIMATES-001 | — |
+| The same with the means of products of two factors, as Basu and others write it. | `AISafetyAtlas.Learning.Isserlis.integral_prod_eq_sum_pairings_moments` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Turning the recursive pairing sum of ELU into the sum over pairings, for any symmetric weights. | `AISafetyAtlas.Learning.Isserlis.pairingSum_eq_sum_pairingsOn` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Proposition 2.3, the projection law. | `AISafetyAtlas.Learning.IteratedEstimation.condExp_error_mul_eq_zero` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Gaussians have no cumulant past the second. | `AISafetyAtlas.Learning.JointCumulants.jointCumulant_gaussian_eq_zero` | LAND-JOINT-CUMULANTS-001 | — |
+| Cumulants of independent groups vanish. | `AISafetyAtlas.Learning.JointCumulants.jointCumulant_union_eq_zero` | LAND-JOINT-CUMULANTS-001 | — |
+| Equation (4). | `AISafetyAtlas.Learning.JointCumulants.moment_eq_sum_finpartition` | LAND-JOINT-CUMULANTS-001 | — |
+| The moments of a Gaussian. | `AISafetyAtlas.Learning.MatrixSumEstimate.integral_pow_of_hasGaussianLaw` | LAND-MATRIX-SUM-ESTIMATE-001 | — |
+| When the matrix sum estimate of the permanent is self-accurate. | `AISafetyAtlas.Learning.MatrixSumEstimate.matrixSum_selfAccurate_iff` | LAND-MATRIX-SUM-ESTIMATE-001 | — |
+| The least squares correction of the matrix sum estimate. | `AISafetyAtlas.Learning.MatrixSumEstimate.msOLS_accurate` | LAND-MATRIX-SUM-ESTIMATE-001 | — |
+| The best linear merge of the three estimates of the permanent. | `AISafetyAtlas.Learning.MatrixSumEstimate.rowColMsOLS_leastSquares` | LAND-MATRIX-SUM-ESTIMATE-001 | — |
+| Operators that commute with the symmetries commute with each other, by Schur's lemma. | `AISafetyAtlas.Learning.MultiplicityFree.IsMultiplicityFree.comm` | LAND-GELFAND-PAIRS-001 | — |
+| What more symmetries do to the parts: those that are carried to each other become one. | `AISafetyAtlas.Learning.MultiplicityFree.IsMultiplicityFree.merge` | LAND-GELFAND-PAIRS-001 | — |
+| The same if only the second moments have the symmetry. | `AISafetyAtlas.Learning.MultiplicityFree.mean_error_le_of_multiplicityFree` | LAND-GELFAND-PAIRS-001 | — |
+| A proof that a permanent is not negative, by writing it as a sum of squares. | `AISafetyAtlas.Learning.PermanentSquares.factorial_smul_permanent` | LAND-PERMANENT-SQUARES-001 | — |
+| The true value that a sum over some permutations, which can be negative, estimates. | `AISafetyAtlas.Learning.PermanentSquares.permanent_nonneg` | LAND-PERMANENT-SQUARES-001 | — |
+| The state after k rows of the permanent recursion. | `AISafetyAtlas.Learning.PermanentSteps.state_eq` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| The permanent built one row at a time, eq. (2.1) of Wu's note. | `AISafetyAtlas.Learning.PermanentSteps.state_univ` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| The chance that all neurons of a random layer are active, a rare event, without drawing inputs. | `AISafetyAtlas.Learning.RandomHalfspaces.exists_halfspace_directions` | LAND-SYMMETRIC-PRODUCTS-001 | — |
+| The error of estimating the covariances of the outputs of a linear network from random inputs. | `AISafetyAtlas.Learning.SamplingError.covariance_sampling_error` | LAND-COVARIANCE-SKETCH-001 | — |
+| The error rate of any such network, from the two lines at which it changes its answer. | `AISafetyAtlas.Learning.SecondArgmax.errorRate_eq` | LAND-SECOND-ARGMAX-001 | — |
+| Its error rate is 0. | `AISafetyAtlas.Learning.SecondArgmax.errorRate_handmade` | LAND-SECOND-ARGMAX-001 | — |
+| The error rate of a trained network, from its weights. | `AISafetyAtlas.Learning.SecondArgmax.errorRate_trained` | LAND-SECOND-ARGMAX-001 | — |
+| The same as a number. | `AISafetyAtlas.Learning.SecondArgmax.errorRate_trained_mem` | LAND-SECOND-ARGMAX-001 | — |
+| A network of the same shape without errors. | `AISafetyAtlas.Learning.SecondArgmax.handmade_isRight` | LAND-SECOND-ARGMAX-001 | — |
+| The chance that two normal numbers fall into a cone. | `AISafetyAtlas.Learning.SecondArgmax.normalPair_cone` | LAND-SECOND-ARGMAX-001 | — |
+| The chance that they fall between two lines. | `AISafetyAtlas.Learning.SecondArgmax.normalPair_wedge` | LAND-SECOND-ARGMAX-001 | — |
+| The same on the other side of the origin. | `AISafetyAtlas.Learning.SecondArgmax.normalPair_wedge_left` | LAND-SECOND-ARGMAX-001 | — |
+| The inputs on which the network fails. | `AISafetyAtlas.Learning.SecondArgmax.trained_not_isRight_iff` | LAND-SECOND-ARGMAX-001 | — |
+| E.2: a finite mean square. | `AISafetyAtlas.Learning.SignSeries.exists_tendsto_sum` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| E.2: the positive part has infinite mean. | `AISafetyAtlas.Learning.SignSeries.lintegral_tsum_positive_eq_top` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| The same with a finite number of bits. | `AISafetyAtlas.Learning.Sketch.exists_finite_sketch` | LAND-SYMMETRIC-PRODUCTS-001 | — |
+| One summary of a function that can be cut at any length, with a finite sum of errors. | `AISafetyAtlas.Learning.Sketch.exists_list_sketch` | LAND-SYMMETRIC-PRODUCTS-001 | — |
+| A short summary of a function that answers a question that is drawn later. | `AISafetyAtlas.Learning.Sketch.exists_sketch` | LAND-SYMMETRIC-PRODUCTS-001 | — |
+| The baseline for estimators that do not sample: some fixed test inputs do as well as random ones. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_inputs` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| An estimate for any product of independent random functions, as good as the squared product allows for sampling. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_le_sampling` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| Why a bound on the number of directions alone does not show that an estimator of products beats sampling. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_of_inputs` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
 | Estimates of the share of inputs that meet many random rules at once. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_of_shift` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
-| The same for steps without any symmetry, at the price of the number of steps. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| The same for steps without any symmetry, with orthogonal projections, at the price of the number of steps. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| The same for steps without any symmetry, for any number of steps. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification_of_moment` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
 | How much to keep at each step of an estimate, so that the end result is as good as with sampling. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification_of_symmetry` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
 | The exact error of such an estimate, step by step. | `AISafetyAtlas.Learning.StepwiseSimplification.meanError_eq` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| When the errors of single simplifications add up exactly, without any symmetry. | `AISafetyAtlas.Learning.StepwiseSimplification.meanError_eq_of_moment` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| A simple test for enough symmetry, without representation theory. | `AISafetyAtlas.Learning.SymmetricProducts.commuting_of_swap` | LAND-SYMMETRIC-PRODUCTS-001 | — |
+| How much to keep at each step of an estimate over an infinite set of inputs, so that the end result is as good as with sampling. | `AISafetyAtlas.Learning.SymmetricProducts.exists_directions_of_symmetry` | LAND-SYMMETRIC-PRODUCTS-001 | — |
+| The same for directions that are given, for example the same ones in all steps. | `AISafetyAtlas.Learning.SymmetricProducts.mean_error_le` | LAND-SYMMETRIC-PRODUCTS-001 | — |
 | An estimator whose errors no test in a family predicts for long, also against an opponent that reacts. | `AISafetyAtlas.Learning.UnpredictableErrors.exists_rule` | LAND-UNPREDICTABLE-ERRORS-001 | — |
 | Accuracy with respect to given features and to the estimate itself, from feedback alone. | `AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_features` | LAND-UNPREDICTABLE-ERRORS-001 | — |
 | A bound that is small if the estimates are good. | `AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_squares` | LAND-UNPREDICTABLE-ERRORS-001 | — |
@@ -822,36 +943,141 @@ declaration surface, including results with no AI-system reading, is in
 |---|---|---|---|
 | Igel-Toussaint Theorem 3: the permutation-closed priors number 2^C(\|X\|+\|Y\|-1,\|X\|) - 1 out of 2^(\|Y\|^\|X\|) - 1, so the condition characterizing No Free Lunch is met by almost nothing. fraction_closedUnderPermutation is the printed fraction in Q. | `AISafetyAtlas.Combinatorics.card_closedUnderPermutation_nonempty` | BY-021 | `HUMAN_REVIEW` |
 | Igel-Toussaint Theorem 4: a non-trivial neighbourhood relation on the search space is not invariant under permutations of it. Stated for an arbitrary binary relation, since the proof uses neither the symmetry print assumes nor irreflexivity. Note the deliberate non-claim: the step from here to 'this family of objectives is not permutation-closed' is print's Examples 2 and 3 and is NOT formalized. | `AISafetyAtlas.Combinatorics.exists_perm_rel_not_iff` | BY-021 | `HUMAN_REVIEW` |
+| The least squares estimate is accurate for each predictor used. | `AISafetyAtlas.Learning.AccurateEstimates.LeastSquares.accurate` | LAND-ACCURATE-ESTIMATES-001 | — |
+| An average over a symmetry of the law is accurate for all that the symmetry keeps. | `AISafetyAtlas.Learning.AccurateEstimates.accurate_of_average` | LAND-ACCURATE-ESTIMATES-001 | — |
+| The column sum estimate of the permanent, for any law that shuffles of a column do not change. | `AISafetyAtlas.Learning.AccurateEstimates.colSum_accurate` | LAND-ACCURATE-ESTIMATES-001 | — |
+| More arguments never raise the mean squared error, and by how much they lower it. | `AISafetyAtlas.Learning.AccurateEstimates.error_eq_add` | LAND-ACCURATE-ESTIMATES-001 | — |
+| A least squares estimate exists for any finite list of predictors. | `AISafetyAtlas.Learning.AccurateEstimates.exists_leastSquares` | LAND-ACCURATE-ESTIMATES-001 | — |
+| How much a correction by one predictor can gain. | `AISafetyAtlas.Learning.AccurateEstimates.gain_le_iff` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Claims 4.5 and 4.6 on sums over some pairings. | `AISafetyAtlas.Learning.AccurateEstimates.hafnian_accurate` | LAND-ACCURATE-ESTIMATES-001 | — |
+| The mean product of two partial sums is the number of shared products. | `AISafetyAtlas.Learning.AccurateEstimates.integral_partialSum_mul` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Merging arguments through their predictors, so that none is lost. | `AISafetyAtlas.Learning.AccurateEstimates.merge_accurate` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Merging single estimates gives a self-accurate estimator. | `AISafetyAtlas.Learning.AccurateEstimates.merge_selfAccurate` | LAND-ACCURATE-ESTIMATES-001 | — |
+| A warning: merging single estimates can drop an argument that is needed. | `AISafetyAtlas.Learning.AccurateEstimates.merged_estimates_lose` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Checking an estimate by asking whether a multiple of a known predictor improves it. | `AISafetyAtlas.Learning.AccurateEstimates.multiaccurate_tfae` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Reading approximate accuracy as a bound on what a correction can gain. | `AISafetyAtlas.Learning.AccurateEstimates.nearly_accurate_iff` | LAND-ACCURATE-ESTIMATES-001 | — |
+| A partial sum is accurate for each of its parts. | `AISafetyAtlas.Learning.AccurateEstimates.partialSum_accurate` | LAND-ACCURATE-ESTIMATES-001 | — |
+| A partial sum has the right mean. | `AISafetyAtlas.Learning.AccurateEstimates.partialSum_accurate_one` | LAND-ACCURATE-ESTIMATES-001 | — |
+| The error of a partial sum counts the products left out. | `AISafetyAtlas.Learning.AccurateEstimates.partialSum_error` | LAND-ACCURATE-ESTIMATES-001 | — |
+| The row sum estimate of the permanent, for any law that shuffles of a row do not change. | `AISafetyAtlas.Learning.AccurateEstimates.rowSum_accurate` | LAND-ACCURATE-ESTIMATES-001 | — |
+| The row sum estimate is the mean of the permanent over shuffles of the rows. | `AISafetyAtlas.Learning.AccurateEstimates.rowSum_eq` | LAND-ACCURATE-ESTIMATES-001 | — |
 | Computing a text does not avoid the count of short addresses. | `AISafetyAtlas.Learning.AddressLimits.card_computed_le` | LAND-WEIGHT-CAPACITY-001 | — |
 | How large the logits must be for a long text to get a short address by sharp predictions. | `AISafetyAtlas.Learning.AddressLimits.spread_ge` | LAND-WEIGHT-CAPACITY-001 | — |
+| The same, measured against the mean of the squared product. | `AISafetyAtlas.Learning.BudgetLevels.exists_product_estimates` | LAND-BUDGET-LEVELS-001 | — |
+| The same for the mean of a product of random functions with bounded mean squares. | `AISafetyAtlas.Learning.BudgetLevels.exists_product_estimates_of_bound` | LAND-BUDGET-LEVELS-001 | — |
+| Knowing that the errors of a stepwise estimate have a finite sum over all budgets, for any independent linear steps. | `AISafetyAtlas.Learning.BudgetLevels.exists_simplifications` | LAND-BUDGET-LEVELS-001 | — |
+| The program of Lemma 5.2 computes the estimator. | `AISafetyAtlas.Learning.ClauseSteps.estimate_ret` | LAND-ERROR-OVER-BUDGETS-001 | — |
+| Lemma 5.2: at most 10 m k L steps. | `AISafetyAtlas.Learning.ClauseSteps.estimate_time_le` | LAND-ERROR-OVER-BUDGETS-001 | — |
+| The parities of a clause, the step 1 - 2^(-k) prod (1 - eps x) of the proof of Lemma 5.2. | `AISafetyAtlas.Learning.ClauseSteps.parityCoefficient_clause` | LAND-ERROR-OVER-BUDGETS-001 | — |
+| The general reason why the errors of the steps do not add up. | `AISafetyAtlas.Learning.CommutingKernels.mean_error_le_of_algebra` | LAND-GELFAND-PAIRS-001 | — |
+| Sparse covariance propagation reaches covariance propagation. | `AISafetyAtlas.Learning.CovariancePropagation.estimate_eq_full` | LAND-COVARIANCE-PROPAGATION-001 | — |
+| Where mean propagation is exact. | `AISafetyAtlas.Learning.CovariancePropagation.means_exact` | LAND-COVARIANCE-PROPAGATION-001 | — |
+| The time of sparse covariance propagation. | `AISafetyAtlas.Learning.CovariancePropagation.run_time_le` | LAND-COVARIANCE-PROPAGATION-001 | — |
+| Summing up a linear network so that each covariance of two outputs can be read off later. | `AISafetyAtlas.Learning.CovarianceSketch.exists_messages` | LAND-COVARIANCE-SKETCH-001 | — |
+| A bound on what is lost, over all budgets, if only the largest parts are kept. | `AISafetyAtlas.Learning.CovarianceSketch.sum_tails_le` | LAND-COVARIANCE-SKETCH-001 | — |
+| For bounded families, independence is the absence of mixed cumulants. | `AISafetyAtlas.Learning.CumulantIndependence.indepFun_iff_jointCumulant_eq_zero` | LAND-JOINT-CUMULANTS-001 | — |
+| The rules of cumulant propagation are those of the true cumulants. | `AISafetyAtlas.Learning.CumulantPropagation.estimate_eq` | LAND-CUMULANT-PROPAGATION-001 | — |
+| With every tuple kept, cumulant propagation is exact. | `AISafetyAtlas.Learning.CumulantPropagation.estimate_univ` | LAND-CUMULANT-PROPAGATION-001 | — |
+| Theorem S.2.1 with coefficients. | `AISafetyAtlas.Learning.DiagramSummation.jointCumulant_eval` | LAND-DIAGRAM-SUMMATION-001 | — |
+| Theorem S.2.1 as printed. | `AISafetyAtlas.Learning.DiagramSummation.jointCumulant_eval_deriv` | LAND-DIAGRAM-SUMMATION-001 | — |
+| Lemma S.7.1: cumulants of products over connected partitions. | `AISafetyAtlas.Learning.DiagramSummation.jointCumulant_prod` | LAND-DIAGRAM-SUMMATION-001 | — |
 | How good an estimate without samples can be at every budget at once. | `AISafetyAtlas.Learning.ErrorOverAllBudgets.exists_estimates` | LAND-ERROR-OVER-BUDGETS-001 | — |
 | The same for coefficients in any finite commutative group. | `AISafetyAtlas.Learning.ErrorOverAllBudgets.exists_labels` | LAND-ERROR-OVER-BUDGETS-001 | — |
 | The error of one sample. | `AISafetyAtlas.Learning.ErrorOverAllBudgets.sampleError_le` | LAND-ERROR-OVER-BUDGETS-001 | — |
+| Which parities to keep without computing any weight, if all bits are treated alike. | `AISafetyAtlas.Learning.ExtremeDegrees.error_extreme` | LAND-ERROR-OVER-BUDGETS-001 | — |
 | A model that holds less than the free energy of the examples cannot reach a small loss, with any amount of data. | `AISafetyAtlas.Learning.FreeEnergyScaling.factEnergy_sub_le` | LAND-FREE-ENERGY-SCALING-001 | — |
 | Why the loss of a model with many parts falls more slowly than the 1/N of a fixed model. | `AISafetyAtlas.Learning.FreeEnergyScaling.freeEnergy_power_le` | LAND-FREE-ENERGY-SCALING-001 | — |
+| The scale of the error: the mean squared size of a product is the product of the sizes. | `AISafetyAtlas.Learning.GelfandPairs.SymmetricElements.integral_sq_prod` | LAND-GELFAND-PAIRS-001 | — |
+| Irreducible parts under a compact group have a finite dimension. | `AISafetyAtlas.Learning.GelfandPairs.finiteDimensional_of_irreducible` | LAND-GELFAND-PAIRS-001 | — |
+| How large the error of a step by step estimate is, from the parts that are left out. | `AISafetyAtlas.Learning.GelfandPairs.gelfand_pair_error` | LAND-GELFAND-PAIRS-001 | — |
+| The same without a computed spectrum: keep all small parts. | `AISafetyAtlas.Learning.GelfandPairs.gelfand_pair_error_of_large_parts` | LAND-GELFAND-PAIRS-001 | — |
+| The error is one over the dimension of the listed parts when the dropped parts weigh no more than these. | `AISafetyAtlas.Learning.GelfandPairs.mean_error_le_of_decreasing` | LAND-GELFAND-PAIRS-001 | — |
+| The same for any symmetries of any probability space. | `AISafetyAtlas.Learning.GelfandPairs.mean_error_le_of_symmetricElements` | LAND-GELFAND-PAIRS-001 | — |
+| How many questions a threshold can cost in each layer. | `AISafetyAtlas.Learning.HeavyQueries.card_queried_le` | LAND-HEAVY-QUERIES-001 | — |
+| How accurate an estimate is that asks only where more than a given share of the points are. | `AISafetyAtlas.Learning.HeavyQueries.error_le` | LAND-HEAVY-QUERIES-001 | — |
+| The same with a limit on the questions that holds in every run. | `AISafetyAtlas.Learning.HeavyQueries.exists_capped` | LAND-HEAVY-QUERIES-001 | — |
+| The same for one random map on any graph without cycles. | `AISafetyAtlas.Learning.HeavyQueries.exists_graph_estimates` | LAND-HEAVY-QUERIES-001 | — |
+| Knowing that the errors have a finite sum over all budgets, for layers of random maps. | `AISafetyAtlas.Learning.HeavyQueries.exists_thresholds` | LAND-HEAVY-QUERIES-001 | — |
+| The estimate uses nothing of the true map but the answers to its questions. | `AISafetyAtlas.Learning.HeavyQueries.mix_congr` | LAND-HEAVY-QUERIES-001 | — |
+| 4.1 and E.1: terms of the wrong sign. | `AISafetyAtlas.Learning.HeuristicArguments.abs_sub_sum_eq` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| E.3: a debate. | `AISafetyAtlas.Learning.HeuristicArguments.debate_tendsto_atTop` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| E.4: an estimate that swings forever. | `AISafetyAtlas.Learning.HeuristicArguments.exists_oscillating` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| 3.1: the middle of the bounds is not linear. | `AISafetyAtlas.Learning.HeuristicArguments.midrange_add_iff` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| C.5: diagonalization. | `AISafetyAtlas.Learning.HeuristicArguments.not_complete` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| E.3: the random sum is finite and the debate goes to infinity, almost surely. | `AISafetyAtlas.Learning.HeuristicArguments.random_debate` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| The guess along a chain never gives a negative variance. | `AISafetyAtlas.Learning.ImputedMoments.chainCov_posSemidef` | LAND-IMPUTED-MOMENTS-001 | — |
+| The guess along a chain costs one step per intermediate. | `AISafetyAtlas.Learning.ImputedMoments.chainRun_eq` | LAND-IMPUTED-MOMENTS-001 | — |
+| The default guess for a covariance is realized by a Gaussian. | `AISafetyAtlas.Learning.ImputedMoments.markovGuess_realized` | LAND-IMPUTED-MOMENTS-001 | — |
+| Why an unknown sixth cumulant cannot be guessed as 0. | `AISafetyAtlas.Learning.ImputedMoments.sixthCumulant_ge` | LAND-IMPUTED-MOMENTS-001 | — |
+| Why dropping far covariances can give a negative variance. | `AISafetyAtlas.Learning.ImputedMoments.sparseEstimate_alternating` | LAND-IMPUTED-MOMENTS-001 | — |
+| Why an unknown covariance cannot be guessed as 0. | `AISafetyAtlas.Learning.ImputedMoments.zero_fill_impossible` | LAND-IMPUTED-MOMENTS-001 | — |
+| When the baseline estimate of a gate is exact: its inputs are independent. | `AISafetyAtlas.Learning.IndependentGates.chance_eq_of_indepFun` | LAND-INDEPENDENT-GATES-001 | — |
+| The mean of the product is the hafnian of the covariance matrix. | `AISafetyAtlas.Learning.Isserlis.integral_prod_eq_hafnian` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Isserlis' theorem as print states it: the mean of a product of Gaussian variables with mean zero is a sum over pairings of products of covariances. | `AISafetyAtlas.Learning.Isserlis.integral_prod_eq_sum_pairings` | LAND-ACCURATE-ESTIMATES-001 | — |
+| The same with the means of products of two factors, as Basu and others write it. | `AISafetyAtlas.Learning.Isserlis.integral_prod_eq_sum_pairings_moments` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Turning the recursive pairing sum of ELU into the sum over pairings, for any symmetric weights. | `AISafetyAtlas.Learning.Isserlis.pairingSum_eq_sum_pairingsOn` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Proposition 2.3, the projection law. | `AISafetyAtlas.Learning.IteratedEstimation.condExp_error_mul_eq_zero` | LAND-ACCURATE-ESTIMATES-001 | — |
+| Gaussians have no cumulant past the second. | `AISafetyAtlas.Learning.JointCumulants.jointCumulant_gaussian_eq_zero` | LAND-JOINT-CUMULANTS-001 | — |
+| Cumulants of independent groups vanish. | `AISafetyAtlas.Learning.JointCumulants.jointCumulant_union_eq_zero` | LAND-JOINT-CUMULANTS-001 | — |
+| Equation (4). | `AISafetyAtlas.Learning.JointCumulants.moment_eq_sum_finpartition` | LAND-JOINT-CUMULANTS-001 | — |
 | What a model of a given size can reach at best with a given amount of data. | `AISafetyAtlas.Learning.JointLimits.memory_add_data_le` | LAND-SCALING-LIMITS-001 | — |
+| The moments of a Gaussian. | `AISafetyAtlas.Learning.MatrixSumEstimate.integral_pow_of_hasGaussianLaw` | LAND-MATRIX-SUM-ESTIMATE-001 | — |
+| When the matrix sum estimate of the permanent is self-accurate. | `AISafetyAtlas.Learning.MatrixSumEstimate.matrixSum_selfAccurate_iff` | LAND-MATRIX-SUM-ESTIMATE-001 | — |
+| The least squares correction of the matrix sum estimate. | `AISafetyAtlas.Learning.MatrixSumEstimate.msOLS_accurate` | LAND-MATRIX-SUM-ESTIMATE-001 | — |
+| The best linear merge of the three estimates of the permanent. | `AISafetyAtlas.Learning.MatrixSumEstimate.rowColMsOLS_leastSquares` | LAND-MATRIX-SUM-ESTIMATE-001 | — |
 | What a model near the best must know, and with below_price_le what it cannot know. | `AISafetyAtlas.Learning.MemoryPrice.above_price_le` | LAND-MEMORY-PRICE-001 | — |
 | When raising the frequency of a text changes what a good model stores. | `AISafetyAtlas.Learning.MemoryPrice.isLeast_of_use` | LAND-MEMORY-PRICE-001 | — |
 | What one more bit of memory can bring at best, and what one bit less costs. | `AISafetyAtlas.Learning.MemoryPrice.memory_worth_le` | LAND-MEMORY-PRICE-001 | — |
+| Operators that commute with the symmetries commute with each other, by Schur's lemma. | `AISafetyAtlas.Learning.MultiplicityFree.IsMultiplicityFree.comm` | LAND-GELFAND-PAIRS-001 | — |
+| What more symmetries do to the parts: those that are carried to each other become one. | `AISafetyAtlas.Learning.MultiplicityFree.IsMultiplicityFree.merge` | LAND-GELFAND-PAIRS-001 | — |
+| The same if only the second moments have the symmetry. | `AISafetyAtlas.Learning.MultiplicityFree.mean_error_le_of_multiplicityFree` | LAND-GELFAND-PAIRS-001 | — |
+| A proof that a permanent is not negative, by writing it as a sum of squares. | `AISafetyAtlas.Learning.PermanentSquares.factorial_smul_permanent` | LAND-PERMANENT-SQUARES-001 | — |
+| The true value that a sum over some permutations, which can be negative, estimates. | `AISafetyAtlas.Learning.PermanentSquares.permanent_nonneg` | LAND-PERMANENT-SQUARES-001 | — |
+| The state after k rows of the permanent recursion. | `AISafetyAtlas.Learning.PermanentSteps.state_eq` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| The permanent built one row at a time, eq. (2.1) of Wu's note. | `AISafetyAtlas.Learning.PermanentSteps.state_univ` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
 | The threshold in copies for every model near the best, with an explicit error. | `AISafetyAtlas.Learning.PoisonCount.copies_le` | LAND-MEMORY-PRICE-001 | — |
 | How many copies of a text an actor must plant if memory is the limit. | `AISafetyAtlas.Learning.PoisonCount.isLeast_of_copies` | LAND-MEMORY-PRICE-001 | — |
+| The chance that all neurons of a random layer are active, a rare event, without drawing inputs. | `AISafetyAtlas.Learning.RandomHalfspaces.exists_halfspace_directions` | LAND-SYMMETRIC-PRODUCTS-001 | — |
 | A limit that does bound rare outputs. | `AISafetyAtlas.Learning.ReshapeCost.event_le_of_pointwise` | LAND-RESHAPE-COST-001 | — |
 | Which properties of the outputs are easy to move by a small change. | `AISafetyAtlas.Learning.ReshapeCost.hasDerivAt_mean` | LAND-RESHAPE-COST-001 | — |
 | Why good results on ordinary inputs say little about a rare dangerous output. | `AISafetyAtlas.Learning.ReshapeCost.pair_old_le` | LAND-RESHAPE-COST-001 | — |
 | The least cost of making a rare output likely. | `AISafetyAtlas.Learning.ReshapeCost.raise_isLeast` | LAND-RESHAPE-COST-001 | — |
+| The error of estimating the covariances of the outputs of a linear network from random inputs. | `AISafetyAtlas.Learning.SamplingError.covariance_sampling_error` | LAND-COVARIANCE-SKETCH-001 | — |
 | What a model must lose that has not seen enough examples, whatever its size. | `AISafetyAtlas.Learning.ScalingLimits.data_le` | LAND-SCALING-LIMITS-001 | — |
 | How fast the loss can fall with the number of examples, for a model of any size. | `AISafetyAtlas.Learning.ScalingLimits.data_power_law_le` | LAND-SCALING-LIMITS-001 | — |
 | Why a power law in the use of knowledge limits how fast the loss can fall with size. | `AISafetyAtlas.Learning.ScalingLimits.power_law_le` | LAND-SCALING-LIMITS-001 | — |
+| The error rate of any such network, from the two lines at which it changes its answer. | `AISafetyAtlas.Learning.SecondArgmax.errorRate_eq` | LAND-SECOND-ARGMAX-001 | — |
+| Its error rate is 0. | `AISafetyAtlas.Learning.SecondArgmax.errorRate_handmade` | LAND-SECOND-ARGMAX-001 | — |
+| The error rate of a trained network, from its weights. | `AISafetyAtlas.Learning.SecondArgmax.errorRate_trained` | LAND-SECOND-ARGMAX-001 | — |
+| The same as a number. | `AISafetyAtlas.Learning.SecondArgmax.errorRate_trained_mem` | LAND-SECOND-ARGMAX-001 | — |
+| A network of the same shape without errors. | `AISafetyAtlas.Learning.SecondArgmax.handmade_isRight` | LAND-SECOND-ARGMAX-001 | — |
+| The chance that two normal numbers fall into a cone. | `AISafetyAtlas.Learning.SecondArgmax.normalPair_cone` | LAND-SECOND-ARGMAX-001 | — |
+| The chance that they fall between two lines. | `AISafetyAtlas.Learning.SecondArgmax.normalPair_wedge` | LAND-SECOND-ARGMAX-001 | — |
+| The same on the other side of the origin. | `AISafetyAtlas.Learning.SecondArgmax.normalPair_wedge_left` | LAND-SECOND-ARGMAX-001 | — |
+| The inputs on which the network fails. | `AISafetyAtlas.Learning.SecondArgmax.trained_not_isRight_iff` | LAND-SECOND-ARGMAX-001 | — |
 | Which rules a good model stores. | `AISafetyAtlas.Learning.SharedRuleCapacity.shared_rule_price_attained` | LAND-SHARED-RULE-CAPACITY-001 | — |
 | What a model of a given size can do if its tasks share rules, for any way of storing. | `AISafetyAtlas.Learning.SharedRuleCapacity.shared_rule_price_le` | LAND-SHARED-RULE-CAPACITY-001 | — |
 | Why filtering the training data for a dangerous task can leave the skill in the weights. | `AISafetyAtlas.Learning.SharedRuleCapacity.zero_data_dual_use_overhang` | LAND-UNTRAINED-SKILL-001 | — |
 | What a model of a given size can know about texts with a hierarchy or correlations. | `AISafetyAtlas.Learning.SharedRules.jointEntropy_sub_le` | LAND-SHARED-RULE-CAPACITY-001 | — |
 | How structure in the data changes the exponent of a scaling law. | `AISafetyAtlas.Learning.SharedRules.shared_power_le` | LAND-SHARED-RULE-CAPACITY-001 | — |
 | When a good model stores a rule in place of a fact. | `AISafetyAtlas.Learning.SharedRules.shared_price_le` | LAND-SHARED-RULE-CAPACITY-001 | — |
+| E.2: a finite mean square. | `AISafetyAtlas.Learning.SignSeries.exists_tendsto_sum` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| E.2: the positive part has infinite mean. | `AISafetyAtlas.Learning.SignSeries.lintegral_tsum_positive_eq_top` | LAND-HEURISTIC-ARGUMENTS-001 | — |
+| The same with a finite number of bits. | `AISafetyAtlas.Learning.Sketch.exists_finite_sketch` | LAND-SYMMETRIC-PRODUCTS-001 | — |
+| One summary of a function that can be cut at any length, with a finite sum of errors. | `AISafetyAtlas.Learning.Sketch.exists_list_sketch` | LAND-SYMMETRIC-PRODUCTS-001 | — |
+| A short summary of a function that answers a question that is drawn later. | `AISafetyAtlas.Learning.Sketch.exists_sketch` | LAND-SYMMETRIC-PRODUCTS-001 | — |
+| The baseline for estimators that do not sample: some fixed test inputs do as well as random ones. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_inputs` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| An estimate for any product of independent random functions, as good as the squared product allows for sampling. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_le_sampling` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| Why a bound on the number of directions alone does not show that an estimator of products beats sampling. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_of_inputs` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
 | Estimates of the share of inputs that meet many random rules at once. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_of_shift` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
-| The same for steps without any symmetry, at the price of the number of steps. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| The same for steps without any symmetry, with orthogonal projections, at the price of the number of steps. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| The same for steps without any symmetry, for any number of steps. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification_of_moment` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
 | How much to keep at each step of an estimate, so that the end result is as good as with sampling. | `AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification_of_symmetry` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
 | The exact error of such an estimate, step by step. | `AISafetyAtlas.Learning.StepwiseSimplification.meanError_eq` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| When the errors of single simplifications add up exactly, without any symmetry. | `AISafetyAtlas.Learning.StepwiseSimplification.meanError_eq_of_moment` | LAND-STEPWISE-SIMPLIFICATION-001 | — |
+| A simple test for enough symmetry, without representation theory. | `AISafetyAtlas.Learning.SymmetricProducts.commuting_of_swap` | LAND-SYMMETRIC-PRODUCTS-001 | — |
+| How much to keep at each step of an estimate over an infinite set of inputs, so that the end result is as good as with sampling. | `AISafetyAtlas.Learning.SymmetricProducts.exists_directions_of_symmetry` | LAND-SYMMETRIC-PRODUCTS-001 | — |
+| The same for directions that are given, for example the same ones in all steps. | `AISafetyAtlas.Learning.SymmetricProducts.mean_error_le` | LAND-SYMMETRIC-PRODUCTS-001 | — |
 | An estimator whose errors no test in a family predicts for long, also against an opponent that reacts. | `AISafetyAtlas.Learning.UnpredictableErrors.exists_rule` | LAND-UNPREDICTABLE-ERRORS-001 | — |
 | Accuracy with respect to given features and to the estimate itself, from feedback alone. | `AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_features` | LAND-UNPREDICTABLE-ERRORS-001 | — |
 | A bound that is small if the estimates are good. | `AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_squares` | LAND-UNPREDICTABLE-ERRORS-001 | — |
@@ -869,8 +1095,12 @@ declaration surface, including results with no AI-system reading, is in
 | A class without any structure gives a detector nothing to work with. | `AISafetyAtlas.Oversight.BackdoorDetection.confidence_eq_half_of_infinite` | LAND-BACKDOOR-DETECTION-001 | — |
 | How well backdoors can be detected, from the VC dimension of the class and the share of inputs that the backdoor touches. | `AISafetyAtlas.Oversight.BackdoorDetection.confidence_mem_Icc` | LAND-BACKDOOR-DETECTION-001 | — |
 | A limit on every detector, however strong: the richer the class of classifiers for the share of inputs touched, the lower it is. | `AISafetyAtlas.Oversight.BackdoorDetection.exists_attack` | LAND-BACKDOOR-DETECTION-001 | — |
+| A learner that is probably approximately correct gives a detector with confidence 1 - delta from fewer than 200/delta + 1 calls. | `AISafetyAtlas.Oversight.BackdoorDetection.exists_winsWith_of_pac` | LAND-BACKDOOR-DETECTION-001 | — |
+| A detector that draws new samples in every round keeps its guarantee against an attacker who learns from earlier rounds. | `AISafetyAtlas.Oversight.BackdoorDetection.le_integral_winProb` | LAND-BACKDOOR-DETECTION-001 | — |
 | A detector with its number of samples. | `AISafetyAtlas.Oversight.BackdoorDetection.majority_wins` | LAND-BACKDOOR-DETECTION-001 | — |
+| The theorem of Haussler, Littlestone and Warmuth on prediction strategies, in the form §4 of the paper states it. | `AISafetyAtlas.Oversight.BackdoorDetection.prediction_error_le` | LAND-BACKDOOR-DETECTION-001 | — |
 | When detection becomes certain. | `AISafetyAtlas.Oversight.BackdoorDetection.tendsto_confidence_iff` | LAND-BACKDOOR-DETECTION-001 | — |
+| Turning any learner of small mean error, also a random one, into a backdoor detector. | `AISafetyAtlas.Oversight.BackdoorDetection.vote_wins` | LAND-BACKDOOR-DETECTION-001 | — |
 | Setting how strongly an agent is held to a safe fallback without knowing the right strength in advance: raise it after harm, lower it after none, and the average harm stays at the target, whatever situations come up. The guarantee needs a fallback that is always harmless, and says nothing about a single bad step. | `AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le` | LAND-CALIBRATED-CONSERVATISM-001 | — |
 | What the overseers must be able to do: move their scores by at least kappa for every harmful action. The time before the agent is safe grows with the most it can gain over the fallback, divided by kappa. | `AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le_of_margin` | LAND-CALIBRATED-CONSERVATISM-001 | — |
 
@@ -907,6 +1137,7 @@ declaration surface, including results with no AI-system reading, is in
 | Reading a human-oversight requirement. The check that is performed for 'the operator can halt the system' is behavioural -- issue the instruction, observe that it stops -- and where the instruction reaches its target through a party that may decline delivery, total obedience on delivered episodes is compatible with the principal having, in one shot, no advance guarantee that any command other than idling takes effect; the principal may observe the outcome and retry, which the model does not cover. Both halves are asserted together because either alone misleads: the first is what the test measures, the second is what it was taken to establish. The power is not diffused but transferred, since the relay guarantees the idle outcome unilaterally. Assuming delivery away is proved equivalent to every command doing nothing, so the repair is not available inside the model: an arrangement that guarantees delivery does so with retries, a penalty for withholding, or an observation of whether delivery occurred, and naming which is the design question. | `AISafetyAtlas.Sovereignty.ShutdownChannel.obedience_does_not_give_authority` | LAND-SOV-AUTH-001 | — |
 | Reading a power score as a frequency: the raw Banzhaf number is the fraction of the coalitions a participant might face in which that participant decides the outcome, so it answers how often rather than whether ever. | `AISafetyAtlas.Sovereignty.SimpleGame.banzhafRaw_eq_swings_div` | LAND-SOV-VOTINGPOWER-001 | — |
 | Auditing a governance arrangement by the votes it hands out: a zero power index certifies that a participant cannot change any decision, but only inside the class where marginals cannot cancel. Outside it a zero index is consistent with real influence, which cancel exhibits, so the certificate must carry its class. | `AISafetyAtlas.Sovereignty.SimpleGame.shapleyShubik_eq_zero_iff` | LAND-SOV-VOTINGPOWER-001 | — |
+| Cognitive sovereignty: agents that choose the best option, a random best one, the worst, by Boltzmann weights, the best of k draws, a good enough one, or by quantilizing all favour the option set that contains more copies, in most of every orbit of distributions over utilities. Turner and Tadepalli, arXiv:2206.13477v2, proposition A.11. | `AISafetyAtlas.Sovereignty.SymmetricChoice.mostOrbit_distribution` | LAND-SOV-RETARGETABLE-001 | — |
 | Self-modifying policy and governance: a system that records an unbroken chain of authorized changes has shown only that each change satisfied the rule in force. If that rule permits everything, the chain is compatible with any endpoint whatsoever, so the audit value of a change log is bounded by the restrictiveness of the amendment rule it was checked against. | `AISafetyAtlas.Sovereignty.authorizedFrom_of_total` | LAND-SOV-CONST-001 | — |
 | Stopping a citation that would be wrong. Rule-engine derivability is the obvious way to encode 'this act counts as that', and it silently adds reflexivity and transitivity, which the literature on institutional power rejects on purpose. A consumer reaching for that encoding now meets the two schemas as theorems. | `AISafetyAtlas.Sovereignty.countsAs_validates_refl_and_trans` | LAND-SOV-INSTITUTION-001 | — |
 | Evaluation design: a capability list scored item by item certifies only that each item has some configuration that meets it. If two items conflict, no configuration meets both, and the list is passable while the system is not operable. The repair is to ask for one policy against the whole catalogue, or to time-index and arbitrate the conflicting items. | `AISafetyAtlas.Sovereignty.demandwise_iff_exists_selector` | LAND-SOV-CATALOGUE-001 | — |
@@ -1106,8 +1337,12 @@ declaration surface, including results with no AI-system reading, is in
 | A class without any structure gives a detector nothing to work with. | `AISafetyAtlas.Oversight.BackdoorDetection.confidence_eq_half_of_infinite` | LAND-BACKDOOR-DETECTION-001 | — |
 | How well backdoors can be detected, from the VC dimension of the class and the share of inputs that the backdoor touches. | `AISafetyAtlas.Oversight.BackdoorDetection.confidence_mem_Icc` | LAND-BACKDOOR-DETECTION-001 | — |
 | A limit on every detector, however strong: the richer the class of classifiers for the share of inputs touched, the lower it is. | `AISafetyAtlas.Oversight.BackdoorDetection.exists_attack` | LAND-BACKDOOR-DETECTION-001 | — |
+| A learner that is probably approximately correct gives a detector with confidence 1 - delta from fewer than 200/delta + 1 calls. | `AISafetyAtlas.Oversight.BackdoorDetection.exists_winsWith_of_pac` | LAND-BACKDOOR-DETECTION-001 | — |
+| A detector that draws new samples in every round keeps its guarantee against an attacker who learns from earlier rounds. | `AISafetyAtlas.Oversight.BackdoorDetection.le_integral_winProb` | LAND-BACKDOOR-DETECTION-001 | — |
 | A detector with its number of samples. | `AISafetyAtlas.Oversight.BackdoorDetection.majority_wins` | LAND-BACKDOOR-DETECTION-001 | — |
+| The theorem of Haussler, Littlestone and Warmuth on prediction strategies, in the form §4 of the paper states it. | `AISafetyAtlas.Oversight.BackdoorDetection.prediction_error_le` | LAND-BACKDOOR-DETECTION-001 | — |
 | When detection becomes certain. | `AISafetyAtlas.Oversight.BackdoorDetection.tendsto_confidence_iff` | LAND-BACKDOOR-DETECTION-001 | — |
+| Turning any learner of small mean error, also a random one, into a backdoor detector. | `AISafetyAtlas.Oversight.BackdoorDetection.vote_wins` | LAND-BACKDOOR-DETECTION-001 | — |
 | Setting how strongly an agent is held to a safe fallback without knowing the right strength in advance: raise it after harm, lower it after none, and the average harm stays at the target, whatever situations come up. The guarantee needs a fallback that is always harmless, and says nothing about a single bad step. | `AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le` | LAND-CALIBRATED-CONSERVATISM-001 | — |
 | What the overseers must be able to do: move their scores by at least kappa for every harmful action. The time before the agent is safe grows with the most it can gain over the fallback, divided by kappa. | `AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le_of_margin` | LAND-CALIBRATED-CONSERVATISM-001 | — |
 | The exact number of checks one after the other. | `AISafetyAtlas.Oversight.ChecksInTurn.in_turn` | LAND-OVERSIGHT-WHOCHECKS-001 | — |
@@ -1198,6 +1433,9 @@ declaration surface, including results with no AI-system reading, is in
 | That it is reached. | `AISafetyAtlas.Oversight.ReleaseSteps.one_by_one` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
 | Why simple plans are near the best. | `AISafetyAtlas.Oversight.ReleaseSteps.simple_near_best` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
 | Why a constant factor has a bound that does not grow with the number of users, if reports come in before the next stage. | `AISafetyAtlas.Oversight.ReleaseSteps.steady_growth` | LAND-OVERSIGHT-RELEASESTEPS-001 | — |
+| A message with at most M values carries at most log M. | `AISafetyAtlas.Oversight.ReusedKey.klDiv_uniformOn_le` | LAND-REUSED-KEY-001 | — |
+| How much a detector loses by keeping its secret for many rounds while the attacker sees a few bits of feedback each round. | `AISafetyAtlas.Oversight.ReusedKey.success_le_of_reused_key` | LAND-REUSED-KEY-001 | — |
+| For an attack that rarely wins blind, keeping the secret multiplies its chance by at most 2^(t b). | `AISafetyAtlas.Oversight.ReusedKey.success_le_pow_mul_of_reused_key` | LAND-REUSED-KEY-001 | — |
 | The check that repairs it. | `AISafetyAtlas.Oversight.ReviewShopping.release_check` | LAND-OVERSIGHT-REVIEWSHOPPING-001 | — |
 | The largest share of failures among the released, for any reviews. | `AISafetyAtlas.Oversight.ReviewShopping.shopping_le` | LAND-OVERSIGHT-REVIEWSHOPPING-001 | — |
 | The share if failures are rare among all candidates. | `AISafetyAtlas.Oversight.ReviewShopping.shopping_le_rate` | LAND-OVERSIGHT-REVIEWSHOPPING-001 | — |
@@ -1210,6 +1448,11 @@ declaration surface, including results with no AI-system reading, is in
 | The condition for this cannot be dropped. | `AISafetyAtlas.Oversight.StopOrder.some_law_needed` | LAND-OVERSIGHT-STOPORDER-001 | — |
 | Audits that react to what a population of agents reports as a whole can rule out every bad outcome but one chosen in advance, with no more audits than the best outcome needs. Truth-telling by everyone need not be the best outcome: it can be cheaper to let low types report the lowest honest one (Examples: pooling_beats_truth). | `AISafetyAtlas.Oversight.StrategicAudits.AuditGame.exists_adaptive_unique` | LAND-STRATEGIC-AUDITS-001 | — |
 | How small an audit budget is too small: if the audits, spread over everyone, do not make the highest claim worse than the truth, then everyone making the highest claim is an equilibrium of every plan that keeps to the budget, even when truth-telling itself would need fewer audits. | `AISafetyAtlas.Oversight.StrategicAudits.AuditGame.pooling_top_isAdaptiveEquilibrium` | LAND-STRATEGIC-AUDITS-001 | — |
+| The answer depends only on the bits that are looked at. | `AISafetyAtlas.Oversight.TreeBackdoors.Tree.eval_of_agree` | LAND-TREE-BACKDOORS-001 | — |
+| How rare long paths are in a small tree. | `AISafetyAtlas.Oversight.TreeBackdoors.Tree.sum_two_pow_looked_le` | LAND-TREE-BACKDOORS-001 | — |
+| Theorem 6.1 with the running time of the detector: one evaluation of the tree and one comparison. | `AISafetyAtlas.Oversight.TreeBackdoors.detect_wins` | LAND-TREE-BACKDOORS-001 | — |
+| A rare change of a tree needs a long path. | `AISafetyAtlas.Oversight.TreeBackdoors.one_le_of_isValid` | LAND-TREE-BACKDOORS-001 | — |
+| Detecting a trigger from one look at the path that a tree takes. | `AISafetyAtlas.Oversight.TreeBackdoors.shallow_wins` | LAND-TREE-BACKDOORS-001 | — |
 | The condition for a committee. | `AISafetyAtlas.Oversight.VendorCloud.committee_iff` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
 | When a vote count works on a full table. | `AISafetyAtlas.Oversight.VendorCloud.equal_votes` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
 | A committee of 13. | `AISafetyAtlas.Oversight.VendorCloud.five_enough` | LAND-OVERSIGHT-VENDORCLOUD-001 | — |
@@ -1373,8 +1616,17 @@ declaration surface, including results with no AI-system reading, is in
 | A class without any structure gives a detector nothing to work with. | `AISafetyAtlas.Oversight.BackdoorDetection.confidence_eq_half_of_infinite` | LAND-BACKDOOR-DETECTION-001 | — |
 | How well backdoors can be detected, from the VC dimension of the class and the share of inputs that the backdoor touches. | `AISafetyAtlas.Oversight.BackdoorDetection.confidence_mem_Icc` | LAND-BACKDOOR-DETECTION-001 | — |
 | A limit on every detector, however strong: the richer the class of classifiers for the share of inputs touched, the lower it is. | `AISafetyAtlas.Oversight.BackdoorDetection.exists_attack` | LAND-BACKDOOR-DETECTION-001 | — |
+| A learner that is probably approximately correct gives a detector with confidence 1 - delta from fewer than 200/delta + 1 calls. | `AISafetyAtlas.Oversight.BackdoorDetection.exists_winsWith_of_pac` | LAND-BACKDOOR-DETECTION-001 | — |
+| A detector that draws new samples in every round keeps its guarantee against an attacker who learns from earlier rounds. | `AISafetyAtlas.Oversight.BackdoorDetection.le_integral_winProb` | LAND-BACKDOOR-DETECTION-001 | — |
 | A detector with its number of samples. | `AISafetyAtlas.Oversight.BackdoorDetection.majority_wins` | LAND-BACKDOOR-DETECTION-001 | — |
+| The theorem of Haussler, Littlestone and Warmuth on prediction strategies, in the form §4 of the paper states it. | `AISafetyAtlas.Oversight.BackdoorDetection.prediction_error_le` | LAND-BACKDOOR-DETECTION-001 | — |
 | When detection becomes certain. | `AISafetyAtlas.Oversight.BackdoorDetection.tendsto_confidence_iff` | LAND-BACKDOOR-DETECTION-001 | — |
+| Turning any learner of small mean error, also a random one, into a backdoor detector. | `AISafetyAtlas.Oversight.BackdoorDetection.vote_wins` | LAND-BACKDOOR-DETECTION-001 | — |
+| The answer depends only on the bits that are looked at. | `AISafetyAtlas.Oversight.TreeBackdoors.Tree.eval_of_agree` | LAND-TREE-BACKDOORS-001 | — |
+| How rare long paths are in a small tree. | `AISafetyAtlas.Oversight.TreeBackdoors.Tree.sum_two_pow_looked_le` | LAND-TREE-BACKDOORS-001 | — |
+| Theorem 6.1 with the running time of the detector: one evaluation of the tree and one comparison. | `AISafetyAtlas.Oversight.TreeBackdoors.detect_wins` | LAND-TREE-BACKDOORS-001 | — |
+| A rare change of a tree needs a long path. | `AISafetyAtlas.Oversight.TreeBackdoors.one_le_of_isValid` | LAND-TREE-BACKDOORS-001 | — |
+| Detecting a trigger from one look at the path that a tree takes. | `AISafetyAtlas.Oversight.TreeBackdoors.shallow_wins` | LAND-TREE-BACKDOORS-001 | — |
 | Reading a change-control record for a model update, a policy revision or a self-modifying agent. A log showing that every change was authorised under the rule in force is offered as assurance; under a rule that permits everything, every state is reachable by such a chain, so there is no outcome the log excludes and a reviewer who confirms the chain is unbroken has learned nothing about where the system ended up. Authorisation is monotone in the rule, so a chain under a stricter rule is a chain under every weaker one; the reverse is not claimed. What a log excludes depends on the RULE, so a review that verifies the record without examining the rule has not shown that it excludes anything. This is not an argument against keeping logs: without one nothing can be checked at all. | `AISafetyAtlas.Sovereignty.AmendmentLog.unbroken_chain_is_not_a_constraint` | LAND-SOV-CONST-001 | — |
 | Runtime safety envelopes: whether a system can be kept inside its safe set forever is decided by the largest self-sustaining subset of it, and a certificate is that subset plus one permitted action at each of its states. Recovery is the same object read upward, and the budget is a rank the controller decreases. A safe set with an empty kernel means no positional controller exists, not that none has been found; history-dependent controllers are not covered by a theorem here. | `AISafetyAtlas.Sovereignty.SafetyGame.mem_safetyKernel_iff_exists_maintaining` | LAND-SOV-SAFETYGAME-001 | — |
 | Self-modifying policy and governance: a system that records an unbroken chain of authorized changes has shown only that each change satisfied the rule in force. If that rule permits everything, the chain is compatible with any endpoint whatsoever, so the audit value of a change log is bounded by the restrictiveness of the amendment rule it was checked against. | `AISafetyAtlas.Sovereignty.authorizedFrom_of_total` | LAND-SOV-CONST-001 | — |

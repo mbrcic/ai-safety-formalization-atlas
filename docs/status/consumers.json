@@ -1,8 +1,8 @@
 {
   "counts": {
-    "declarations": 836,
-    "examples_only": 750,
-    "load_bearing": 86,
+    "declarations": 965,
+    "examples_only": 865,
+    "load_bearing": 100,
     "no_consumer": 0
   },
   "declarations": {
@@ -11,6 +11,83 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-CAUSAL-DECISIONNET-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Causal.Interventions.Network.IsInputRestrictedAbstraction.output_eq": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-CAUSAL-ANYALGORITHM-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Causal.Interventions.Network.isInputRestrictedAbstraction": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-CAUSAL-ANYALGORITHM-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Causal.Interventions.equivalent_iff_normalForm": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Causal.Abstraction",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-CAUSAL-INTERVENTIONS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Causal.Interventions.exists_model_every_graph": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Causal.ConstructiveMap",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-CAUSAL-ANYGRAPH-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Causal.Interventions.isConstructiveAbstraction_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Causal.Abstraction",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-CAUSAL-ABSTRACTION-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Causal.Interventions.isConstructiveMap_iff_preserves": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Causal.ConstructiveMap",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-CAUSAL-CONSTRUCTIVE-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Causal.Interventions.isConstructiveMap_of_preserves": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Causal.ConstructiveMap",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-CAUSAL-CONSTRUCTIVE-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Causal.Interventions.not_isConstructiveMap_dagMap": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Causal.ConstructiveMap",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-CAUSAL-ANYGRAPH-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Causal.Interventions.soft_isInterventionAlgebra": {
+      "consumers": [
+        "AISafetyAtlas.Causal.Abstraction",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-CAUSAL-INTERVENTIONS-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Causal.Interventions.translate_isExactTransformation": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-CAUSAL-ABSTRACTION-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Causal.Model.ancestors_eq_univ_iff": {
@@ -1939,6 +2016,14 @@
       "origin": "LAND-GOODHART-ROC-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Goodhart.exists_nontrivial_simplifiesRewards_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Goodhart.FiniteHackability",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GOODHART-HACKABILITY-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Goodhart.gap_selection_ge": {
       "consumers": [
         "AISafetyAtlas.Examples.Goodhart.Regressional",
@@ -3773,6 +3858,147 @@
       "origin": "LAND-KNOW-UNIFORM-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Learning.AccurateEstimates.LeastSquares.accurate": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.accurate_of_average": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.colSum_accurate": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.AccurateEstimates",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.error_eq_add": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.AccurateEstimates",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.exists_leastSquares": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.AccurateEstimates",
+        "AISafetyAtlas.Examples.Learning.IteratedEstimation",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.gain_le_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.hafnian_accurate": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.AccurateEstimates",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.integral_partialSum_mul": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.AccurateEstimates",
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Learning.MatrixSumEstimate"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.merge_accurate": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.AccurateEstimates",
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Learning.IteratedEstimation"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.merge_selfAccurate": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.AccurateEstimates",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.merged_estimates_lose": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.AccurateEstimates",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.multiaccurate_tfae": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.AccurateEstimates",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.nearly_accurate_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.AccurateEstimates",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.partialSum_accurate": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.partialSum_accurate_one": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.partialSum_error": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.AccurateEstimates",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.rowSum_accurate": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.AccurateEstimates",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.AccurateEstimates.rowSum_eq": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Learning.AddressLimits.card_computed_le": {
       "consumers": [
         "AISafetyAtlas.Examples.Learning.AddressLimits",
@@ -3787,6 +4013,126 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-WEIGHT-CAPACITY-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.BudgetLevels.exists_product_estimates": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.BudgetLevels",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-BUDGET-LEVELS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.BudgetLevels.exists_product_estimates_of_bound": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.BudgetLevels",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-BUDGET-LEVELS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.BudgetLevels.exists_simplifications": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.BudgetLevels",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-BUDGET-LEVELS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.ClauseSteps.estimate_ret": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.ErrorOverAllBudgets",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ERROR-OVER-BUDGETS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.ClauseSteps.estimate_time_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.ErrorOverAllBudgets",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ERROR-OVER-BUDGETS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.ClauseSteps.parityCoefficient_clause": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.ErrorOverAllBudgets",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ERROR-OVER-BUDGETS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.CommutingKernels.mean_error_le_of_algebra": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Learning.MultiplicityFree",
+        "AISafetyAtlas.Learning.SymmetricProducts"
+      ],
+      "origin": "LAND-GELFAND-PAIRS-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Learning.CovariancePropagation.estimate_eq_full": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.CovariancePropagation",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-COVARIANCE-PROPAGATION-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.CovariancePropagation.means_exact": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.CovariancePropagation",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-COVARIANCE-PROPAGATION-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.CovariancePropagation.run_time_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.CovariancePropagation",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-COVARIANCE-PROPAGATION-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.CovarianceSketch.exists_messages": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.CovarianceSketch",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-COVARIANCE-SKETCH-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.CovarianceSketch.sum_tails_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.CovarianceSketch",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-COVARIANCE-SKETCH-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.CumulantIndependence.indepFun_iff_jointCumulant_eq_zero": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.JointCumulants",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-JOINT-CUMULANTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.CumulantPropagation.estimate_eq": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-CUMULANT-PROPAGATION-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.CumulantPropagation.estimate_univ": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.CumulantPropagation",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-CUMULANT-PROPAGATION-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Learning.Decoys.bounded_or_linear": {
@@ -3821,9 +4167,33 @@
       "origin": "LAND-DECOYS-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Learning.DiagramSummation.jointCumulant_eval": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.DiagramSummation",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-DIAGRAM-SUMMATION-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.DiagramSummation.jointCumulant_eval_deriv": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.DiagramSummation",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-DIAGRAM-SUMMATION-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.DiagramSummation.jointCumulant_prod": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-DIAGRAM-SUMMATION-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Learning.ErrorOverAllBudgets.exists_estimates": {
       "consumers": [
         "AISafetyAtlas.Examples.Learning.ErrorOverAllBudgets",
+        "AISafetyAtlas.Examples.Learning.StepwiseSimplification",
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-ERROR-OVER-BUDGETS-001",
@@ -3839,6 +4209,15 @@
     "AISafetyAtlas.Learning.ErrorOverAllBudgets.sampleError_le": {
       "consumers": [
         "AISafetyAtlas.Examples.Learning.ErrorOverAllBudgets",
+        "AISafetyAtlas.Examples.Learning.StepwiseSimplification",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ERROR-OVER-BUDGETS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.ExtremeDegrees.error_extreme": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.RandomLiterals",
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-ERROR-OVER-BUDGETS-001",
@@ -3858,6 +4237,270 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-FREE-ENERGY-SCALING-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.GelfandPairs.SymmetricElements.integral_sq_prod": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.GelfandPairs",
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Learning.GelfandPairs"
+      ],
+      "origin": "LAND-GELFAND-PAIRS-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Learning.GelfandPairs.finiteDimensional_of_irreducible": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GELFAND-PAIRS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.GelfandPairs.gelfand_pair_error": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GELFAND-PAIRS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.GelfandPairs.gelfand_pair_error_of_large_parts": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.GelfandPairs",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GELFAND-PAIRS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.GelfandPairs.mean_error_le_of_decreasing": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.GelfandPairs",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GELFAND-PAIRS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.GelfandPairs.mean_error_le_of_symmetricElements": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GELFAND-PAIRS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.HeavyQueries.card_queried_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.HeavyQueries",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-HEAVY-QUERIES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.HeavyQueries.error_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.HeavyQueries",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-HEAVY-QUERIES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.HeavyQueries.exists_capped": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-HEAVY-QUERIES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.HeavyQueries.exists_graph_estimates": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.HeavyQueries",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-HEAVY-QUERIES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.HeavyQueries.exists_thresholds": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.HeavyQueries",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-HEAVY-QUERIES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.HeavyQueries.mix_congr": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.HeavyQueries",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-HEAVY-QUERIES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.HeuristicArguments.abs_sub_sum_eq": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.HeuristicArguments",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-HEURISTIC-ARGUMENTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.HeuristicArguments.debate_tendsto_atTop": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.HeuristicArguments",
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Learning.RandomDebate"
+      ],
+      "origin": "LAND-HEURISTIC-ARGUMENTS-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Learning.HeuristicArguments.exists_oscillating": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.HeuristicArguments",
+        "AISafetyAtlas.Examples.Learning.SignSeries",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-HEURISTIC-ARGUMENTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.HeuristicArguments.midrange_add_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.HeuristicArguments",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-HEURISTIC-ARGUMENTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.HeuristicArguments.not_complete": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.HeuristicArguments",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-HEURISTIC-ARGUMENTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.HeuristicArguments.random_debate": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.RandomDebate",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-HEURISTIC-ARGUMENTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.ImputedMoments.chainCov_posSemidef": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.ImputedMoments",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-IMPUTED-MOMENTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.ImputedMoments.chainRun_eq": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.ImputedMoments",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-IMPUTED-MOMENTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.ImputedMoments.markovGuess_realized": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.ImputedMoments",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-IMPUTED-MOMENTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.ImputedMoments.sixthCumulant_ge": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.ImputedMoments",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-IMPUTED-MOMENTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.ImputedMoments.sparseEstimate_alternating": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.ImputedMoments",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-IMPUTED-MOMENTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.ImputedMoments.zero_fill_impossible": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.ImputedMoments",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-IMPUTED-MOMENTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.IndependentGates.chance_eq_of_indepFun": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.IndependentGates",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-INDEPENDENT-GATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.Isserlis.integral_prod_eq_hafnian": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.Isserlis",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.Isserlis.integral_prod_eq_sum_pairings": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.Isserlis.integral_prod_eq_sum_pairings_moments": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.Isserlis",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.Isserlis.pairingSum_eq_sum_pairingsOn": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.IteratedEstimation.condExp_error_mul_eq_zero": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.IteratedEstimation",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-ACCURATE-ESTIMATES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.JointCumulants.jointCumulant_gaussian_eq_zero": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.JointCumulants",
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Learning.CumulantPropagation"
+      ],
+      "origin": "LAND-JOINT-CUMULANTS-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Learning.JointCumulants.jointCumulant_union_eq_zero": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.JointCumulants",
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Learning.CumulantIndependence",
+        "AISafetyAtlas.Learning.CumulantPropagation"
+      ],
+      "origin": "LAND-JOINT-CUMULANTS-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Learning.JointCumulants.moment_eq_sum_finpartition": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.JointCumulants",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-JOINT-CUMULANTS-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Learning.JointLimits.memory_add_data_le": {
@@ -3892,6 +4535,39 @@
       "origin": "LAND-LANGUAGE-FEEDBACK-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Learning.MatrixSumEstimate.integral_pow_of_hasGaussianLaw": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.MatrixSumEstimate",
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Learning.SamplingError"
+      ],
+      "origin": "LAND-MATRIX-SUM-ESTIMATE-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Learning.MatrixSumEstimate.matrixSum_selfAccurate_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.MatrixSumEstimate",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-MATRIX-SUM-ESTIMATE-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.MatrixSumEstimate.msOLS_accurate": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.MatrixSumEstimate",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-MATRIX-SUM-ESTIMATE-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.MatrixSumEstimate.rowColMsOLS_leastSquares": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.MatrixSumEstimate",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-MATRIX-SUM-ESTIMATE-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Learning.MemoryPrice.above_price_le": {
       "consumers": [
         "AISafetyAtlas.Examples.Learning.MemoryPrice",
@@ -3917,6 +4593,64 @@
       "origin": "LAND-MEMORY-PRICE-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Learning.MultiplicityFree.IsMultiplicityFree.comm": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.GelfandPairs",
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Learning.MergedParts",
+        "AISafetyAtlas.Learning.SphericalHarmonics"
+      ],
+      "origin": "LAND-GELFAND-PAIRS-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Learning.MultiplicityFree.IsMultiplicityFree.merge": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.CubeSymmetries",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-GELFAND-PAIRS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.MultiplicityFree.mean_error_le_of_multiplicityFree": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Learning.GelfandPairs",
+        "AISafetyAtlas.Learning.RandomHalfspaces"
+      ],
+      "origin": "LAND-GELFAND-PAIRS-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Learning.PermanentSquares.factorial_smul_permanent": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.PermanentSquares",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-PERMANENT-SQUARES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.PermanentSquares.permanent_nonneg": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.PermanentSquares",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-PERMANENT-SQUARES-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.PermanentSteps.state_eq": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-STEPWISE-SIMPLIFICATION-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.PermanentSteps.state_univ": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.PermanentSteps",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-STEPWISE-SIMPLIFICATION-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Learning.PoisonCount.copies_le": {
       "consumers": [
         "AISafetyAtlas.Examples.Learning.PoisonCount",
@@ -3931,6 +4665,14 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-MEMORY-PRICE-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.RandomHalfspaces.exists_halfspace_directions": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.SymmetricProducts",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SYMMETRIC-PRODUCTS-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Learning.ReshapeCost.event_le_of_pointwise": {
@@ -3965,6 +4707,14 @@
       "origin": "LAND-RESHAPE-COST-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Learning.SamplingError.covariance_sampling_error": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.SamplingError",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-COVARIANCE-SKETCH-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Learning.ScalingLimits.data_le": {
       "consumers": [
         "AISafetyAtlas.Examples.Learning.ScalingLimits",
@@ -3988,6 +4738,75 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-SCALING-LIMITS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.SecondArgmax.errorRate_eq": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SECOND-ARGMAX-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.SecondArgmax.errorRate_handmade": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.SecondArgmax",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SECOND-ARGMAX-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.SecondArgmax.errorRate_trained": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SECOND-ARGMAX-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.SecondArgmax.errorRate_trained_mem": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.SecondArgmax",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SECOND-ARGMAX-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.SecondArgmax.handmade_isRight": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SECOND-ARGMAX-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.SecondArgmax.normalPair_cone": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.SecondArgmax",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SECOND-ARGMAX-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.SecondArgmax.normalPair_wedge": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.SecondArgmax",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SECOND-ARGMAX-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.SecondArgmax.normalPair_wedge_left": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.SecondArgmax",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SECOND-ARGMAX-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.SecondArgmax.trained_not_isRight_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.SecondArgmax",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SECOND-ARGMAX-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Learning.SharedRuleCapacity.shared_rule_price_attained": {
@@ -4037,6 +4856,69 @@
       "origin": "LAND-SHARED-RULE-CAPACITY-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Learning.SignSeries.exists_tendsto_sum": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.SignSeries",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-HEURISTIC-ARGUMENTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.SignSeries.lintegral_tsum_positive_eq_top": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-HEURISTIC-ARGUMENTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.Sketch.exists_finite_sketch": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.SymmetricProducts",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SYMMETRIC-PRODUCTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.Sketch.exists_list_sketch": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.SamplingError",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SYMMETRIC-PRODUCTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.Sketch.exists_sketch": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.SymmetricProducts",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SYMMETRIC-PRODUCTS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.StepwiseSimplification.exists_inputs": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.StepwiseSimplification",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-STEPWISE-SIMPLIFICATION-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_le_sampling": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.StepwiseSimplification",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-STEPWISE-SIMPLIFICATION-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_of_inputs": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.StepwiseSimplification",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-STEPWISE-SIMPLIFICATION-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_of_shift": {
       "consumers": [
         "AISafetyAtlas.Examples.Learning.StepwiseSimplification",
@@ -4052,6 +4934,14 @@
       "origin": "LAND-STEPWISE-SIMPLIFICATION-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification_of_moment": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Learning.BudgetLevels"
+      ],
+      "origin": "LAND-STEPWISE-SIMPLIFICATION-001",
+      "tier": "load-bearing"
+    },
     "AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification_of_symmetry": {
       "consumers": [
         "AISafetyAtlas.Examples.Registry"
@@ -4064,6 +4954,37 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-STEPWISE-SIMPLIFICATION-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.StepwiseSimplification.meanError_eq_of_moment": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-STEPWISE-SIMPLIFICATION-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Learning.SymmetricProducts.commuting_of_swap": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Learning.RandomHalfspaces"
+      ],
+      "origin": "LAND-SYMMETRIC-PRODUCTS-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Learning.SymmetricProducts.exists_directions_of_symmetry": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Learning.SymmetricProducts",
+        "AISafetyAtlas.Examples.Registry",
+        "AISafetyAtlas.Learning.RandomHalfspaces"
+      ],
+      "origin": "LAND-SYMMETRIC-PRODUCTS-001",
+      "tier": "load-bearing"
+    },
+    "AISafetyAtlas.Learning.SymmetricProducts.mean_error_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SYMMETRIC-PRODUCTS-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Learning.UnpredictableErrors.exists_rule": {
@@ -4515,6 +5436,22 @@
       "origin": "LAND-BACKDOOR-DETECTION-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Oversight.BackdoorDetection.exists_winsWith_of_pac": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.BackdoorDetection",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-BACKDOOR-DETECTION-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.BackdoorDetection.le_integral_winProb": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.BackdoorDetection",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-BACKDOOR-DETECTION-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Oversight.BackdoorDetection.majority_wins": {
       "consumers": [
         "AISafetyAtlas.Examples.Oversight.BackdoorDetection",
@@ -4523,7 +5460,23 @@
       "origin": "LAND-BACKDOOR-DETECTION-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Oversight.BackdoorDetection.prediction_error_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.BackdoorDetection",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-BACKDOOR-DETECTION-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Oversight.BackdoorDetection.tendsto_confidence_iff": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.BackdoorDetection",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-BACKDOOR-DETECTION-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.BackdoorDetection.vote_wins": {
       "consumers": [
         "AISafetyAtlas.Examples.Oversight.BackdoorDetection",
         "AISafetyAtlas.Examples.Registry"
@@ -5298,6 +6251,30 @@
       "origin": "LAND-OVERSIGHT-RELEASESTEPS-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Oversight.ReusedKey.klDiv_uniformOn_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.ReusedKey",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-REUSED-KEY-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.ReusedKey.success_le_of_reused_key": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.ReusedKey",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-REUSED-KEY-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.ReusedKey.success_le_pow_mul_of_reused_key": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.ReusedKey",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-REUSED-KEY-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Oversight.ReviewShopping.release_check": {
       "consumers": [
         "AISafetyAtlas.Examples.Oversight.ReviewShopping",
@@ -5392,6 +6369,43 @@
         "AISafetyAtlas.Examples.Registry"
       ],
       "origin": "LAND-STRATEGIC-AUDITS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.TreeBackdoors.Tree.eval_of_agree": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-TREE-BACKDOORS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.TreeBackdoors.Tree.sum_two_pow_looked_le": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-TREE-BACKDOORS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.TreeBackdoors.detect_wins": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.TreeBackdoors",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-TREE-BACKDOORS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.TreeBackdoors.one_le_of_isValid": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-TREE-BACKDOORS-001",
+      "tier": "examples-only"
+    },
+    "AISafetyAtlas.Oversight.TreeBackdoors.shallow_wins": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Oversight.TreeBackdoors",
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-TREE-BACKDOORS-001",
       "tier": "examples-only"
     },
     "AISafetyAtlas.Oversight.VendorCloud.committee_iff": {
@@ -6229,6 +7243,13 @@
       "origin": "LAND-SOV-SKILLWATCH-001",
       "tier": "examples-only"
     },
+    "AISafetyAtlas.Sovereignty.SymmetricChoice.mostOrbit_distribution": {
+      "consumers": [
+        "AISafetyAtlas.Examples.Registry"
+      ],
+      "origin": "LAND-SOV-RETARGETABLE-001",
+      "tier": "examples-only"
+    },
     "AISafetyAtlas.Sovereignty.authorizedFrom_of_total": {
       "consumers": [
         "AISafetyAtlas.Examples.Registry",
@@ -6731,6 +7752,15 @@
   "generated_by": "scripts/report_consumers.py --json",
   "work_queue": [
     "AISafetyAtlas.Causal.DecisionNetwork.mem_parents_utility_of_isUnmediated",
+    "AISafetyAtlas.Causal.Interventions.Network.IsInputRestrictedAbstraction.output_eq",
+    "AISafetyAtlas.Causal.Interventions.Network.isInputRestrictedAbstraction",
+    "AISafetyAtlas.Causal.Interventions.equivalent_iff_normalForm",
+    "AISafetyAtlas.Causal.Interventions.exists_model_every_graph",
+    "AISafetyAtlas.Causal.Interventions.isConstructiveAbstraction_iff",
+    "AISafetyAtlas.Causal.Interventions.isConstructiveMap_iff_preserves",
+    "AISafetyAtlas.Causal.Interventions.isConstructiveMap_of_preserves",
+    "AISafetyAtlas.Causal.Interventions.not_isConstructiveMap_dagMap",
+    "AISafetyAtlas.Causal.Interventions.translate_isExactTransformation",
     "AISafetyAtlas.Causal.Model.jointProb_hardInterventionProfile",
     "AISafetyAtlas.Causal.Model.regret_eq_zero_iff",
     "AISafetyAtlas.Causal.Model.value_const_sub",
@@ -6939,6 +7969,7 @@
     "AISafetyAtlas.Goodhart.TestTimeScaling.range_population_eq",
     "AISafetyAtlas.Goodhart.TestTimeScaling.rsAcc_tendsto_slope",
     "AISafetyAtlas.Goodhart.TestTimeScaling.tendsto_regularizedOptimum",
+    "AISafetyAtlas.Goodhart.exists_nontrivial_simplifiesRewards_iff",
     "AISafetyAtlas.Goodhart.gap_selection_ge",
     "AISafetyAtlas.Goodhart.unhackable_of_simplifies_common",
     "AISafetyAtlas.Goodhart.zhuang_hadfield_menell_theorem_one",
@@ -7133,39 +8164,131 @@
     "AISafetyAtlas.Knowledge.not_knowable_pairTarget_of_not_knowable",
     "AISafetyAtlas.Knowledge.uniformlyActionable_iff_fibrewiseAgreeable",
     "AISafetyAtlas.Knowledge.uniformlyActionable_of_pairwiseAgreeable_of_card_le_two",
+    "AISafetyAtlas.Learning.AccurateEstimates.LeastSquares.accurate",
+    "AISafetyAtlas.Learning.AccurateEstimates.accurate_of_average",
+    "AISafetyAtlas.Learning.AccurateEstimates.colSum_accurate",
+    "AISafetyAtlas.Learning.AccurateEstimates.error_eq_add",
+    "AISafetyAtlas.Learning.AccurateEstimates.exists_leastSquares",
+    "AISafetyAtlas.Learning.AccurateEstimates.gain_le_iff",
+    "AISafetyAtlas.Learning.AccurateEstimates.hafnian_accurate",
+    "AISafetyAtlas.Learning.AccurateEstimates.merge_selfAccurate",
+    "AISafetyAtlas.Learning.AccurateEstimates.merged_estimates_lose",
+    "AISafetyAtlas.Learning.AccurateEstimates.multiaccurate_tfae",
+    "AISafetyAtlas.Learning.AccurateEstimates.nearly_accurate_iff",
+    "AISafetyAtlas.Learning.AccurateEstimates.partialSum_accurate",
+    "AISafetyAtlas.Learning.AccurateEstimates.partialSum_accurate_one",
+    "AISafetyAtlas.Learning.AccurateEstimates.partialSum_error",
+    "AISafetyAtlas.Learning.AccurateEstimates.rowSum_accurate",
+    "AISafetyAtlas.Learning.AccurateEstimates.rowSum_eq",
     "AISafetyAtlas.Learning.AddressLimits.card_computed_le",
     "AISafetyAtlas.Learning.AddressLimits.spread_ge",
+    "AISafetyAtlas.Learning.BudgetLevels.exists_product_estimates",
+    "AISafetyAtlas.Learning.BudgetLevels.exists_product_estimates_of_bound",
+    "AISafetyAtlas.Learning.BudgetLevels.exists_simplifications",
+    "AISafetyAtlas.Learning.ClauseSteps.estimate_ret",
+    "AISafetyAtlas.Learning.ClauseSteps.estimate_time_le",
+    "AISafetyAtlas.Learning.ClauseSteps.parityCoefficient_clause",
+    "AISafetyAtlas.Learning.CovariancePropagation.estimate_eq_full",
+    "AISafetyAtlas.Learning.CovariancePropagation.means_exact",
+    "AISafetyAtlas.Learning.CovariancePropagation.run_time_le",
+    "AISafetyAtlas.Learning.CovarianceSketch.exists_messages",
+    "AISafetyAtlas.Learning.CovarianceSketch.sum_tails_le",
+    "AISafetyAtlas.Learning.CumulantIndependence.indepFun_iff_jointCumulant_eq_zero",
+    "AISafetyAtlas.Learning.CumulantPropagation.estimate_eq",
+    "AISafetyAtlas.Learning.CumulantPropagation.estimate_univ",
     "AISafetyAtlas.Learning.Decoys.bounded_or_linear",
     "AISafetyAtlas.Learning.Decoys.regret_audited_ge",
     "AISafetyAtlas.Learning.Decoys.regret_audited_ge_of_shared",
     "AISafetyAtlas.Learning.Decoys.regret_audited_le_of_mostLikely",
+    "AISafetyAtlas.Learning.DiagramSummation.jointCumulant_eval",
+    "AISafetyAtlas.Learning.DiagramSummation.jointCumulant_eval_deriv",
+    "AISafetyAtlas.Learning.DiagramSummation.jointCumulant_prod",
     "AISafetyAtlas.Learning.ErrorOverAllBudgets.exists_estimates",
     "AISafetyAtlas.Learning.ErrorOverAllBudgets.exists_labels",
     "AISafetyAtlas.Learning.ErrorOverAllBudgets.sampleError_le",
+    "AISafetyAtlas.Learning.ExtremeDegrees.error_extreme",
     "AISafetyAtlas.Learning.FreeEnergyScaling.factEnergy_sub_le",
     "AISafetyAtlas.Learning.FreeEnergyScaling.freeEnergy_power_le",
+    "AISafetyAtlas.Learning.GelfandPairs.finiteDimensional_of_irreducible",
+    "AISafetyAtlas.Learning.GelfandPairs.gelfand_pair_error",
+    "AISafetyAtlas.Learning.GelfandPairs.gelfand_pair_error_of_large_parts",
+    "AISafetyAtlas.Learning.GelfandPairs.mean_error_le_of_decreasing",
+    "AISafetyAtlas.Learning.GelfandPairs.mean_error_le_of_symmetricElements",
+    "AISafetyAtlas.Learning.HeavyQueries.card_queried_le",
+    "AISafetyAtlas.Learning.HeavyQueries.error_le",
+    "AISafetyAtlas.Learning.HeavyQueries.exists_capped",
+    "AISafetyAtlas.Learning.HeavyQueries.exists_graph_estimates",
+    "AISafetyAtlas.Learning.HeavyQueries.exists_thresholds",
+    "AISafetyAtlas.Learning.HeavyQueries.mix_congr",
+    "AISafetyAtlas.Learning.HeuristicArguments.abs_sub_sum_eq",
+    "AISafetyAtlas.Learning.HeuristicArguments.exists_oscillating",
+    "AISafetyAtlas.Learning.HeuristicArguments.midrange_add_iff",
+    "AISafetyAtlas.Learning.HeuristicArguments.not_complete",
+    "AISafetyAtlas.Learning.HeuristicArguments.random_debate",
+    "AISafetyAtlas.Learning.ImputedMoments.chainCov_posSemidef",
+    "AISafetyAtlas.Learning.ImputedMoments.chainRun_eq",
+    "AISafetyAtlas.Learning.ImputedMoments.markovGuess_realized",
+    "AISafetyAtlas.Learning.ImputedMoments.sixthCumulant_ge",
+    "AISafetyAtlas.Learning.ImputedMoments.sparseEstimate_alternating",
+    "AISafetyAtlas.Learning.ImputedMoments.zero_fill_impossible",
+    "AISafetyAtlas.Learning.IndependentGates.chance_eq_of_indepFun",
+    "AISafetyAtlas.Learning.Isserlis.integral_prod_eq_hafnian",
+    "AISafetyAtlas.Learning.Isserlis.integral_prod_eq_sum_pairings",
+    "AISafetyAtlas.Learning.Isserlis.integral_prod_eq_sum_pairings_moments",
+    "AISafetyAtlas.Learning.Isserlis.pairingSum_eq_sum_pairingsOn",
+    "AISafetyAtlas.Learning.IteratedEstimation.condExp_error_mul_eq_zero",
+    "AISafetyAtlas.Learning.JointCumulants.moment_eq_sum_finpartition",
     "AISafetyAtlas.Learning.JointLimits.memory_add_data_le",
     "AISafetyAtlas.Learning.LanguageFeedback.exists_regret_steps_ge",
     "AISafetyAtlas.Learning.LanguageFeedback.not_printedTheorem",
+    "AISafetyAtlas.Learning.MatrixSumEstimate.matrixSum_selfAccurate_iff",
+    "AISafetyAtlas.Learning.MatrixSumEstimate.msOLS_accurate",
+    "AISafetyAtlas.Learning.MatrixSumEstimate.rowColMsOLS_leastSquares",
     "AISafetyAtlas.Learning.MemoryPrice.memory_worth_le",
+    "AISafetyAtlas.Learning.MultiplicityFree.IsMultiplicityFree.merge",
+    "AISafetyAtlas.Learning.PermanentSquares.factorial_smul_permanent",
+    "AISafetyAtlas.Learning.PermanentSquares.permanent_nonneg",
+    "AISafetyAtlas.Learning.PermanentSteps.state_eq",
+    "AISafetyAtlas.Learning.PermanentSteps.state_univ",
     "AISafetyAtlas.Learning.PoisonCount.copies_le",
     "AISafetyAtlas.Learning.PoisonCount.isLeast_of_copies",
+    "AISafetyAtlas.Learning.RandomHalfspaces.exists_halfspace_directions",
     "AISafetyAtlas.Learning.ReshapeCost.event_le_of_pointwise",
     "AISafetyAtlas.Learning.ReshapeCost.hasDerivAt_mean",
     "AISafetyAtlas.Learning.ReshapeCost.pair_old_le",
     "AISafetyAtlas.Learning.ReshapeCost.raise_isLeast",
+    "AISafetyAtlas.Learning.SamplingError.covariance_sampling_error",
     "AISafetyAtlas.Learning.ScalingLimits.data_power_law_le",
     "AISafetyAtlas.Learning.ScalingLimits.power_law_le",
+    "AISafetyAtlas.Learning.SecondArgmax.errorRate_eq",
+    "AISafetyAtlas.Learning.SecondArgmax.errorRate_handmade",
+    "AISafetyAtlas.Learning.SecondArgmax.errorRate_trained",
+    "AISafetyAtlas.Learning.SecondArgmax.errorRate_trained_mem",
+    "AISafetyAtlas.Learning.SecondArgmax.handmade_isRight",
+    "AISafetyAtlas.Learning.SecondArgmax.normalPair_cone",
+    "AISafetyAtlas.Learning.SecondArgmax.normalPair_wedge",
+    "AISafetyAtlas.Learning.SecondArgmax.normalPair_wedge_left",
+    "AISafetyAtlas.Learning.SecondArgmax.trained_not_isRight_iff",
     "AISafetyAtlas.Learning.SharedRuleCapacity.shared_rule_price_attained",
     "AISafetyAtlas.Learning.SharedRuleCapacity.shared_rule_price_le",
     "AISafetyAtlas.Learning.SharedRuleCapacity.zero_data_dual_use_overhang",
     "AISafetyAtlas.Learning.SharedRules.jointEntropy_sub_le",
     "AISafetyAtlas.Learning.SharedRules.shared_power_le",
     "AISafetyAtlas.Learning.SharedRules.shared_price_le",
+    "AISafetyAtlas.Learning.SignSeries.exists_tendsto_sum",
+    "AISafetyAtlas.Learning.SignSeries.lintegral_tsum_positive_eq_top",
+    "AISafetyAtlas.Learning.Sketch.exists_finite_sketch",
+    "AISafetyAtlas.Learning.Sketch.exists_list_sketch",
+    "AISafetyAtlas.Learning.Sketch.exists_sketch",
+    "AISafetyAtlas.Learning.StepwiseSimplification.exists_inputs",
+    "AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_le_sampling",
+    "AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_of_inputs",
     "AISafetyAtlas.Learning.StepwiseSimplification.exists_product_estimate_of_shift",
     "AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification",
     "AISafetyAtlas.Learning.StepwiseSimplification.exists_simplification_of_symmetry",
     "AISafetyAtlas.Learning.StepwiseSimplification.meanError_eq",
+    "AISafetyAtlas.Learning.StepwiseSimplification.meanError_eq_of_moment",
+    "AISafetyAtlas.Learning.SymmetricProducts.mean_error_le",
     "AISafetyAtlas.Learning.UnpredictableErrors.exists_rule",
     "AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_features",
     "AISafetyAtlas.Learning.UnpredictableErrors.exists_rule_squares",
@@ -7219,8 +8342,12 @@
     "AISafetyAtlas.Oversight.BackdoorDetection.confidence_eq_half_of_infinite",
     "AISafetyAtlas.Oversight.BackdoorDetection.confidence_mem_Icc",
     "AISafetyAtlas.Oversight.BackdoorDetection.exists_attack",
+    "AISafetyAtlas.Oversight.BackdoorDetection.exists_winsWith_of_pac",
+    "AISafetyAtlas.Oversight.BackdoorDetection.le_integral_winProb",
     "AISafetyAtlas.Oversight.BackdoorDetection.majority_wins",
+    "AISafetyAtlas.Oversight.BackdoorDetection.prediction_error_le",
     "AISafetyAtlas.Oversight.BackdoorDetection.tendsto_confidence_iff",
+    "AISafetyAtlas.Oversight.BackdoorDetection.vote_wins",
     "AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le",
     "AISafetyAtlas.Oversight.CalibratedConservatism.Setup.average_loss_le_of_margin",
     "AISafetyAtlas.Oversight.ChecksInTurn.in_turn",
@@ -7316,6 +8443,9 @@
     "AISafetyAtlas.Oversight.ReleaseSteps.one_by_one",
     "AISafetyAtlas.Oversight.ReleaseSteps.simple_near_best",
     "AISafetyAtlas.Oversight.ReleaseSteps.steady_growth",
+    "AISafetyAtlas.Oversight.ReusedKey.klDiv_uniformOn_le",
+    "AISafetyAtlas.Oversight.ReusedKey.success_le_of_reused_key",
+    "AISafetyAtlas.Oversight.ReusedKey.success_le_pow_mul_of_reused_key",
     "AISafetyAtlas.Oversight.ReviewShopping.release_check",
     "AISafetyAtlas.Oversight.ReviewShopping.shopping_le",
     "AISafetyAtlas.Oversight.ReviewShopping.shopping_le_rate",
@@ -7328,6 +8458,11 @@
     "AISafetyAtlas.Oversight.StopOrder.some_law_needed",
     "AISafetyAtlas.Oversight.StrategicAudits.AuditGame.exists_adaptive_unique",
     "AISafetyAtlas.Oversight.StrategicAudits.AuditGame.pooling_top_isAdaptiveEquilibrium",
+    "AISafetyAtlas.Oversight.TreeBackdoors.Tree.eval_of_agree",
+    "AISafetyAtlas.Oversight.TreeBackdoors.Tree.sum_two_pow_looked_le",
+    "AISafetyAtlas.Oversight.TreeBackdoors.detect_wins",
+    "AISafetyAtlas.Oversight.TreeBackdoors.one_le_of_isValid",
+    "AISafetyAtlas.Oversight.TreeBackdoors.shallow_wins",
     "AISafetyAtlas.Oversight.VendorCloud.committee_iff",
     "AISafetyAtlas.Oversight.VendorCloud.equal_votes",
     "AISafetyAtlas.Oversight.VendorCloud.five_enough",
@@ -7426,6 +8561,7 @@
     "AISafetyAtlas.Sovereignty.SkillWatch.measure_false_skill_alarm_le",
     "AISafetyAtlas.Sovereignty.SkillWatch.measure_false_skill_certificate_le",
     "AISafetyAtlas.Sovereignty.SkillWatch.measure_lost_skill_unnoticed_le",
+    "AISafetyAtlas.Sovereignty.SymmetricChoice.mostOrbit_distribution",
     "AISafetyAtlas.Sovereignty.countsAs_validates_refl_and_trans",
     "AISafetyAtlas.Sovereignty.demandwise_iff_exists_selector",
     "AISafetyAtlas.Sovereignty.empowerment_eq_log_card_range",

@@ -534,6 +534,42 @@ for entropy, KL divergence, conditional independence, d-separation, concentratio
 inequalities and singular values return zero files. It is a pure-mathematics
 substrate, not a safety library, which is the division this repository wants.
 
+## Lean 4: Turner and Tadepalli (2022)
+
+Read 2026-12-31.
+
+| Repository | License | Commit, Lean | Holds | In the atlas |
+|---|---|---|---|---|
+| [`Psychedelegate/retargetable-power-seeking-lean`](https://github.com/Psychedelegate/retargetable-power-seeking-lean) | Apache-2.0 | `4fc668b`, 4.37.0-rc2 | 84 theorems on *Parametrically Retargetable Decision-Makers Tend To Seek Power*: section 3, lemmas B.1 to B.3, B.6, B.7, B.9 to B.11, theorem A.13, and proposition A.11's items 1 to 4 and 6 for single utilities; lemma B.5 for distributions with finite support. It also reports that lemma B.7 is false as printed. Items 5 and 7 are not in it | nothing was copied. `LAND-SOV-RETARGETABLE-001` has all seven items, items 1 to 6 for all distributions over utilities as in print. Lemmas B.1 to B.3 and B.6 are not in the atlas |
+
+## Lean 4: causal abstraction — Fan and Zhang (adapted), and LeanInterp
+
+Read 2026-12-31.
+
+| Repository | License | Commit, Lean | Holds | In the atlas |
+|---|---|---|---|---|
+| [`Psychedelegate/causal-abstraction-composition-lean`](https://github.com/Psychedelegate/causal-abstraction-composition-lean) | Apache-2.0 | `3ed688d`, 4.37.0-rc2 | the Lean proofs of S. Fan and J. Zhang (arXiv:2612.29649), 123 theorems. The regularity in Theorem 1, Theorem 7 and Appendix H are not in it | Theorems 1 to 3 and Corollary 4 were restated for the interventions of the atlas and proved after it: `LAND-CAUSAL-CONSTRUCTIVE-001`, `LAND-CAUSAL-ANYGRAPH-001` |
+| [`unrulyabstractions/lean-interp`](https://github.com/unrulyabstractions/lean-interp) | Apache-2.0 | `7c9b880`, 4.37.0-rc2 | LeanInterp: about 272,000 lines on interpretability, among them Geiger and others (JMLR 2025), Theorem 1 of Sutter and others (2025), Lorenz and Tull (arXiv:2602.16612), Zhu, Garrido Mejia and Janzing (arXiv:2611.31795), and D'Acunto and others (arXiv:2509.25236) | nothing was copied. `LAND-CAUSAL-INTERVENTIONS-001`, `LAND-CAUSAL-ABSTRACTION-001` and `LAND-CAUSAL-ANYALGORITHM-001` were proved without it and overlap with it |
+
+**What LeanInterp has**, by its README at that commit.
+
+| Topic | Papers | Folder in `LeanInterp/` |
+|---|---|---|
+| Causal abstraction | Geiger and others (JMLR 2025); Lorenz and Tull (arXiv:2602.16612); Zhu, Garrido Mejia and Janzing (arXiv:2611.31795); D'Acunto and others (arXiv:2509.25236); Sutter and others (2025), Theorem 1 | `CausalAbstraction`, `CompositionalAbstraction`, `ConstructiveAbstraction`, `AbstractionNetworks`, `NonLinearRepresentation` |
+| Whether an explanation is unique | Méloux and others (arXiv:2502.20914); Dhor and Chen (arXiv:2608.10172); circuits in small Boolean networks | `Identifiability`, `SpectralIdentifiability`, `BooleanCircuits`, `WhichCircuit` |
+| Reward hacking | Skalse and others (arXiv:2209.13085); Karwowski, Zhuang and Hadfield-Menell, Laidlaw, Manheim and Garrabrant, Everitt, Gao and their coauthors; *Countdown-Code* (arXiv:2603.07084) | `RewardHacking`, `CountdownCode` |
+| Hallucination, and learning in the limit | Kalai and others (arXiv:2509.04664); Panigrahi, Wei and Zhang (arXiv:2607.23361); Li and others (arXiv:2605.06211) | `Hallucination`, `HallucinationRates`, `LearningInTheLimit` |
+| Training of language models | Gibbs variational principle, DPO, policy gradients, GRPO; model collapse (arXiv:2305.17493) | `RLForLLM`, `RLvsSFT`, `ModelCollapse` |
+| Several agents, and persuasion | the authors' study of collusion; Kamenica and Gentzkow (2011) | `SwarmCollusion`, `Persuasion` |
+| Category theory of learning, games, stability and language | about fifteen papers | `GradientLearning`, `CategoricalCybernetics`, `CompositionalRL`, `CategoricalLyapunov`, `EnrichedLanguage` and others |
+| Links between the papers | the authors' own | `Bridges` |
+
+The atlas also grades Skalse and others (2022), Zhuang and Hadfield-Menell (2020), and Manheim and Garrabrant (2018), so these are worth comparing.
+
+LeanInterp covers more of Geiger and others than the atlas, interchange interventions included, so it is the place to look first for
+results on interpretability. Two theorems are stated for more cases here: a change of coordinates is an exact transformation without a condition on the number of
+values, and Theorem 1 of Sutter and others holds for any uncountable set of values of a neuron and any outputs.
+
 ## Lean 4: audieleon/goodhart — Skalse and Ng, reproduced and read (BY-037)
 
 Reproduced 2026-07-28, statements read 2026-09-10.
@@ -604,6 +640,17 @@ roughly 230 of 1,351 Skalse lines and would carry declarations whose names
 promise more than their statements deliver into a tree whose discipline is
 catching exactly that. Read as a reference proof when the atlas builds its own
 Skalse layer; nothing here is copied and no attribution obligation is incurred.
+
+**Since 2026-12-31 the atlas has its own layer for finite policy sets**,
+`AISafetyAtlas.Goodhart.FiniteHackability`: Theorems 2 and 3 and Corollary 3 as
+equivalences with the count corrected.
+[`unrulyabstractions/lean-interp`](https://github.com/unrulyabstractions/lean-interp)
+(Apache-2.0, `7c9b880`, Lean 4.37.0-rc2; folder `RewardHacking`, read 2026-12-31) found
+independently that Theorem 2 and Corollary 3 fail when the visit counts are on one line,
+proves them for the other case, and refutes the printed ones inside an environment. It
+reports the wrong count in Theorem 3 without formalizing the theorem. The atlas's proof
+of `exists_tilt` uses the idea of its tilt argument; no code was copied. It also has
+Theorem 1, which the atlas does not.
 
 ## Prove2Me / Formalpedia — Jordan form exists, outside every repository (2026-09-12)
 

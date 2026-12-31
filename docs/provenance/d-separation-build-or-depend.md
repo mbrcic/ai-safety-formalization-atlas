@@ -604,3 +604,21 @@ no `sorry`, and are Apache-2.0. The decision does not have to be made until
 Theorem 9 is actually the consumer, and §8.4's next measurement — which of
 `Separation.lean`'s lemmas its soundness half reads — is now answerable against
 a working import rather than a hypothetical one.
+
+## 11. Vendored, 2026-12-31
+
+The package is no longer required. The five files that `AISafetyAtlas.Causal.DSep` and `AISafetyAtlas.Knowledge.LiveChecks` import,
+and nothing else of it, are in [`vendor/Causalean/`](../../vendor/Causalean/PROVENANCE.md), byte-identical at `e298f649`, under their
+own module names. That reverses "vendor stays the worst option" in §10.5, for two reasons measured since §9.1:
+
+* **Pinning a commit did not protect against upstream.** §9.1 argued against vendoring because it would fork a young,
+  single-author project, and preferred a hard pin. On 2026-10-06 upstream replaced its history with one commit, and the pinned
+  `b60f54a6` stopped resolving from a clone. A copy of the text is the only pin that cannot disappear.
+* **The dependency held the toolchain.** On 2026-12-31 Causalean was the one required package whose newest revision is still on
+  Lean `v4.33.0`; Foundation is on `v4.37.1` and PFR on `v4.38.0-rc2`. Requiring it meant any upgrade waited for it, for 2,774
+  lines out of about 585,000.
+
+The copy is not a fork: no line was changed, and the module names are upstream's, so a later `require` replaces it without
+touching an import. What would replace it in Mathlib is watched by `vendor/shims.json`, checked by
+`scripts/check_vendor_shims.py` in the Lean CI job and on a gate run where Mathlib is present.
+

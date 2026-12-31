@@ -1,6 +1,6 @@
 name = "ai-safety-formalization-atlas"
 version = "0.10.1"
-defaultTargets = ["AISafetyAtlas", "TauCeti", "FormalPapers", "Cslib"]
+defaultTargets = ["AISafetyAtlas", "TauCeti", "FormalPapers", "Cslib", "Causalean", "ELU"]
 
 [leanOptions]
 warningAsError = true
@@ -85,6 +85,20 @@ roots = ["Cslib", "CslibFrontier"]
 globs = ["Cslib", "Cslib.+", "CslibFrontier", "CslibFrontier.+"]
 leanOptions = { maxSynthPendingDepth = 3 }
 
+# Vendored from DavidRitzwoller/EconometricsLeanUtilities (Apache-2.0): Isserlis'
+# formula, the mean of a product of jointly Gaussian variables as a sum over
+# pairings, on Mathlib's `HasGaussianLaw`. Six files. Vendored rather than
+# required because upstream pins Lean v4.37.0. Module names are upstream's, so
+# a later `require` replaces this copy without touching imports. What would
+# replace it in Mathlib is watched by vendor/shims.json.
+# Revisions, changed lines and checks: vendor/ELU/PROVENANCE.md.
+[[lean_lib]]
+name = "ELU"
+srcDir = "vendor/ELU"
+roots = ["ELU"]
+globs = ["ELU.+"]
+leanOptions = { maxSynthPendingDepth = 3, relaxedAutoImplicit = false, autoImplicit = false }
+
 # Copied from ColombanD/open-source-game-theory, which has NO LICENSE: bounded
 # Löb and programs that read each other's source. Read PROVENANCE.md there
 # before reusing it. Not a default target: a build takes about an hour, and its
@@ -97,31 +111,22 @@ roots = ["BoundedLoeb", "ArithS", "PrisonersDilemma", "FoundationBackport"]
 globs = ["BoundedLoeb", "ArithS.+", "PrisonersDilemma.+", "FoundationBackport.+"]
 leanOptions = { warningAsError = false }
 
-# d-separation on finite DAGs: `Causalean.Graph.DAG.dSep`, the Bayes-Ball
-# reachability it is computed by, and the active-path characterisation. Taken
-# from a shared library rather than rebuilt, for the reason recorded in
-# docs/guide/methodology.md and measured in
-# docs/provenance/d-separation-build-or-depend.md: the closure is 2,595 lines at e298f649
-# with no `sorry`, and nothing in it is a statement this repository grades.
-#
-# Pinned to upstream by commit rather than by branch. A `module` file cannot
-# import a non-`module` one -- transitively, so no intermediate file escapes it --
-# and the four files in the import closure of `Graph/DSep/Separation.lean` had to
-# be converted, with one declaration's visibility changed (§10 of the provenance
-# note records why that one is forced). That conversion was offered upstream in
-# Jiyuan-Tan/CausalSmith#14 and landed in b60f54a6 (2026-09-10). Until 2026-10-05
-# this pointed at a fork carrying the same patch (mbrcic/CausalSmith 3b83b4f6),
-# then at b60f54a6. On 2026-10-06 upstream replaced its history with one commit,
-# e298f649, so b60f54a6 no longer resolves from a clone; this pin follows it.
-# e298f649 moves the graph layer into `Causalean.Graph` and renames active paths
-# to active walks (`IsActiveWalk`, `HasActiveWalk`); the definitions are otherwise
-# unchanged, and its lakefile sets `requiresModuleSystem = true`.
-#
-# The graph layer is consumed, and Ville's inequality from
-# `Causalean.Experimentation.Sequential.Ville`, which imports only Mathlib. `Causalean.SCM` carries arbitrary measurable
-# domains where `AISafetyAtlas.Causal.SCM` is finite, so its do-calculus does not
-# transfer at this repository's SCM -- see §8.3 of the provenance note.
-[[require]]
+# Vendored from Jiyuan-Tan/CausalSmith (Apache-2.0), the `Causalean` package:
+# finite DAGs, the Bayes-Ball search and d-separation, consumed by
+# AISafetyAtlas.Causal.DSep, and Ville's inequality, consumed by
+# AISafetyAtlas.Knowledge.LiveChecks. Five whole files, byte-identical at
+# e298f649. The package was required until 2026-12-31, but the atlas used only
+# these files, and Causalean was the one requirement whose newest revision is
+# still on Lean v4.33.0. Why d-separation is taken from a shared library rather
+# than rebuilt: docs/provenance/d-separation-build-or-depend.md. Module names
+# are upstream's, so a later `require` replaces this copy without touching
+# imports. What would replace it in Mathlib is watched by vendor/shims.json.
+# Revisions and checks: vendor/Causalean/PROVENANCE.md. The copies stay
+# byte-identical, and five uses of names this Mathlib deprecates are warnings,
+# as upstream builds them, not errors.
+[[lean_lib]]
 name = "Causalean"
-git = "https://github.com/Jiyuan-Tan/CausalSmith.git"
-rev = "e298f64908520f29348e3f480b72db63d37dd574"
+srcDir = "vendor/Causalean"
+roots = ["Causalean"]
+globs = ["Causalean.+"]
+leanOptions = { maxSynthPendingDepth = 3, relaxedAutoImplicit = false, warningAsError = false }

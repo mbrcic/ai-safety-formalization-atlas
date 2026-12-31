@@ -139,6 +139,8 @@ public import AISafetyAtlas.Goodhart.RegulatoryTarget
 public import AISafetyAtlas.Examples.Goodhart.RegulatoryTarget
 public import AISafetyAtlas.Goodhart.Hackability
 public import AISafetyAtlas.Examples.Goodhart.Hackability
+public import AISafetyAtlas.Goodhart.FiniteHackability
+public import AISafetyAtlas.Examples.Goodhart.FiniteHackability
 public import AISafetyAtlas.Fairness.ApproximateRiskAssignment
 public import AISafetyAtlas.Examples.Fairness.ApproximateRiskAssignment
 public import AISafetyAtlas.Learning
@@ -182,6 +184,14 @@ public import AISafetyAtlas.Causal.Goal
 public import AISafetyAtlas.Causal.ControlledProcess
 public import AISafetyAtlas.Causal.GoalDynamics
 public import AISafetyAtlas.Causal.Corruption
+public import AISafetyAtlas.Causal.InterventionAlgebra
+public import AISafetyAtlas.Causal.Abstraction
+public import AISafetyAtlas.Causal.AnyAlgorithm
+public import AISafetyAtlas.Causal.ConstructiveMap
+public import AISafetyAtlas.Causal.AnyGraph
+public import AISafetyAtlas.Examples.Causal.Abstraction
+public import AISafetyAtlas.Examples.Causal.AnyAlgorithm
+public import AISafetyAtlas.Examples.Causal.ConstructiveMap
 public import AISafetyAtlas.Examples.Causal.Model
 public import AISafetyAtlas.Examples.Causal.BayesianNetwork
 public import AISafetyAtlas.Examples.Causal.BehavioralCollision
@@ -311,12 +321,75 @@ public import AISafetyAtlas.Knowledge.HumanVote
 public import AISafetyAtlas.Examples.Knowledge.HumanVote
 public import AISafetyAtlas.Oversight.BackdoorDetection
 public import AISafetyAtlas.Examples.Oversight.BackdoorDetection
+public import AISafetyAtlas.Oversight.TreeBackdoors
+public import AISafetyAtlas.Examples.Oversight.TreeBackdoors
+public import AISafetyAtlas.Oversight.ReusedKey
+public import AISafetyAtlas.Examples.Oversight.ReusedKey
 public import AISafetyAtlas.Learning.UnpredictableErrors
 public import AISafetyAtlas.Examples.Learning.UnpredictableErrors
 public import AISafetyAtlas.Learning.StepwiseSimplification
 public import AISafetyAtlas.Examples.Learning.StepwiseSimplification
+public import AISafetyAtlas.Learning.PermanentSteps
+public import AISafetyAtlas.Examples.Learning.PermanentSteps
+public import AISafetyAtlas.Learning.CommutingKernels
+public import AISafetyAtlas.Learning.Sketch
+public import AISafetyAtlas.Learning.SymmetricProducts
+public import AISafetyAtlas.Learning.HarmonicPolynomials
+public import AISafetyAtlas.Learning.IntegrableKernels
+public import AISafetyAtlas.Learning.SphericalHarmonics
+public import AISafetyAtlas.Learning.SphereGelfandPair
+public import AISafetyAtlas.Learning.RandomHalfspaces
+public import AISafetyAtlas.Examples.Learning.SymmetricProducts
+public import AISafetyAtlas.Learning.MultiplicityFree
+public import AISafetyAtlas.Learning.SamplingError
+public import AISafetyAtlas.Examples.Learning.SamplingError
+public import AISafetyAtlas.Learning.GelfandPairs
+public import AISafetyAtlas.Examples.Learning.GelfandPairs
+public import AISafetyAtlas.Learning.MergedParts
+public import AISafetyAtlas.Examples.Learning.CubeSymmetries
 public import AISafetyAtlas.Learning.ErrorOverAllBudgets
+public import AISafetyAtlas.Learning.ClauseSteps
 public import AISafetyAtlas.Examples.Learning.ErrorOverAllBudgets
+public import AISafetyAtlas.Learning.ExtremeDegrees
+public import AISafetyAtlas.Examples.Learning.RandomLiterals
+public import AISafetyAtlas.Learning.BudgetLevels
+public import AISafetyAtlas.Examples.Learning.BudgetLevels
+public import AISafetyAtlas.Learning.AccurateEstimates
+public import AISafetyAtlas.Examples.Learning.AccurateEstimates
+public import AISafetyAtlas.Learning.Isserlis
+public import AISafetyAtlas.Learning.ImputedMoments
+public import AISafetyAtlas.Examples.Learning.ImputedMoments
+public import AISafetyAtlas.Learning.PermanentSquares
+public import AISafetyAtlas.Examples.Learning.PermanentSquares
+public import AISafetyAtlas.Learning.IndependentGates
+public import AISafetyAtlas.Examples.Learning.IndependentGates
+public import AISafetyAtlas.Learning.MatrixSumEstimate
+public import AISafetyAtlas.Examples.Learning.MatrixSumEstimate
+public import AISafetyAtlas.Learning.CovariancePropagation
+public import AISafetyAtlas.Examples.Learning.CovariancePropagation
+public import AISafetyAtlas.Learning.JointCumulants
+public import AISafetyAtlas.Learning.CumulantIndependence
+public import AISafetyAtlas.Examples.Learning.JointCumulants
+public import AISafetyAtlas.Learning.DiagramSummation
+public import AISafetyAtlas.Examples.Learning.DiagramSummation
+public import AISafetyAtlas.Learning.SignSeries
+public import AISafetyAtlas.Learning.HeuristicArguments
+public import AISafetyAtlas.Examples.Learning.SignSeries
+public import AISafetyAtlas.Examples.Learning.HeuristicArguments
+public import AISafetyAtlas.Learning.DebateValue
+public import AISafetyAtlas.Learning.RandomDebate
+public import AISafetyAtlas.Examples.Learning.RandomDebate
+public import AISafetyAtlas.Learning.IteratedEstimation
+public import AISafetyAtlas.Examples.Learning.IteratedEstimation
+public import AISafetyAtlas.Learning.CumulantPropagation
+public import AISafetyAtlas.Examples.Learning.CumulantPropagation
+public import AISafetyAtlas.Examples.Learning.Isserlis
+public import AISafetyAtlas.Learning.HeavyQueries
+public import AISafetyAtlas.Examples.Learning.HeavyQueries
+public import AISafetyAtlas.Learning.CovarianceSketch
+public import AISafetyAtlas.Examples.Learning.CovarianceSketch
+public import AISafetyAtlas.Learning.SecondArgmax
+public import AISafetyAtlas.Examples.Learning.SecondArgmax
 public import AISafetyAtlas.Learning.WeightCapacity
 public import AISafetyAtlas.Examples.Learning.WeightCapacity
 public import AISafetyAtlas.Learning.ScalingLimits
@@ -396,6 +469,7 @@ public import AISafetyAtlas.Sovereignty.TrulyPlayable
 public import AISafetyAtlas.Sovereignty.TrulyPlayableRepresentation
 public import AISafetyAtlas.Sovereignty.Retargetable
 public import AISafetyAtlas.Sovereignty.EUDetermined
+public import AISafetyAtlas.Sovereignty.OrbitRationalities
 public import AISafetyAtlas.Sovereignty.Independence
 public import AISafetyAtlas.Sovereignty.Rights
 public import AISafetyAtlas.Sovereignty.Representation
@@ -450,6 +524,7 @@ public import AISafetyAtlas.Examples.Sovereignty.TrulyPlayable
 public import AISafetyAtlas.Examples.Sovereignty.TrulyPlayableRepresentation
 public import AISafetyAtlas.Examples.Sovereignty.Retargetable
 public import AISafetyAtlas.Examples.Sovereignty.EUDetermined
+public import AISafetyAtlas.Examples.Sovereignty.OrbitRationalities
 public import AISafetyAtlas.Examples.Sovereignty.Independence
 public import AISafetyAtlas.Examples.Sovereignty.Rights
 public import AISafetyAtlas.Examples.Sovereignty.Representation
@@ -673,10 +748,69 @@ the result is not proved here.
 | `AISafetyAtlas.Examples.Learning.LanguageFeedback` | Twenty steps with ten choices: at most `20` failures with corrections, at least `5 * 10 ^ 18` with yes or no |
 | `AISafetyAtlas.Learning.UnpredictableErrors` | Defensive forecasting: if the truth is shown after each estimate, one rule makes errors that no test in a given family predicts for long |
 | `AISafetyAtlas.Examples.Learning.UnpredictableErrors` | At most 2 percent after 10,000 questions, and one half without the answers |
-| `AISafetyAtlas.Learning.StepwiseSimplification` | The deduction-projection estimator: simplify a long random computation after each step, and the mean error of the end result is at most `1 / (m + 1)` of the scale with symmetry, and `k / (m + 1)` without |
-| `AISafetyAtlas.Examples.Learning.StepwiseSimplification` | The share of inputs that meet a formula with random signs |
+| `AISafetyAtlas.Learning.StepwiseSimplification` | The deduction-projection estimator: simplify a long random computation after each step, and the mean error of the end result is at most `1 / (m + 1)` of the scale for any independent steps, with or without symmetry |
+| `AISafetyAtlas.Examples.Learning.StepwiseSimplification` | The share of inputs that meet a random formula, and random permanents |
+| `AISafetyAtlas.Learning.PermanentSteps` | The permanent built one row at a time on numbers at sets of columns, after Wu's note on the permanent |
+| `AISafetyAtlas.Examples.Learning.PermanentSteps` | The first step, and a two by two permanent |
+| `AISafetyAtlas.Learning.CommutingKernels` | Why the errors of a step by step estimate do not add up, if everything that reads the state commutes with the projections |
+| `AISafetyAtlas.Learning.Sketch` | How much to keep of a function to answer a question that is drawn later: `m` numbers, or `3 m` bits, for an error of about `1 / m`, after Hilton (Alignment Research Center, 2025) |
+| `AISafetyAtlas.Learning.SymmetricProducts` | The same estimator for products of random functions on any probability space, if some symmetry swaps any two inputs: the mean error is at most `1 / (m + 1)` of the scale |
+| `AISafetyAtlas.Learning.HarmonicPolynomials` | Harmonic polynomials: how many there are of each degree, how rotations move them, and that only one of them up to a factor is fixed by the rotations about an axis, and that two of different degrees never agree on the sphere |
+| `AISafetyAtlas.Learning.SphereGelfandPair` | The rotations and the rotations fixing a point form a Gelfand pair in dimension at least three, with the harmonic polynomials as the parts |
+| `AISafetyAtlas.Learning.IntegrableKernels` | Integral operators of kernels whose rows and columns are integrable, by Schur's test; for a kernel that symmetries keep and that moves any point to any other, every row has the integral of the whole kernel |
+| `AISafetyAtlas.Learning.SphericalHarmonics` | The square integrable functions on a sphere split into the harmonic polynomials of each degree, irreducible and no two alike: under rotations in dimension at least three, and under all linear maps that keep lengths in any dimension |
+| `AISafetyAtlas.Learning.RandomHalfspaces` | The chance that all `k` neurons of a random layer are active, with a mean squared error of at most `2⁻ᵏ / (m + 1)` in any dimension, and with the harmonic polynomials as the directions |
+| `AISafetyAtlas.Examples.Learning.SymmetricProducts` | Ten dimensions and `99` numbers per neuron, or the harmonic polynomials of degree at most `2`; random turns of a function on a circle; a summary with `30` bits |
+| `AISafetyAtlas.Learning.MultiplicityFree` | The step by step estimate for any symmetries of a probability space, if no irreducible part of the square integrable functions occurs twice |
+| `AISafetyAtlas.Learning.SamplingError` | The mean squared error of `m` samples: for any function, for a random function, and for the covariances of a linear network |
+| `AISafetyAtlas.Examples.Learning.SamplingError` | Normal inputs and random signs, three samples from two coins, and one list of functions for every length |
+| `AISafetyAtlas.Learning.GelfandPairs` | The same for every compact Gelfand pair: Theorem 20 of Wu (Alignment Research Center, 2026) |
+| `AISafetyAtlas.Examples.Learning.GelfandPairs` | Shuffled copies of any function on a finite set; complex functions on a circle |
+| `AISafetyAtlas.Learning.MergedParts` | More symmetries join parts that they carry to each other, and an operator that keeps them has one number for each joined part |
+| `AISafetyAtlas.Examples.Learning.CubeSymmetries` | The cube with flips and permutations of its coordinates: the parts are the homogeneous polynomials of each degree, after Example 6 of Wu's note |
+| `AISafetyAtlas.Learning.ExtremeDegrees` | Keep the parities of lowest and highest degree: the error is at most a constant over their number, for factors that treat all bits alike |
+| `AISafetyAtlas.Examples.Learning.RandomLiterals` | Random clauses whose literals are drawn with replacement, without it, or by other laws, after section 2.5 of Wu's note |
 | `AISafetyAtlas.Learning.ErrorOverAllBudgets` | An estimator without samples whose errors over all budgets together stay below that of one sample, after Basu and others (Alignment Research Center, 2026) |
+| `AISafetyAtlas.Learning.ClauseSteps` | The estimator for clauses as a program with its steps counted, after Lemma 5.2 of Basu and others |
 | `AISafetyAtlas.Examples.Learning.ErrorOverAllBudgets` | Random formulas |
+| `AISafetyAtlas.Learning.BudgetLevels` | The deduction-projection estimator without symmetry: the mean errors over all budgets together are at most `4` times the scale, for any independent steps |
+| `AISafetyAtlas.Examples.Learning.BudgetLevels` | Random rotations, formulas and permanents, with any laws |
+| `AISafetyAtlas.Learning.AccurateEstimates` | Estimates whose errors do not correlate with given predictors, after Christiano and others (2024): no correction helps them, and how to merge arguments without losing one |
+| `AISafetyAtlas.Examples.Learning.AccurateEstimates` | Noisy sums, hafnians and permanents with normal entries |
+| `AISafetyAtlas.Learning.Isserlis` | Isserlis' theorem: the mean of a product of normal numbers with mean zero is the hafnian of their covariances, a sum over the ways to pair them |
+| `AISafetyAtlas.Examples.Learning.Isserlis` | Any multivariate normal law with mean zero |
+| `AISafetyAtlas.Learning.ImputedMoments` | Moments that an estimator fills in with zero can be those of no distribution, after Christiano, Neyman and Xu |
+| `AISafetyAtlas.Examples.Learning.ImputedMoments` | Print's covariances and cumulants, and a law on three points that reaches the bound |
+| `AISafetyAtlas.Learning.PermanentSquares` | The permanent of a positive semidefinite matrix as a sum of squares, so not negative, after Christiano, Neyman and Xu |
+| `AISafetyAtlas.Examples.Learning.PermanentSquares` | The Laplacian of a triangle: its permanent is not negative, but one observed term is |
+| `AISafetyAtlas.Learning.IndependentGates` | Boolean circuits, and the estimate that treats every gate as if its inputs were independent, after Christiano, Neyman and Xu |
+| `AISafetyAtlas.Examples.Learning.IndependentGates` | The circuit of Figure 1, estimated at `30/64` while its true chance is `2/8`, and two independent bits of any laws |
+| `AISafetyAtlas.Learning.MatrixSumEstimate` | The moments of a Gaussian, and which accuracy properties the matrix sum estimate of the permanent and its least squares merges with the row sum and column sum estimates have, after Christiano and others |
+| `AISafetyAtlas.Examples.Learning.MatrixSumEstimate` | Matrices of independent standard normal entries; the `2 × 2` and `3 × 3` cases |
+| `AISafetyAtlas.Learning.CovariancePropagation` | Arithmetic circuits, mean propagation, and sparse covariance propagation with its time, after Christiano, Neyman and Xu |
+| `AISafetyAtlas.Examples.Learning.CovariancePropagation` | The circuit of Figures 6 and 7, estimated at `1` by means and `2` by covariances, and a sum of inputs |
+| `AISafetyAtlas.Learning.JointCumulants` | Joint cumulants from moments over set partitions: equation (4), independence, Gaussians, and the rules for sums and products |
+| `AISafetyAtlas.Learning.CumulantIndependence` | For two finite families of bounded variables, independence is the absence of mixed cumulants |
+| `AISafetyAtlas.Examples.Learning.JointCumulants` | Variance and third cumulant as cumulants, independent coordinates, a standard normal, and a copied sign with a mixed cumulant |
+| `AISafetyAtlas.Learning.DiagramSummation` | Cumulants of products as sums over connected partitions, multilinearity, and the diagram summation formula for polynomials |
+| `AISafetyAtlas.Examples.Learning.DiagramSummation` | Which diagrams are connected, a variable that is `1` with chance `1/3` under `X` and `X²`, and a constant term |
+| `AISafetyAtlas.Learning.SignSeries` | Orthonormal series: mean-square convergence and an unbounded positive part |
+| `AISafetyAtlas.Learning.HeuristicArguments` | Estimates that chosen arguments make worse: the middle of the bounds, terms of the wrong sign, a debate, partial sums that swing forever, diagonalization |
+| `AISafetyAtlas.Examples.Learning.SignSeries` | Independent fair signs at `s = 3/4`, and at `s = 2/3` both parts infinite almost surely |
+| `AISafetyAtlas.Examples.Learning.HeuristicArguments` | Two and three worlds, unbounded errors, print's debate and one at `s = 1`, alternating terms |
+| `AISafetyAtlas.Learning.DebateValue` | The value of a debate in which two sides take turns to compute terms of a sum: greedy play is best for both |
+| `AISafetyAtlas.Learning.RandomDebate` | A debate about a random sum goes to infinity almost surely, though the sum converges; the position of the `k`-th draw of a kind |
+| `AISafetyAtlas.Examples.Learning.RandomDebate` | Independent bets with any two payments and mean zero; the harmonic series with fair signs |
+| `AISafetyAtlas.Learning.IteratedEstimation` | Iterated estimation, error orthogonality and the projection law; multiaccuracy with a notion of short arguments |
+| `AISafetyAtlas.Examples.Learning.IteratedEstimation` | The projection law beyond `L²`, two stages of information, a multiaccurate merge |
+| `AISafetyAtlas.Learning.CumulantPropagation` | Algorithm 1 of Christiano, Neyman and Xu: cumulant propagation, whose rules are those of the true cumulants on Gaussian inputs |
+| `AISafetyAtlas.Examples.Learning.CumulantPropagation` | Independent standard normal inputs, and cumulant propagation on the square of an input |
+| `AISafetyAtlas.Learning.HeavyQueries` | Points walk through a graph by a random map, which is asked only where many paths meet: with a limit on the questions in every run, the mean errors over all budgets add up to at most `17`, after Theorem 1.2 of Basu and others (2026) |
+| `AISafetyAtlas.Examples.Learning.HeavyQueries` | Random maps on any graph, one run with at most `100` questions in each layer, and chains of random functions |
+| `AISafetyAtlas.Learning.CovarianceSketch` | Short messages that answer each question about a covariance matrix: the errors over all lengths have a finite sum, after Theorem 5.18 of Basu and others (2026) |
+| `AISafetyAtlas.Examples.Learning.CovarianceSketch` | Deep linear networks with any weights |
+| `AISafetyAtlas.Learning.SecondArgmax` | The exact error rate of a trained network with ten weights, from AlgZoo (Alignment Research Center, 2026) |
+| `AISafetyAtlas.Examples.Learning.SecondArgmax` | Shares of the full angle for two normal numbers, and one mistake of the network |
 | `AISafetyAtlas.Learning.WeightCapacity` | How much a model of a given size can hold: beyond its memory each random bit costs one bit, the best model keeps what is used most, and capacity grows with the number of weights and the logarithm of their precision |
 | `AISafetyAtlas.Examples.Learning.WeightCapacity` | Two facts and one bit of memory: 0.3 bits are lost at best |
 | `AISafetyAtlas.Learning.ScalingLimits` | Power laws of use give power-law limits in size and data: what does not fit in memory, and what was not seen, is lost |
@@ -732,8 +866,12 @@ below arrives with it.
 | `AISafetyAtlas.Examples.Oversight.CalibratedConservatism` | A tempting harmful action, which shows that the transient term is needed, and three awkward feedback signals |
 | `AISafetyAtlas.Oversight.StrategicAudits` | Audits of agents that misreport when it pays: a plan that reacts to the reports can single out an outcome as good as any equilibrium of any fixed plan, and what an audit budget changes |
 | `AISafetyAtlas.Examples.Oversight.StrategicAudits` | A game with two types: no fixed plan is best, and two counterexamples about small budgets |
-| `AISafetyAtlas.Oversight.BackdoorDetection` | How often a detector can tell a hidden backdoor from a normal input, after Christiano, Hilton, Lecomte and Xu (ITCS 2025): the VC dimension of the class of classifiers decides |
-| `AISafetyAtlas.Examples.Oversight.BackdoorDetection` | Classes with 3, 10, 11 and infinitely many free labels, and two constant classifiers for which detection is certain |
+| `AISafetyAtlas.Oversight.BackdoorDetection` | How often a detector can tell a hidden backdoor from a normal input, after Christiano, Hilton, Lecomte and Xu (ITCS 2025): the VC dimension of the class of classifiers decides; voting with any learner, also one that is probably approximately correct; samples drawn anew in each round |
+| `AISafetyAtlas.Examples.Oversight.BackdoorDetection` | Classes with 3, 10, 11 and infinitely many free labels, two constant classifiers for which detection is certain, and voting with a learner that copies one label |
+| `AISafetyAtlas.Oversight.ReusedKey` | A detector's secret kept for many rounds: with at most `b` bits of feedback a round, the attacker gains at most `√(t b log 2 / 2)`, and a small chance to win grows by a factor of at most `2 ^ (t b)` |
+| `AISafetyAtlas.Examples.Oversight.ReusedKey` | A secret check among four inputs, one bit revealed a round |
+| `AISafetyAtlas.Oversight.TreeBackdoors` | A rare trigger in a decision tree shows itself by a long path, after Theorem 6.1 of Christiano, Hilton, Lecomte and Xu (ITCS 2025) |
+| `AISafetyAtlas.Examples.Oversight.TreeBackdoors` | A tree with a hundred leaves, and two trees on two bits |
 | `AISafetyAtlas.Oversight.VarietyBound` | Bridge: seeing and doing are independent oversight capacities, proved in both directions. Not re-exported by `Oversight.JointObservation` |
 | `AISafetyAtlas.Oversight.VarietyCheck` | The executable side of that bridge, with its agreement theorem. Backs `atlas-check`'s `variety` kind |
 
@@ -774,6 +912,14 @@ which is a separate Wolpert-specific development and is not migrated;
 | `AISafetyAtlas.Causal.DSep` | Everitt et al. 2021 Definition 6, stated at print's generality: overlapping source, target and conditioning sets, which the paper's own footnote 5 flags as intended and which upstream's `dSep` excludes by requiring pairwise disjointness. Clauses 1 and 2 are carried from `Causalean`; clause 3, the endpoint rule, is this file's, together with the Bayes-Ball equivalence that makes the result decidable and the recovery of upstream's predicate at disjoint sets |
 | `AISafetyAtlas.Causal.Requisite` | Everitt et al. 2021 Definition 7, nonrequisite and requisite observations: d-separation of an observation from the utility nodes downstream of the decision, given the other observations and the decision. Stated at an arbitrary vertex rather than only at observations, and without print's single-decision restriction, neither of which the condition uses; the disjointness lemma does ask that the decision be a decision, because a utility node may have parents and would otherwise sit in its own conditioning set |
 | `AISafetyAtlas.Causal.Incentive` | Everitt et al. 2021 Definition 17 and Theorem 18, both directions: nested potential responses, conditioning on a decision context, the instrumental control incentive, and the witnessing model its completeness half constructs. The one incentive criterion in that paper that needs no d-separation, and stated wider than print -- soundness at no hypothesis, completeness at `DecisionFree` rather than at a single-decision diagram |
+| `AISafetyAtlas.Causal.InterventionAlgebra` | Deterministic models that may have loops, their solutions, and how interventions combine: normal forms of sequences and intervention algebras |
+| `AISafetyAtlas.Causal.Abstraction` | When a simple causal model is a true description of a detailed one: exact transformations, changes of coordinates, constructive abstraction, and the three steps of every alignment |
+| `AISafetyAtlas.Causal.AnyAlgorithm` | With unrestricted one-to-one maps in each layer, every algorithm with the right outputs describes a network |
+| `AISafetyAtlas.Causal.ConstructiveMap` | The variables of a simple model rest on separate parts of the detailed one exactly when interventions one after the other are translated one by one |
+| `AISafetyAtlas.Causal.AnyGraph` | One model without causal links has a strong abstraction with every graph without loops |
+| `AISafetyAtlas.Examples.Causal.Abstraction` | Models with no or two solutions, a network for the larger of two numbers with a right and a wrong simple description, and a change of coordinates |
+| `AISafetyAtlas.Examples.Causal.AnyAlgorithm` | A network that copies two bits passes the test for an algorithm that computes an xor |
+| `AISafetyAtlas.Examples.Causal.ConstructiveMap` | Sums that share a variable, infinitely many sums that do not, and an endless chain of causes over a model without causes |
 | `AISafetyAtlas.Examples.Causal.Model` | A ternary-root, binary-child model exercising translation, a non-injective local map, and general normalization |
 | `AISafetyAtlas.Examples.Causal.BayesianNetwork` | The kernel as a Pearl causal Bayesian network, and a family whose members are truncated products but which is not one |
 | `AISafetyAtlas.Examples.Causal.BehavioralCollision` | Three models on two binary variables with one behavior. The construction submitted against MAIS-O23, machine-checked |
@@ -842,6 +988,8 @@ Import the specialization needed; the parent does not supply it.
 | `AISafetyAtlas.Knowledge.JudgeFloor` | Why an AI judge cannot lower the number of clean human checks that a claim about rare failures needs |
 | `AISafetyAtlas.Knowledge.SkippedTests` | Which part of a loss of skill is hidden by people who skip the test, and a bound that is right whoever skips |
 | `AISafetyAtlas.Knowledge.SlowDrift` | How many tests without AI it takes to notice a slow loss of skill, for any plan of tests |
+| `AISafetyAtlas.Goodhart.FiniteHackability` | Skalse et al. 2022, section 5.2: on finitely many policies, when a reward has a partner that never reverses its preferences and is not equivalent to it, and when it has a non-trivial simplification, both as equivalences on a count of dimensions. Print's count is one too low, so Theorems 2 and 3 and Corollary 3 are false as printed |
+| `AISafetyAtlas.Examples.Goodhart.FiniteHackability` | Print's two-state environment: 12 of 24 orderings of the four deterministic policies are realizable, two of the six pairs can be tied in each, three policies never; and the printed statements failing there and on one state |
 | `AISafetyAtlas.Goodhart.RandomChecks` | Why checks of random outputs say little about the best of `N` |
 | `AISafetyAtlas.Oversight.ExtraSignal` | When one more safety signal leads to more violations |
 | `AISafetyAtlas.Oversight.AllShortcuts` | When one schedule of charges can stop every shortcut of a provider: no mixture of shortcuts may look like compliance |
@@ -885,6 +1033,7 @@ Import the specialization needed; the parent does not supply it.
 | `AISafetyAtlas.Sovereignty.TrulyPlayableRepresentation` | Pauly's Theorem 3.2 at a finite outcome set, at every coalition including the empty and the grand one: every playable effectivity function over a finite outcome type is the effectivity function of a game form (`Playable.exists_gameForm_of_finite`, with its converse `exists_gameForm_iff_playable_of_finite`), and Goranko, Jamroga and Turrini's corrected theorem at any outcome type, truly playable iff the effectivity function of a game form (`TrulyPlayable.exists_gameForm`, `exists_gameForm_iff_trulyPlayable`). Proved by restricting to the core of the empty coalition's family and transporting a representing game back along the inclusion |
 | `AISafetyAtlas.Sovereignty.Retargetable` | Turner and Tadepalli 2022 section 3, whole: orbits under a group action on a parameter set, the `MostOrbit` counting relation, simple and multiple retargetability, and the theorem that an `n`-retargetable decision-maker favours `B` at `n` times as many orbit parameters as it favours `A`. Finite combinatorics -- no Markov decision process, no measure, no reward. Stated for an arbitrary group where print takes the symmetric group. **Not a result about power**: `A` and `B` are labels, and print's own footnote says no further structure is demanded |
 | `AISafetyAtlas.Sovereignty.EUDetermined` | Turner and Tadepalli 2022, appendix B.2 and theorem A.13: the chain from the section 3 counting theorem to expected-utility-determined decision-makers -- lemma B.7, definition B.8, lemma B.9, lemma B.10, definition A.12 and lemma B.11. Also definition A.7 with print's involution clause, which `Retargetable` drops and lemma B.7 needs. **Still not a result about power**: `A`, `B` and `C` are finite sets of vectors, and the paper's power reading is its appendix D, which instantiates them as recurrent state distributions in a Markov decision process |
+| `AISafetyAtlas.Sovereignty.OrbitRationalities` | Turner and Tadepalli 2022, proposition A.11: if `B` contains `n` copies of `A`, then in every orbit at least `n` times as many utilities, or distributions over utilities, favour `B`, for seven kinds of choice: the best option, a random best one, the worst, Boltzmann, the best of `k` draws, satisficing and quantilizing. `SymmetricChoice` lists what a further rule needs. Also lemma B.5 and definition B.12. **Not a result about power** |
 | `AISafetyAtlas.Sovereignty.Separations` | α-forcing countermodels: superadditivity holds under domination, wider targets are free, and the three readings of delegated authority are three obligations |
 | `AISafetyAtlas.Sovereignty.ConcurrentGameFrame` | Chen, Ju and Ågotnes (arXiv:2607.10567) at print's own carrier: an action frame with a state set, state-indexed availability and a joint action whose outcome is a **set** of successor states. Definition 1, Definition 5's alpha and actual effectivity functions, Definition 8's two conditions with `ActionFrame.ofGrand` making print's *"determined by the grand-coalition outcome function"* a construction, Definition 9's three conditions and the eight labels, and Fact 1's two items. Coalition monotonicity of alpha powers is proved **without** seriality, where the game-form version carries it. `gameFrame` is the bridge that places `GameForm` at the `SID` corner -- the state set is the outcome type with state-independent dynamics, not a point -- and identifies `Forces` and `ActualPower` as its alpha and actual effectivity functions. No representation theorem is claimed |
 | `AISafetyAtlas.Examples.Sovereignty.Playability` | The principal element at both extremes: `vetoGame` settles nothing so the empty coalition forces only the whole space, `pinnedForm` settles everything so it already forces the outcome. Playability holds either way, which is why it is not a strength claim |
@@ -893,6 +1042,7 @@ Import the specialization needed; the parent does not supply it.
 | `AISafetyAtlas.Examples.Sovereignty.TrulyPlayableRepresentation` | The point effectivity function `pointEff`: playable and truly playable, not one of Peleg's effectivity functions, represented by a game on `Bool` whose empty coalition forces one outcome, and on `ℕ` under true playability; Pauly's own game fails at its grand coalition (`effectivity_paulyGame_pointEff_ne`) |
 | `AISafetyAtlas.Examples.Sovereignty.Retargetable` | A two-parameter decision-maker the swap retargets, so the retargetability hypothesis is inhabited and the counting theorem says something about an actual object |
 | `AISafetyAtlas.Examples.Sovereignty.EUDetermined` | A Boltzmann-shaped selection weight on two coordinates that satisfies every hypothesis of theorem A.13, with a parameter at which the losing option set is strictly preferred, so the counting conclusion is not about an empty set |
+| `AISafetyAtlas.Examples.Sovereignty.OrbitRationalities` | The seven rules on the paper's own three outcomes, a utility and a distribution that favour the smaller set, and quantile thresholds computed at `q = 1/2` and `q = 1` |
 | `AISafetyAtlas.Examples.Sovereignty.Arena` | A two-choice arena separating dictation from sovereignty: one choice settles the outcome and the other surrenders it, so the party can set what the boundary shows without holding it. The witness that `Arena.Sovereign.dictates` is strict |
 | `AISafetyAtlas.Examples.Sovereignty.Boundary` | A two-coordinate game on which the boundary notions run: the holder is sovereign over its own coordinate, not over the whole outcome, still subject to power at a target the boundary cannot express, and sovereign while having power over the other party. Plus the action-set separation -- an outsider removes an option and the reach is unchanged, so losing options is invisible at the outcome layer |
 

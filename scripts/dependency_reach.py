@@ -20,13 +20,13 @@ Two kinds of move are kept whole:
   would save little and rest on a reach computation over the whole ecosystem.
 
 Every other moved package -- one this repository requires directly, such as
-Causalean -- is a scoped move: the drift check elaborates only the atlas modules
+PFR -- is a scoped move: the drift check elaborates only the atlas modules
 whose import closure reaches it. The reach is computed after `lake` has fetched
 the packages. A package whose own manifest lists the moved one carries the move
 too, and if that set includes Mathlib the move is treated as whole after all.
 
     python3 scripts/dependency_reach.py decide BASE HEAD
-    python3 scripts/dependency_reach.py reach Causalean
+    python3 scripts/dependency_reach.py reach PFR
 """
 
 from __future__ import annotations

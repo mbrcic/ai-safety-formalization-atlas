@@ -10,7 +10,7 @@ Edges come from the elaborated Lean environment. This answers the question the p
 
 So `A → B` means *`B` occurs in `A`'s statement, or in `A`'s body when `A` is a definition*. A lemma used only inside a proof does not appear. Reading the table as a complete call graph would be wrong, and the two sections below are scoped so that they stay true under this limit.
 
-`744` authored declarations in `AISafetyAtlas.Causal.*` (428 theorems). Compiler-generated companions and projections are dropped.
+`931` authored declarations in `AISafetyAtlas.Causal.*` (535 theorems). Compiler-generated companions and projections are dropped.
 
 ## Load-bearing declarations
 
@@ -22,11 +22,14 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `binaryDim` | 353 |
 | `Assignment` | 240 |
 | `Skeleton` | 212 |
+| `Interventions.Setting` | 154 |
 | `ExoAssignment` | 137 |
 | `CID` | 133 |
 | `Model.parents` | 115 |
+| `Interventions.PartialSetting` | 114 |
 | `SCIM.graph` | 112 |
 | `SCIM.Policy` | 110 |
+| `Interventions.Mechanisms` | 110 |
 | `SCM.eval` | 102 |
 | `EndoAssignment` | 92 |
 | `SCIM.withPolicy` | 85 |
@@ -45,7 +48,9 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `InterventionProfile` | 49 |
 | `ControlledMarkovProcess` | 48 |
 | `Skeleton.utilityParents` | 43 |
+| `Interventions.Interventional` | 43 |
 | `SCM.IsWellFounded` | 42 |
+| `Interventions.Alignment` | 41 |
 | `CompositeGoal` | 41 |
 | `Skeleton.gap` | 36 |
 | `Skeleton.observed` | 35 |
@@ -56,6 +61,7 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `DecisionNetwork.net` | 33 |
 | `Mixture` | 31 |
 | `Model.factor` | 30 |
+| `Interventions.solutions` | 30 |
 | `SequentialGoal` | 29 |
 | `InIdentifiedSet` | 28 |
 | `modelError` | 26 |
@@ -68,24 +74,34 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Model.jointProb` | 24 |
 | `RandomizedQueryStrategy` | 23 |
 | `O24Var` | 23 |
+| `Interventions.Network.W` | 23 |
 | `GoalPolicy` | 23 |
 | `SCM.exoLaw` | 22 |
 | `SCIM.binDom` | 22 |
+| `Interventions.Network` | 22 |
+| `Interventions.Hard` | 22 |
 | `UtilityConfig` | 21 |
 | `Skeleton.ValidMargin` | 21 |
 | `Model.ancestors` | 21 |
+| `Interventions.NodeVal` | 21 |
 | `ParentConfig` | 20 |
 | `NodeKind` | 20 |
+| `Interventions.PartialSetting.value` | 20 |
 | `DecisionNetwork.Policy` | 20 |
 | `SCIM.unitExo` | 19 |
 | `PolicyFamily` | 19 |
+| `Interventions.PartialSetting.single` | 19 |
+| `Interventions.PartialSetting.act` | 19 |
+| `Interventions.Dag` | 19 |
 | `cidToDAG` | 18 |
 | `SubGoal` | 17 |
 | `O24Assignment` | 17 |
 | `SCM.f` | 16 |
+| `Interventions.Alignment.toSetting` | 16 |
 | `SCM.submodel` | 15 |
 | `Model.roundDown` | 15 |
 | `Model.properAncestors` | 15 |
+| `Interventions.Implements` | 15 |
 | `CID.DecisionFree` | 15 |
 | `hardInterventionProfile` | 14 |
 | `Transcript` | 14 |
@@ -93,6 +109,9 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `SCM.exoJoint` | 14 |
 | `Model.regret` | 14 |
 | `Model.ParentClosed` | 14 |
+| `Interventions.Network.Val` | 14 |
+| `Interventions.IsInterventionAlgebra` | 14 |
+| `Interventions.IsConstructiveMap` | 14 |
 | `Discrete.ConditionalTables.family` | 14 |
 | `DecisionNetwork.uval` | 14 |
 | `Skeleton.utility` | 13 |
@@ -117,10 +136,14 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Model.value` | 12 |
 | `Model.chartOn` | 12 |
 | `MeasureEstimator` | 12 |
+| `Interventions.dagMap` | 12 |
+| `Interventions.Alignment.cell` | 12 |
 | `CID.NotDownstream` | 12 |
 | `CID.IsNonrequisite` | 12 |
 | `SCM.instIsWellFoundedSubmodel` | 11 |
 | `LocalIntervention` | 11 |
+| `Interventions.IsExactTransformation` | 11 |
+| `Interventions.Alignment.Aligned` | 11 |
 | `Discrete.IsCausalBayesNetwork` | 11 |
 | `ConditionalTables` | 11 |
 | `CID.decisions` | 11 |
@@ -135,6 +158,10 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `Model.withPolicy` | 10 |
 | `Model.jointProbMix` | 10 |
 | `Model.fibreScore` | 10 |
+| `Interventions.targeted` | 10 |
+| `Interventions.actHom` | 10 |
+| `Interventions.Preserves` | 10 |
+| `Interventions.Network.IsInputRestrictedAbstraction` | 10 |
 | `Discrete.InterventionalFamily` | 10 |
 | `CID.Seg1` | 10 |
 | `immediateWins` | 9 |
@@ -146,6 +173,10 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `SCIM.utilityValue` | 9 |
 | `SCIM.iciF` | 9 |
 | `Model.mapRat` | 9 |
+| `Interventions.relevantTo` | 9 |
+| `Interventions.equivalent` | 9 |
+| `Interventions.PartialSetting.fill` | 9 |
+| `Interventions.InputRestricted` | 9 |
 | `InterventionalFamily` | 9 |
 | `GoalHistory` | 9 |
 | `FirstActionData` | 9 |
@@ -160,6 +191,11 @@ Named in the statements of eight or more others. A change to one of these is a c
 | `SCIM.optimalValue` | 8 |
 | `SCIM.instIsWellFoundedRemoveInfoLink` | 8 |
 | `IsCausalBayesNetwork` | 8 |
+| `Interventions.PartialSetting.support` | 8 |
+| `Interventions.PartialSetting.cylinder` | 8 |
+| `Interventions.Network.L` | 8 |
+| `Interventions.IsConstructiveAbstraction` | 8 |
+| `Interventions.Alignment.map` | 8 |
 | `GoalConditionedAgent` | 8 |
 | `Discrete.marginal` | 8 |
 | `DecisionPolicy.prob` | 8 |
@@ -374,6 +410,193 @@ Candidates for deletion, not a verdict: a definition here could still be unfolde
 | `InIdentifiedSet` | definition | `AdmissibleFamily`, `Model`, `PolicyFamily`, `Skeleton`, `Skeleton.MarginClass` |
 | `InterventionProfile` | definition | `LocalIntervention` |
 | `InterventionalFamily` | definition | `Assignment` |
+| `Interventions.Alignment` | definition | — |
+| `Interventions.Alignment.Aligned` | definition | `Interventions.Alignment`, `Interventions.PartialSetting` |
+| `Interventions.Alignment.Aligned.mul_restrict` | theorem | `Interventions.Alignment`, `Interventions.Alignment.Aligned`, `Interventions.Alignment.cell`, `Interventions.Alignment.toSetting`, `Interventions.PartialSetting`, `Interventions.Setting`, `Interventions.restrict` |
+| `Interventions.Alignment.Aligned.translates` | theorem | `Interventions.Alignment`, `Interventions.Alignment.Aligned`, `Interventions.Alignment.Translates`, `Interventions.PartialSetting` |
+| `Interventions.Alignment.Aligned.unique` | theorem | `Interventions.Alignment`, `Interventions.Alignment.Aligned`, `Interventions.PartialSetting` |
+| `Interventions.Alignment.Translates` | definition | `Interventions.Alignment`, `Interventions.Alignment.toSetting`, `Interventions.PartialSetting`, `Interventions.PartialSetting.value`, `Interventions.Setting` |
+| `Interventions.Alignment.Translates.act_eq` | theorem | `Interventions.Alignment`, `Interventions.Alignment.Translates`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act`, `Interventions.Setting` |
+| `Interventions.Alignment.Translates.unique` | theorem | `Interventions.Alignment`, `Interventions.Alignment.Translates`, `Interventions.PartialSetting` |
+| `Interventions.Alignment.Translates.value_eq` | theorem | `Interventions.Alignment`, `Interventions.Alignment.Translates`, `Interventions.PartialSetting`, `Interventions.PartialSetting.value`, `Interventions.Setting` |
+| `Interventions.Alignment.aligned_one` | theorem | `Interventions.Alignment`, `Interventions.Alignment.Aligned`, `Interventions.PartialSetting` |
+| `Interventions.Alignment.cells` | definition | `Interventions.Alignment`, `Interventions.Alignment.cell` |
+| `Interventions.Alignment.comp` | definition | `Interventions.Alignment`, `Interventions.Alignment.cell`, `Interventions.Alignment.map`, `Interventions.allDefined` |
+| `Interventions.Alignment.exists_decomposition` | theorem | `Interventions.Alignment`, `Interventions.Alignment.comp`, `Interventions.Alignment.marginalize`, `Interventions.Alignment.mergeValues`, `Interventions.Alignment.mergeVariables` |
+| `Interventions.Alignment.ext_of_setting` | theorem | `Interventions.Alignment`, `Interventions.Alignment.cell`, `Interventions.Alignment.map`, `Interventions.Setting` |
+| `Interventions.Alignment.marginalize` | definition | `Interventions.Alignment` |
+| `Interventions.Alignment.mem_toHard` | theorem | `Interventions.Alignment`, `Interventions.Alignment.Aligned`, `Interventions.Alignment.toHard`, `Interventions.Hard`, `Interventions.PartialSetting` |
+| `Interventions.Alignment.mem_toSetting` | theorem | `Interventions.Alignment`, `Interventions.Alignment.cell`, `Interventions.Alignment.map`, `Interventions.Alignment.toSetting`, `Interventions.Setting` |
+| `Interventions.Alignment.mergeValues` | definition | `Interventions.Alignment` |
+| `Interventions.Alignment.mergeVariables` | definition | `Interventions.Alignment` |
+| `Interventions.Alignment.toHard` | definition | `Interventions.Alignment`, `Interventions.Alignment.Aligned`, `Interventions.Hard`, `Interventions.PartialSetting` |
+| `Interventions.Alignment.toSetting` | definition | `Interventions.Alignment`, `Interventions.Alignment.cell`, `Interventions.Alignment.map`, `Interventions.Setting`, `Interventions.allDefined` |
+| `Interventions.Below` | definition | — |
+| `Interventions.ClassValue` | definition | — |
+| `Interventions.Dag` | definition | — |
+| `Interventions.Dag.ofAcyclic` | definition | `Interventions.Dag` |
+| `Interventions.Hard` | definition | `Interventions.PartialSetting`, `Interventions.PartialSetting.support` |
+| `Interventions.Implements` | definition | `Interventions.PartialSetting`, `Interventions.PartialSetting.cylinder`, `Interventions.Setting` |
+| `Interventions.Implements.exists_targeted` | theorem | `Interventions.Implements`, `Interventions.PartialSetting`, `Interventions.Setting`, `Interventions.relevantTo`, `Interventions.targeted` |
+| `Interventions.Implements.restrict` | theorem | `Interventions.Implements`, `Interventions.PartialSetting`, `Interventions.PartialSetting.restrict`, `Interventions.PartialSetting.support`, `Interventions.Setting`, `Interventions.relevantTo` |
+| `Interventions.Implements.unique` | theorem | `Interventions.Implements`, `Interventions.PartialSetting`, `Interventions.Setting` |
+| `Interventions.InputRestricted` | definition | `Interventions.Mechanisms`, `Interventions.PartialSetting` |
+| `Interventions.InputRestricted.below.mul` | definition | `Interventions.InputRestricted`, `Interventions.InputRestricted.mul`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act`, `Interventions.Setting`, `Interventions.restrict`, `Interventions.solutions` |
+| `Interventions.InputRestricted.below.one` | definition | `Interventions.InputRestricted`, `Interventions.InputRestricted.one`, `Interventions.Mechanisms`, `Interventions.PartialSetting` |
+| `Interventions.InputRestricted.congr_of_nontrivial` | theorem | `Interventions.InputRestricted`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.value`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.InputRestricted.mul` | definition | `Interventions.InputRestricted`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act`, `Interventions.Setting`, `Interventions.restrict`, `Interventions.solutions` |
+| `Interventions.InputRestricted.one` | definition | `Interventions.InputRestricted`, `Interventions.Mechanisms`, `Interventions.PartialSetting` |
+| `Interventions.Interventional` | definition | `Interventions.Mechanisms` |
+| `Interventions.IsApproximateAbstraction` | definition | `Interventions.Interventional`, `Interventions.Mechanisms`, `Interventions.Setting`, `Interventions.score` |
+| `Interventions.IsConstructiveAbstraction` | definition | `Interventions.Alignment`, `Interventions.Alignment.toHard`, `Interventions.Alignment.toSetting`, `Interventions.Hard`, `Interventions.Interventional`, `Interventions.IsExactTransformation`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.actHom` |
+| `Interventions.IsConstructiveMap` | definition | `Interventions.Setting`, `Interventions.relevantTo` |
+| `Interventions.IsExactTransformation` | definition | `Interventions.Interventional`, `Interventions.Mechanisms`, `Interventions.Setting` |
+| `Interventions.IsExactTransformation.comp` | theorem | `Interventions.Interventional`, `Interventions.IsExactTransformation`, `Interventions.Mechanisms`, `Interventions.Setting` |
+| `Interventions.IsExactTransformation.score_eq` | theorem | `Interventions.Interventional`, `Interventions.IsExactTransformation`, `Interventions.Mechanisms`, `Interventions.Setting`, `Interventions.score` |
+| `Interventions.IsFunctionInterventionAlgebra` | definition | `Interventions.Interventional`, `Interventions.Mechanisms`, `Interventions.hardInterventionals` |
+| `Interventions.IsFunctionInterventionAlgebra.isInterventionAlgebra` | theorem | `Interventions.IsFunctionInterventionAlgebra`, `Interventions.IsInterventionAlgebra` |
+| `Interventions.IsInterventionAlgebra` | definition | `Interventions.Hard`, `Interventions.PartialSetting` |
+| `Interventions.IsInterventionAlgebra.congr` | theorem | `Interventions.IsInterventionAlgebra` |
+| `Interventions.IsStrongAbstraction` | definition | `Interventions.IsTauAbstraction`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.Setting`, `Interventions.canonical` |
+| `Interventions.IsTauAbstraction` | definition | `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.Setting` |
+| `Interventions.IsTauAbstraction.isConstructiveMap_iff_preserves` | theorem | `Interventions.IsConstructiveMap`, `Interventions.IsTauAbstraction`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.Preserves`, `Interventions.Setting`, `Interventions.ignored`, `Interventions.relevantTo`, `Interventions.targeted` |
+| `Interventions.Mechanisms` | definition | `Interventions.Setting` |
+| `Interventions.Network` | definition | — |
+| `Interventions.Network.IsFullInputRestrictedAbstraction` | definition | `Interventions.Alignment`, `Interventions.Mechanisms`, `Interventions.Network`, `Interventions.Network.IsInputRestrictedAbstractionOn`, `Interventions.Network.Val`, `Interventions.Network.W`, `Interventions.NodeVal` |
+| `Interventions.Network.IsInputRestrictedAbstraction` | definition | `Interventions.Alignment`, `Interventions.Alignment.Aligned`, `Interventions.Alignment.cell`, `Interventions.Alignment.cells`, `Interventions.Alignment.map`, `Interventions.Alignment.toSetting`, `Interventions.InputRestricted`, `Interventions.Mechanisms`, `Interventions.Network`, `Interventions.Network.Val`, `Interventions.Network.W`, `Interventions.Network.latent`, `Interventions.NodeVal`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.Network.IsInputRestrictedAbstraction.on` | theorem | `Interventions.Alignment`, `Interventions.Alignment.cells`, `Interventions.Mechanisms`, `Interventions.Network`, `Interventions.Network.IsInputRestrictedAbstraction`, `Interventions.Network.IsInputRestrictedAbstractionOn`, `Interventions.Network.Val`, `Interventions.Network.W`, `Interventions.NodeVal` |
+| `Interventions.Network.IsInputRestrictedAbstraction.output_eq` | theorem | `Interventions.Mechanisms`, `Interventions.Network`, `Interventions.Network.IsInputRestrictedAbstraction`, `Interventions.Network.last`, `Interventions.Network.out`, `Interventions.NodeVal`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.Network.IsInputRestrictedAbstractionOn` | definition | `Interventions.Alignment`, `Interventions.Alignment.Translates`, `Interventions.Alignment.cell`, `Interventions.Alignment.map`, `Interventions.Alignment.toSetting`, `Interventions.InputRestricted`, `Interventions.Mechanisms`, `Interventions.Network`, `Interventions.Network.Val`, `Interventions.Network.W`, `Interventions.Network.latent`, `Interventions.NodeVal`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.Network.Val` | definition | `Interventions.Network`, `Interventions.Network.W`, `Interventions.NodeVal` |
+| `Interventions.Network.existsUnique_run` | theorem | `Interventions.Network`, `Interventions.Network.Val`, `Interventions.Network.W`, `Interventions.Network.latent`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.Network.isInputRestrictedAbstraction` | theorem | `Interventions.Mechanisms`, `Interventions.Network`, `Interventions.Network.IsInputRestrictedAbstraction`, `Interventions.Network.L`, `Interventions.Network.W`, `Interventions.Network.last`, `Interventions.Network.next`, `Interventions.Network.out`, `Interventions.Network.tail`, `Interventions.NodeVal`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.Network.isInputRestrictedAbstraction_iff` | theorem | `Interventions.Alignment`, `Interventions.Alignment.cells`, `Interventions.Mechanisms`, `Interventions.Network`, `Interventions.Network.IsInputRestrictedAbstraction`, `Interventions.Network.IsInputRestrictedAbstractionOn`, `Interventions.Network.Val`, `Interventions.Network.W`, `Interventions.NodeVal` |
+| `Interventions.Network.isInputRestrictedAbstraction_of_uncountable` | theorem | `Interventions.Mechanisms`, `Interventions.Network`, `Interventions.Network.IsInputRestrictedAbstraction`, `Interventions.Network.L`, `Interventions.Network.W`, `Interventions.Network.last`, `Interventions.Network.out`, `Interventions.Network.tail`, `Interventions.NodeVal`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.Network.last` | definition | `Interventions.Network`, `Interventions.Network.L`, `Interventions.Network.W`, `Interventions.Network.first`, `Interventions.Network.tail` |
+| `Interventions.Network.latent` | definition | `Interventions.Mechanisms`, `Interventions.Network`, `Interventions.Network.Val`, `Interventions.Network.W`, `Interventions.Network.layerwise`, `Interventions.Network.model`, `Interventions.translate` |
+| `Interventions.Network.layerwise` | definition | `Interventions.Network`, `Interventions.Network.Val`, `Interventions.Network.W`, `Interventions.Setting` |
+| `Interventions.Network.model` | definition | `Interventions.Mechanisms`, `Interventions.Network`, `Interventions.Network.L`, `Interventions.Network.Val`, `Interventions.Network.W`, `Interventions.Network.first`, `Interventions.Network.next`, `Interventions.Network.out`, `Interventions.Setting` |
+| `Interventions.Network.run_none` | theorem | `Interventions.Network`, `Interventions.Network.Val`, `Interventions.Network.W`, `Interventions.Network.last`, `Interventions.Network.latent`, `Interventions.Network.out`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.Network.tail` | definition | `Interventions.Network`, `Interventions.Network.L`, `Interventions.Network.W`, `Interventions.Network.next` |
+| `Interventions.Network.tail_next` | theorem | `Interventions.Network`, `Interventions.Network.L`, `Interventions.Network.W`, `Interventions.Network.next`, `Interventions.Network.tail` |
+| `Interventions.Network.tail_self` | theorem | `Interventions.Network`, `Interventions.Network.L`, `Interventions.Network.W`, `Interventions.Network.tail` |
+| `Interventions.NodeVal` | definition | — |
+| `Interventions.PartialSetting` | definition | — |
+| `Interventions.PartialSetting.act` | definition | `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.value`, `Interventions.Setting` |
+| `Interventions.PartialSetting.act_injective` | theorem | `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act` |
+| `Interventions.PartialSetting.act_mul` | theorem | `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act` |
+| `Interventions.PartialSetting.act_one` | theorem | `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act` |
+| `Interventions.PartialSetting.cylinder` | definition | `Interventions.PartialSetting`, `Interventions.PartialSetting.value`, `Interventions.Setting` |
+| `Interventions.PartialSetting.cylinder_full` | theorem | `Interventions.PartialSetting.cylinder`, `Interventions.PartialSetting.full`, `Interventions.Setting` |
+| `Interventions.PartialSetting.cylinder_mul` | theorem | `Interventions.PartialSetting`, `Interventions.PartialSetting.cylinder`, `Interventions.PartialSetting.fill`, `Interventions.Setting` |
+| `Interventions.PartialSetting.cylinder_one` | theorem | `Interventions.PartialSetting`, `Interventions.PartialSetting.cylinder`, `Interventions.Setting` |
+| `Interventions.PartialSetting.cylinder_subset_restrict` | theorem | `Interventions.PartialSetting`, `Interventions.PartialSetting.cylinder`, `Interventions.PartialSetting.restrict`, `Interventions.Setting` |
+| `Interventions.PartialSetting.existsUnique_solution_act` | theorem | `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.PartialSetting.fill` | definition | `Interventions.PartialSetting`, `Interventions.PartialSetting.value`, `Interventions.Setting` |
+| `Interventions.PartialSetting.fillHom` | definition | `Interventions.PartialSetting`, `Interventions.PartialSetting.fill`, `Interventions.Setting` |
+| `Interventions.PartialSetting.fill_eq_of_cylinder_eq` | theorem | `Interventions.PartialSetting`, `Interventions.PartialSetting.cylinder`, `Interventions.PartialSetting.fill`, `Interventions.Setting` |
+| `Interventions.PartialSetting.fill_eq_self` | theorem | `Interventions.PartialSetting`, `Interventions.PartialSetting.cylinder`, `Interventions.PartialSetting.fill`, `Interventions.Setting` |
+| `Interventions.PartialSetting.fill_injective` | theorem | `Interventions.PartialSetting`, `Interventions.PartialSetting.fill`, `Interventions.PartialSetting.support`, `Interventions.Setting` |
+| `Interventions.PartialSetting.fill_mem_cylinder` | theorem | `Interventions.PartialSetting`, `Interventions.PartialSetting.cylinder`, `Interventions.PartialSetting.fill`, `Interventions.Setting` |
+| `Interventions.PartialSetting.fill_mul` | theorem | `Interventions.PartialSetting`, `Interventions.PartialSetting.fill`, `Interventions.Setting` |
+| `Interventions.PartialSetting.full` | definition | `Interventions.PartialSetting`, `Interventions.Setting` |
+| `Interventions.PartialSetting.full_mul` | theorem | `Interventions.PartialSetting`, `Interventions.PartialSetting.fill`, `Interventions.PartialSetting.full`, `Interventions.Setting` |
+| `Interventions.PartialSetting.mul_value` | theorem | `Interventions.PartialSetting`, `Interventions.PartialSetting.value` |
+| `Interventions.PartialSetting.one_value` | theorem | `Interventions.PartialSetting`, `Interventions.PartialSetting.value` |
+| `Interventions.PartialSetting.restrict` | definition | `Interventions.PartialSetting`, `Interventions.PartialSetting.value` |
+| `Interventions.PartialSetting.single` | definition | `Interventions.PartialSetting` |
+| `Interventions.PartialSetting.single_mul_comm` | theorem | `Interventions.PartialSetting`, `Interventions.PartialSetting.single` |
+| `Interventions.PartialSetting.single_mul_same` | theorem | `Interventions.PartialSetting`, `Interventions.PartialSetting.single` |
+| `Interventions.PartialSetting.single_value_ne` | theorem | `Interventions.PartialSetting.single`, `Interventions.PartialSetting.value` |
+| `Interventions.PartialSetting.single_value_same` | theorem | `Interventions.PartialSetting.single`, `Interventions.PartialSetting.value` |
+| `Interventions.PartialSetting.support` | definition | `Interventions.PartialSetting`, `Interventions.PartialSetting.value` |
+| `Interventions.PartialSetting.support_mul` | theorem | `Interventions.PartialSetting`, `Interventions.PartialSetting.support` |
+| `Interventions.Preserves` | definition | `Interventions.Implements`, `Interventions.PartialSetting`, `Interventions.Setting` |
+| `Interventions.Rule` | definition | — |
+| `Interventions.Rule.last` | definition | `Interventions.Rule` |
+| `Interventions.Rule.swap` | definition | `Interventions.Rule` |
+| `Interventions.Setting` | definition | — |
+| `Interventions.actHom` | definition | `Interventions.Interventional`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act` |
+| `Interventions.actHom_mem_interventionalsOn` | theorem | `Interventions.Interventional`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.support`, `Interventions.actHom`, `Interventions.interventionalsOn` |
+| `Interventions.allDefined` | definition | — |
+| `Interventions.analyticAt_dagMap` | theorem | `Interventions.Dag`, `Interventions.Setting`, `Interventions.dagMap` |
+| `Interventions.analyticAt_dagModel` | theorem | `Interventions.Dag`, `Interventions.dagModel` |
+| `Interventions.canonical` | definition | `Interventions.Implements`, `Interventions.PartialSetting`, `Interventions.Setting` |
+| `Interventions.closure_isInterventionAlgebra` | theorem | `Interventions.IsInterventionAlgebra`, `Interventions.PartialSetting`, `Interventions.PartialSetting.single` |
+| `Interventions.collapse` | definition | — |
+| `Interventions.dagMap` | definition | `Interventions.Dag`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act`, `Interventions.Setting`, `Interventions.dagModel`, `Interventions.pairs`, `Interventions.solutions` |
+| `Interventions.dagMap_apply` | theorem | `Interventions.Dag`, `Interventions.Dag.parents`, `Interventions.Setting`, `Interventions.dagMap`, `Interventions.mix` |
+| `Interventions.dagMap_diagonal` | theorem | `Interventions.Dag`, `Interventions.Setting`, `Interventions.dagMap` |
+| `Interventions.dagMap_surjective` | theorem | `Interventions.Dag`, `Interventions.Setting`, `Interventions.dagMap` |
+| `Interventions.dagModel` | definition | `Interventions.Dag`, `Interventions.Dag.parents`, `Interventions.Mechanisms`, `Interventions.Setting`, `Interventions.mix` |
+| `Interventions.dependsOn_relevant` | theorem | `Interventions.Setting`, `Interventions.relevant` |
+| `Interventions.dependsOn_relevantTo` | theorem | `Interventions.Setting`, `Interventions.relevantTo` |
+| `Interventions.edgeless` | definition | `Interventions.Mechanisms`, `Interventions.Setting` |
+| `Interventions.effect` | definition | `Interventions.ClassValue`, `Interventions.PartialSetting`, `Interventions.PartialSetting.single` |
+| `Interventions.eq_dagMap` | theorem | `Interventions.Dag`, `Interventions.Dag.parents`, `Interventions.Setting`, `Interventions.dagMap`, `Interventions.mix` |
+| `Interventions.equivalent` | definition | `Interventions.Rule` |
+| `Interventions.equivalent_iff_collapse_perm` | theorem | `Interventions.collapse`, `Interventions.equivalent` |
+| `Interventions.equivalent_iff_effect` | theorem | `Interventions.ClassValue`, `Interventions.PartialSetting`, `Interventions.effect`, `Interventions.equivalent` |
+| `Interventions.equivalent_iff_normalForm` | theorem | `Interventions.equivalent`, `Interventions.normalForm` |
+| `Interventions.existsUnique_dagModel` | theorem | `Interventions.Dag`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act`, `Interventions.Setting`, `Interventions.dagModel`, `Interventions.solutions` |
+| `Interventions.existsUnique_solution` | theorem | `Interventions.Mechanisms`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.existsUnique_solution_of_acyclic` | theorem | `Interventions.Mechanisms`, `Interventions.Setting`, `Interventions.relevant`, `Interventions.solutions` |
+| `Interventions.exists_aligned` | theorem | `Interventions.Alignment`, `Interventions.Alignment.Aligned`, `Interventions.Alignment.cells`, `Interventions.Alignment.toSetting`, `Interventions.InputRestricted`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.exists_aligned'` | theorem | `Interventions.Alignment`, `Interventions.Alignment.Aligned`, `Interventions.Alignment.cells`, `Interventions.Alignment.toSetting`, `Interventions.InputRestricted`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.exists_model_every_graph` | theorem | `Interventions.Dag`, `Interventions.Dag.parents`, `Interventions.IsConstructiveMap`, `Interventions.IsStrongAbstraction`, `Interventions.Mechanisms`, `Interventions.Setting`, `Interventions.graph` |
+| `Interventions.fill_closure_isInterventionAlgebra` | theorem | `Interventions.IsInterventionAlgebra`, `Interventions.PartialSetting`, `Interventions.PartialSetting.fillHom`, `Interventions.PartialSetting.single`, `Interventions.Setting` |
+| `Interventions.graph` | definition | `Interventions.Mechanisms`, `Interventions.relevant` |
+| `Interventions.graph_dagModel` | theorem | `Interventions.Dag`, `Interventions.Dag.parents`, `Interventions.dagModel`, `Interventions.graph` |
+| `Interventions.graph_edgeless` | theorem | `Interventions.edgeless`, `Interventions.graph` |
+| `Interventions.hardInterventionals` | definition | `Interventions.Hard`, `Interventions.Interventional`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.actHom` |
+| `Interventions.hardInterventionals_isInterventionAlgebra` | theorem | `Interventions.Interventional`, `Interventions.IsInterventionAlgebra`, `Interventions.Mechanisms`, `Interventions.hardInterventionals` |
+| `Interventions.hard_eq_closure` | theorem | `Interventions.Hard`, `Interventions.PartialSetting`, `Interventions.PartialSetting.single` |
+| `Interventions.hard_isInterventionAlgebra` | theorem | `Interventions.Hard`, `Interventions.IsInterventionAlgebra`, `Interventions.PartialSetting` |
+| `Interventions.ignored` | definition | `Interventions.Setting`, `Interventions.relevantTo` |
+| `Interventions.image_eq_some_image_iff` | theorem | — |
+| `Interventions.implements_dagMap` | theorem | `Interventions.Dag`, `Interventions.Implements`, `Interventions.PartialSetting`, `Interventions.PartialSetting.value`, `Interventions.dagMap` |
+| `Interventions.implements_full` | theorem | `Interventions.Implements`, `Interventions.PartialSetting.full`, `Interventions.Setting` |
+| `Interventions.interventionalsOn` | definition | `Interventions.Interventional`, `Interventions.Mechanisms`, `Interventions.Setting` |
+| `Interventions.interventionalsOn_mono` | theorem | `Interventions.Interventional`, `Interventions.Mechanisms`, `Interventions.interventionalsOn` |
+| `Interventions.interventionalsOn_univ` | theorem | `Interventions.Interventional`, `Interventions.Mechanisms`, `Interventions.interventionalsOn` |
+| `Interventions.isConstructiveAbstraction_iff` | theorem | `Interventions.Alignment`, `Interventions.Alignment.Aligned`, `Interventions.Alignment.cell`, `Interventions.Alignment.toSetting`, `Interventions.Hard`, `Interventions.IsConstructiveAbstraction`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.isConstructiveAbstraction_of_unique` | theorem | `Interventions.Alignment`, `Interventions.Alignment.Aligned`, `Interventions.Alignment.cell`, `Interventions.Alignment.toSetting`, `Interventions.Hard`, `Interventions.IsConstructiveAbstraction`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.act`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.isConstructiveMap_iff_alignment` | theorem | `Interventions.Alignment`, `Interventions.Alignment.cell`, `Interventions.Alignment.map`, `Interventions.Alignment.toSetting`, `Interventions.IsConstructiveMap`, `Interventions.Setting` |
+| `Interventions.isConstructiveMap_iff_preserves` | theorem | `Interventions.Implements`, `Interventions.IsConstructiveMap`, `Interventions.PartialSetting`, `Interventions.Preserves`, `Interventions.Setting`, `Interventions.ignored`, `Interventions.relevantTo`, `Interventions.targeted` |
+| `Interventions.isConstructiveMap_iff_preserves_of_finite` | theorem | `Interventions.Implements`, `Interventions.IsConstructiveMap`, `Interventions.PartialSetting`, `Interventions.Preserves`, `Interventions.Setting`, `Interventions.ignored`, `Interventions.targeted` |
+| `Interventions.isConstructiveMap_of_preserves` | theorem | `Interventions.Implements`, `Interventions.IsConstructiveMap`, `Interventions.PartialSetting`, `Interventions.Preserves`, `Interventions.Setting`, `Interventions.canonical`, `Interventions.relevantTo` |
+| `Interventions.isFunctionInterventionAlgebra_iff` | theorem | `Interventions.IsFunctionInterventionAlgebra`, `Interventions.IsInterventionAlgebra` |
+| `Interventions.isOpenPosMeasure_dagMap` | theorem | `Interventions.Dag`, `Interventions.Setting`, `Interventions.dagMap` |
+| `Interventions.isStrongAbstraction_dagMap` | theorem | `Interventions.Dag`, `Interventions.IsStrongAbstraction`, `Interventions.dagMap`, `Interventions.dagModel`, `Interventions.edgeless` |
+| `Interventions.le_iff` | theorem | `Interventions.Below`, `Interventions.PartialSetting`, `Interventions.PartialSetting.value` |
+| `Interventions.mem_allDefined` | theorem | `Interventions.allDefined` |
+| `Interventions.mem_hard` | theorem | `Interventions.Hard`, `Interventions.PartialSetting`, `Interventions.PartialSetting.support` |
+| `Interventions.mem_interventionalsOn` | theorem | `Interventions.Interventional`, `Interventions.Mechanisms`, `Interventions.Setting`, `Interventions.interventionalsOn` |
+| `Interventions.mem_solutions` | theorem | `Interventions.Mechanisms`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.mem_solutions_translate` | theorem | `Interventions.Mechanisms`, `Interventions.Setting`, `Interventions.solutions`, `Interventions.translate` |
+| `Interventions.mix` | definition | — |
+| `Interventions.mix_self` | theorem | `Interventions.mix` |
+| `Interventions.normalForm` | definition | `Interventions.collapse` |
+| `Interventions.not_isConstructiveMap_dagMap` | theorem | `Interventions.Dag`, `Interventions.Dag.parents`, `Interventions.IsConstructiveMap`, `Interventions.dagMap` |
+| `Interventions.pairs` | definition | — |
+| `Interventions.pull` | definition | `Interventions.Interventional`, `Interventions.Mechanisms`, `Interventions.Setting`, `Interventions.translate` |
+| `Interventions.pull_act` | theorem | `Interventions.Interventional`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.fill`, `Interventions.Setting`, `Interventions.actHom`, `Interventions.pull` |
+| `Interventions.relevant` | definition | `Interventions.Setting` |
+| `Interventions.relevantTo` | definition | `Interventions.Setting`, `Interventions.relevant` |
+| `Interventions.restrict` | definition | `Interventions.PartialSetting`, `Interventions.Setting` |
+| `Interventions.score` | definition | `Interventions.Interventional`, `Interventions.Mechanisms`, `Interventions.Setting`, `Interventions.solutions` |
+| `Interventions.single_mem_hard` | theorem | `Interventions.Hard`, `Interventions.PartialSetting`, `Interventions.PartialSetting.single` |
+| `Interventions.soft_isFunctionInterventionAlgebra_iff` | theorem | `Interventions.Interventional`, `Interventions.IsFunctionInterventionAlgebra`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.fillHom`, `Interventions.PartialSetting.single`, `Interventions.Setting` |
+| `Interventions.soft_isInterventionAlgebra` | theorem | `Interventions.IsInterventionAlgebra`, `Interventions.Mechanisms`, `Interventions.PartialSetting`, `Interventions.PartialSetting.fillHom`, `Interventions.PartialSetting.single`, `Interventions.Setting` |
+| `Interventions.solutions` | definition | `Interventions.Mechanisms`, `Interventions.Setting` |
+| `Interventions.surjective_fderiv_dagMap` | theorem | `Interventions.Dag`, `Interventions.Setting`, `Interventions.dagMap` |
+| `Interventions.targeted` | definition | `Interventions.Implements`, `Interventions.PartialSetting`, `Interventions.PartialSetting.support`, `Interventions.Setting`, `Interventions.relevantTo` |
+| `Interventions.translate` | definition | `Interventions.Mechanisms`, `Interventions.Setting` |
+| `Interventions.translate_hard` | theorem | `Interventions.Interventional`, `Interventions.IsExactTransformation`, `Interventions.Mechanisms`, `Interventions.Setting`, `Interventions.hardInterventionals`, `Interventions.pull`, `Interventions.translate` |
+| `Interventions.translate_isExactTransformation` | theorem | `Interventions.Interventional`, `Interventions.IsExactTransformation`, `Interventions.IsInterventionAlgebra`, `Interventions.Mechanisms`, `Interventions.Setting`, `Interventions.pull`, `Interventions.translate` |
+| `Interventions.translate_symm_translate` | theorem | `Interventions.Mechanisms`, `Interventions.Setting`, `Interventions.translate` |
+| `Interventions.words_isFunctionInterventionAlgebra_iff` | theorem | `Interventions.IsFunctionInterventionAlgebra`, `Interventions.equivalent` |
+| `Interventions.words_isInterventionAlgebra` | theorem | `Interventions.IsInterventionAlgebra`, `Interventions.equivalent` |
 | `IsAchievementTime` | definition | `SubGoal`, `SubGoal.op`, `SubGoal.target`, `TemporalOp` |
 | `IsAchievementTime.unique` | theorem | `IsAchievementTime`, `SubGoal` |
 | `IsCausalBayesNetwork` | definition | `Assignment`, `ConditionalTables`, `ConditionalTables.table`, `InterventionalFamily`, `forcedTable` |
