@@ -267,7 +267,7 @@ jobs:
           key: atlas-olean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'AISafetyAtlas/**/*.lean') }}
           restore-keys: |
             atlas-olean-${{ runner.os }}-${{ runner.arch }}-
-      - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596 # v1
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
         if: steps.filter.outputs.run_lean == 'true'
         with:
           # Mathlib oleans via CDN (fast); do not GitHub-cache the whole .lake
